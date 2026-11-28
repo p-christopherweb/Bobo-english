@@ -586,6 +586,28 @@ main{grid-template-columns:150px minmax(0,1fr);align-items:start;max-width:none}
 .bubble{font-size:15px;padding:7px 11px;min-height:0;max-width:150px}.bubble::after{left:50%;right:auto;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--card);border-bottom:0}
 .homemode main,.songmode main{grid-template-columns:minmax(0,1fr)}}
 .slots span.g{color:rgba(29,26,77,.13)!important}
+
+/* ===== cell paysage : jeu sans défiler ===== */
+@media (max-height:500px) and (orientation:landscape){
+.gamemode header{display:none}.gamemode main{padding-top:6px;padding-bottom:6px}
+.gamemode .panel{min-height:0;height:calc(100dvh - 12px);overflow:auto;padding:8px 12px;gap:6px}
+.gamemode .top{gap:8px}.gamemode .back{min-height:36px;padding:4px 14px;font-size:16px}
+.gamemode .card{padding:8px;gap:6px;min-height:0}
+.gamemode .pic,.gamemode .big .pic{height:min(150px,26dvh)!important;width:auto}.gamemode .pic img,.gamemode .pic svg{max-height:100%;width:auto}
+.gamemode .emo{font-size:min(120px,22dvh)}.gamemode .sw{width:min(120px,22dvh);height:min(120px,22dvh)}
+.gamemode .slots{margin:2px 0;gap:6px}.gamemode .slots span{width:46px;height:52px;font-size:30px}
+.gamemode .letters{gap:8px}.gamemode .lt{width:54px;height:54px;font-size:30px}
+.gamemode .btn{min-height:48px;font-size:19px;padding:6px 18px;border-radius:18px}
+.gamemode .big .btn{min-height:56px;font-size:24px;min-width:130px}
+.gamemode .row{margin:0;gap:10px}.gamemode h2{font-size:22px}.gamemode .lead{font-size:16px}
+.gamemode .sky{height:calc(100dvh - 90px)}
+.gamemode .heard{margin:0;font-size:15px}
+.gamemode .ask{margin:0;font-size:20px}
+.gamemode .choices{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px}.gamemode .choices.c3{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.gamemode .ch{min-height:0;padding:6px}.gamemode .ch .pic{height:min(110px,24dvh)!important}.gamemode .ch .emo{font-size:min(80px,17dvh)}
+.gamemode .mem{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-template-rows:repeat(2,auto);width:min(100%,calc((100dvh - 80px)/2*var(--mc,4)));margin:0 auto;gap:8px}
+.gamemode .mem .mc{max-height:calc((100dvh - 90px)/2)}
+}
 </style>
 </head>
 <body>
@@ -785,7 +807,7 @@ const starsRow=n=>`<span class="st">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span
 const dots=()=>`<div class="prog">${round.map((_,i)=>`<i class="${i<idx?'done':i===idx?'now':''}"></i>`).join('')}</div>`;
 const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Jeux</button>${extra}</div>`;
 const bindBack=()=>{$('#bk').onclick=()=>modes()};
-function reset(){++seq;hush();busy=false;bobo.classList.remove('dance');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
+function reset(){++seq;hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
 async function praise(it,next){const my=seq;busy=true;SFX.good();learned(it);act('clap',1300);confetti();await say(rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
 
 /* ---------- écrans ---------- */
@@ -1416,7 +1438,7 @@ async function build(){if(idx>=round.length)return finish();
 /* ---------- mémoire 3D ---------- */
 async function memory(){view='game';reset();const my=seq,d=diff();pairsN=d.pairs;
   const items=shuffle(theme.items).slice(0,d.pairs),cards=shuffle(items.flatMap(it=>[{it,k:'p'},{it,k:d.easy?'p':'w'}]));let open=[],found=0,lock=false;
-  panel.innerHTML=top(`<span class="score" id="sc">🃏 0 / ${items.length}</span>`)+`<div class="mem${cards.length<=6?' m3':''}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carte"><span class="mi"><span class="mf mb">${BEAR}</span><span class="mf mfr"${c.k!=='p'&&c.it.t==='color'?` style="${colW(c.it.p)}"`:''}>${c.k==='p'?`<span class="pic">${pic(c.it)}</span>`:`${c.it.t==='color'?'':`<span class="wbg" aria-hidden="true">${pic(c.it)}</span>`}<span class="w">${esc(cap(c.it.en))}</span>`}</span></span></button>`).join('')}</div>`;
+  panel.innerHTML=top(`<span class="score" id="sc">🃏 0 / ${items.length}</span>`)+`<div class="mem${cards.length<=6?' m3':''}" style="--mc:${Math.ceil(cards.length/2)}">${cards.map((c,i)=>`<button class="mc" data-i="${i}" aria-label="Carte"><span class="mi"><span class="mf mb">${BEAR}</span><span class="mf mfr"${c.k!=='p'&&c.it.t==='color'?` style="${colW(c.it.p)}"`:''}>${c.k==='p'?`<span class="pic">${pic(c.it)}</span>`:`${c.it.t==='color'?'':`<span class="wbg" aria-hidden="true">${pic(c.it)}</span>`}<span class="w">${esc(cap(c.it.en))}</span>`}</span></span></button>`).join('')}</div>`;
   bindBack();
   $$('.mc').forEach(b=>b.onclick=()=>{const i=+b.dataset.i,c=cards[i];if(lock||c.done||open.includes(i))return;
     b.classList.add('open');SFX.flip();hush();say(sp(c.it));open.push(i);
