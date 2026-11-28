@@ -1565,8 +1565,10 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <label>Clé API <input type="password" id="ek" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.key||'')}"></label>
     <label>Voice ID (anglais) <input id="ev" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.ve||'')}" placeholder="Copie le Voice ID depuis ElevenLabs"></label>
     <label>Voice ID (français, optionnel) <input id="ef" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.vf||'')}" placeholder="Vide = même voix"></label>
-    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div>`;
+    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>💾 Sauvegarde / transfert vers un autre appareil</h3><p style="margin:.3em 0">Exporte les profils, la progression, la maison, les réglages et la voix ElevenLabs dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver.</p><p style="margin:.3em 0;color:#b4452f">⚠️ Le fichier contient ta clé ElevenLabs : garde-le pour toi.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="bkx">⬇️ Exporter</button><label class="mini" style="cursor:pointer">⬆️ Importer<input type="file" id="bki" accept=".json,application/json" style="display:none"></label></div><p class="heard" id="bkm" style="text-align:left"></p></div>`;
   $('#bk').onclick=()=>{document.documentElement.classList.remove('parentmode');kid()?hub():profiles()};examParentBind();
+  $('#bkx').onclick=()=>{const d=new Date().toISOString().slice(0,10),u=URL.createObjectURL(new Blob([JSON.stringify({app:'bobo-english',v:1,date:d,S})],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download='bobo-sauvegarde-'+d+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bkm').textContent='✔ Fichier téléchargé. Envoie-le sur ton cell et fais « Importer ».'};
+  $('#bki').onchange=async e=>{const f=e.target.files[0],m=$('#bkm');if(!f)return;try{const j=JSON.parse(await f.text()),n=j&&j.S;if(!n||!Array.isArray(n.kids))throw 0;if(!confirm('Remplacer tout ce qui est sur cet appareil par la sauvegarde ('+n.kids.map(k=>k.name).join(', ')+') ?'))return;localStorage.setItem(KEY,JSON.stringify(n));m.textContent='✔ Importé! Redémarrage…';setTimeout(()=>location.reload(),600)}catch(_){m.textContent='❌ Ce fichier n’est pas une sauvegarde Bobo.'}};
   aGet('bobo.glb').then(b=>{const m=$('#glbm');if(m)m.textContent=b?`✅ Modèle installé (${(b.byteLength/1048576).toFixed(1)} Mo)`:'Aucun modèle perso pour l’instant.'});
   $('#glb').onchange=async e=>{const f=e.target.files[0],m=$('#glbm');if(!f)return;try{const b=await f.arrayBuffer();if(new TextDecoder().decode(new Uint8Array(b,0,4))!=='glTF')throw 0;await aPut('bobo.glb',b);if(S.gfx==='simple'){S.gfx='';persist()}m.textContent=`✅ Modèle installé (${(b.byteLength/1048576).toFixed(1)} Mo). Va dans l’Aventure pour le voir!`}catch(err){m.textContent='❌ Ce fichier ne marche pas. Il faut un fichier .glb.'}};
   $('#glbx').onclick=async()=>{await aPut('bobo.glb',null);$('#glbm').textContent='Bobo de base remis.'};
@@ -2809,8 +2811,8 @@ function gpLoop(){let g=null,g2=null;try{const pads=[...(navigator.getGamepads?n
 requestAnimationFrame(gpLoop);
 try{if(navigator.maxTouchPoints>0||'ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('touch')}catch(e){}
 if(S.cur&&kid())hub();else profiles();
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})</script>
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})</script>
 </body>
 </html>
