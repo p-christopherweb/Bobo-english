@@ -2811,8 +2811,8 @@ function gpLoop(){let g=null,g2=null;try{const pads=[...(navigator.getGamepads?n
 requestAnimationFrame(gpLoop);
 try{if(navigator.maxTouchPoints>0||'ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('touch')}catch(e){}
 if(S.cur&&kid())hub();else profiles();
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})</script>
 }
 </script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})</script>
 </body>
 </html>
