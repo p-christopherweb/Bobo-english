@@ -572,6 +572,19 @@ textarea.inp{width:min(100%,520px);font:inherit}
 @media (pointer:coarse){.w3pad{display:none!important}.w3joy{display:block}}
 @media (pointer:coarse) and (max-height:500px){.w3joy{width:120px;height:120px;left:18px;bottom:16px}.w3joy .w3knob{width:54px;height:54px;margin:-27px 0 0 -27px}}
 html.touch .w3pad{display:none!important}html.touch .w3joy{display:block}
+
+/* ===== cell : en-tête compact ===== */
+@media (max-width:600px),(max-height:500px){
+header{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:6px;margin:6px 8px 8px;padding:6px 8px;border-radius:18px}header::-webkit-scrollbar{display:none}
+header>*{flex:none}.logo{font-size:20px;gap:5px}.logo svg{width:28px;height:28px}
+.pill,.chip,.hbtn{min-height:36px;padding:4px 11px;font-size:16px;gap:4px}.hbtn svg,.pill svg{width:20px;height:20px}
+main{padding:0 8px 18px;gap:8px}.panel{padding:14px;border-radius:24px;gap:10px}h1,h2{font-size:26px}}
+@media (max-width:600px) and (orientation:portrait){.logo span{display:none}#bobo{width:92px}.bubble{font-size:16px;padding:8px 12px;min-height:0}}
+@media (max-height:500px) and (orientation:landscape){
+main{grid-template-columns:150px minmax(0,1fr);align-items:start;max-width:none}
+.stage{position:sticky;top:6px;flex-direction:column}#bobo{width:120px;margin:0}
+.bubble{font-size:15px;padding:7px 11px;min-height:0;max-width:150px}.bubble::after{left:50%;right:auto;bottom:-12px;margin-left:-10px;border:10px solid transparent;border-top-color:var(--card);border-bottom:0}
+.homemode main,.songmode main{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -2521,8 +2534,8 @@ function w3ask(wi,o){const{it}=w3pickWord(wi,o.last);const th=WORLDS[wi].th.map(
       hush();say(rand(['Great job!','Yes! Well done!','Super!','You got it!'])+' '+cap(it.en)+'!');if(isPetit()){try{confetti(30)}catch(e){}}setTimeout(()=>{w3quizClose();o.onRight&&o.onRight(it,tries)},1100)}
     else{tries++;b.disabled=true;b.classList.add('ko');SFX.bad();gpRumble(.5,.2,150);miss(it);hush();say('Try again! '+q);o.onWrong&&o.onWrong(it)}});
   setTimeout(()=>{const f=$('#w3quiz .ch');f&&f.focus()},60)}
-function w3full(on){const d=document.documentElement,w=$('#w3wrap');if(on){if(w&&w.parentElement!==document.body){w3full.ph=document.createComment('w3');w.before(w3full.ph);document.body.appendChild(w)}d.classList.add('w3full');try{const r=d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):null;if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
-  else{d.classList.remove('w3full','w3rotok');const ww=document.body.querySelector(':scope>#w3wrap');if(ww){if(w3full.ph&&w3full.ph.parentNode&&view==='world3d')w3full.ph.replaceWith(ww);else ww.remove();w3full.ph=null}try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}
+function w3full(on){const d=document.documentElement,w=$('#w3wrap');if(on){if(w&&w.parentElement!==document.body){w3full.ph=document.createComment('w3');w.before(w3full.ph);document.body.appendChild(w)}d.classList.add('w3full');try{const sa=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;const r=(document.fullscreenElement||sa)?Promise.resolve():d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):null;if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
+  else{d.classList.remove('w3full','w3rotok');const ww=document.body.querySelector(':scope>#w3wrap');if(ww){if(w3full.ph&&w3full.ph.parentNode&&view==='world3d')w3full.ph.replaceWith(ww);else ww.remove();w3full.ph=null}try{if(document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches)document.exitFullscreen().catch(()=>{});screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}
 function w3quizClose(){const ov=$('#w3quiz');if(ov)ov.remove();if(W3){W3.quiz=false;const cv=$('#w3c');cv&&cv.focus()}}
 /* --- quêtes des gardiens --- */
 function w3quest(pt){if(!W3||W3.quiz)return;const p=pt.home,w=WORLDS[p.wi];
