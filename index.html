@@ -833,7 +833,7 @@ async function learn(){if(idx>=round.length)return finish();
   const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
-    const heard=await listen();await wait(400);busy=false;if(my!==seq)return;setMic(false);
+    const heard=await listen();if(my!==seq)return;setMic(false);if(heard&&heard.length)$('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;await wait(1100);busy=false;if(my!==seq)return;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){await fr("Je n'ai rien entendu. Parle plus fort!");return}
     $('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;
