@@ -2876,20 +2876,25 @@ function syApply(r){const m=syMerge(syLocal(),r);const lm={};S.kids.forEach(k=>l
   if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}slog('☁️ progression reçue d’un autre appareil');
     if(view==='profiles')profiles();else if(view==='hub')hub();else if(view==='parent')parent(true);else hdr()}
   return ch}
-const loadJs=u=>new Promise((ok,ko)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=ko;document.head.appendChild(x)});
-async function syInit(){if(!FB_CFG||SY.auth)return;const v='https://www.gstatic.com/firebasejs/10.12.2/';
-  try{await loadJs(v+'firebase-app-compat.js');await loadJs(v+'firebase-auth-compat.js');await loadJs(v+'firebase-firestore-compat.js')}catch(e){SY.msg='Pas d’internet : synchro en pause.';syUI();return}
-  try{firebase.initializeApp(FB_CFG);SY.auth=firebase.auth();SY.db=firebase.firestore()}catch(e){SY.msg='Synchro indisponible ici ('+(e.code||e.message)+'). Utilise la version en ligne.';syUI();return}
-  SY.auth.onAuthStateChanged(u=>{slog('☁️ compte : '+(u?u.email:'aucun'));SY.user=u;SY.pulled=false;SY.last='';if(u)syPull();syUI()})}
-const syRef=()=>SY.db.collection('familles').doc(SY.user.uid);
+const SYK='bobo-cloud',GK=FB_CFG.apiKey,FSU='https://firestore.googleapis.com/v1/projects/'+FB_CFG.projectId+'/databases/(default)/documents/familles/';
+let syTok=null,syExp=0;
+async function xf(u,o={},ms=20000){const c=new AbortController();const t=setTimeout(()=>c.abort(),ms);try{const r=await fetch(u,{...o,signal:c.signal});let j=null;try{j=await r.json()}catch(e){}return{ok:r.ok,st:r.status,j}}catch(e){throw{code:e.name==='AbortError'?'timeout':'network'}}finally{clearTimeout(t)}}
+async function idt(path,body){const r=await xf('https://identitytoolkit.googleapis.com/v1/accounts:'+path+'?key='+GK,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});if(!r.ok)throw{code:((r.j&&r.j.error&&r.j.error.message)||'HTTP '+r.st).split(' ')[0]};return r.j}
+function sySet(j){SY.user={email:j.email,uid:j.localId||j.user_id};syTok=j.idToken||j.id_token;syExp=Date.now()+((+(j.expiresIn||j.expires_in)||3600)-120)*1000;try{localStorage.setItem(SYK,JSON.stringify({email:SY.user.email,uid:SY.user.uid,rt:j.refreshToken||j.refresh_token}))}catch(e){}}
+async function syToken(){if(syTok&&Date.now()<syExp)return syTok;let c=null;try{c=JSON.parse(localStorage.getItem(SYK))}catch(e){}if(!c||!c.rt)throw{code:'nologin'};
+  const r=await xf('https://securetoken.googleapis.com/v1/token?key='+GK,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(c.rt)});
+  if(!r.ok){if(r.st===400){localStorage.removeItem(SYK);SY.user=null;syUI()}throw{code:'session'}}sySet({...r.j,email:c.email});return syTok}
+async function syGet(){const t=await syToken();const r=await xf(FSU+SY.user.uid,{headers:{Authorization:'Bearer '+t}});if(r.st===404)return{r:null,ut:null};if(!r.ok)throw{code:'fs-'+r.st};let d=null;try{d=JSON.parse(r.j.fields.d.stringValue)}catch(e){}return{r:d,ut:r.j.updateTime}}
+async function syPut(str,ut){const t=await syToken();const q=ut?'currentDocument.updateTime='+encodeURIComponent(ut):'currentDocument.exists=false';
+  const r=await xf(FSU+SY.user.uid+'?'+q,{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields:{d:{stringValue:str},t:{integerValue:String(Date.now())}}})});
+  if(r.st===400||r.st===409||r.st===412||(r.st===404&&ut))return false;if(!r.ok)throw{code:'fs-'+r.st};return true}
+const syErr=e=>({EMAIL_EXISTS:'Ce courriel a déjà un compte : clique « Se connecter ».',INVALID_LOGIN_CREDENTIALS:'Courriel ou mot de passe incorrect.',EMAIL_NOT_FOUND:'Aucun compte avec ce courriel.',INVALID_PASSWORD:'Mot de passe incorrect.',WEAK_PASSWORD:'Mot de passe trop court (6 caractères min.).',INVALID_EMAIL:'Courriel invalide.',MISSING_PASSWORD:'Entre un mot de passe.',TOO_MANY_ATTEMPTS_TRY_LATER:'Trop d’essais, attends quelques minutes.',timeout:'Le serveur ne répond pas (20 s).',network:'Pas d’internet ou serveur bloqué.',session:'Session expirée, reconnecte-toi.','fs-403':'Accès refusé par les règles Firestore (vérifie les règles publiées).'}[e.code]||('Erreur : '+(e.code||e.message)));
+function syInit(){let c=null;try{c=JSON.parse(localStorage.getItem(SYK))}catch(e){}if(c&&c.rt){SY.user={email:c.email,uid:c.uid};syPull()}}
 async function syPull(force){if(!SY.user||SY.busy)return;if(!force&&!SY_SAFE.includes(view)&&SY.pulled)return;
-  SY.busy=true;try{const d=await syRef().get();let r=null;if(d.exists){try{r=JSON.parse(d.data().d)}catch(e){}}
-    if(r){if(SY_SAFE.includes(view)||!SY.pulled)syApply(r);SY.last=JSON.stringify(r)}
-    SY.pulled=true;SY.msg='';SY.ok=Date.now();SY.busy=false;await syPushNow()}catch(e){SY.busy=false;SY.msg='Erreur de synchro : '+(e.code||e.message)}syUI()}
+  SY.busy=true;try{const g=await syGet();if(g.r){if(SY_SAFE.includes(view)||!SY.pulled)syApply(g.r);SY.last=JSON.stringify(g.r)}
+    SY.pulled=true;SY.msg='';SY.ok=Date.now();SY.busy=false;await syPushNow()}catch(e){SY.busy=false;SY.msg=syErr(e);slog('☁️ '+SY.msg)}syUI()}
 async function syPushNow(){if(!SY.user||!SY.pulled)return;const mine=JSON.stringify(syLocal());if(mine===SY.last)return;
-  try{let sent='';await SY.db.runTransaction(async tx=>{const d=await tx.get(syRef());let r={kids:[],del:{}};if(d.exists){try{r=JSON.parse(d.data().d)}catch(e){}}
-      const m=syMerge(syLocal(),r);sent=JSON.stringify(m);tx.set(syRef(),{d:sent,t:Date.now()})});
-    SY.last=sent;SY.ok=Date.now();SY.msg=''}catch(e){SY.msg='Erreur d’envoi : '+(e.code||e.message)}syUI()}
+  try{for(let i=0;i<4;i++){const g=await syGet();const m=syMerge(syLocal(),g.r||{kids:[],del:{}});const str=JSON.stringify(m);if(await syPut(str,g.ut)){SY.last=str;SY.ok=Date.now();SY.msg='';break}}}catch(e){SY.msg=syErr(e);slog('☁️ '+SY.msg)}syUI()}
 syHook={stamp(){const now=Date.now();S.kids.forEach(k=>{const g=sigOf(k);if(kidSig[k.id]!==g){k.upd=Math.max(now,(k.upd||0)+1);kidSig[k.id]=g}})},
   push(){if(!SY.user||!SY.pulled)return;clearTimeout(SY.t);SY.t=setTimeout(syPushNow,3000)}};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syPull();else{clearTimeout(SY.t);syPushNow()}});
@@ -2898,14 +2903,14 @@ function syUI(){const c=$('#syc');if(!c)return;
   if(!FB_CFG){c.innerHTML='<h3>☁️ Synchro PC ↔ cell</h3><p style="margin:.3em 0">Bientôt disponible.</p>';return}
   const tm=SY.ok?new Date(SY.ok).toLocaleTimeString('fr-CA',{hour:'2-digit',minute:'2-digit'}):'';
   if(SY.user){c.innerHTML=`<h3>☁️ Synchro PC ↔ cell</h3><p style="margin:.3em 0">✅ Connecté : <b>${esc(SY.user.email||'')}</b>${tm?' — dernière synchro '+tm:''}</p><p style="margin:.3em 0">Les profils et la progression des enfants se synchronisent tout seuls sur tous les appareils connectés à ce compte. (La clé ElevenLabs et les réglages restent sur chaque appareil.)</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="sy1">🔄 Synchroniser maintenant</button><button class="mini" id="sy0">Se déconnecter</button></div><p class="heard" style="text-align:left;color:#b4452f">${esc(SY.msg)}</p>`;
-    $('#sy1').onclick=()=>syPull(true);$('#sy0').onclick=()=>{if(confirm('Se déconnecter? La progression reste sur cet appareil.'))SY.auth.signOut()};return}
-  c.innerHTML=`<h3>☁️ Synchro PC ↔ cell</h3><p style="margin:.3em 0">Connecte-toi avec le même compte sur le PC et le cell : les enfants continuent leur partie d’un appareil à l’autre.</p>${SY.auth?`<input id="sye" type="email" placeholder="Courriel" autocomplete="username" style="width:100%;max-width:340px;margin:.2em 0"><br><input id="syp" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password" style="width:100%;max-width:340px;margin:.2em 0"><div class="row" style="justify-content:flex-start;margin:.3em 0 0"><button class="mini" id="syl">Se connecter</button><button class="mini" id="syn">Créer le compte</button><button class="mini" id="syf">Mot de passe oublié</button></div>`:'<p>Chargement…</p>'}<p class="heard" id="sym" style="text-align:left;color:#b4452f">${esc(SY.msg)}</p>`;
-  if(!SY.auth)return;
-  const go=async f=>{const e=$('#sye').value.trim(),p=$('#syp').value;const m=$('#sym');m.textContent='…';
-    slog('☁️ connexion… '+e);try{const r=await Promise.race([f(e,p),new Promise((_,ko)=>setTimeout(()=>ko({code:'timeout'}),20000))]);slog('☁️ connexion OK');if($('#sym'))$('#sym').textContent=r||''}catch(x){const t={'auth/invalid-credential':'Courriel ou mot de passe incorrect.','auth/wrong-password':'Mot de passe incorrect.','auth/user-not-found':'Aucun compte avec ce courriel.','auth/email-already-in-use':'Ce courriel a déjà un compte : clique « Se connecter ».','auth/weak-password':'Mot de passe trop court (6 caractères min.).','auth/invalid-email':'Courriel invalide.','auth/network-request-failed':'Pas d’internet.','timeout':'Le serveur ne répond pas (20 s). Ferme l’app au complet, rouvre-la et réessaie.'}[x.code];slog('☁️ erreur '+(x.code||x.message));if($('#sym'))$('#sym').textContent=t||('Erreur : '+(x.code||x.message))}};
-  $('#syl').onclick=()=>go(async(e,p)=>{await SY.auth.signInWithEmailAndPassword(e,p)});
-  $('#syn').onclick=()=>go(async(e,p)=>{await SY.auth.createUserWithEmailAndPassword(e,p)});
-  $('#syf').onclick=()=>go(async e=>{await SY.auth.sendPasswordResetEmail(e);return 'Courriel de réinitialisation envoyé.'});
+    $('#sy1').onclick=()=>syPull(true);$('#sy0').onclick=()=>{if(confirm('Se déconnecter? La progression reste sur cet appareil.')){localStorage.removeItem(SYK);SY.user=null;syTok=null;SY.pulled=false;SY.last='';syUI()}};return}
+  c.innerHTML=`<h3>☁️ Synchro PC ↔ cell</h3><p style="margin:.3em 0">Connecte-toi avec le même compte sur le PC et le cell : les enfants continuent leur partie d’un appareil à l’autre.</p>${1?`<input id="sye" type="email" placeholder="Courriel" autocomplete="username" style="width:100%;max-width:340px;margin:.2em 0"><br><input id="syp" type="password" placeholder="Mot de passe (6 caractères min.)" autocomplete="current-password" style="width:100%;max-width:340px;margin:.2em 0"><div class="row" style="justify-content:flex-start;margin:.3em 0 0"><button class="mini" id="syl">Se connecter</button><button class="mini" id="syn">Créer le compte</button><button class="mini" id="syf">Mot de passe oublié</button></div>`:'<p>Chargement…</p>'}<p class="heard" id="sym" style="text-align:left;color:#b4452f">${esc(SY.msg)}</p>`;
+  const go=async f=>{const e=$('#sye').value.trim(),p=$('#syp').value;const m=$('#sym');m.textContent='…';slog('☁️ connexion… '+e);
+    try{const r=await f(e,p);slog('☁️ connexion OK');if($('#sym'))$('#sym').textContent=r||''}catch(x){slog('☁️ erreur '+(x.code||x.message));if($('#sym'))$('#sym').textContent=syErr(x)}};
+  const log=async j=>{sySet(j);SY.pulled=false;SY.last='';syUI();await syPull(true)};
+  $('#syl').onclick=()=>go(async(e,p)=>{await log(await idt('signInWithPassword',{email:e,password:p,returnSecureToken:true}))});
+  $('#syn').onclick=()=>go(async(e,p)=>{await log(await idt('signUp',{email:e,password:p,returnSecureToken:true}))});
+  $('#syf').onclick=()=>go(async e=>{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:e});return 'Courriel de réinitialisation envoyé.'});
 }
 syInit();
 if(S.cur&&kid())hub();else profiles();
