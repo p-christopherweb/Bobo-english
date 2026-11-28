@@ -761,11 +761,11 @@ function tts(text,lang){
     const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=pick(lang);if(v)u.voice=v;
     u.rate=lang.startsWith('en')?S.rate:Math.min(1.1,S.rate+.1);u.pitch=1.05;u.volume=S.vol?S.vol.voice:1;
     let done=false;const fin=()=>{if(done)return;done=true;talk(0);res()};
-    u.onstart=()=>talk(1);u.onend=fin;u.onerror=fin;setTimeout(fin,1800+text.length*130);
-    try{speechSynthesis.speak(u)}catch(e){fin()}
+    let st=false;u.onstart=()=>{if(st)return;st=true;talk(1);setTimeout(fin,2500+text.length*180)};u.onend=fin;u.onerror=fin;setTimeout(()=>{if(!st)fin()},7000+text.length*150);
+    const go=()=>{try{speechSynthesis.speak(u)}catch(e){fin()}};const gap=Date.now()-(hush.t||0);gap<180?setTimeout(go,180-gap):go()
   })}
 const fr=t=>say(t,'fr-CA');
-const hush=()=>{try{speechSynthesis.cancel()}catch(e){}if(curA){try{curA.pause()}catch(e){}}talk(0)};
+const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending)hush.t=Date.now();speechSynthesis.cancel()}catch(e){}if(curA){try{curA.pause()}catch(e){}}talk(0)};
 const ACTS=['jump','sad','clap','cheer','think','yawn','point','greet'];let lastAct=Date.now(),lastIn=Date.now();
 function act(c,ms=1500){bobo.classList.remove(...ACTS);void bobo.getBoundingClientRect();bobo.classList.add(c);clearTimeout(act.t);act.t=setTimeout(()=>bobo.classList.remove(c),ms);lastAct=Date.now()}
 const anim=c=>act(c==='sad'?'cheer':c,c==='sad'?1300:800);
