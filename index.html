@@ -760,14 +760,19 @@ const SFX={
 };
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
-function listen(){return new Promise(res=>{let r;try{r=new SR()}catch(e){res(null);return}
-  r.lang='en-US';r.maxAlternatives=5;r.interimResults=false;const got=[];
-  r.onresult=e=>{for(const a of e.results[0])got.push(a.transcript)};
-  r.onerror=e=>res(/not-allowed|service-not-allowed|audio-capture|network/.test(e.error)?null:got);
-  r.onend=()=>res(got);try{r.start()}catch(e){res(null)}})}
+function listen(maxMs=8000){return new Promise(res=>{const t0=Date.now(),got=[];let done=false,r=null,heardAny=false,fin=null;
+  const end=v=>{if(done)return;done=true;clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
+  const start=()=>{try{r=new SR()}catch(e){end(null);return}
+    r.lang='en-US';r.maxAlternatives=5;r.interimResults=true;r.continuous=false;
+    r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i];for(const a of R)if(a.transcript.trim())got.push(a.transcript);if(R.isFinal)heardAny=true}
+      clearTimeout(fin);fin=setTimeout(()=>end(got),heardAny?150:1400)};
+    r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
+    r.onend=()=>{if(done)return;if(got.length)return end(got);if(Date.now()-t0<maxMs)setTimeout(()=>{if(!done)start()},120);else end(got)};
+    try{r.start()}catch(e){end(got.length?got:null)}};
+  setTimeout(()=>end(got),maxMs+1500);start()})}
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function lev(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
-const match=(heard,it)=>{const T=[it.en,...it.alt].map(norm);return heard.some(h=>{h=norm(h);return T.some(t=>h===t||(' '+h+' ').includes(' '+t+' ')||lev(h,t)<=Math.max(1,Math.floor(t.length/4)))})};
+const match=(heard,it)=>{const T=[it.en,...it.alt].map(norm);return heard.some(h=>{h=norm(h);return T.some(t=>h===t||(' '+h+' ').includes(' '+t+' ')||lev(h,t)<=Math.max(1,Math.floor(t.length/3))||(t.length>3&&h.split(' ').some(w=>lev(w,t)<=Math.max(1,Math.floor(t.length/3)))))})};
 
 /* ---------- aides ---------- */
 let view='',seq=0,busy=false,theme=null,mode='',round=[],idx=0,errors=0,pairsN=0;
@@ -803,7 +808,7 @@ async function learn(){if(idx>=round.length)return finish();
   $('#again').onclick=()=>{if(!busy){hush();say(sp(it))}};
   const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next);
-    hush();busy=true;setMic(true);bub.textContent='I am listening…';
+    hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
     const heard=await listen();busy=false;if(my!==seq)return;setMic(false);
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){await fr("Je n'ai rien entendu. Parle plus fort!");return}
