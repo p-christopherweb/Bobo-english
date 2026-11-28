@@ -571,6 +571,7 @@ textarea.inp{width:min(100%,520px);font:inherit}
 .w3joy .w3knob{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#dbe4ff);box-shadow:0 4px 10px rgba(0,0,0,.25);transition:transform .08s}.w3joy.on .w3knob{transition:none}
 @media (pointer:coarse){.w3pad{display:none!important}.w3joy{display:block}}
 @media (pointer:coarse) and (max-height:500px){.w3joy{width:120px;height:120px;left:18px;bottom:16px}.w3joy .w3knob{width:54px;height:54px;margin:-27px 0 0 -27px}}
+html.touch .w3pad{display:none!important}html.touch .w3joy{display:block}
 </style>
 </head>
 <body>
@@ -2806,9 +2807,10 @@ function gpLoop(){let g=null,g2=null;try{const pads=[...(navigator.getGamepads?n
   else if(GP.on){GP.on=false;document.documentElement.classList.remove('gp');if(W3){W3.gx=0;W3.gz=0}}
   requestAnimationFrame(gpLoop)}
 requestAnimationFrame(gpLoop);
+try{if(navigator.maxTouchPoints>0||'ontouchstart' in window||matchMedia('(pointer:coarse)').matches)document.documentElement.classList.add('touch')}catch(e){}
 if(S.cur&&kid())hub();else profiles();
 }
 </script>
-<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(()=>{})</script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").then(r=>r.update()).catch(()=>{})</script>
 </body>
 </html>
