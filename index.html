@@ -784,14 +784,14 @@ const SFX={
 };
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
-function listen(maxMs=8000){return new Promise(res=>{const t0=Date.now(),got=[];let done=false,r=null,heardAny=false,fin=null;
+function listen(maxMs=8000){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;
   const end=v=>{if(done)return;done=true;clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
   const start=()=>{try{r=new SR()}catch(e){end(null);return}
     r.lang='en-US';r.maxAlternatives=5;r.interimResults=true;r.continuous=false;
     r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i];for(const a of R)if(a.transcript.trim())got.push(a.transcript);if(R.isFinal)heardAny=true}
       clearTimeout(fin);fin=setTimeout(()=>end(got),heardAny?150:1400)};
     r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
-    r.onend=()=>{if(done)return;if(got.length)return end(got);if(Date.now()-t0<maxMs)setTimeout(()=>{if(!done)start()},120);else end(got)};
+    r.onend=()=>{if(done)return;if(got.length)return end(got);if(Date.now()-t0<maxMs&&++tries<3)setTimeout(()=>{if(!done)start()},350);else end(got)};
     try{r.start()}catch(e){end(got.length?got:null)}};
   setTimeout(()=>end(got),maxMs+1500);start()})}
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
@@ -833,7 +833,7 @@ async function learn(){if(idx>=round.length)return finish();
   const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
-    const heard=await listen();busy=false;if(my!==seq)return;setMic(false);
+    const heard=await listen();await wait(400);busy=false;if(my!==seq)return;setMic(false);
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){await fr("Je n'ai rien entendu. Parle plus fort!");return}
     $('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;
