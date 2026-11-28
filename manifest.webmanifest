@@ -1,0 +1,2 @@
+{"name":"Bobo English","short_name":"Bobo","description":"Apprendre l'anglais avec Bobo","start_url":"./","scope":"./","display":"fullscreen","orientation":"any","background_color":"#bde3ff","theme_color":"#2457d6","lang":"fr",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-mask.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
