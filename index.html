@@ -2671,8 +2671,12 @@ function lvlHTML(k){const i=lvlOf(k.xp||0),L=LEVELS[i],N=LEVELS[i+1],pc=N?Math.r
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
 let rdLast=null,rdT=0;
 function readAloud(e){if(!isPetit()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
-  let t=(el.getAttribute('aria-label')||el.innerText||'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();fr(t)}catch(_){}}
-document.addEventListener('mouseover',readAloud);document.addEventListener('focusin',readAloud);
+  if(el.id==='mic')return;let t=(el.getAttribute('aria-label')||el.innerText||'').replace(/\((Entrée|Espace|Échap)[^)]*\)/gi,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();fr(t)}catch(_){}return true}
+let rdTouch=0,rdHold=null;
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!isPetit()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
+let rdEat=0;document.addEventListener('click',e=>{if(Date.now()-rdEat<2500){rdEat=0;e.preventDefault();e.stopPropagation()}},true);
+['pointerup','pointercancel','pointermove'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType==='mouse')return;if(n!=='pointermove'||Math.abs(e.movementX||0)+Math.abs(e.movementY||0)>6){clearTimeout(rdHold);rdTouch=Date.now()}},true));
+document.addEventListener('mouseover',e=>{if(Date.now()-rdTouch>900)readAloud(e)});document.addEventListener('focusin',e=>{if(Date.now()-rdTouch>900)readAloud(e)});
 /* --- combo pour les grands --- */
 function comboHit(ok){const k=W3&&W3.k;if(!k)return 1;k._combo=ok?(k._combo||0)+1:0;if(ok&&isGrand()&&k._combo>0&&k._combo%5===0){toast(`<span class="medal gold">🔥</span><div><small>Combo ${k._combo}!</small><b>Pièces doublées!</b></div>`);SFX.win();return 2}return ok&&isGrand()&&k._combo>=5?2:1}
 /* --- chasse du jour : ballons d'une couleur --- */
