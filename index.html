@@ -750,6 +750,7 @@ function pick(lang){if(!voices.length)loadV();const l=lang.toLowerCase(),b=l.sli
   for(const v of voices){const vl=v.lang.toLowerCase().replace('_','-');if(!vl.startsWith(b))continue;const n=v.name,i=pr.findIndex(x=>n.includes(x));
     const sc=(/natural/i.test(n)?100:0)+(/online/i.test(n)?40:0)+(/google/i.test(n)?25:0)+(vl===l?20:0)+(i>=0?30-i:0);if(sc>bs){bs=sc;best=v}}
   return best}
+const SLOG=[];const slog=m=>{const t=new Date();SLOG.push(t.toTimeString().slice(3,8)+'.'+String(t.getMilliseconds()).padStart(3,'0').slice(0,1)+' '+m);if(SLOG.length>60)SLOG.shift()};
 let elFail=false,curA=null;
 const useEL=()=>S.el&&S.el.key&&S.el.ve&&!elFail;
 function say(text,lang='en-US',show){bub.textContent=show||text;
@@ -761,11 +762,11 @@ function tts(text,lang){
     const u=new SpeechSynthesisUtterance(text);u.lang=lang;const v=pick(lang);if(v)u.voice=v;
     u.rate=lang.startsWith('en')?S.rate:Math.min(1.1,S.rate+.1);u.pitch=1.05;u.volume=S.vol?S.vol.voice:1;
     let done=false;const fin=()=>{if(done)return;done=true;talk(0);res()};
-    let st=false;u.onstart=()=>{if(st)return;st=true;talk(1);setTimeout(fin,2500+text.length*180)};u.onend=fin;u.onerror=fin;setTimeout(()=>{if(!st)fin()},7000+text.length*150);
+    slog('🗣️ demande: «'+text+'»');let st=false;u.onstart=()=>{if(st)return;st=true;slog('▶️ commence: «'+text+'»');talk(1);setTimeout(fin,2500+text.length*180)};u.onend=()=>{slog('✅ fini: «'+text+'»');fin()};u.onerror=e=>{slog('❌ erreur voix ('+(e&&e.error)+'): «'+text+'»');fin()};setTimeout(()=>{if(!st){slog('⏱️ jamais commencé: «'+text+'»');fin()}},7000+text.length*150);
     const go=()=>{try{speechSynthesis.speak(u)}catch(e){fin()}};const gap=Date.now()-(hush.t||0);gap<180?setTimeout(go,180-gap):go()
   })}
 const fr=t=>say(t,'fr-CA');
-const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending)hush.t=Date.now();speechSynthesis.cancel()}catch(e){}if(curA){try{curA.pause()}catch(e){}}talk(0)};
+const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending){hush.t=Date.now();slog('✂️ Bobo coupé ('+view+(mode?'/'+mode:'')+')')}speechSynthesis.cancel()}catch(e){}if(curA&&!curA.paused)slog('✂️ voix ElevenLabs coupée ('+view+')');if(curA){try{curA.pause()}catch(e){}}talk(0)};
 const ACTS=['jump','sad','clap','cheer','think','yawn','point','greet'];let lastAct=Date.now(),lastIn=Date.now();
 function act(c,ms=1500){bobo.classList.remove(...ACTS);void bobo.getBoundingClientRect();bobo.classList.add(c);clearTimeout(act.t);act.t=setTimeout(()=>bobo.classList.remove(c),ms);lastAct=Date.now()}
 const anim=c=>act(c==='sad'?'cheer':c,c==='sad'?1300:800);
@@ -785,12 +786,12 @@ const SFX={
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
 function listen(maxMs=8000){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;
-  const end=v=>{if(done)return;done=true;clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
-  const start=()=>{try{r=new SR()}catch(e){end(null);return}
+  const end=v=>{if(done)return;done=true;slog('🎤 micro fermé, entendu: '+(v&&v.length?'«'+v[0]+'»':'rien'));clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
+  const start=()=>{slog('🎤 micro ouvert');try{r=new SR()}catch(e){end(null);return}
     r.lang='en-US';r.maxAlternatives=5;r.interimResults=true;r.continuous=false;
     r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i];for(const a of R)if(a.transcript.trim())got.push(a.transcript);if(R.isFinal)heardAny=true}
       clearTimeout(fin);fin=setTimeout(()=>end(got),heardAny?150:1400)};
-    r.onerror=e=>{if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
+    r.onerror=e=>{slog('🎤 erreur: '+e.error);if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
     r.onend=()=>{if(done)return;if(got.length)return end(got);if(Date.now()-t0<maxMs&&++tries<3)setTimeout(()=>{if(!done)start()},350);else end(got)};
     try{r.start()}catch(e){end(got.length?got:null)}};
   setTimeout(()=>end(got),maxMs+1500);start()})}
@@ -1153,7 +1154,7 @@ async function elSay(text,lang,my){const v=lang.startsWith('fr')&&S.el.vf?S.el.v
   if(my!==undefined&&my!==seq)return;
   return new Promise(res=>{const a=new Audio(URL.createObjectURL(blob));if(curA)try{curA.pause()}catch(e){}curA=a;let done=false;
     const fin=()=>{if(done)return;done=true;talk(0);URL.revokeObjectURL(a.src);if(curA===a)curA=null;res()};
-    a.volume=S.vol?S.vol.voice:1;a.onplay=()=>talk(1);a.onended=fin;a.onpause=fin;a.onerror=fin;a.play().catch(fin)})}
+    a.volume=S.vol?S.vol.voice:1;slog('🗣️ EL: «'+text+'»');a.onplay=()=>{slog('▶️ EL commence');talk(1)};a.onended=()=>{slog('✅ EL fini');fin()};a.onpause=()=>{if(!a.ended)slog('⏸️ EL mis en pause par le cell: «'+text+'»');fin()};a.onerror=()=>{slog('❌ EL erreur');fin()};a.play().catch(e=>{slog('❌ EL bloqué: '+e.name);fin()})})}
 
 /* ---------- icônes maison (style autocollant) ---------- */
 const O='stroke="#1d1a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"';
@@ -1607,7 +1608,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <label>Clé API <input type="password" id="ek" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.key||'')}"></label>
     <label>Voice ID (anglais) <input id="ev" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.ve||'')}" placeholder="Copie le Voice ID depuis ElevenLabs"></label>
     <label>Voice ID (français, optionnel) <input id="ef" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.vf||'')}" placeholder="Vide = même voix"></label>
-    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>💾 Sauvegarde / transfert vers un autre appareil</h3><p style="margin:.3em 0">Exporte les profils, la progression, la maison, les réglages et la voix ElevenLabs dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver.</p><p style="margin:.3em 0;color:#b4452f">⚠️ Le fichier contient ta clé ElevenLabs : garde-le pour toi.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="bkx">⬇️ Exporter</button><label class="mini" style="cursor:pointer">⬆️ Importer<input type="file" id="bki" accept=".json,application/json" style="display:none"></label></div><p class="heard" id="bkm" style="text-align:left"></p></div>`;
+    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>🔧 Journal du son</h3><p style="margin:.3em 0">Si la voix de Bobo coupe : joue jusqu’à ce que ça coupe, reviens ici et fais une capture de ce journal.</p><pre id="slg" style="white-space:pre-wrap;font-size:13px;max-height:260px;overflow:auto;background:rgba(0,0,0,.06);padding:8px;border-radius:10px;margin:0">${esc(SLOG.slice().reverse().join('\n')||'(vide pour l’instant)')}</pre></div><div class="card" style="text-align:left"><h3>💾 Sauvegarde / transfert vers un autre appareil</h3><p style="margin:.3em 0">Exporte les profils, la progression, la maison, les réglages et la voix ElevenLabs dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver.</p><p style="margin:.3em 0;color:#b4452f">⚠️ Le fichier contient ta clé ElevenLabs : garde-le pour toi.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="bkx">⬇️ Exporter</button><label class="mini" style="cursor:pointer">⬆️ Importer<input type="file" id="bki" accept=".json,application/json" style="display:none"></label></div><p class="heard" id="bkm" style="text-align:left"></p></div>`;
   $('#bk').onclick=()=>{document.documentElement.classList.remove('parentmode');kid()?hub():profiles()};examParentBind();
   $('#bkx').onclick=()=>{const d=new Date().toISOString().slice(0,10),u=URL.createObjectURL(new Blob([JSON.stringify({app:'bobo-english',v:1,date:d,S})],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download='bobo-sauvegarde-'+d+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bkm').textContent='✔ Fichier téléchargé. Envoie-le sur ton cell et fais « Importer ».'};
   $('#bki').onchange=async e=>{const f=e.target.files[0],m=$('#bkm');if(!f)return;try{const j=JSON.parse(await f.text()),n=j&&j.S;if(!n||!Array.isArray(n.kids))throw 0;if(!confirm('Remplacer tout ce qui est sur cet appareil par la sauvegarde ('+n.kids.map(k=>k.name).join(', ')+') ?'))return;localStorage.setItem(KEY,JSON.stringify(n));m.textContent='✔ Importé! Redémarrage…';setTimeout(()=>location.reload(),600)}catch(_){m.textContent='❌ Ce fichier n’est pas une sauvegarde Bobo.'}};
