@@ -873,7 +873,7 @@ async function bubbles(){view='game';reset();const my=seq,d=diff(),goal=d.n;let 
 async function spell(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,d=diff(),it=round[idx],L=it.en.split('');let pos=0;
   const extra=d.hard?shuffle('abcdefghilmnoprstu'.split('').filter(c=>!L.includes(c))).slice(0,2):[];
-  const tiles=shuffle([...L,...extra]);
+  let tiles=shuffle([...L,...extra]);for(let k=0;k<8&&L.length>1&&tiles.slice(0,L.length).join('')===L.join('');k++)tiles=shuffle([...L,...extra]);
   panel.innerHTML=top(dots())+`<div class="card"><div class="pic" style="height:130px">${pic(it)}</div>
   <div class="slots">${L.map(c=>`<span class="${d.ghost?'g':''}">${d.ghost?c.toUpperCase():''}</span>`).join('')}</div>
   <div class="letters">${tiles.map((c,i)=>`<button class="lt" data-i="${i}">${c.toUpperCase()}</button>`).join('')}</div>
