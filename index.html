@@ -961,7 +961,7 @@ function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profi
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${w.c1}"><span class="exn">${wi+1}</span><span class="exi">${w.npc}</span><div><b>${esc(w.fr)}</b><small>${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$$('[data-x]').forEach(b=>b.onclick=()=>examRun(+b.dataset.x));
   setTimeout(()=>{if(view==='examhub')fr('Choisis un examen. Papa ou maman va le corriger!')},500)}
-async function examRun(wi){const k=kid(),w=WORLDS[wi],age=k.age||6;view='exam';reset();hdr();const my=seq;
+async function examRun(wi){const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';reset();hdr();const my=seq;
   const words=WORLDS[wi].th.map(tIdx).filter(i=>i>=0).flatMap(i=>THEMES[i].items.map(it=>({it,th:THEMES[i]}))).filter(x=>x.it.p).sort(()=>Math.random()-.5);
   const N=Math.min(10,words.length),nL=age<=5?6:age>=8?4:5,nW=age>=8?3:0,canMic=micRec();
   const items=words.slice(0,N).map((x,i)=>({en:x.it.en,p:x.it.p,t:x.it.t,th:x.th.id,type:i<nL?'listen':i<N-nW?(canMic?'say':'listen'):'write'}));
@@ -1009,10 +1009,11 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
     const counted=e.items.filter(q=>q.type!=='listen-skip'),good=counted.filter(q=>q.ok).length;e.score=Math.round(good/Math.max(1,counted.length)*100);e.st=e.score>=70?'pass':'fail';
     k.examNews=k.examNews||[];const R={wi:e.wi,score:e.score,pass:e.st==='pass'};
     if(R.pass){k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(e.wi))k.diplomas.push(e.wi)}
+    if(e.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}
     k.examNews.push(R);persist();SFX.good();parent(true)})}
 function examNews(k){const N=k.examNews||[];if(!N.length)return;k.examNews=[];persist();
   N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w=WORLDS[r.wi];
-    if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();fr(`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!`)}
+    if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();fr(`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!${r.up?' Wow, tu es tellement bon que tu passes au niveau supérieur! Les jeux seront un peu plus difficiles.':''}`);if(r.up)setTimeout(()=>{if(view==='hub')toast(`<span class="medal gold">🚀</span><div><small>Niveau supérieur!</small><b>Les jeux deviennent plus difficiles</b></div>`)},3000)}
     else{toast(`<span class="medal">📝</span><div><small>Examen corrigé : ${r.score} %</small><b>Tu peux le refaire pour gagner la surprise!</b></div>`);hush();fr(`Tu as eu ${r.score} pour cent à l'examen de ${w.fr}. C'est un bon début! Tu peux le refaire quand tu veux.`)}},1200+i*3500))}
 
 function shop(keep){if(!keep)reset();else noEnter=true;view='shop';hdr();const k=kid();if(!k)return profiles();
@@ -1254,8 +1255,9 @@ document.addEventListener('pointerdown',()=>{if(AC&&AC.state==='suspended')AC.re
 document.addEventListener('click',e=>{if(e.target.closest('.back,.hbtn,.chip,.opt,.mini,.tab,.chipb'))SFX.btn()});
 
 /* ---------- âge et difficulté ---------- */
-const diff=()=>{const k=kid()||{age:6,lvl:0};const a=Math.max(2,Math.min(10,k.age+(k.lvl||0)*2));
-  return a<=4?{age:a,n:4,ch:2,pairs:3,easy:1,tiny:1,sp:[22,34],sz:140,ghost:1}:a<=5?{age:a,n:5,ch:3,pairs:4,easy:1,sp:[28,42],sz:124,ghost:1}:a<=7?{age:a,n:6,ch:4,pairs:6,sp:[38,58],sz:112,ghost:a<7}:{age:a,n:8,ch:4,pairs:6,hard:1,sp:[50,78],sz:100}};
+const diff=()=>{const k=kid()||{age:6,lvl:0};const a=effAge(k);
+  return a<=4?{age:a,n:4,ch:2,pairs:3,easy:1,tiny:1,sp:[22,34],sz:140,ghost:1}:a<=5?{age:a,n:5,ch:3,pairs:4,easy:1,sp:[28,42],sz:124,ghost:1}:a<=7?{age:a,n:6,ch:4,pairs:6,sp:[38,58],sz:112,ghost:a<7}:a<=8?{age:a,n:8,ch:4,pairs:6,hard:1,sp:[50,78],sz:100}:a<=9?{age:a,n:9,ch:4,pairs:7,hard:1,sp:[58,88],sz:96}:{age:a,n:10,ch:4,pairs:8,hard:1,sp:[64,96],sz:92}};
+const effAge=k=>Math.max(2,Math.min(10,(k.age||6)+(k.lvl||0)*2)),lvlMax=k=>Math.max(0,(10-(k.age||6))/2);
 function modeOK(id){const d=diff();if(id==='spell')return spellPool().length>=3&&!d.tiny;if(id==='race')return !d.tiny;if(id==='build')return d.age>=7;return true}
 function colW(hex){const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255,l=(r*299+g*587+b*114)/1000;return `background:${hex};color:${l>150?'#1d1a4d':'#ffffff'};${l>150?'':'text-shadow:0 2px 3px rgba(0,0,0,.35);'}${l>235?'box-shadow:inset 0 0 0 4px #dee2e6,0 5px 0 var(--line);':''}`}
 function pic(it){
@@ -1586,7 +1588,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     ${report(k)}
     <div class="pgrid"><div><p class="lab">Progression par catégorie</p><table class="ptab"><thead><tr><th>Thème</th><th>Mots</th><th>Étoiles</th><th><span class="sr">Barre</span></th></tr></thead><tbody>${cats}</tbody></table></div>
     <div><p class="lab">Dernières activités</p><ul class="hist">${hist}</ul>
-    <p class="lab">Difficulté</p><div class="opts">${[[-1,'Plus facile'],[0,'Selon l’âge'],[1,'Plus difficile']].map(([v,l])=>`<button class="opt${(k.lvl||0)===v?' sel':''}" data-lv="${v}" data-k="${esc(k.id)}">${l}</button>`).join('')}</div>
+    <p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
@@ -1619,7 +1621,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $('#add').onclick=()=>kidForm(null,()=>parent());
   $$('[data-e]').forEach(b=>b.onclick=()=>kidForm(S.kids.find(k=>k.id===b.dataset.e),()=>parent()));
   $$('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.del=S.del||{};S.del[b.dataset.d]=Date.now();S.kids=S.kids.filter(k=>k.id!==b.dataset.d);if(S.cur===b.dataset.d)S.cur=null;persist();hdr();parent(true)}else{b.dataset.c=1;b.textContent='Sûr? Clique encore'}});
-  $$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){k.lvl=+b.dataset.lv;openKid=k.id;persist();parent(true)}});
+  $$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
   $$('[data-lim]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.lim;persist();parent(true)});
   $$('[data-vol]').forEach(r=>r.oninput=()=>{S.vol[r.dataset.vol]=+r.value;r.nextElementSibling.textContent=Math.round(r.value*100)+' %';persist();setMG()});
   $$('[data-vol]').forEach(r=>r.onchange=()=>{if(r.dataset.vol==='sfx')SFX.good();if(r.dataset.vol==='voice'){hush();say('Hello!')}});
