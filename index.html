@@ -619,6 +619,7 @@ html,body{overscroll-behavior:none}
 @media (max-height:500px) and (orientation:landscape){.phr{font-size:24px;margin:4px}}
 .mlev{height:14px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin:8px 0;max-width:340px}.mlev i{display:block;height:100%;width:0;background:#fab005;transition:width .08s}
 .qdig{font-size:20px;letter-spacing:4px;margin-top:2px}
+.w3lockh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(29,26,77,.78);color:#fff;border-radius:16px;padding:10px 18px;font-weight:700;font-size:16px;pointer-events:none;z-index:3;text-align:center}
 </style>
 </head>
 <body>
@@ -2358,7 +2359,7 @@ function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${starsAvail(k)} ⭐</span><span class="w3lvl" id="w3lv">${lvlHTML(k)}</span><button class="mini" id="w3h" title="Aide" aria-label="Aide : comment jouer">❓</button><button class="mini" id="w3m">🎯 Missions</button><button class="mini" id="w3c2">📖 Collection</button><button class="mini" id="w3f">🏆 Famille</button><button class="mini" id="w3s">🛍️ Boutique</button><button class="mini" id="w3g" title="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}" aria-label="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}">${S.gfx==='simple'?'✨':'⚡'}</button><button class="mini" id="w2d" title="Carte classique" aria-label="Carte classique">🗺️</button></div>
   <div class="w3wrap" id="w3wrap"><canvas id="w3c" tabindex="0" aria-label="Monde 3D de Bobo"></canvas>
    
-   <div class="w3prompt" id="w3p" hidden></div><div class="w3fsbar"><button class="w3fsb" id="w3home" aria-label="Accueil">🏠</button><button class="w3fsb" id="w3fs" aria-label="Plein écran">⛶</button></div><div class="w3rot" id="w3rot"><div>📱↻<b>Tourne ton téléphone!</b><small>Le monde de Bobo est plus beau à l’horizontale.</small><button class="btn ghost" id="w3rotok">Continuer comme ça</button></div></div><div class="w3hunt" id="w3hunt" hidden></div>
+   <div class="w3prompt" id="w3p" hidden></div><div class="w3fsbar"><button class="w3fsb" id="w3home" aria-label="Accueil">🏠</button><button class="w3fsb" id="w3fs" aria-label="Plein écran">⛶</button></div><div class="w3rot" id="w3rot"><div>📱↻<b>Tourne ton téléphone!</b><small>Le monde de Bobo est plus beau à l’horizontale.</small><button class="btn ghost" id="w3rotok">Continuer comme ça</button></div></div><div class="w3hunt" id="w3hunt" hidden></div><div class="w3lockh" id="w3lockh" hidden>🖱️ Clique dans le jeu pour cacher la souris · Échap pour la ravoir</div>
    <div class="w3joy" id="w3joy"><div class="w3knob" id="w3knob"></div></div><div class="w3pad"><button data-k="up" aria-label="Avancer">▲</button><button data-k="left" aria-label="Gauche">◀</button><button data-k="down" aria-label="Reculer">▼</button><button data-k="right" aria-label="Droite">▶</button></div>
    <button class="w3jump" id="w3j" aria-label="Sauter">⤒</button><button class="w3dig" id="w3dig" hidden>🪏 Creuser!</button></div>`;
   $('#bk').onclick=()=>{persist();hub()};$('#w2d').onclick=()=>{S.view3d=false;persist();map2d()};$('#w3fs').onclick=()=>w3full(!document.documentElement.classList.contains('w3full'));$('#w3home').onclick=()=>{w3full(false);persist();hub()};$('#w3rotok').onclick=()=>document.documentElement.classList.add('w3rotok');
@@ -2372,8 +2373,9 @@ function w3start(cv,k,pro){let E=null,PRO=null;if(pro)PRO=w3proInit(cv);else{E=w
   let start=W3.P.find(p=>p.ti===(k.w3at!=null?k.w3at:-1))||[...W3.P].reverse().find(p=>p.u)||W3.P[0];
   W3.pos=k.w3pos&&Math.hypot(k.w3pos[0],k.w3pos[1])<ISL-2?[...k.w3pos]:[start.x+2.2,start.z+2.2];W3.y=0;W3.vy=0;W3.face=0;W3.yaw=Math.atan2(W3.pos[0],W3.pos[1]);W3.cam=null;W3.walk=0;W3.near=null;W3.target=null;W3.t=performance.now();W3.dist=10;
   const size=()=>{const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1);if(W3&&W3.pro){W3.pro.size(r.width,r.height,d);return}cv.width=Math.round(r.width*d);cv.height=Math.round(r.height*d)};size();W3.ro=new ResizeObserver(size);W3.ro.observe(cv);
-  let drag=null;cv.addEventListener('pointerdown',e=>{cv.focus();drag={x:e.clientX,y:e.clientY,yaw:W3.yaw,moved:false};cv.setPointerCapture(e.pointerId)});
-  cv.addEventListener('pointermove',e=>{if(!drag){if(e.pointerType==='mouse'&&!e.buttons&&W3&&!W3.quiz&&!S.mouseDrag){const mx=Math.max(-60,Math.min(60,e.movementX||0));W3.yaw-=mx*.0065}return}const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;W3.yaw=drag.yaw-dx*.008});
+  let drag=null;cv.addEventListener('pointerdown',e=>{cv.focus();if(e.pointerType==='mouse'&&!W3.quiz&&!S.mouseDrag){if(document.pointerLockElement!==cv){W3.wantLock=true;w3lock();drag=null;return}return}drag={x:e.clientX,y:e.clientY,yaw:W3.yaw,moved:false};cv.setPointerCapture(e.pointerId)});
+  if(matchMedia('(pointer:fine)').matches&&!S.mouseDrag){W3.wantLock=true;setTimeout(w3lock,300)}
+  cv.addEventListener('pointermove',e=>{if(!drag){if(document.pointerLockElement===cv&&W3&&!W3.quiz){W3.yaw-=Math.max(-120,Math.min(120,e.movementX||0))*.0045}return}const dx=e.clientX-drag.x;if(Math.abs(dx)>6)drag.moved=true;W3.yaw=drag.yaw-dx*.008});
   cv.addEventListener('pointerup',e=>{if(drag&&!drag.moved)w3click(e);drag=null});
   cv.addEventListener('wheel',e=>{e.preventDefault();W3.dist=Math.max(6,Math.min(18,W3.dist+e.deltaY*.01))},{passive:false});
   $$('.w3pad button').forEach(b=>{const kk=b.dataset.k;const on=v=>e=>{e.preventDefault();W3.keys[kk]=v};b.addEventListener('pointerdown',on(true));b.addEventListener('pointerup',on(false));b.addEventListener('pointerleave',on(false))});
@@ -2391,7 +2393,7 @@ function w3click(e){const cv=$('#w3c'),r=cv.getBoundingClientRect(),x=(e.clientX
   const d=V3.norm([f[0]+rt[0]*x*t*asp+up[0]*y*t,f[1]+rt[1]*x*t*asp+up[1]*y*t,f[2]+rt[2]*x*t*asp+up[2]*y*t]);
   let best=null,bd=1.9;W3.P.forEach(p=>{const c=[p.x,1.4,p.z],v=V3.sub(c,C),proj=V3.dot(v,d),q=[C[0]+d[0]*proj-c[0],C[1]+d[1]*proj-c[1],C[2]+d[2]*proj-c[2]],dd=Math.hypot(...q);if(proj>0&&dd<bd){bd=dd;best=p}});
   if(best){W3.target=[best.x+.01,best.z+.01];return}if(d[1]<-.01){const s=-C[1]/d[1];W3.target=[C[0]+d[0]*s,C[2]+d[2]*s]}}
-function w3loop(now,g){if(!W3||g!==W3.gen)return;if(view!=='world3d'||W3.my!==seq){if(view!=='world3d')w3full(false);if(W3.ro)W3.ro.disconnect();if(W3.pro){try{W3.pro.dispose()}catch(_){}}return}const dt=Math.min(.05,(now-W3.t)/1000);W3.t=now;const K=W3.keys;
+function w3loop(now,g){if(!W3||g!==W3.gen)return;if(view!=='world3d'||W3.my!==seq){w3unlock();if(view!=='world3d')w3full(false);if(W3.ro)W3.ro.disconnect();if(W3.pro){try{W3.pro.dispose()}catch(_){}}return}const dt=Math.min(.05,(now-W3.t)/1000);W3.t=now;const K=W3.keys;if(!W3.fine)W3.fine=matchMedia('(pointer:fine)').matches?1:-1;{const h=W3.lh||(W3.lh=$('#w3lockh'));if(h){const want=W3.fine>0&&!S.mouseDrag&&!W3.quiz&&document.pointerLockElement!==$('#w3c')&&now-(W3.t0||(W3.t0=now))>700;if(h.hidden===want)h.hidden=!want}}
   let ix=Math.max(-1,Math.min(1,(K.right?1:0)-(K.left?1:0)+(W3.gx||0)+(W3.jx||0))),iz=Math.max(-1,Math.min(1,(K.up?1:0)-(K.down?1:0)+(W3.gz||0)+(W3.jz||0)));if(W3.quiz){ix=0;iz=0;W3.target=null}const yw=W3.yaw,fw=[-Math.sin(yw),-Math.cos(yw)],rt=[Math.cos(yw),-Math.sin(yw)];
   let vx=fw[0]*iz+rt[0]*ix,vz=fw[1]*iz+rt[1]*ix;if(ix||iz)W3.target=null;
   if(W3.target){const dx=W3.target[0]-W3.pos[0],dz=W3.target[1]-W3.pos[1],d=Math.hypot(dx,dz);if(d<.25)W3.target=null;else{vx=dx/d;vz=dz/d}}
@@ -2413,6 +2415,10 @@ function w3loop(now,g){if(!W3||g!==W3.gen)return;if(view!=='world3d'||W3.my!==se
       W3.k.w3at=near.ti}else pr.hidden=true}
   if(Math.floor(tl)%3===0)W3.k.w3pos=[+W3.pos[0].toFixed(2),+W3.pos[1].toFixed(2)];
   W3.moving=sp>0;if(W3.pro){try{w3proDraw(now,dt)}catch(e){console.warn('3D',e);w3fallback();return}}else w3draw();requestAnimationFrame(t=>w3loop(t,g))}
+function w3lock(){const cv=$('#w3c');if(!cv||!W3||W3.quiz||view!=='world3d'||document.pointerLockElement===cv)return;try{const r=cv.requestPointerLock();if(r&&r.catch)r.catch(()=>{})}catch(e){}}
+function w3unlock(){if(document.pointerLockElement)try{document.exitPointerLock()}catch(e){}}
+document.addEventListener('pointerlockchange',()=>{const on=!!document.pointerLockElement;document.documentElement.classList.toggle('w3locked',on);
+  if(!on&&W3&&!W3.quiz&&!W3.unlocking&&view==='world3d')W3.wantLock=false;W3&&(W3.unlocking=false);const h=$('#w3lockh');if(h)h.hidden=on||!matchMedia('(pointer:fine)').matches||!!(W3&&W3.quiz)});
 function w3enter(){if(W3&&W3.sandNear&&!W3.digging){w3dig();return}if(!W3||!W3.near||!W3.near.u||(W3.near.gate&&!W3.near.gate.open))return;const p=W3.near,t=THEMES[p.ti],w=WORLDS[worldOf(t.id)];W3.k.w3pos=[...W3.pos];W3.k.w3at=p.ti;persist();theme=t;S.lastW=w.id;
   launch(w.c1,`<span style="font-size:110px;line-height:1">${w.npc}</span>`,w.fr,modes)}
 function w3draw(){const{E,S3}=W3,gl=E.gl,cv=gl.canvas;gl.viewport(0,0,cv.width,cv.height);const fog=[.74,.89,1];gl.clearColor(...fog,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.enable(gl.DEPTH_TEST);gl.disable(gl.CULL_FACE);
@@ -2436,7 +2442,7 @@ function w3draw(){const{E,S3}=W3,gl=E.gl,cv=gl.canvas;gl.viewport(0,0,cv.width,c
   bb.map(o=>[o,Math.hypot(o[1][0]-W3.cam[0],o[1][2]-W3.cam[2])]).sort((a,b)=>b[1]-a[1]).forEach(([o,d])=>{if(d>80)return;gl.bindTexture(gl.TEXTURE_2D,o[0]);gl.uniform3fv(u2.uCt,o[1]);gl.uniform2fv(u2.uS,o[2]);gl.uniform1f(u2.uA,Math.max(0,Math.min(1,(80-d)/20)));gl.drawArrays(gl.TRIANGLES,0,6)});
   gl.disableVertexAttribArray(E.a2);gl.depthMask(true);gl.disable(gl.BLEND)}
 document.addEventListener('keydown',e=>{if(view!=='world3d'||!W3||e.target.closest('input,textarea,select'))return;if(W3.quiz){const d={ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right'}[e.code];if(d){e.preventDefault();gpMove(d)}if(e.code==='Escape'){const x=$('#qx');x&&x.click()}return}const m={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'}[e.code];
-  if(m){e.preventDefault();W3.keys[m]=true}else if(e.code==='Space'){e.preventDefault();w3jump()}else if(e.code==='Enter'){if(e.target.closest('button')&&e.target.id!=='w3go')return;e.preventDefault();w3enter()}});
+  if(m){e.preventDefault();W3.keys[m]=true}else if(e.code==='Space'){e.preventDefault();w3jump()}else if(e.code==='Enter'||e.code==='NumpadEnter'){if(W3.sandNear&&!W3.digging){e.preventDefault();w3dig();return}if(e.target.closest('button')&&e.target.id!=='w3go')return;e.preventDefault();w3enter()}});
 document.addEventListener('keyup',e=>{if(!W3)return;const m={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'}[e.code];if(m)W3.keys[m]=false});
 
 /* ---------- vrais modèles 3D (dossier modeles/bobo-assets.js) ---------- */
@@ -2623,7 +2629,7 @@ function w3pickWord(wi,avoid){const k=W3.k,W=w3words(wi).filter(it=>it.en!==avoi
 function w3prompt(it){const th=(THEMES.find(t=>t.items.includes(it))||{}).id;if(th==='actions'||th==='sports'||th==='phrases')return `Show me: ${it.en}!`;if(th==='feelings')return `Who is ${it.en}?`;return it.t==='color'?`Where is ${it.en}?`:it.t==='num'?`Where is number ${it.en}?`:it.t==='letter'?`Where is the letter ${it.en.toUpperCase()}?`:`Where is the ${it.en}?`}
 function w3ask(wi,o){const{it}=w3pickWord(wi,o.last);const th=WORLDS[wi].th.map(tIdx).filter(i=>i>=0).map(i=>THEMES[i]).find(t=>t.items.includes(it)),W=(th?th.items:w3words(wi)).filter(x=>x&&x.p);const others=W.filter(x=>x.en!==it.en).sort(()=>Math.random()-.5).slice(0,isPetit()?1:2),ch=[it,...others].sort(()=>Math.random()-.5);
   const rr=Math.random(),listen=isGrand()&&rr<.35,name=!listen&&W3.k.age>=7&&it.t!=='color'&&rr<.7,word=name||listen,q=listen?'Listen! Which word is it?':name?'What is this?':w3prompt(it);
-  const wrap=$('#w3wrap');let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz=true;W3.keys={};
+  const wrap=$('#w3wrap');let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz=true;W3.keys={};if(document.pointerLockElement){W3.unlocking=true;w3unlock()}
   wrap.insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox"><div class="qwho">${o.who}</div>${o.hearts!=null?`<div class="qhearts">${'❤️'.repeat(o.hearts)}${'🤍'.repeat(o.maxH-o.hearts)}</div>`:''}
     <h3>${esc(q)}</h3>${name?`<div class="qbig pic">${pic(it)}</div>`:''}<div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch${word?' word':''}" data-i="${i}">${word?esc(cap(c.en)):`<span class="pic">${pic(c)}</span>`}</button>`).join('')}</div>
     <div class="qbar"><button class="btn ghost" id="qsay">🔊 Encore</button>${o.flee?'':`<button class="mini" id="qx">Plus tard</button>`}</div></div></div>`);
@@ -2635,7 +2641,7 @@ function w3ask(wi,o){const{it}=w3pickWord(wi,o.last);const th=WORLDS[wi].th.map(
   setTimeout(()=>{const f=$('#w3quiz .ch');f&&f.focus()},60)}
 function w3full(on){const d=document.documentElement,w=$('#w3wrap');if(on){if(w&&w.parentElement!==document.body){w3full.ph=document.createComment('w3');w.before(w3full.ph);document.body.appendChild(w)}d.classList.add('w3full');try{const sa=matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches;const r=(document.fullscreenElement||sa)?Promise.resolve():d.requestFullscreen?d.requestFullscreen({navigationUI:'hide'}):null;if(r&&r.then)r.then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>{})}catch(e){}}
   else{d.classList.remove('w3full','w3rotok');const ww=document.body.querySelector(':scope>#w3wrap');if(ww){if(w3full.ph&&w3full.ph.parentNode&&view==='world3d')w3full.ph.replaceWith(ww);else ww.remove();w3full.ph=null}try{if(document.fullscreenElement&&!matchMedia('(pointer:coarse)').matches)document.exitFullscreen().catch(()=>{});screen.orientation&&screen.orientation.unlock&&screen.orientation.unlock()}catch(e){}}}
-function w3quizClose(){const ov=$('#w3quiz');if(ov)ov.remove();if(W3){W3.quiz=false;const cv=$('#w3c');cv&&cv.focus()}}
+function w3quizClose(){const ov=$('#w3quiz');if(ov)ov.remove();if(W3){W3.quiz=false;const cv=$('#w3c');cv&&cv.focus();if(W3.wantLock)setTimeout(()=>{if(W3&&!W3.quiz)w3lock()},60)}}
 /* --- quêtes des gardiens --- */
 function w3quest(pt){if(!W3||W3.quiz)return;const p=pt.home,w=WORLDS[p.wi];
   w3ask(p.wi,{who:`${w.npc} <b>${esc(w.fr)}</b>`,onRight:(it,tries)=>{pt.qnext=performance.now()+40000;const n=(tries?1:2)*comboHit(!tries);if(isPetit()&&Math.random()<.25){const st=giveSticker(W3.k);if(st){persist();setTimeout(()=>toast(`<span class="medal">🌟</span><div><small>Surprise!</small><b>Un nouvel autocollant!</b></div>`),900)}}coinAdd(n);ev('quest');SFX.coin&&SFX.coin();toast(`<span class="medal">🪙</span><div><small>Bonne réponse!</small><b>+${n} pièce${n>1?'s':''}</b></div>`);
@@ -2719,7 +2725,7 @@ function w3p2Tick(dt,now){const q=W3.p2;if(!q)return;const P=W3.pro,h=q.holder,y
   q.mx.update(dt)}
 function w3p2Jump(){const q=W3&&W3.p2;if(q&&q.onG){q.vy=7.5;SFX.flip()}}
 /* --- panneau Missions / Famille dans le monde 3D --- */
-function w3panel(tab){const k=W3.k;let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz=true;W3.keys={};
+function w3panel(tab){const k=W3.k;let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz=true;W3.keys={};if(document.pointerLockElement){W3.unlocking=true;w3unlock()}
   let body='';if(tab==='help')body=`<h3>❓ Comment jouer</h3><div class="mlist">${[['⌨️','Clavier','Flèches : marcher · Espace : sauter · Entrée : entrer dans un portail'],['🎮','Manette','Joystick : marcher · ✕ : sauter · ○ : jouer · Joystick droit : caméra'],['🖱️','Souris','Clique sur le gazon ou un portail pour y aller · Glisse pour tourner · Roulette pour le zoom'],['👆','Écran','Flèches et bouton de saut en bas de l’écran']].map(r=>`<div class="mrow"><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join('')}</div>`;else if(tab==='col')body=collectHTML(k);else if(tab==='mis'){const M=missions(k);body=`<h3>🎯 Missions du jour</h3><div class="mlist">${M.list.map(m=>{const d=MIS.find(x=>x.id===m.id)||{fr:m.id,goal:1};const pc=Math.min(100,Math.round(Math.min(m.p,d.goal)/d.goal*100));
       return `<div class="mrow${m.done?' done':''}"><span>${m.done?'✅':'⬜'}</span><b>${esc(d.fr)}</b><span class="meter"><i style="width:${pc}%"></i></span><small>${Math.min(m.p,d.goal)} / ${d.goal}</small></div>`}).join('')}</div>
       <p class="lead" style="font-size:16px">Réussis les 3 missions pour ouvrir le coffre du jour à l'accueil!</p>`}
