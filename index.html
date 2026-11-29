@@ -620,6 +620,7 @@ html,body{overscroll-behavior:none}
 .mlev{height:14px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin:8px 0;max-width:340px}.mlev i{display:block;height:100%;width:0;background:#fab005;transition:width .08s}
 .qdig{font-size:20px;letter-spacing:4px;margin-top:2px}
 .w3lockh{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(29,26,77,.78);color:#fff;border-radius:16px;padding:10px 18px;font-weight:700;font-size:16px;pointer-events:none;z-index:3;text-align:center}
+.frs{display:block;font-size:.6em;font-weight:600;opacity:.72;line-height:1.15;margin-top:1px;letter-spacing:0;text-transform:none}h1 .frs,h2 .frs{font-size:.45em}.back .frs,.mini .frs{display:none}
 </style>
 </head>
 <body>
@@ -780,6 +781,12 @@ function tts(text,lang){
     const go=()=>{try{speechSynthesis.speak(u)}catch(e){fin()}};const gap=Date.now()-(hush.t||0);gap<180?setTimeout(go,180-gap):go()
   })}
 const fr=t=>say(t,'fr-CA');
+/* anglais d'abord : le français vient seulement si l'enfant se trompe ou bloque */
+let lastFr=null,lastFrT=0,frSaid=true,frIdle=null;
+const ef=(en,frt)=>{lastFr=frt||null;lastFrT=Date.now();frSaid=!frt;clearTimeout(frIdle);if(frt)frIdle=setTimeout(()=>frHelp(),15000);return say(en)};
+function frHelp(){if(!lastFr||frSaid||view==='parent'||Date.now()-lastFrT>90000)return;frSaid=true;clearTimeout(frIdle);const t=lastFr;let n=0;const go=()=>{if(bobo.classList.contains('talk')&&n++<25)return setTimeout(go,300);fr(t)};setTimeout(go,700)}
+['pointerdown','keydown'].forEach(n=>document.addEventListener(n,()=>clearTimeout(frIdle),true));
+const TITLES_EN={'Apprenti':'apprentice','Explorateur':'explorer','Aventurier':'adventurer','Héros':'hero','Champion':'champion','Légende':'legend','Super Légende':'super legend','Maître de l’anglais':'English master','Bobo Suprême':'Bobo supreme'};
 const hush=()=>{try{if(speechSynthesis.speaking||speechSynthesis.pending){hush.t=Date.now();slog('✂️ Bobo coupé ('+view+(mode?'/'+mode:'')+')')}speechSynthesis.cancel()}catch(e){}if(curA&&!curA.paused)slog('✂️ voix ElevenLabs coupée ('+view+')');if(curA){try{curA.pause()}catch(e){}}talk(0)};
 const ACTS=['jump','sad','clap','cheer','think','yawn','point','greet'];let lastAct=Date.now(),lastIn=Date.now();
 function act(c,ms=1500){bobo.classList.remove(...ACTS);void bobo.getBoundingClientRect();bobo.classList.add(c);clearTimeout(act.t);act.t=setTimeout(()=>bobo.classList.remove(c),ms);lastAct=Date.now()}
@@ -797,6 +804,7 @@ const SFX={
   bad:()=>{tone(330,0,.16,'triangle',.14,300);tone(262,.13,.26,'triangle',.12,240)},
   win:()=>{[523.25,659.25,783.99,1046.5,0,783.99,1046.5,1318.5].forEach((f,i)=>{if(f){tone(f,i*.12,.55,'triangle',.18);tone(f/2,i*.12,.4,'sine',.06)}})}
 };
+{const b0=SFX.bad;SFX.bad=(...a)=>{const r=b0(...a);try{frHelp()}catch(e){}return r}}
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
 function listen(maxMs=8000,o={}){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;const ph=!!o.phrase;let segs=[];
@@ -826,48 +834,48 @@ const fill=(tpl,it,html)=>tpl.replace('{w}',html?`<b>${esc(cap(it.en))}</b>`:sp(
 const STAR=on=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="${on?'#ffb300':'#d9d4ee'}" stroke="${on?'#e08a00':'#bfb8dd'}" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
 const starsRow=n=>`<span class="st">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span>`;
 const dots=()=>`<div class="prog">${round.map((_,i)=>`<i class="${i<idx?'done':i===idx?'now':''}"></i>`).join('')}</div>`;
-const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Jeux</button>${extra}</div>`;
+const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Games<small class="frs">Jeux</small></button>${extra}</div>`;
 const bindBack=()=>{$('#bk').onclick=()=>modes()};
 function reset(){++seq;hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
 async function praise(it,next){const my=seq;busy=true;SFX.good();learned(it);act('clap',1300);confetti();await say(rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
 
 /* ---------- écrans ---------- */
 function profiles(){view='profiles';reset();bgm('home');S.cur=null;persist();hdr();
-  panel.innerHTML=`<h1>Qui joue aujourd'hui?</h1><p class="lead">Chaque enfant a ses étoiles, son niveau et son album.</p>
+  panel.innerHTML=`<h1>Who's playing today?<small class="frs">Qui joue aujourd'hui?</small></h1><p class="lead">Chaque enfant a ses étoiles, son niveau et son album.</p>
   <div class="kids">${S.kids.map(k=>`<button class="kidb" data-id="${esc(k.id)}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><small>${k.age} ans · ${k.stars} ⭐</small></button>`).join('')}
-  <button class="kidb add" id="addKid"><span class="av">＋</span><b>Ajouter</b><small>un enfant</small></button></div>`;
+  <button class="kidb add" id="addKid"><span class="av">＋</span><b>Add</b><small>Ajouter un enfant</small></button></div>`;
   bub.textContent=S.kids.length?'Who is playing today?':"Hi! I'm Bobo!";
   $$('.kidb[data-id]').forEach(b=>b.onclick=()=>pickKid(b.dataset.id));$('#addKid').onclick=()=>kidForm(null,profiles)}
 function themes(){map()}
 const spellPool=()=>theme.items.filter(x=>/^[a-z]{2,7}$/.test(x.en));
-async function intro(my){if(idx===0){act('point',1600);await fr(MODES.find(m=>m.id===mode).ins);return my===seq}return true}
+async function intro(my){if(idx===0){act('point',1600);await ef(MODES.find(m=>m.id===mode).en,MODES.find(m=>m.id===mode).ins);return my===seq}return true}
 
 /* ---------- jeu 1 : écoute et répète ---------- */
 async function learn(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq;let tries=0;const it=round[idx];
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic">${pic(it)}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="word">${esc(cap(it.en))}</div><div class="fr">${esc(it.fr)}</div>
-  <div class="row"><button class="btn ghost" id="again">🔊 Encore</button><button class="btn big" id="mic"></button></div>
-  <p class="heard" id="heard"></p><button class="link" id="skip">Passer ➜</button></div>`;
+  <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="mic"></button></div>
+  <p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
   bindBack();const next=()=>{idx++;learn()};$('#skip').onclick=()=>{errors++;next()};
   $('#again').onclick=()=>{if(!busy){hush();say(sp(it))}};
-  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
+  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
     const heard=await listen();if(my!==seq)return;setMic(false);if(heard&&heard.length)$('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;await wait(1100);busy=false;if(my!==seq)return;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
-    if(!heard.length){await fr("Je n'ai rien entendu. Parle plus fort!");return}
+    if(!heard.length){await ef("I can't hear you. Speak louder!","Je n'ai rien entendu. Parle plus fort!");return}
     $('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;
     if(match(heard,it)){ev('say');return praise(it,next)}
     tries++;errors++;miss(it);SFX.bad();anim('sad');busy=true;
     if(tries>=2){await say('Good try! '+cap(it.en)+'!');if(my===seq){busy=false;next()}return}
-    await fr('Presque! Écoute encore.');if(my!==seq)return;await say(sp(it));busy=false};
+    await ef('Almost! Listen again.','Presque! Écoute encore.');if(my!==seq)return;await say(sp(it));busy=false};
   if(!await intro(my))return;await say(sp(it));if(my!==seq)return;if(idx>0)await say(rand(['Your turn!','Say it!','Now you!']))}
 
 /* ---------- jeu 2 : trouve-le ---------- */
 async function find(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,d=diff(),it=round[idx];
   const opts=shuffle([it,...shuffle(theme.items.filter(x=>x!==it)).slice(0,d.ch-1)]);
-  panel.innerHTML=top(dots())+`<p class="ask">${d.hard?'🔊 Écoute bien et trouve!':fill(theme.find,it,1)}</p><div class="choices${d.ch===3?' c3':''}">${opts.map((o,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(o)}</span></button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Encore</button></div>`;
+  panel.innerHTML=top(dots())+`<p class="ask">${d.hard?'🔊 Écoute bien et trouve!':fill(theme.find,it,1)}</p><div class="choices${d.ch===3?' c3':''}">${opts.map((o,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(o)}</span></button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>`;
   bindBack();const q=fill(theme.find,it);$('#again').onclick=()=>{if(!busy){hush();say(q)}};
   $$('.ch').forEach(b=>b.onclick=async()=>{if(busy||b.disabled)return;const o=opts[+b.dataset.i];hush();
     if(o===it){b.classList.add('ok');return praise(it,()=>{idx++;find()})}
@@ -878,7 +886,7 @@ async function find(){if(idx>=round.length)return finish();
 async function yesno(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,it=round[idx],truth=Math.random()<.5,shown=truth?it:rand(theme.items.filter(x=>x!==it));
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic">${pic(shown)}</div><p class="ask">${fill(theme.yn,it,1)}</p>
-  <div class="yn"><button class="btn green" id="yes">👍 Yes</button><button class="btn" id="no">👎 No</button></div><div class="row"><button class="btn ghost" id="again">🔊 Encore</button></div></div>`;
+  <div class="yn"><button class="btn green" id="yes">👍 Yes<small class="frs">Oui</small></button><button class="btn" id="no">👎 No<small class="frs">Non</small></button></div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div></div>`;
   bindBack();const q=fill(theme.yn,it);$('#again').onclick=()=>{if(!busy){hush();say(q)}};
   const ans=async v=>{if(busy)return;hush();const b=$(v?'#yes':'#no');
     if(v===truth){b.classList.add('ok');return praise(shown,()=>{idx++;yesno()})}
@@ -890,7 +898,7 @@ async function yesno(){if(idx>=round.length)return finish();
 
 /* ---------- jeu 4 : bulles ---------- */
 async function bubbles(){view='game';reset();const my=seq,d=diff(),goal=d.n;let score=0,target=null,n=0,last=0,prev=0;const B=[];
-  panel.innerHTML=top(`<span class="score" id="sc">🎈 0 / ${goal}</span>`)+`<p class="ask" id="bq"></p><div class="sky" id="sky"><div class="seadeco" aria-hidden="true"><i class="ray" style="left:15%"></i><i class="ray" style="left:58%;animation-delay:-2s"></i><span class="fishy" style="top:28%">🐠</span><span class="fishy" style="top:60%;animation-delay:-7s;animation-duration:19s">🐟</span><i class="weed" style="left:5%"></i><i class="weed" style="left:9%;height:60px;animation-delay:-1s"></i><i class="weed" style="right:7%;height:110px;animation-delay:-2s"></i><i class="sand"></i></div></div><div class="row"><button class="btn ghost" id="again">🔊 Encore</button></div>`;
+  panel.innerHTML=top(`<span class="score" id="sc">🎈 0 / ${goal}</span>`)+`<p class="ask" id="bq"></p><div class="sky" id="sky"><div class="seadeco" aria-hidden="true"><i class="ray" style="left:15%"></i><i class="ray" style="left:58%;animation-delay:-2s"></i><span class="fishy" style="top:28%">🐠</span><span class="fishy" style="top:60%;animation-delay:-7s;animation-duration:19s">🐟</span><i class="weed" style="left:5%"></i><i class="weed" style="left:9%;height:60px;animation-delay:-1s"></i><i class="weed" style="right:7%;height:110px;animation-delay:-2s"></i><i class="sand"></i></div></div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>`;
   bindBack();const sky=$('#sky');
   const q=()=>fill(theme.find,target);
   const newT=()=>{target=rand(theme.items.filter(x=>x!==target));n=0;$('#bq').innerHTML=fill(theme.find,target,1);return say(q())};
@@ -920,7 +928,7 @@ async function spell(){if(idx>=round.length)return finish();
   panel.innerHTML=top(dots())+`<div class="card"><div class="pic" style="height:130px">${pic(it)}</div>
   <div class="slots">${L.map(c=>`<span class="${d.ghost?'g':''}">${d.ghost?c.toUpperCase():''}</span>`).join('')}</div>
   <div class="letters">${tiles.map((c,i)=>`<button class="lt" data-i="${i}">${c.toUpperCase()}</button>`).join('')}</div>
-  <div class="row"><button class="btn ghost" id="again">🔊 Encore</button></div></div>`;
+  <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div></div>`;
   bindBack();$('#again').onclick=()=>{if(!busy){hush();say(sp(it))}};
   const slots=$$('.slots span');
   const pressL=async b=>{if(busy||b.disabled)return;const c=tiles[+b.dataset.i];
@@ -969,7 +977,7 @@ function worldReady(k,wi){return WORLDS[wi].th.map(tIdx).filter(i=>i>=0).every(t
 function examOf(k,wi){return (k.exams||[]).filter(e=>e.wi===wi).sort((a,b)=>b.d-a.d)[0]||null}
 const micRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>📝 Mes examens</h2>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>📝 Mes examens</h2>
   <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!</p>
   <div class="exlist">${WORLDS.map((w,wi)=>{const e=examOf(k,wi),ready=worldReady(k,wi);let st,btn='';
     if(e&&e.st==='pass'){st=`✅ Réussi : ${e.score} %`;btn=`<button class="mini" data-x="${wi}">Refaire</button>`}
@@ -979,33 +987,33 @@ function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profi
     else st='🔒 Termine tous les jeux de ce monde';
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${w.c1}"><span class="exn">${wi+1}</span><span class="exi">${w.npc}</span><div><b>${esc(w.fr)}</b><small>${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$$('[data-x]').forEach(b=>b.onclick=()=>examRun(+b.dataset.x));
-  setTimeout(()=>{if(view==='examhub')fr('Choisis un examen. Papa ou maman va le corriger!')},500)}
+  setTimeout(()=>{if(view==='examhub')ef('Pick a test! Mom or dad will check it.','Choisis un examen. Papa ou maman va le corriger!')},500)}
 async function examRun(wi){const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';reset();hdr();const my=seq;
   const words=WORLDS[wi].th.map(tIdx).filter(i=>i>=0).flatMap(i=>THEMES[i].items.map(it=>({it,th:THEMES[i]}))).filter(x=>x.it.p).sort(()=>Math.random()-.5);
   const N=Math.min(10,words.length),nL=age<=5?6:age>=8?4:5,nW=age>=8?3:0,canMic=micRec();
   const items=words.slice(0,N).map((x,i)=>({en:x.it.en,p:x.it.p,t:x.it.t,th:x.th.id,type:i<nL?'listen':i<N-nW?(canMic?'say':'listen'):'write'}));
   const ex={id:'ex'+Date.now().toString(36),wi,d:Date.now(),items,st:'run'};let qi=0;
   const pool=wi=>words.map(x=>x.it);
-  const shell=(inner)=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Arrêter</button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
+  const shell=(inner)=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
     <div class="exhead" style="--c1:${w.c1}">${w.npc} Examen : ${esc(w.fr)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;
     $('#bk').onclick=()=>{hush();examHub()}};
   const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return finishEx();show()};
   const show=()=>{if(my!==seq)return;const q=items[qi],it={en:q.en,p:q.p,t:q.t};
     if(q.type==='listen'){const others=pool().filter(x=>x.en!==q.en).sort(()=>Math.random()-.5).slice(0,age<=5?1:2),ch=[it,...others].sort(()=>Math.random()-.5);
-      shell(`<h3>🔊 Écoute et choisis</h3><div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(c)}</span></button>`).join('')}</div><button class="btn ghost" id="again">🔊 Encore</button>`);
+      shell(`<h3>🔊 Écoute et choisis</h3><div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(c)}</span></button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
       const sayIt=()=>{hush();say(cap(q.en))};sayIt();$('#again').onclick=sayIt;
       $$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=ch[+b.dataset.i].en;q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
-    else if(q.type==='say'){shell(`<h3>🎤 Dis le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><div class="row"><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Suivant ➜</button></div><p class="heard" id="rmsg"></p>`);
-      hush();fr('Dis le mot en anglais!');let blob=null;
+    else if(q.type==='say'){shell(`<h3>🎤 Dis le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><div class="row"><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
+      hush();ef('Say the word in English!','Dis le mot en anglais!');let blob=null;
       $('#rec').onclick=async()=>{const b=$('#rec');b.disabled=true;b.textContent='🔴 Je t’écoute…';hush();try{blob=await recAudio(3200)}catch(e){blob=null}if(my!==seq)return;b.disabled=false;b.textContent='🎤 Appuie et parle';
         if(!blob){$('#rmsg').textContent='Le micro ne marche pas. On passe à la suite.';q.type='listen-skip';q.ok=null;setTimeout(next,1200);return}$('#after').hidden=false;$('#rmsg').textContent='Bravo! Écoute-toi ou passe à la suite.'};
       $('#play').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};$('#redo').onclick=()=>$('#rec').click();
       $('#ok').onclick=async()=>{if(blob){await dput('exam|'+ex.id+'|'+qi,blob);q.rec=1}q.ok=null;next()}}
-    else{shell(`<h3>✏️ Écris le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn green" id="ok">Suivant ➜</button></div>`);
-      hush();fr('Écris le mot en anglais!');setTimeout(()=>$('#wr')&&$('#wr').focus(),100);const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase()===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
+    else{shell(`<h3>✏️ Écris le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div>`);
+      hush();ef('Write the word in English!','Écris le mot en anglais!');setTimeout(()=>$('#wr')&&$('#wr').focus(),100);const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase()===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
   const finishEx=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();setTimeout(()=>{try{syAudioFlush()}catch(e){}},1500);ev('stars',1);SFX.win();try{confetti(40)}catch(e){}
-    panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Examen terminé!</h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction. Si tu as 70 % ou plus, tu gagnes une surprise!</p><div class="row"><button class="btn green" id="ok">← Mes examens</button></div></div>`;
-    $('#ok').onclick=examHub;hush();fr('Bravo! Ton examen est envoyé à papa ou maman. Tu auras ta note bientôt!')};
+    panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Examen terminé!</h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction. Si tu as 70 % ou plus, tu gagnes une surprise!</p><div class="row"><button class="btn green" id="ok">← My tests<small class="frs">Mes examens</small></button></div></div>`;
+    $('#ok').onclick=examHub;hush();ef('Great job! Your test goes to mom or dad. You will get your score soon!','Bravo! Ton examen est envoyé à papa ou maman. Tu auras ta note bientôt!')};
   show()}
 async function recAudio(ms){const st=await navigator.mediaDevices.getUserMedia({audio:true});const mr=new MediaRecorder(st),ch=[];mr.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};const done=new Promise(r=>mr.onstop=r);mr.start();await wait(ms);mr.stop();await done;st.getTracks().forEach(t=>t.stop());return ch.length?new Blob(ch,{type:mr.mimeType||'audio/webm'}):null}
 /* --- correction dans l'espace parents --- */
@@ -1039,11 +1047,11 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
     k.examNews.push(R);persist();SFX.good();parent(true)})}
 function examNews(k){const N=k.examNews||[];if(!N.length)return;k.examNews=[];persist();
   N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w=WORLDS[r.wi];
-    if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();fr(`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!${r.up?' Wow, tu es tellement bon que tu passes au niveau supérieur! Les jeux seront un peu plus difficiles.':''}`);if(r.up)setTimeout(()=>{if(view==='hub')toast(`<span class="medal gold">🚀</span><div><small>Niveau supérieur!</small><b>Les jeux deviennent plus difficiles</b></div>`)},3000)}
-    else{toast(`<span class="medal">📝</span><div><small>Examen corrigé : ${r.score} %</small><b>Tu peux le refaire pour gagner la surprise!</b></div>`);hush();fr(`Tu as eu ${r.score} pour cent à l'examen de ${w.fr}. C'est un bon début! Tu peux le refaire quand tu veux.`)}},1200+i*3500))}
+    if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();ef(`Great job ${k.name}! You got ${r.score} percent! You win ${r.coins} coins!${r.up?' Wow! Level up! The games get a little harder.':''}`,`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!${r.up?' Wow, tu es tellement bon que tu passes au niveau supérieur! Les jeux seront un peu plus difficiles.':''}`);if(r.up)setTimeout(()=>{if(view==='hub')toast(`<span class="medal gold">🚀</span><div><small>Level up!</small><b>Les jeux deviennent plus difficiles</b></div>`)},3000)}
+    else{toast(`<span class="medal">📝</span><div><small>Examen corrigé : ${r.score} %</small><b>Tu peux le refaire pour gagner la surprise!</b></div>`);hush();ef(`You got ${r.score} percent. Good start! You can try again.`,`Tu as eu ${r.score} pour cent à l'examen de ${w.fr}. C'est un bon début! Tu peux le refaire quand tu veux.`)}},1200+i*3500))}
 
 function shop(keep){if(!keep)reset();else noEnter=true;view='shop';hdr();const k=kid();if(!k)return profiles();
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${COIN} ${k.coins||0} pièces</span></div><h2>La boutique de Bobo</h2>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${COIN} ${k.coins||0} pièces</span></div><h2>Bobo's shop<small class="frs">La boutique de Bobo</small></h2>
   <h3 class="skh">✨ Skins 3D <small>${SKIN_PRICE} ⭐ chacun · tu as <b>${starsAvail(k)} ⭐</b></small></h3>
   <div class="grid skg">${[{id:'bobo',fr:'Bobo classique',i:'🐻',price:0},...SKINS].map(sk=>{const own=sk.id==='bobo'||(k.skins||[]).includes(sk.id),on=(k.skin||'bobo')===sk.id;
     return `<button class="tileb skin${on?' worn':''}${own?'':' buy'}" data-sk="${sk.id}">${sk.img?`<img src="${sk.img}" alt="" onerror="this.outerHTML='<span class=i>${sk.i}</span>'">`:`<span class="i">${sk.i||'🧸'}</span>`}<b>${esc(sk.fr)}</b><small>${on?'✔ Bobo est comme ça':own?'Clique pour choisir':(sk.price||SKIN_PRICE)+' ⭐'}</small></button>`}).join('')}
@@ -1054,13 +1062,13 @@ function shop(keep){if(!keep)reset();else noEnter=true;view='shop';hdr();const k
     return `<button class="tileb${worn?' worn':''}" data-w="${w.id}"><span class="i">${w.i}</span><b>${w.fr}</b><small>${worn?'✔ Bobo le porte':own?'Clique pour mettre':w.exam?'🎓 Réussis un examen':w.c*3+' pièces'}</small></button>`}).join('')}</div><p class="heard" id="msg"></p>`;
   $('#bk').onclick=hub;
   $$('.tileb[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,sk=SKINS.find(x=>x.id===id)||{id:'bobo',fr:'Bobo classique',price:0};k.skins=k.skins||[];const own=id==='bobo'||k.skins.includes(id),price=sk.price||SKIN_PRICE;
-    if(own){k.skin=id;persist();SFX.tick();anim('jump');hush();fr(id==='bobo'?'Bobo reprend son look classique!':'Bobo est maintenant '+sk.fr+'! Va le voir dans l’aventure!');shop(true);return}
-    if(starsAvail(k)>=price){k.starSpent=(k.starSpent||0)+price;k.skins.push(id);k.skin=id;persist();hdr();SFX.win();try{confetti(70)}catch(e){};anim('jump');hush();fr(`Wow! Tu as acheté le skin ${sk.fr}! Va voir Bobo dans l’aventure!`);toast(`<span class="medal gold">${sk.i||'✨'}</span><div><small>Nouveau skin!</small><b>${esc(sk.fr)}</b></div>`);shop(true)}
-    else{SFX.bad();anim('sad');const m=price-starsAvail(k);$('#msg').textContent=`Il te manque ${m} étoile${m>1?'s':''}. Joue encore pour en gagner!`;hush();fr(`Il te manque ${m} étoiles!`)}});
+    if(own){k.skin=id;persist();SFX.tick();anim('jump');hush();ef(id==='bobo'?'Classic Bobo is back!':'Look! Bobo is '+sk.fr.split(' ')[0]+' now!',id==='bobo'?'Bobo reprend son look classique!':'Bobo est maintenant '+sk.fr+'! Va le voir dans l’aventure!');shop(true);return}
+    if(starsAvail(k)>=price){k.starSpent=(k.starSpent||0)+price;k.skins.push(id);k.skin=id;persist();hdr();SFX.win();try{confetti(70)}catch(e){};anim('jump');hush();ef(`Wow! A new look! Go see Bobo in the adventure!`,`Wow! Tu as acheté le skin ${sk.fr}! Va voir Bobo dans l’aventure!`);toast(`<span class="medal gold">${sk.i||'✨'}</span><div><small>New look!</small><b>${esc(sk.fr)}</b></div>`);shop(true)}
+    else{SFX.bad();anim('sad');const m=price-starsAvail(k);$('#msg').textContent=`Il te manque ${m} étoile${m>1?'s':''}. Joue encore pour en gagner!`;hush();ef(`You need ${m} more stars!`,`Il te manque ${m} étoiles!`)}});
   $$('.tileb[data-w]').forEach(b=>b.onclick=()=>{const w=WEAR.find(x=>x.id===b.dataset.w);
     if(k.owned.includes(w.id)){if(k.wear[w.s]===w.id){delete k.wear[w.s];SFX.flip()}else{k.wear[w.s]=w.id;anim('jump');SFX.tick();hush();say(rand(['I love it!','So cool!','Looking good!']))}persist();applyWear();shop(true)}
     else if((k.coins||0)>=w.c*3){k.coins-=w.c*3;k.owned.push(w.id);k.wear[w.s]=w.id;announce({badges:checkBadges(k)});persist();hdr();applyWear();SFX.win();confetti(30);anim('jump');hush();say('Wow! Thank you!');shop(true)}
-    else{SFX.bad();anim('sad');const m=w.c*3-(k.coins||0);$('#msg').textContent=`Il te manque ${m} pièces. Joue encore pour en gagner!`;hush();fr('Il te manque des pièces!')}})}
+    else{SFX.bad();anim('sad');const m=w.c*3-(k.coins||0);$('#msg').textContent=`Il te manque ${m} pièces. Joue encore pour en gagner!`;hush();ef('You need more coins!','Il te manque des pièces!')}})}
 
 /* ---------- course 60 secondes ---------- */
 async function race(){view='game';reset();const my=seq,d=diff(),k=kid();let score=0,t0=0,left=60,it=null,lock=false;const rec=(k.race||{})[theme.id]||0;
@@ -1083,10 +1091,10 @@ async function race(){view='game';reset();const my=seq,d=diff(),k=kid();let scor
 /* ---------- Bobo dit ---------- */
 const CMDS=[['touch your nose','👃'],['touch your head','🙆'],['clap your hands','👏'],['jump','🤸'],['wave hello','👋'],['turn around','🔄'],['touch your ears','👂'],['stamp your feet','🦶'],['sit down','🪑'],['stand up','🧍'],['shake your arms','💪'],['touch your toes','🦶'],['close your eyes','😌'],['dance','💃'],['smile','😁'],['be a cat','🐱']];
 async function simon(){view='simon';reset();hdr();bgm('home');const my=seq;const list=shuffle(CMDS).slice(0,10).map((c,i)=>({c,says:i<2||Math.random()<.7}));
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><div class="prog" id="pg"></div></div><h2>Bobo dit…</h2>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><div class="prog" id="pg"></div></div><h2>Bobo dit…</h2>
   <div class="card"><div class="pic" style="height:150px" id="se"><span class="emo">🙋</span></div><p class="ask" id="q">Fais le mouvement seulement si Bobo dit « Bobo says »!</p><div class="timebar" style="width:min(100%,420px)"><i id="tb"></i></div><p class="heard" id="st"></p></div>`;
   $('#bk').onclick=hub;
-  await fr("On joue à Bobo dit! Fais le mouvement seulement si je dis : Bobo says. Attention aux pièges!");
+  await ef("Let's play Bobo says! Only move when I say: Bobo says!","On joue à Bobo dit! Fais le mouvement seulement si je dis : Bobo says. Attention aux pièges!");
   for(let i=0;i<list.length;i++){if(my!==seq)return;const{c,says}=list[i];
     $('#pg').innerHTML=list.map((_,j)=>`<i class="${j<i?'done':j===i?'now':''}"></i>`).join('');
     $('#se').innerHTML=`<span class="emo">${c[1]}</span>`;$('#q').innerHTML=(says?'<b>Bobo says:</b> ':'')+esc(cap(c[0]))+'!';$('#st').textContent='';$('#tb').style.width='100%';
@@ -1094,9 +1102,9 @@ async function simon(){view='simon';reset();hdr();bgm('home');const my=seq;const
     const T=3500,t0=performance.now();await new Promise(res=>{const f=()=>{if(my!==seq)return res();const p=Math.min(1,(performance.now()-t0)/T);$('#tb').style.width=(100-p*100)+'%';p<1?requestAnimationFrame(f):res()};f()});
     if(my!==seq)return;
     if(says){SFX.tick();$('#st').textContent='👍 Bien joué!';await say(rand(['Good!','Great!','Yes!','Super!']))}
-    else{SFX.bad();anim('sad');$('#st').textContent="🙈 Piège! Bobo n'a pas dit « Bobo says ». Si tu as bougé… oups!";await fr("Piège! Je n'ai pas dit Bobo says!")}
+    else{SFX.bad();anim('sad');$('#st').textContent="🙈 Piège! Bobo n'a pas dit « Bobo says ». Si tu as bougé… oups!";await ef("Oops! I didn't say Bobo says!","Piège! Je n'ai pas dit Bobo says!")}
     await wait(400)}
-  if(my!==seq)return;bump(kid(),'simon');ev('simon');coinFly(6,panel);const r=award(2);endScreen(2,'Bravo, tu as bien bougé!','+2 étoiles',r,[['ag','🔁 Rejouer','',simon],['hb','Accueil','ghost',hub]])}
+  if(my!==seq)return;bump(kid(),'simon');ev('simon');coinFly(6,panel);const r=award(2);endScreen(2,'Bravo, tu as bien bougé!','+2 étoiles',r,[['ag','🔁 Play again<small class="frs">Rejouer</small>','',simon],['hb','Accueil','ghost',hub]])}
 
 /* ---------- histoires ---------- */
 const STORIES=[
@@ -1123,7 +1131,7 @@ const STORIES=[
   eggs:{e:'🐔🥚🥚🥚',t:'The hen has three eggs. One, two, three!',f:'La poule a trois œufs. Un, deux, trois!',c:[['Make breakfast','Faire le déjeuner','bf']]},
   bf:{e:'🍳🥞🐻',t:'Bobo makes breakfast for all the animals. What a great day!',f:'Bobo fait le déjeuner pour tous les animaux. Quelle belle journée!',end:1}}}];
 function stories(){view='stories';reset();hdr();bgm('home');const k=kid();
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>Les histoires de Bobo</h2><p class="lead">Écoute l'histoire et choisis ce que Bobo va faire!</p>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Les histoires de Bobo</h2><p class="lead">Écoute l'histoire et choisis ce que Bobo va faire!</p>
   <div class="grid">${STORIES.map((s,i)=>`<button class="tileb" data-i="${i}"><span class="i">${s.i}</span><b>${s.t}</b><small>${(k.storyDone||[]).includes(i)?'✔ Lue':'Nouvelle!'}</small></button>`).join('')}</div>`;
   $('#bk').onclick=hub;$$('.tileb').forEach(b=>b.onclick=()=>story(+b.dataset.i,'s'));bub.textContent='Once upon a time…'}
 async function story(si,node){view='story';reset();const my=seq,s=STORIES[si],n=s.n[node];
@@ -1138,9 +1146,9 @@ async function story(si,node){view='story';reset();const my=seq,s=STORIES[si],n=
 
 /* ---------- défi en famille ---------- */
 function duel(){view='duel';reset();hdr();bgm('map');
-  if(S.kids.length<2){panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>Défi en famille</h2><p class="lead">Il faut au moins 2 joueurs. Ajoute un profil pour chaque enfant (bouton ⚙️ Zone parents ou l'écran « Qui joue? »).</p>`;$('#bk').onclick=hub;return}
+  if(S.kids.length<2){panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Défi en famille</h2><p class="lead">Il faut au moins 2 joueurs. Ajoute un profil pour chaque enfant (bouton ⚙️ Zone parents ou l'écran « Qui joue? »).</p>`;$('#bk').onclick=hub;return}
   const sel=new Set(S.kids.slice(0,4).map(k=>k.id));
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>Défi en famille</h2><p class="lead">Qui joue? Chacun son tour. Le plus de bonnes réponses gagne!</p>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Défi en famille</h2><p class="lead">Qui joue? Chacun son tour. Le plus de bonnes réponses gagne!</p>
   <div class="kids">${S.kids.map(k=>`<button class="kidb${sel.has(k.id)?' sel':''}" data-id="${esc(k.id)}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><small>${k.age} ans</small></button>`).join('')}</div>
   <div class="row"><button class="btn green big" id="go">C'est parti!</button></div><p class="heard" id="err"></p>`;
   $('#bk').onclick=hub;
@@ -1150,7 +1158,7 @@ function duel(){view='duel';reset();hdr();bgm('map');
 function duelPlay(ids){const P=ids.map(id=>({k:S.kids.find(x=>x.id===id),pts:0})),R=5,total=P.length*R,pool=THEMES.slice(0,8);let turn=0;
   const play=async()=>{if(turn>=total)return duelEnd(P,ids);view='duel';reset();const my=seq,p=P[turn%P.length],age=p.k.age,ch=age<=4?2:age<=5?3:4,T=age<=4?0:age<=5?15:age<=7?12:9;
     theme=rand(pool);const it=rand(theme.items),opts=shuffle([it,...shuffle(theme.items.filter(x=>x!==it)).slice(0,ch-1)]);let done=false;
-    panel.innerHTML=`<div class="top"><button class="back" id="bk">← Arrêter</button><span class="score">Tour ${Math.floor(turn/P.length)+1} / ${R}</span></div>
+    panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">Tour ${Math.floor(turn/P.length)+1} / ${R}</span></div>
     <div class="board">${P.map(q=>`<div class="pl${q===p?' now':''}"><span>${q.k.av}</span><b>${esc(q.k.name)}</b><em>${q.pts}</em></div>`).join('')}</div>
     <p class="ask">${p.k.av} ${esc(p.k.name)} : ${fill(theme.find,it,1)}</p><div class="timebar"><i id="tb"></i></div>
     <div class="choices${ch===3?' c3':''}">${opts.map((o,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(o)}</span></button>`).join('')}</div>`;
@@ -1235,7 +1243,9 @@ Object.assign(IC,{
  point:`<path d="M24 60c-7 0-11-4-13-9L5 38c-1-4 3-6 6-4l7 6V10a5 5 0 0110 0v19c2-2 6-2 7 1 2-2 6-2 7 1 2-1 6 0 7 3v14c0 9-6 14-14 14z" fill="#f3c48f" ${O}/>`});
 MIC.build='puzzle';
 MODES.push({id:'phrases',fr:'Répète la phrase',i:'🗣️',d:'Bobo dit une phrase, tu la répètes',c:'#f76707',ins:'Écoute la phrase de Bobo, puis répète-la au complet!'});
+const MODE_EN={learn:'Listen, then say it after me!',find:'Listen and touch the right picture!',yesno:'Look at the picture. Say yes or no!',bubbles:'Catch only the right bubble!',memory:'Flip the cards and find the pairs!',race:'Find as many pictures as you can!',spell:'Put the letters in the right order!',build:'Put the words in the right order!',phrases:'Listen to Bobo, then say the whole sentence!'};
 MODES.push({id:'build',fr:'Construis la phrase',i:'🧩',d:'Place les mots dans le bon ordre',c:'#12b886',ins:'Place les mots dans le bon ordre pour faire une phrase!'});
+MODES.forEach(m=>m.en=MODE_EN[m.id]||m.d);const MODE_NM={learn:'Listen & repeat',find:'Find it!',yesno:'Yes or no?',bubbles:'Bubbles',memory:'Memory',race:'60-second race',spell:'Spell it',build:'Build the sentence',phrases:'Say the sentence'};MODES.forEach(m=>m.nm=MODE_NM[m.id]||m.fr);
 const COIN='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#e09b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e09b00" stroke-width="1.5"/><path d="M10.5 9h2v6" stroke="#b37400" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const BEAR='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="15" cy="22" r="9" fill="#b9733a"/><circle cx="49" cy="22" r="9" fill="#b9733a"/><circle cx="32" cy="37" r="22" fill="#c98448"/><path d="M10 31Q10 8 32 8T54 31Q32 24 10 31Z" fill="#2457d6"/><circle cx="24" cy="37" r="3.5" fill="#2a1608"/><circle cx="40" cy="37" r="3.5" fill="#2a1608"/><ellipse cx="32" cy="47" rx="9" ry="7" fill="#f1cf9f"/><ellipse cx="32" cy="44" rx="3.5" ry="2.5" fill="#2a1608"/></svg>';
 let newWords=[],sessStart=Date.now();
@@ -1383,7 +1393,7 @@ function map2d(){view='map';reset();hdr();bgm('map');const k=kid();if(!k)return 
     ts.forEach((ti,j)=>{nodes.push({ti,x:X[gi%X.length],y:y+PAD+j*STEP+52,wi});gi++});y+=h});
   const H=y,path=nodes.map((n,i)=>(i?'L':'M')+n.x+' '+n.y).join(' ');
   const cross=r=>{const prev=nodes.filter(n=>n.wi===r.wi-1).pop(),nx=nodes.find(n=>n.wi===r.wi);return prev.x+(nx.x-prev.x)*(r.y-prev.y)/(nx.y-prev.y)};
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${k.stars} ⭐</span>${HAS3D?'<button class="mini" id="w3b">🧸 Monde 3D</button>':''}</div><h2>Le monde de Bobo</h2>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${k.stars} ⭐</span>${HAS3D?'<button class="mini" id="w3b">🧸 Monde 3D</button>':''}</div><h2>Le monde de Bobo</h2>
   <div class="wmap" style="height:${H}px">
   ${regs.map(r=>`<section class="wreg${r.w.dark?' dark':''}${r.locked?' locked':''}" style="top:${r.y}px;height:${r.h}px;--c1:${r.w.c1};--c2:${r.w.c2}">${scene(r.w.id)}<div class="wname" style="${r.wi&&cross(r)<50?'left:auto;right:12px':''}"><span>${r.wi+1}</span>${r.w.fr}</div><button class="npc" data-w="${r.wi}" style="${r.wi%2?'left':'right'}:5%;top:${PAD+30}px" aria-label="Parler au personnage">${r.w.npc}</button>${r.locked?`<div class="fog"><b>🔒 Encore ${need(r.ts[0])-k.stars} ⭐</b></div>`:''}</section>`).join('')}
   <svg class="wpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${path}" fill="none" stroke="rgba(110,60,15,.28)" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="#fff6dc" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/><path d="${path}" fill="none" stroke="#e9c46a" stroke-width="3" stroke-dasharray="2 11" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
@@ -1395,7 +1405,7 @@ function map2d(){view='map';reset();hdr();bgm('map');const k=kid();if(!k)return 
   <svg class="mcloud" style="top:${Math.round(H*.12)}px" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 76a26 26 0 010-52 34 34 0 0164-8 28 28 0 0150 12 24 24 0 0126 48z"/></svg><svg class="mcloud m2" style="top:${Math.round(H*.52)}px" viewBox="0 0 200 80" aria-hidden="true"><path d="M30 76a26 26 0 010-52 34 34 0 0164-8 28 28 0 0150 12 24 24 0 0126 48z"/></svg>
   </div><div class="mctl"><button class="mb" id="mprev" aria-label="Reculer">◀</button><button class="btn green" id="mgo">▶ Jouer</button><button class="mb" id="mnext" aria-label="Avancer">▶</button><small>Flèches pour marcher · Entrée pour jouer</small></div>`;
   $('#bk').onclick=hub;if($('#w3b'))$('#w3b').onclick=()=>{S.view3d=true;persist();world3d()};
-  $$('.lvl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(MP){const j=MP.nodes.findIndex(n=>n.ti===i);if(j>=0&&unl(i)){MP.at=j;k.mapAt=j;persist()}}if(!unl(i)){anim('sad');SFX.bad();fr(`Encore ${need(i)-k.stars} étoiles pour ouvrir ce monde!`);return}
+  $$('.lvl').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(MP){const j=MP.nodes.findIndex(n=>n.ti===i);if(j>=0&&unl(i)){MP.at=j;k.mapAt=j;persist()}}if(!unl(i)){anim('sad');SFX.bad();ef(`You need ${need(i)-k.stars} more stars to open this world!`,`Encore ${need(i)-k.stars} étoiles pour ouvrir ce monde!`);return}
     const t=THEMES[i],w=WORLDS[worldOf(t.id)];theme=t;
     if(S.lastW!==w.id){S.lastW=w.id;persist();launch(w.c1,`<span style="font-size:110px;line-height:1">${w.npc}</span>`,w.fr,modes)}else{SFX.flip();modes()}});
   $$('.npc').forEach(b=>b.onclick=()=>{const w=WORLDS[+b.dataset.w];b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');SFX.tick();hush();say(w.hi)});
@@ -1404,17 +1414,17 @@ function map2d(){view='map';reset();hdr();bgm('map');const k=kid();if(!k)return 
   mapInit(nodes,k,cur);bub.textContent="Let's explore my world!"}
 function openWChest(wi,b){const k=kid();if(!k)return;k.chests=k.chests||[];
   if(k.chests.includes(wi)){hush();say('It is empty now!');return}
-  if(!b.classList.contains('ready')){SFX.bad();anim('sad');hush();fr('Ouvre le prochain monde pour ouvrir ce coffre!');return}
+  if(!b.classList.contains('ready')){SFX.bad();anim('sad');hush();ef('Open the next world to open this chest!','Ouvre le prochain monde pour ouvrir ce coffre!');return}
   k.chests.push(wi);persist();b.classList.remove('ready');b.classList.add('got');b.innerHTML=CHEST(1);SFX.chest();confetti(40);act('clap',1300);coinFly(20,b);
   let st=null;if(Math.random()<.5){st=giveSticker(k);persist()}toast(`<span class="medal gold">${st||'💰'}</span><div><small>Coffre au trésor!</small><b>+20 pièces${st?' et un autocollant':''}</b></div>`);hush();say('Treasure! Wow!')}
 function modes(){view='modes';reset();hdr();const k=kid(),w=WORLDS[worldOf(theme.id)];bgm(w.mus);
   const list=MODES.filter(m=>modeOK(m.id)),got=list.reduce((s,m)=>s+(k.best[theme.id+'.'+m.id]||0),0);
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Carte</button></div>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Map<small class="frs">Carte</small></button></div>
   <div class="wban${w.dark?' dark':''}" style="--c1:${w.c1};--c2:${w.c2}">${scene(w.id)}<div><small>${w.fr}</small><h2>${theme.icon} ${theme.fr} <span>· ${theme.en}</span></h2><span class="meter big"><i style="width:${Math.round(got/(list.length*3)*100)}%"></i></span><small>${got} / ${list.length*3} étoiles dans ce thème</small></div><span class="npcb" aria-hidden="true">${w.npc}</span></div>
-  <div class="gcards">${list.map(m=>{const b=k.best[theme.id+'.'+m.id]||0;return gcard({c:m.c,ic:MIC[m.id],t:m.fr,d:m.d,attr:`data-m="${m.id}"`,
+  <div class="gcards">${list.map(m=>{const b=k.best[theme.id+'.'+m.id]||0;return gcard({c:m.c,ic:MIC[m.id],t:m.nm,d:m.fr,attr:`data-m="${m.id}"`,
     extra:starsRow(b)+`<span class="meter"><i style="width:${Math.round(b/3*100)}%"></i></span>`+(m.id==='race'?`<span class="rec">Record : ${(k.race||{})[theme.id]||0}</span>`:'')})}).join('')}</div>`;
   $('#bk').onclick=themes;bub.textContent=theme.en+'!';
-  $$('.gcard[data-m]').forEach(b=>b.onclick=()=>{const m=MODES.find(x=>x.id===b.dataset.m),go=()=>launch(m.c,MIC[m.id],m.fr,()=>start(m.id));(k.demo||{})[m.id]?go():demo(m.id,go)})}
+  $$('.gcard[data-m]').forEach(b=>b.onclick=()=>{const m=MODES.find(x=>x.id===b.dataset.m),go=()=>launch(m.c,MIC[m.id],m.nm,()=>start(m.id));(k.demo||{})[m.id]?go():demo(m.id,go)})}
 function start(m){mode=m;idx=0;errors=0;newWords=[];const d=diff();
   round=m==='phrases'?phrPool(d):shuffle(m==='spell'?spellPool():m==='build'?sentPool():theme.items).slice(0,m==='build'?5:d.n);
   ({learn,find,yesno,bubbles,memory,spell,race,build,phrases})[m]()}
@@ -1432,8 +1442,8 @@ function demo(m,then){const t=theme||THEMES[0],its=shuffle(t.items).slice(0,3),k
    phrases:`<div class="dl"><span class="dphr">« I like cats. »</span><span class="dmic">${ic('mic',72)}<i></i><i></i></span></div>`,
    build:`<div class="d-sp"><span class="dslots w"><i>I</i><i>like</i><i>cats</i></span><span class="dletters w"><i class="l1">like</i><i class="l2">cats</i><i class="l0">I</i></span></div>`}[m];
   const o=document.createElement('div');o.className='demo';o.style.setProperty('--c',md.c);
-  o.innerHTML=`<div class="dbox" role="dialog" aria-label="Comment jouer"><b class="dt1">${ic(MIC[m],44)} ${md.fr}</b><div class="dstage d-${m}">${body}<svg class="finger" viewBox="0 0 64 64" aria-hidden="true">${IC.point}</svg></div><p>${md.ins}</p><button class="btn green" id="dok">J'ai compris! ▶</button></div>`;
-  document.body.appendChild(o);hush();fr(md.ins);
+  o.innerHTML=`<div class="dbox" role="dialog" aria-label="Comment jouer"><b class="dt1">${ic(MIC[m],44)} ${md.fr}</b><div class="dstage d-${m}">${body}<svg class="finger" viewBox="0 0 64 64" aria-hidden="true">${IC.point}</svg></div><p>${md.ins}</p><button class="btn green" id="dok">Got it! ▶<small class="frs">J'ai compris!</small></button></div>`;
+  document.body.appendChild(o);hush();ef(md.en,md.ins);
   o.querySelector('#dok').onclick=()=>{hush();o.remove();if(k){k.demo=k.demo||{};k.demo[m]=1;persist()}then&&then()}}
 
 /* ---------- glisser-déposer ---------- */
@@ -1473,32 +1483,32 @@ async function phrases(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=(d.tiny?.5:d.easy?.6:.75)-(S.micEasy?.2:0);
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="phr" id="phr">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
-  <div class="row"><button class="btn ghost" id="again">🔊 Encore</button><button class="btn ghost" id="slow">🐢 Lentement</button><button class="btn big" id="mic"></button></div>
-  <p class="heard" id="heard"></p><button class="link" id="skip">Passer ➜</button></div>`;
+  <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div>
+  <p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
   bindBack();const next=()=>{idx++;phrases()};$('#skip').onclick=()=>{errors++;hush();next()};
   const sayIt=()=>{hush();say(it.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
   $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
-  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
+  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   const paint=hit=>$$('#phr span').forEach((e,i)=>{const t=phrWords(words[i])[0];const j=phrWords(it.s).indexOf(t);e.className=hit?(hit[i]?'ok':'no'):''});
   const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(1);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
     const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-    if(!heard.length){busy=true;await fr("Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
+    if(!heard.length){busy=true;await ef("I can't hear you. Say the whole sentence!","Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
     const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
     if(r.pc>=need)return win(r.pc);
     tries++;errors++;SFX.bad();anim('sad');busy=true;
     if(tries>=3){await say('Good try! '+it.s);if(my===seq){busy=false;next()}return}
     const miss1=words.filter((w,i)=>!r.hit[i]).map(w=>w.replace(/[.?!,]/g,''));
-    await fr(r.pc>=.4?'Presque! Écoute bien les mots en rouge.':'Écoute encore et répète toute la phrase.');if(my!==seq)return;
+    await ef(r.pc>=.4?'Almost! Listen to the red words.':'Listen again and say the whole sentence.',r.pc>=.4?'Presque! Écoute bien les mots en rouge.':'Écoute encore et répète toute la phrase.');if(my!==seq)return;
     if(r.pc>=.4&&miss1.length&&miss1.length<=3){for(const w of miss1){if(my!==seq)return;await say(w);await wait(150)}}
     await say(it.s);busy=false};
   if(!await intro(my))return;await say(it.s);if(my!==seq)return;await say(rand(['Your turn!','Now you say it!','Say it with me!']))}
 async function build(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,it=round[idx],W=it.s.replace(/[.?!,]/g,'').split(' '),punct=(it.s.match(/[.?!]$/)||['.'])[0];let pos=0;const tiles=shuffle(W.map(w=>w));
   panel.innerHTML=top(dots())+`<div class="card"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="slots ws">${W.map(()=>'<span></span>').join('')}<em>${punct}</em></div>
-  <div class="letters ws">${tiles.map((w,i)=>`<button class="lt wt" data-i="${i}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Encore</button></div></div>`;
+  <div class="letters ws">${tiles.map((w,i)=>`<button class="lt wt" data-i="${i}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div></div>`;
   bindBack();$('#again').onclick=()=>{if(!busy){hush();say(it.s)}};const slots=$$('.slots span');
   const press=async b=>{if(busy||b.disabled)return;const w=tiles[+b.dataset.i];
     if(w===W[pos]){b.disabled=true;slots[pos].textContent=w;slots[pos].className='f';pos++;SFX.tick();hush();
@@ -1550,7 +1560,7 @@ const BADGES=[
 function checkBadges(k){k.badges=k.badges||[];const out=[];BADGES.forEach(b=>{if(!k.badges.includes(b[0])&&b[4](k)){k.badges.push(b[0]);out.push(b)}});return out}
 function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);
   const all=$$('.toast');t.style.top=84+(all.length-1)*78+'px';setTimeout(()=>t.classList.add('out'),2800);setTimeout(()=>t.remove(),3300)}
-function announce(r){(r.badges||[]).forEach((b,i)=>setTimeout(()=>{toast(`<span class="medal">${b[1]}</span><div><small>Nouveau badge!</small><b>${b[2]}</b></div>`);SFX.chest()},700+i*900));
+function announce(r){(r.badges||[]).forEach((b,i)=>setTimeout(()=>{toast(`<span class="medal">${b[1]}</span><div><small>New badge!</small><b>${b[2]}</b></div>`);SFX.chest()},700+i*900));
   (r.trophies||[]).forEach((w,i)=>setTimeout(()=>{toast(`<span class="medal gold">🏆</span><div><small>Trophée gagné!</small><b>${w.fr}</b></div>`);SFX.win()},1000+i*900))}
 function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{const nr=ROOMS.find(r=>r.need>before&&r.need<=k.stars);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>Nouvelle pièce dans ta maison!</small><b>${nr.fr}</b></div>`),2500)}catch(e){}
   if(Math.floor(k.stars/8)>Math.floor(before/8))newSt=giveSticker(k);
@@ -1558,11 +1568,11 @@ function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{con
   const trophies=checkTrophies(k),badges=checkBadges(k);persist();hdr();return{newSt,newly,trophies,badges}}
 function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .xpbar i');if(b)b.style.width=b.dataset.to+'%';xpPrev=null},450);const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
   panel.innerHTML=`<div class="end"><div class="rays" aria-hidden="true"></div><div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
-  <h2>${title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
+  <h2>${({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]?({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]+`<small class="frs">${title}</small>`:title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
   ${xpEndHTML()}<div class="loot">${coins?`<span class="lootc" id="lootc">${COIN}<b>+${coins}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${st}</b></span></div>
-  ${nw.length?`<div class="neww"><small>Nouveaux mots dans ton album</small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
+  ${nw.length?`<div class="neww"><small>New words in your album<small class="frs">Nouveaux mots dans ton album</small></small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
   ${o.prog!=null?`<div class="eprog"><small>${o.progLabel}</small><span class="meter big"><i style="width:${o.prog}%;background:var(--green)"></i></span></div>`:''}
-  ${r.newSt?`<div class="newst"><span>${r.newSt}</span>Nouvel autocollant dans ton album!</div>`:''}
+  ${r.newSt?`<div class="newst"><span>${r.newSt}</span>New sticker in your album!<small class="frs">Nouvel autocollant dans ton album!</small></div>`:''}
   ${r.newly>=0?`<p class="unlock">🔓 Nouveau monde ouvert : ${THEMES[r.newly].icon} ${THEMES[r.newly].fr}!</p>`:''}
   <div class="row">${btns.map(b=>`<button class="btn ${b[2]}" id="e_${b[0]}">${b[1]}</button>`).join('')}</div></div>`;
   btns.forEach(b=>$('#e_'+b[0]).onclick=b[3]);
@@ -1570,8 +1580,8 @@ function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .
   if(coins)setTimeout(()=>{if(my===seq)coinFly(coins,$('#lootc'))},700);
   announce(r);
   (async()=>{await say(st===3?'Perfect! You are a superstar!':st===2?'Great job! You did it!':'Good try! You are learning!');if(my!==seq)return;
-    if(enc){await fr(enc.replace(/<[^>]+>/g,''));if(my!==seq)return}
-    if(r.newSt)await fr('Wow! Un nouvel autocollant!');else if(r.newly>=0)await fr('Tu as ouvert un nouveau monde!')})()}
+    if(enc){await say(enc.replace(/<[^>]+>/g,''));if(my!==seq)return}
+    if(r.newSt)await ef('Wow! A new sticker!','Wow! Un nouvel autocollant!');else if(r.newly>=0)await ef('You opened a new world!','Tu as ouvert un nouveau monde!')})()}
 function finish(force,extra=''){view='end';reset();const k=kid();
   const lim=mode==='memory'?[pairsN,pairsN*2]:mode==='bubbles'?[2,5]:[1,3];
   const st=force||(errors<=lim[0]?3:errors<=lim[1]?2:1);
@@ -1579,11 +1589,11 @@ function finish(force,extra=''){view='end';reset();const k=kid();
   (k.hist=k.hist||[]).unshift({d:Date.now(),t:theme.id,m:mode,st});if(k.hist.length>30)k.hist.length=30;
   ev('game:'+theme.id);ev('mode:'+mode);ev('stars',st);
   const r=award(st),w=WORLDS[worldOf(theme.id)],ws=worldStars(k,w),wmax=9*w.th.length,nm=esc(k.name);
-  const enc=st===3?`Wow ${nm}, tu es une vraie star de l’anglais!`:st===2?`Super travail, ${nm}! Encore un petit effort pour 3 étoiles.`:`Chaque essai te rend plus fort, ${nm}! On réessaie?`;
+  const enc=st===3?`Wow ${nm}, you are an English superstar!`:st===2?`Super work, ${nm}! A little more for 3 stars!`:`Every try makes you stronger, ${nm}! Try again?`;
   const nxt=MODES.filter(m=>modeOK(m.id)&&m.id!==mode).find(m=>(k.best[theme.id+'.'+m.id]||0)<3);
-  endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`+${st} étoiles pour ${nm}${extra}`,r,
-    [...(nxt?[['nx','▶ Continuer : '+nxt.fr,'green',()=>launch(nxt.c,MIC[nxt.id],nxt.fr,()=>start(nxt.id))]]:[]),['re','🔁 Rejouer','',()=>start(mode)],['om','Autres jeux','ghost',modes],['ot','🗺️ La carte','blue',map]],
-    {coins:st*3,words:newWords,enc,prog:Math.min(100,Math.round(ws/wmax*100)),progLabel:`Trophée « ${w.fr} » : ${Math.min(ws,wmax)} / ${wmax} ⭐`})}
+  endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`+${st} stars for ${nm}${extra}`,r,
+    [...(nxt?[['nx','▶ Next: '+nxt.nm+`<small class="frs">Continuer : ${nxt.fr}</small>`,'green',()=>launch(nxt.c,MIC[nxt.id],nxt.fr,()=>start(nxt.id))]]:[]),['re','🔁 Play again<small class="frs">Rejouer</small>','',()=>start(mode)],['om','More games<small class="frs">Autres jeux</small>','ghost',modes],['ot','🗺️ Map<small class="frs">La carte</small>','blue',map]],
+    {coins:st*3,words:newWords,enc,prog:Math.min(100,Math.round(ws/wmax*100)),progLabel:`Trophy « ${w.fr} » : ${Math.min(ws,wmax)} / ${wmax} ⭐`})}
 async function openChest(){const k=kid(),b=$('#chest');if(!k||k.chest===dayKey()||!b)return;k.chest=dayKey();persist();
   b.disabled=true;b.classList.add('opening');b.querySelector('span').innerHTML=CHEST(0);SFX.tick();await wait(900);if(!b.isConnected)return;
   const n=2+Math.floor(Math.random()*3),r=award(n);let st=r.newSt;if(!st&&Math.random()<.3){st=giveSticker(k);persist()}
@@ -1592,35 +1602,35 @@ async function openChest(){const k=kid(),b=$('#chest');if(!k||k.chest===dayKey()
 
 /* ---------- missions du jour (facultatives) ---------- */
 const MIS=[
- {id:'new5',fr:'Apprends 5 nouveaux mots',goal:5,ev:'new'},{id:'ok10',fr:'Donne 10 bonnes réponses',goal:10,ev:'ok'},
- {id:'ani3',fr:'Reconnais 3 animaux',goal:3,ev:'ok:animals'},{id:'num3',fr:'Reconnais 3 chiffres',goal:3,ev:'ok:numbers'},
- {id:'col',fr:'Révise les couleurs',goal:1,ev:'game:colors'},{id:'mem',fr:'Termine un jeu de mémoire',goal:1,ev:'mode:memory'},
- {id:'say5',fr:'Prononce 5 mots au micro',goal:5,ev:'say',min:4,mic:1},{id:'song',fr:'Chante une chanson',goal:1,ev:'song'},
- {id:'story',fr:'Lis une histoire',goal:1,ev:'story',min:5},{id:'st3',fr:'Gagne 3 étoiles',goal:3,ev:'stars'},
- {id:'simon',fr:'Joue à Bobo dit',goal:1,ev:'simon'},
- {id:'stomp5',fr:'Écrase 5 méchants sur l’île',goal:5,ev:'stomp',isl:1},{id:'sound3',fr:'Écoute le bruit de 3 animaux',goal:3,ev:'sound',isl:1},{id:'quest3',fr:'Réponds à 3 gardiens de l’île',goal:3,ev:'quest',isl:1},{id:'coin10',fr:'Ramasse 10 pièces sur l’île',goal:10,ev:'coin3d',isl:1},{id:'boss1',fr:'Bats un boss',goal:1,ev:'boss',isl:1,min:6},{id:'spell2',fr:'Épelle 2 mots',goal:2,ev:'spell',min:7},{id:'race',fr:'Fais une course de 60 secondes',goal:1,ev:'mode:race',min:5}];
+ {id:'new5',en:'Learn 5 new words',fr:'Apprends 5 nouveaux mots',goal:5,ev:'new'},{id:'ok10',en:'Give 10 good answers',fr:'Donne 10 bonnes réponses',goal:10,ev:'ok'},
+ {id:'ani3',en:'Find 3 animals',fr:'Reconnais 3 animaux',goal:3,ev:'ok:animals'},{id:'num3',en:'Find 3 numbers',fr:'Reconnais 3 chiffres',goal:3,ev:'ok:numbers'},
+ {id:'col',en:'Play with colors',fr:'Révise les couleurs',goal:1,ev:'game:colors'},{id:'mem',en:'Finish a memory game',fr:'Termine un jeu de mémoire',goal:1,ev:'mode:memory'},
+ {id:'say5',en:'Say 5 words to the mic',fr:'Prononce 5 mots au micro',goal:5,ev:'say',min:4,mic:1},{id:'song',en:'Sing a song',fr:'Chante une chanson',goal:1,ev:'song'},
+ {id:'story',en:'Read a story',fr:'Lis une histoire',goal:1,ev:'story',min:5},{id:'st3',en:'Win 3 stars',fr:'Gagne 3 étoiles',goal:3,ev:'stars'},
+ {id:'simon',en:'Play Bobo says',fr:'Joue à Bobo dit',goal:1,ev:'simon'},
+ {id:'stomp5',en:'Stomp 5 bad guys on the island',fr:'Écrase 5 méchants sur l’île',goal:5,ev:'stomp',isl:1},{id:'sound3',en:'Hear 3 animal sounds',fr:'Écoute le bruit de 3 animaux',goal:3,ev:'sound',isl:1},{id:'quest3',en:'Help 3 island guards',fr:'Réponds à 3 gardiens de l’île',goal:3,ev:'quest',isl:1},{id:'coin10',en:'Pick up 10 coins on the island',fr:'Ramasse 10 pièces sur l’île',goal:10,ev:'coin3d',isl:1},{id:'boss1',en:'Beat a boss',fr:'Bats un boss',goal:1,ev:'boss',isl:1,min:6},{id:'spell2',en:'Spell 2 words',fr:'Épelle 2 mots',goal:2,ev:'spell',min:7},{id:'race',en:'Do a 60-second race',fr:'Fais une course de 60 secondes',goal:1,ev:'mode:race',min:5}];
 function hashS(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
 function missions(k){const d=dayKey();if(k.mis&&k.mis.d===d)return k.mis;const age=diff().age,pool=MIS.filter(m=>(!m.min||age>=m.min)&&(!m.mic||micOK));let h=hashS(d+k.id);const pick=[];
   while(pick.length<3&&pool.length){pick.push(pool.splice(h%pool.length,1)[0]);h=(Math.imul(h,48271)>>>0)||7}
   if(!pick.some(m=>m.isl)){const isl=pool.filter(m=>m.isl&&m.id!=='boss1');if(isl.length)pick[pick.length-1]=isl[h%isl.length]}
   k.mis={d,list:pick.map(m=>({id:m.id,p:0})),told:''};persist();return k.mis}
-function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}const M=missions(k);M.list.forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.ev===name&&!m.done){m.p+=n;if(m.p>=def.goal){m.done=1;toast(`<span class="medal">🎯</span><div><small>Mission réussie!</small><b>${def.fr}</b></div>`);SFX.good()}}});persist()}
+function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}const M=missions(k);M.list.forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.ev===name&&!m.done){m.p+=n;if(m.p>=def.goal){m.done=1;toast(`<span class="medal">🎯</span><div><small>Mission complete!</small><b>${def.en||def.fr}</b></div>`);SFX.good()}}});persist()}
 
 /* ---------- accueil de l'enfant ---------- */
 function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return profiles();const d=diff();missions(k);
-  let A=[['map','map',"L'aventure",'Explore le monde de Bobo','#22b3c6'],['house','house','Ma maison','Décore ta chambre','#f08c00'],['songs','music','Chansons','Chante avec Bobo','#ff5d73'],['simon','simon','Bobo dit…','Bouge ton corps!','#4cc55c'],['stories','book','Histoires','Tu choisis la suite','#8a6cff'],['duel','trophy','Défi en famille','Joue contre ta famille','#ff9f43'],['shop','shirt','Boutique','Habille Bobo','#2457d6'],['album','album','Album','Mots, badges et trophées','#e0559a'],['exam','star','Mes examens','Montre ce que tu sais!','#12b886']];
+  let A=[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
   if(d.tiny)A=A.filter(a=>['map','house','songs','simon','album','exam'].includes(a[0]));
   const M=k.mis.list;
-  panel.innerHTML=`<h1>Salut ${esc(k.name)}!</h1>
-  ${k.chest!==dayKey()?`<button class="chest" id="chest"><span>${ic('gift',52)}</span><b>Ton cadeau du jour t'attend! Clique!</b></button>`:''}
-  <div class="mis"><div class="mhead">${ic('target',34)}<b>Missions du jour</b><small>Facultatives : seulement si tu en as envie!</small></div>
-  ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.fr}</span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
+  panel.innerHTML=`<h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
+  ${k.chest!==dayKey()?`<button class="chest" id="chest"><span>${ic('gift',52)}</span><b>Your daily gift! Click!<small class="frs">Ton cadeau du jour t'attend!</small></b></button>`:''}
+  <div class="mis"><div class="mhead">${ic('target',34)}<b>Daily missions<small class="frs">Missions du jour</small></b><small>Only if you want! · Facultatives</small></div>
+  ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
   <div class="gcards">${A.map(a=>gcard({c:a[4],ic:a[1],t:a[2],d:a[3],attr:`data-a="${a[0]}"`})).join('')}</div>`;
   const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub()};
   $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});
   $$('.mrow .go').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.m];if(m.claimed)return;m.claimed=1;bump(k,'missions');persist();coinFly(15,b);SFX.chest();act('clap',1200);hush();say('Mission complete! Well done!');announce({badges:checkBadges(k)});persist();setTimeout(()=>{if(view==='hub'){noEnter=true;hub()}},1500)});
   if($('#chest')){$('#chest').onclick=openChest;bub.textContent='A present for you!'}act('greet',1500);
-  examNews(k);if(k.mis.told!==dayKey()){k.mis.told=dayKey();persist();setTimeout(()=>{if(view==='hub'&&!bobo.classList.contains('talk'))fr('Voici tes missions du jour. Seulement si tu en as envie!')},1200)}}
+  examNews(k);if(k.mis.told!==dayKey()){k.mis.told=dayKey();persist();setTimeout(()=>{if(view==='hub'&&!bobo.classList.contains('talk'))ef('Here are your missions for today. Only if you want!','Voici tes missions du jour. Seulement si tu en as envie!')},1200)}}
 
 /* ---------- album ---------- */
 function album(tab='words',ti=0){view='album';reset();const k=kid();if(!k)return profiles();hdr();if(typeof tab!=='string')tab='words';
@@ -1631,7 +1641,7 @@ function album(tab='words',ti=0){view='album';reset();const k=kid();if(!k)return
   else if(tab==='stick')body=`<p class="lead">${k.stickers.length} / ${STICK.length} autocollants · Prochain dans ${8-(k.stars%8)} ⭐</p><div class="stks">${STICK.map(s=>k.stickers.includes(s)?`<div class="stk">${s}</div>`:'<div class="stk off">?</div>').join('')}</div>`;
   else if(tab==='badges')body=`<div class="bgs">${BADGES.map(b=>{const o=(k.badges||[]).includes(b[0]);return `<div class="bg${o?'':' off'}"><span class="medal">${o?b[1]:'?'}</span><b>${b[2]}</b><small>${b[3]}</small></div>`}).join('')}</div>`;
   else body=`<div class="bgs">${WORLDS.map(w=>{const o=(k.trophies||[]).includes(w.id),ws=worldStars(k,w),nd=9*w.th.length;return `<div class="bg${o?'':' off'}"><span class="medal gold">${o?'🏆':w.npc}</span><b>${w.fr}</b><small>${o?'Trophée gagné!':`${Math.min(ws,nd)} / ${nd} ⭐`}</small></div>`}).join('')}</div>`;
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>L'album de ${esc(k.name)}</h2><div class="tabs">${tabs.map(t=>`<button class="tab${t[0]===tab?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>L'album de ${esc(k.name)}</h2><div class="tabs">${tabs.map(t=>`<button class="tab${t[0]===tab?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
   $('#bk').onclick=hub;$$('.tab').forEach(b=>b.onclick=()=>{noEnter=true;album(b.dataset.t,ti)});
   $$('.chipb').forEach(b=>b.onclick=()=>{noEnter=true;album('words',+b.dataset.ti)});
   $$('.wcard:not(.off)').forEach(b=>b.onclick=()=>{const it=THEMES[ti].items[+b.dataset.w];b.animate([{transform:'scale(1)'},{transform:'scale(1.12) rotate(-3deg)'},{transform:'scale(1)'}],{duration:400});hush();say(sp(it))});
@@ -1641,7 +1651,7 @@ function album(tab='words',ti=0){view='album';reset();const k=kid();if(!k)return
 /* ---------- pause ---------- */
 function pauseScreen(){view='pause';reset();bgm(null);act('yawn',2000);
   panel.innerHTML=`<div class="end"><div style="font-size:90px;line-height:1">😴</div><h2>C'est l'heure de faire une pause!</h2><p class="lead">Bravo pour ton beau travail. Bobo va faire une petite sieste. On se revoit plus tard!</p><div class="row"><button class="btn blue" id="pz">Parent : continuer</button><button class="btn ghost" id="pp">Changer de joueur</button></div></div>`;
-  $('#pz').onclick=gate;$('#pp').onclick=profiles;fr("C'est l'heure de faire une pause! Bravo pour ton beau travail. À plus tard!")}
+  $('#pz').onclick=gate;$('#pp').onclick=profiles;ef("Time for a break! Great work today. See you later!","C'est l'heure de faire une pause! Bravo pour ton beau travail. À plus tard!")}
 setInterval(()=>{if(S.limit&&kid()&&Date.now()-sessStart>S.limit*60000&&!['game','pause','parent','gate','form','profiles','end','song','simon','story'].includes(view))pauseScreen()},5000);
 
 /* ---------- espace parents ---------- */
@@ -1695,7 +1705,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $$('[data-vol]').forEach(r=>r.onchange=()=>{if(r.dataset.vol==='sfx')SFX.good();if(r.dataset.vol==='voice'){hush();say('Hello!')}});
   $('#ua').onchange=e=>{S.unlockAll=e.target.checked;persist()};$('#rd').onchange=e=>{S.noRead=!e.target.checked;persist()};$('#me').onchange=e=>{S.micEasy=e.target.checked;persist()};$('#cm').onchange=e=>{S.calm=e.target.checked;persist();document.documentElement.classList.toggle('calm',S.calm)};
   $('#ve').onchange=e=>{S.vEn=e.target.value;persist()};$('#vf').onchange=e=>{S.vFr=e.target.value;persist()};
-  $('#te').onclick=()=>{hush();say("Hello! I'm Bobo. Let's learn English together!")};$('#tf').onclick=()=>{hush();fr('Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};
+  $('#te').onclick=()=>{hush();say("Hello! I'm Bobo. Let's learn English together!")};$('#tf').onclick=()=>{hush();ef("Hi! I'm Bobo! Let's learn English together!",'Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};
   $('#es').onclick=async()=>{S.el={key:$('#ek').value.trim(),ve:$('#ev').value.trim(),vf:$('#ef').value.trim()};persist();elFail=false;const m=$('#em');
     if(!S.el.key||!S.el.ve){m.textContent='Entre la clé et le Voice ID.';return}m.textContent='Test en cours…';
     try{await elSay("Hello! I'm Bobo. Let's learn English together!",'en-US');m.textContent='✔ Ça marche! Bobo utilise maintenant ta voix ElevenLabs.'}catch(e){elFail=true;m.textContent='Ça ne marche pas ('+e.message+'). Vérifie la clé et le Voice ID.'}};
@@ -1888,7 +1898,7 @@ const ROOMS=[
  {id:'garden',fr:'Le jardin',en:'garden',i:'🌳',need:130,wall:'wp_sky',floor:'fl_grass',start:['tree','pool','swing','flowers']}];
 const roomOpen=(k,r)=>S.unlockAll||k.stars>=r.need;
 function roomSave(h){h.rooms=h.rooms||{};h.rooms[h.cur||'bed']={items:h.items,walls:h.walls,wall:h.wall,floor:h.floor}}
-function roomSwitch(id){const k=kid(),h=k.home,R=ROOMS.find(r=>r.id===id);if(!R)return;if(!roomOpen(k,R)){SFX.bad();hush();fr(`Encore ${R.need-k.stars} étoiles pour ouvrir ${R.fr.toLowerCase()}!`);return}
+function roomSwitch(id){const k=kid(),h=k.home,R=ROOMS.find(r=>r.id===id);if(!R)return;if(!roomOpen(k,R)){SFX.bad();hush();ef(`You need ${R.need-k.stars} more stars!`,`Encore ${R.need-k.stars} étoiles pour ouvrir ${R.fr.toLowerCase()}!`);return}
   if((h.cur||'bed')===id)return;cancelPreview();roomSave(h);let d=h.rooms[id];
   if(!d){d={items:[],walls:[],wall:R.wall||'wp_cream',floor:R.floor||'fl_wood'};h.items=d.items;h.walls=d.walls;h.wall=d.wall;h.floor=d.floor;
     [R.wall,R.floor].forEach(x=>{if(x&&!h.own.includes(x))h.own.push(x)});(R.start||[]).forEach(sid=>{const it=HX(sid);if(!it)return;if(!h.own.includes(sid))h.own.push(sid);placeNew(it)})}
@@ -1900,7 +1910,7 @@ function roomTabs(){const k=kid(),h=k.home,el=$('#rtabs');if(!el)return;const cu
   el.innerHTML=ROOMS.map(r=>{const o=roomOpen(k,r);return `<button class="rtab${r.id===cur?' on':''}${o?'':' lock'}" data-r="${r.id}" aria-label="${esc(r.fr)}${o?'':' : encore '+(r.need-k.stars)+' étoiles'}"><span>${o?r.i:'🔒'}</span><b>${esc(r.fr)}</b>${o?'':`<small>${r.need} ⭐</small>`}</button>`}).join('');
   el.querySelectorAll('.rtab').forEach(b=>b.onclick=()=>roomSwitch(b.dataset.r))}
 function roomNews(k){const h=k.home;h.seenRooms=h.seenRooms||['bed'];const nw=ROOMS.filter(r=>roomOpen(k,r)&&!h.seenRooms.includes(r.id));if(!nw.length)return;nw.forEach(r=>h.seenRooms.push(r.id));persist();
-  nw.forEach((r,i)=>setTimeout(()=>{toast(`<span class="medal gold">${r.i}</span><div><small>Nouvelle pièce débloquée!</small><b>${esc(r.fr)}</b></div>`);SFX.win();try{confetti(40)}catch(e){};hush();fr(`Bravo! Tu as débloqué ${r.fr.toLowerCase()}! Clique dessus pour la visiter.`)},600+i*1400))}
+  nw.forEach((r,i)=>setTimeout(()=>{toast(`<span class="medal gold">${r.i}</span><div><small>Nouvelle pièce débloquée!</small><b>${esc(r.fr)}</b></div>`);SFX.win();try{confetti(40)}catch(e){};hush();ef(`Great job! A new room! Touch it to visit.`,`Bravo! Tu as débloqué ${r.fr.toLowerCase()}! Clique dessus pour la visiter.`)},600+i*1400))}
 
 /* ---------- dessin de la pièce ---------- */
 function roomSVG(k){const h=k.home,ph=dayPhase(h),dark=SKY[ph][2],wp=HX(HS&&HS.pv&&HS.pv.wall||h.wall)||HX('wp_cream'),fl=HX(HS&&HS.pv&&HS.pv.floor||h.floor)||HX('fl_wood');
@@ -1948,7 +1958,7 @@ function house(keep,tab){if(!keep)reset();else noEnter=true;view='house';documen
   if(!HS||HS.kid!==k.id||!keep){const pet=h.pet&&HX(h.pet)?h.pet:'';HS={kid:k.id,my:seq,t:performance.now(),edit:false,sel:null,ghost:null,pv:null,tab:tab||'bed',quest:null,winOpen:false,tv:null,last:Date.now(),
     bobo:{x:3.5,y:4.5,z:0,mode:'idle',face:1,speed:2.2,path:[]},pet:pet?{x:5.5,y:5.5,z:0,mode:'idle',face:1,speed:1.6,path:[],id:pet}:null};}
   HS.my=seq;if(tab)HS.tab=tab;
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${COIN} <span id="hcoins">${k.coins||0}</span></span></div>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${COIN} <span id="hcoins">${k.coins||0}</span></span></div>
   <div class="hbar"><h2>Ma maison</h2><div class="hctl"><button class="hb" id="hq">🎯 Défi</button><button class="hb" id="hday" title="Moment de la journée">${{auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit',dawn:'🌅 Matin'}[h.time||'auto']}</button><button class="hb${h.rain?' on':''}" id="hrain">🌧️ Pluie</button><button class="hb${HS.edit?' on':''}" id="hedit">✋ Déplacer</button></div></div>
   <div class="rtabs" id="rtabs"></div><div class="hquest" id="hquest" hidden></div>
   <div class="hwrap" id="hwrap"><div id="hroomw"></div><div class="hbub" id="hbub" hidden></div><div class="hlabel" id="hlabel" hidden></div></div>
@@ -1957,7 +1967,7 @@ function house(keep,tab){if(!keep)reset();else noEnter=true;view='house';documen
   $('#bk').onclick=()=>{cancelPreview();HS=null;hub()};
   $('#hday').onclick=()=>{const order=['auto','day','dusk','night'];h.time=order[(order.indexOf(h.time||'auto')+1)%order.length];persist();renderRoom();$('#hday').textContent={auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit'}[h.time];hsay({auto:'Time!',day:'Good morning!',dusk:'Good evening!',night:'Good night!'}[h.time])};
   $('#hrain').onclick=()=>{h.rain=!h.rain;persist();$('#hrain').classList.toggle('on',h.rain);renderRoom();hsay(h.rain?'It is raining!':'No more rain!')};
-  $('#hedit').onclick=()=>{HS.edit=!HS.edit;HS.sel=null;$('#hedit').classList.toggle('on',HS.edit);renderRoom();selBar();if(HS.edit)fr('Glisse les meubles pour les déplacer!')};
+  $('#hedit').onclick=()=>{HS.edit=!HS.edit;HS.sel=null;$('#hedit').classList.toggle('on',HS.edit);renderRoom();selBar();if(HS.edit)ef('Drag the furniture to move it!','Glisse les meubles pour les déplacer!')};
   $('#hq').onclick=newQuest;
   renderRoom();shopUI();roomTabs();roomNews(k);requestAnimationFrame(hloop);
   if(!keep)setTimeout(()=>{if(view==='house'){const r=ROOMS.find(x=>x.id===(k.home.cur||'bed'));hsay(r&&r.id!=='bed'?`Welcome to the ${r.en}!`:'Welcome to my room!')}},500)}
@@ -2071,8 +2081,8 @@ function wallDown(e,u){const h=kid().home,wi=h.walls.find(x=>x.u===u);if(!wi)ret
       if(best&&best!==wi.s){const other=h.walls.find(x=>x.s===best);if(other)other.s=wi.s;wi.s=best;persist();SFX.tick()}}renderRoom()};addEventListener('pointerup',up)}
 function selBar(){const b=$('#hsel');if(!b)return;const h=kid().home;const i=h.items.find(x=>x.u===HS.sel)||h.walls.find(x=>x.u===HS.sel);if(!HS.edit||!i||HS.ghost){b.hidden=true;return}const it=HX(i.id);
   b.hidden=false;b.innerHTML=`<b>${esc(it.fr)}</b> <small>· ${esc(it.en)}</small>${it.wall?'':'<button class="mini" id="hrot">↻ Tourner</button>'}<button class="mini" id="hput">🎒 Ranger</button><span class="tip">Glisse pour déplacer</span>`;
-  const r=$('#hrot');if(r)r.onclick=()=>{const nr=i.r?0:1;if(fits(h,i,i.x,i.y,nr)){i.r=nr;persist();renderRoom();SFX.tick()}else{SFX.bad();fr("Pas assez de place pour tourner ici!")}};
-  $('#hput').onclick=()=>{if(it.act==='sleep'&&h.items.filter(x=>HX(x.id)?.act==='sleep').length<2){SFX.bad();fr('Bobo a besoin d’au moins un lit!');return}
+  const r=$('#hrot');if(r)r.onclick=()=>{const nr=i.r?0:1;if(fits(h,i,i.x,i.y,nr)){i.r=nr;persist();renderRoom();SFX.tick()}else{SFX.bad();ef("No room to turn here!","Pas assez de place pour tourner ici!")}};
+  $('#hput').onclick=()=>{if(it.act==='sleep'&&h.items.filter(x=>HX(x.id)?.act==='sleep').length<2){SFX.bad();ef('Bobo needs a bed!','Bobo a besoin d’au moins un lit!');return}
     if(it.wall)h.walls=h.walls.filter(x=>x!==i);else h.items=h.items.filter(x=>x!==i);HS.sel=null;persist();renderRoom();selBar();shopUI();SFX.flip()}}
 
 /* ---------- boutique, inventaire, aperçu ---------- */
@@ -2093,15 +2103,15 @@ function shopUI(){const k=kid(),h=k.home,t=$('#htabs'),s=$('#hshop');if(!t||!s)r
 function pickItem(it){const k=kid(),h=k.home;cancelPreview();hush();say(cap(it.en));
   if(owned(it)){if(it.surf){h[it.surf==='wall'?'wall':'floor']=it.id}else if(it.pet){h.pet=h.pet===it.id?'':it.id;HS.pet=h.pet?{x:5.5,y:5.5,z:0,mode:'idle',face:1,speed:1.6,path:[],id:h.pet}:null}
     else if(!placed(it))placeNew(it);persist();renderRoom();shopUI();SFX.tick();return}
-  if(it.need&&k.stars<it.need){SFX.bad();fr(`Gagne ${it.need} étoiles pour débloquer cet objet!`);return}
+  if(it.need&&k.stars<it.need){SFX.bad();ef(`You need ${it.need} stars for this!`,`Gagne ${it.need} étoiles pour débloquer cet objet!`);return}
   HS.pv={id:it.id};if(it.surf)HS.pv[it.surf]=it.id;else if(it.pet){HS.pv.pet=HS.pet;HS.pet={x:4.5,y:5.5,z:0,mode:'play',face:1,speed:1.6,path:[],id:it.id}}
-  else{const g={u:9999,id:it.id,x:0,y:0,r:0};if(it.wall){const used=new Set(h.walls.map(x=>x.s));const slot=['L0','L1','L2','R0','R1'].find(sl=>!used.has(sl));if(!slot){SFX.bad();fr('Il n’y a plus de place sur les murs. Range une décoration d’abord!');HS.pv=null;return}g.s=slot;HS.pvWall=g;h.walls.push(g)}else{const sp=freeSpot(h,g);if(!sp){SFX.bad();fr('Il n’y a plus de place! Range un meuble d’abord.');HS.pv=null;return}g.x=sp[0];g.y=sp[1];HS.ghost=g}}
+  else{const g={u:9999,id:it.id,x:0,y:0,r:0};if(it.wall){const used=new Set(h.walls.map(x=>x.s));const slot=['L0','L1','L2','R0','R1'].find(sl=>!used.has(sl));if(!slot){SFX.bad();ef('The walls are full! Put something away first.','Il n’y a plus de place sur les murs. Range une décoration d’abord!');HS.pv=null;return}g.s=slot;HS.pvWall=g;h.walls.push(g)}else{const sp=freeSpot(h,g);if(!sp){SFX.bad();ef('No more room! Put something away first.','Il n’y a plus de place! Range un meuble d’abord.');HS.pv=null;return}g.x=sp[0];g.y=sp[1];HS.ghost=g}}
   renderRoom();const b=$('#hbuy');b.hidden=false;const can=(k.coins||0)>=it.c;
   b.innerHTML=`<span class="hbt">${thumb(it)}</span><div><b>${esc(it.fr)}</b> <small>· ${esc(it.en)}</small><br><small>${it.surf||it.pet||it.wall?'Aperçu dans ta chambre':'Aperçu : glisse-le où tu veux'}</small></div><button class="btn green" id="hbok"${can?'':' disabled'}>${COIN} Acheter ${it.c}</button><button class="btn ghost" id="hbno">Annuler</button>${can?'':`<small class="miss">Il te manque ${it.c-(k.coins||0)} pièces</small>`}`;
   $('#hbno').onclick=()=>{cancelPreview();renderRoom()};$('#hbok').onclick=()=>buy(it)}
 function placeNew(it){const h=kid().home,u=Math.max(0,...h.items.map(x=>x.u),...h.walls.map(x=>x.u))+1;
-  if(it.wall){const used=new Set(h.walls.map(x=>x.s));const slot=['L0','L1','L2','R0','R1'].find(s=>!used.has(s));if(!slot){SFX.bad();fr('Il n’y a plus de place sur les murs!');return}h.walls.push({u,id:it.id,s:slot});return}
-  const i={u,id:it.id,x:0,y:0,r:0},sp=freeSpot(h,i);if(!sp){SFX.bad();fr('Il n’y a plus de place! Range un meuble d’abord.');return}i.x=sp[0];i.y=sp[1];h.items.push(i)}
+  if(it.wall){const used=new Set(h.walls.map(x=>x.s));const slot=['L0','L1','L2','R0','R1'].find(s=>!used.has(s));if(!slot){SFX.bad();ef('The walls are full!','Il n’y a plus de place sur les murs!');return}h.walls.push({u,id:it.id,s:slot});return}
+  const i={u,id:it.id,x:0,y:0,r:0},sp=freeSpot(h,i);if(!sp){SFX.bad();ef('No more room! Put something away first.','Il n’y a plus de place! Range un meuble d’abord.');return}i.x=sp[0];i.y=sp[1];h.items.push(i)}
 function cancelPreview(){if(!HS)return;const h=kid()?.home;if(HS.pvWall&&h){h.walls=h.walls.filter(x=>x!==HS.pvWall);HS.pvWall=null}if(HS.pv&&'pet' in HS.pv)HS.pet=HS.pv.pet;HS.ghost=null;HS.pv=null;const b=$('#hbuy');if(b)b.hidden=true}
 function buy(it){const k=kid(),h=k.home;if((k.coins||0)<it.c)return;k.coins-=it.c;h.own.push(it.id);
   if(it.surf)h[it.surf==='wall'?'wall':'floor']=it.id;else if(it.pet){h.pet=it.id;HS.pv.pet=HS.pet}
@@ -2191,7 +2201,7 @@ function playMp3(s,slow,onSyl,onEnd,my,fail){const cfg=MP3S[s.mp3],u=MP3BLOB[cfg
 function kwords(l){let o='',open=false;l.forEach((x,j)=>{if(!open){o+='<span class="wd">';open=true}o+=`<span data-j="${j}">${esc(x.sy.replace(/-$/,''))}</span>`;if(!x.sy.endsWith('-')){o+='</span> ';open=false}});return o+(open?'</span>':'')}
 function kscroll(li){const tr=$('#ktrack'),p=tr&&tr.querySelector(`.kl[data-i="${li}"]`);if(!p)return;const vh=tr.parentNode.clientHeight;tr.style.transform=`translateY(${Math.round(vh*.3-p.offsetTop)}px)`}
 function songs(){try{mp3Prefetch()}catch(e){}view='songs';reset();hdr();bgm('home');const my=(S.mysongs||[]);
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button></div><h2>Chante avec Bobo</h2><p class="lead">Une vraie musique joue et les paroles s’allument. Chante en suivant la balle!</p>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Chante avec Bobo</h2><p class="lead">Une vraie musique joue et les paroles s’allument. Chante en suivant la balle!</p>
   <div class="grid">${SONGS.map((s,i)=>`<button class="tileb" data-i="${i}"><span class="i">${s.i}</span><b>${esc(s.t)}</b><small>${s.src.startsWith('Chanson de Bobo')?'Chanson de Bobo':'Traditionnelle'}</small></button>`).join('')}
   ${my.map(s=>`<button class="tileb" data-my="${esc(s.id)}"><span class="i">🎧</span><b>${esc(s.title)}</b><small>Ma chanson</small></button>`).join('')}
   <button class="tileb" id="addsong"><span class="i">➕</span><b>Ajouter ma chanson</b><small>Fichier MP3</small></button></div>`;
@@ -2231,13 +2241,13 @@ async function playMy(id){view='song';reset();bgm(null);const my=seq,s=(S.mysong
   const lines=(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean);
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Chansons</button></div><h2>🎧 ${esc(s.title)}</h2>
   <div class="kara"><div class="kpic">🎤</div>${lines.length?`<div class="klines mine">${lines.map(l=>`<p class="kl show"><span class="kw">${esc(l)}</span></p>`).join('')}</div>`:'<p class="lead">Chante et danse avec Bobo!</p>'}</div>
-  <div class="row"><button class="btn ghost" id="kag">🔁 Rejouer</button><button class="btn" id="kdel">🗑️ Retirer cette chanson</button></div>`;
+  <div class="row"><button class="btn ghost" id="kag">🔁 Play again<small class="frs">Rejouer</small></button><button class="btn" id="kdel">🗑️ Retirer cette chanson</button></div>`;
   if(!blob){$('.kara').innerHTML='<p class="lead">Le fichier est introuvable. Ajoute-le de nouveau.</p>';}
   const a=blob?new Audio(URL.createObjectURL(blob)):null;if(a)a.volume=Math.max(.3,S.vol?S.vol.voice:1);
   $('#bk').onclick=()=>{a&&a.pause();songs()};$('#kag').onclick=()=>{if(a){a.currentTime=0;a.play().catch(()=>{})}};
   $('#kdel').onclick=()=>{const b=$('#kdel');if(!b.dataset.c){b.dataset.c=1;b.textContent='Sûr? Clique encore';return}a&&a.pause();S.mysongs=S.mysongs.filter(x=>x.id!==id);persist();songs()};
   if(!a)return;bobo.classList.add('dance');let iv=setInterval(()=>{if(my!==seq||a.paused){bobo.classList.remove('talk');if(my!==seq){a.pause();clearInterval(iv)}return}bobo.classList.toggle('talk')},220);
-  a.onended=()=>{clearInterval(iv);if(my!==seq)return;bobo.classList.remove('dance','talk');bump(kid(),'song');ev('song');coinFly(6,panel);const r=award(2);endScreen(2,'Bravo, super chanteur!','+2 étoiles',r,[['ag','🔁 Rejouer','',()=>playMy(id)],['ls','Autres chansons','ghost',songs],['hb','Accueil','blue',hub]])};
+  a.onended=()=>{clearInterval(iv);if(my!==seq)return;bobo.classList.remove('dance','talk');bump(kid(),'song');ev('song');coinFly(6,panel);const r=award(2);endScreen(2,'Bravo, super chanteur!','+2 étoiles',r,[['ag','🔁 Play again<small class="frs">Rejouer</small>','',()=>playMy(id)],['ls','Autres chansons','ghost',songs],['hb','Accueil','blue',hub]])};
   a.play().catch(()=>{})}
 
 
@@ -2252,7 +2262,7 @@ function mapPlace(i,x,y){const n=MP.nodes[i];MP.el.style.left=(x!=null?x:n.x)+'%
 function mapLabel(){const n=MP.nodes[MP.at],t=THEMES[n.ti];$$('.lvl').forEach(b=>b.classList.toggle('here',+b.dataset.i===n.ti));const g=$('#mgo');if(g)g.textContent='▶ Jouer : '+t.fr}
 function mapMove(d){if(!MP||MP.busy||view!=='map'||MP.my!==seq)return;const a=MP.at,j=a+d,N=MP.nodes;
   if(j<0||j>=N.length){SFX.bad();return}
-  if(!unl(N[j].ti)){SFX.bad();anim('sad');MP.el.classList.remove('nope');void MP.el.offsetWidth;MP.el.classList.add('nope');hush();fr(`Encore ${need(N[j].ti)-MP.k.stars} étoiles pour aller plus loin!`);return}
+  if(!unl(N[j].ti)){SFX.bad();anim('sad');MP.el.classList.remove('nope');void MP.el.offsetWidth;MP.el.classList.add('nope');hush();ef(`You need ${need(N[j].ti)-MP.k.stars} more stars to go further!`,`Encore ${need(N[j].ti)-MP.k.stars} étoiles pour aller plus loin!`);return}
   MP.busy=true;MP.el.classList.add('walk');MP.el.classList.toggle('left',N[j].x<N[a].x);const t0=performance.now(),D=S.calm?1:600,my=MP.my;
   const step=now=>{if(!MP||MP.my!==my||!MP.el.isConnected)return;const q=Math.min(1,(now-t0)/D),e=q<.5?2*q*q:1-Math.pow(-2*q+2,2)/2;
     mapPlace(a,N[a].x+(N[j].x-N[a].x)*e,N[a].y+(N[j].y-N[a].y)*e);
@@ -2356,12 +2366,12 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
 
 /* ---------- écran 3D ---------- */
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${starsAvail(k)} ⭐</span><span class="w3lvl" id="w3lv">${lvlHTML(k)}</span><button class="mini" id="w3h" title="Aide" aria-label="Aide : comment jouer">❓</button><button class="mini" id="w3m">🎯 Missions</button><button class="mini" id="w3c2">📖 Collection</button><button class="mini" id="w3f">🏆 Famille</button><button class="mini" id="w3s">🛍️ Boutique</button><button class="mini" id="w3g" title="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}" aria-label="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}">${S.gfx==='simple'?'✨':'⚡'}</button><button class="mini" id="w2d" title="Carte classique" aria-label="Carte classique">🗺️</button></div>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${starsAvail(k)} ⭐</span><span class="w3lvl" id="w3lv">${lvlHTML(k)}</span><button class="mini" id="w3h" title="Aide" aria-label="Aide : comment jouer">❓</button><button class="mini" id="w3m">🎯 Missions</button><button class="mini" id="w3c2">📖 Collection</button><button class="mini" id="w3f">🏆 Famille</button><button class="mini" id="w3s">🛍️ Boutique</button><button class="mini" id="w3g" title="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}" aria-label="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}">${S.gfx==='simple'?'✨':'⚡'}</button><button class="mini" id="w2d" title="Carte classique" aria-label="Carte classique">🗺️</button></div>
   <div class="w3wrap" id="w3wrap"><canvas id="w3c" tabindex="0" aria-label="Monde 3D de Bobo"></canvas>
    
    <div class="w3prompt" id="w3p" hidden></div><div class="w3fsbar"><button class="w3fsb" id="w3home" aria-label="Accueil">🏠</button><button class="w3fsb" id="w3fs" aria-label="Plein écran">⛶</button></div><div class="w3rot" id="w3rot"><div>📱↻<b>Tourne ton téléphone!</b><small>Le monde de Bobo est plus beau à l’horizontale.</small><button class="btn ghost" id="w3rotok">Continuer comme ça</button></div></div><div class="w3hunt" id="w3hunt" hidden></div><div class="w3lockh" id="w3lockh" hidden>🖱️ Clique dans le jeu pour cacher la souris · Échap pour la ravoir</div>
    <div class="w3joy" id="w3joy"><div class="w3knob" id="w3knob"></div></div><div class="w3pad"><button data-k="up" aria-label="Avancer">▲</button><button data-k="left" aria-label="Gauche">◀</button><button data-k="down" aria-label="Reculer">▼</button><button data-k="right" aria-label="Droite">▶</button></div>
-   <button class="w3jump" id="w3j" aria-label="Sauter">⤒</button><button class="w3dig" id="w3dig" hidden>🪏 Creuser!</button></div>`;
+   <button class="w3jump" id="w3j" aria-label="Sauter">⤒</button><button class="w3dig" id="w3dig" hidden>🪏 Dig!</button></div>`;
   $('#bk').onclick=()=>{persist();hub()};$('#w2d').onclick=()=>{S.view3d=false;persist();map2d()};$('#w3fs').onclick=()=>w3full(!document.documentElement.classList.contains('w3full'));$('#w3home').onclick=()=>{w3full(false);persist();hub()};$('#w3rotok').onclick=()=>document.documentElement.classList.add('w3rotok');
   if(matchMedia('(pointer:coarse)').matches&&!S.noFS)w3full(true);
   $('#w3m').onclick=()=>W3&&w3panel('mis');$('#w3f').onclick=()=>W3&&w3panel('fam');$('#w3h').onclick=()=>W3&&w3panel('help');$('#w3c2').onclick=()=>W3&&w3panel('col');$('#w3s').onclick=()=>{persist();shop()};$('#w3g').onclick=()=>{S.gfx=S.gfx==='simple'?'':'simple';persist();world3d()};
@@ -2386,7 +2396,7 @@ function w3start(cv,k,pro){let E=null,PRO=null;if(pro)PRO=w3proInit(cv);else{E=w
    jz.addEventListener('pointerdown',e=>{e.preventDefault();const r=jz.getBoundingClientRect();cx=r.left+r.width/2;cy=r.top+r.height/2;id=e.pointerId;try{jz.setPointerCapture(id)}catch(_){}jz.classList.add('on');W3.target=null;mv(e)});
    jz.addEventListener('pointermove',mv);jz.addEventListener('pointerup',up);jz.addEventListener('pointercancel',up)}
   if(PRO){w3proBuild();w3dress()}setTimeout(()=>cv.focus(),100);const g=W3.gen;requestAnimationFrame(t=>w3loop(t,g));bub.textContent="Let's explore!";
-  if(!k.w3seen){k.w3seen=1;persist();setTimeout(()=>{if(view==='world3d')fr('Utilise les flèches pour promener Bobo partout! Va sur un portail pour jouer.')},700)}}
+  if(!k.w3seen){k.w3seen=1;persist();setTimeout(()=>{if(view==='world3d')ef('Use the arrows to walk with Bobo! Go to a portal to play.','Utilise les flèches pour promener Bobo partout! Va sur un portail pour jouer.')},700)}}
 function w3jump(){if(W3&&(W3.y<=.001||W3.onG)){W3.vy=7.5;SFX.flip()}}
 function w3click(e){const cv=$('#w3c'),r=cv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*2-1,y=-((e.clientY-r.top)/r.height*2-1);
   const C=W3.camPos,T=W3.camT,f=V3.norm(V3.sub(T,C)),rt=V3.norm(V3.cross(f,[0,1,0])),up=V3.cross(rt,f),t=Math.tan(.42),asp=r.width/r.height;
@@ -2411,7 +2421,7 @@ function w3loop(now,g){if(!W3||g!==W3.gen)return;if(view!=='world3d'||W3.my!==se
   W3.P.forEach(p=>{p.ring.r=[Math.PI/2,tl*(p.u?1.2:.3),0]});W3.clouds.forEach((c,i)=>{c.t[0]+=Math.sin(tl*.1+i)*.01});
   // proximité des portails
   let near=null,nd=2.6;W3.P.forEach(p=>{const d=Math.hypot(p.x-W3.pos[0],p.z-W3.pos[1]);if(d<nd){nd=d;near=p}});
-  if(near!==W3.near){W3.near=near;const pr=$('#w3p');if(near){const t=THEMES[near.ti];pr.hidden=false;if(near.u&&near.gate&&!near.gate.open){pr.innerHTML=`<b>🔒 ${esc(t.fr)}</b><span>Saute sur la tête des ${near.gate.left()} méchants pour ouvrir!</span>`;SFX.bad();hush();fr('Saute sur la tête des méchants pour ouvrir ce monde!')}else if(near.u){pr.innerHTML=`<b>${t.icon} ${esc(t.fr)}</b><button class="btn green" id="w3go">▶ Jouer${W3.fine>0?' (E)':''}</button>`;$('#w3go').onclick=w3enter;hush();say(t.en+'!')}else{pr.innerHTML=`<b>🔒 ${esc(t.fr)}</b><span>Encore ${need(near.ti)-W3.k.stars} ⭐ pour ouvrir</span>`;SFX.bad();hush();fr(`Encore ${need(near.ti)-W3.k.stars} étoiles pour ouvrir ce portail!`)}
+  if(near!==W3.near){W3.near=near;const pr=$('#w3p');if(near){const t=THEMES[near.ti];pr.hidden=false;if(near.u&&near.gate&&!near.gate.open){pr.innerHTML=`<b>🔒 ${esc(t.fr)}</b><span>Saute sur la tête des ${near.gate.left()} méchants pour ouvrir!</span>`;SFX.bad();hush();ef('Jump on the bad guys to open this world!','Saute sur la tête des méchants pour ouvrir ce monde!')}else if(near.u){pr.innerHTML=`<b>${t.icon} ${esc(t.fr)}</b><button class="btn green" id="w3go">▶ Play${W3.fine>0?' (E)':''}<small class="frs">Jouer</small></button>`;$('#w3go').onclick=w3enter;hush();say(t.en+'!')}else{pr.innerHTML=`<b>🔒 ${esc(t.fr)}</b><span>Encore ${need(near.ti)-W3.k.stars} ⭐ pour ouvrir</span>`;SFX.bad();hush();ef(`You need ${need(near.ti)-W3.k.stars} more stars to open this portal!`,`Encore ${need(near.ti)-W3.k.stars} étoiles pour ouvrir ce portail!`)}
       W3.k.w3at=near.ti}else pr.hidden=true}
   if(Math.floor(tl)%3===0)W3.k.w3pos=[+W3.pos[0].toFixed(2),+W3.pos[1].toFixed(2)];
   W3.moving=sp>0;if(W3.pro){try{w3proDraw(now,dt)}catch(e){console.warn('3D',e);w3fallback();return}}else w3draw();requestAnimationFrame(t=>w3loop(t,g))}
@@ -2614,7 +2624,7 @@ function w3parkTick(dt,now){const P=W3.pro;if(!P||!P.enemies)return;const bx=W3.
     const s=Math.sin(t*en.spd+en.ph),c=Math.cos(t*en.spd+en.ph);g.position.x=en.base[0]+en.dir[0]*en.amp*s;g.position.z=en.base[1]+en.dir[1]*en.amp*s;
     g.rotation.y=Math.atan2(en.dir[0]*c,en.dir[1]*c);const w=t*9+en.ph;en.feet[0].position.z=.05+Math.sin(w)*.12;en.feet[1].position.z=.05-Math.sin(w)*.12;en.inner.position.y=Math.abs(Math.sin(w))*.06;en.inner.scale.set(1,1+Math.sin(w*2)*.04,1);
     const d=Math.hypot(g.position.x-bx,g.position.z-bz);
-    if(d<6&&!k.w3tip){k.w3tip=1;persist();hush();fr('Attention, un méchant! Saute sur sa tête pour l’écraser!')}
+    if(d<6&&!k.w3tip){k.w3tip=1;persist();hush();ef('Look out! A bad guy! Jump on his head!','Attention, un méchant! Saute sur sa tête pour l’écraser!')}
     if(d<1.05&&by<1.3){
       if(W3.vy<0&&by>.25){en.dead=now;W3.vy=8.5;W3.y=Math.max(W3.y,.9);boingSnd();gpRumble(.3,.7,120);ev('stomp');for(let i=0;i<10;i++){const m=new T3dot(P);m.position.set(g.position.x,.5,g.position.z);P.fx.push({m,t0:now,v:[Math.cos(i*.63)*3,2+Math.random()*2,Math.sin(i*.63)*3]})}
         const B=en.seg.B;if(B.gate&&!B.gate.open&&B.gate.left()===0){B.gate.open=true;k.w3gate[en.seg.wi]=1;persist();B.gate.lab.visible=false;B.gate.t0=now;setTimeout(()=>{SFX.win();hush();say('Great job! The door is open!','en-US','Bravo! La porte est ouverte!')},350);W3.near=null}}
@@ -2633,7 +2643,7 @@ function w3ask(wi,o){const{it}=w3pickWord(wi,o.last);const th=WORLDS[wi].th.map(
   const wrap=$('#w3wrap');let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz=true;W3.keys={};if(document.pointerLockElement){W3.unlocking=true;w3unlock()}
   wrap.insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox"><div class="qwho">${o.who}</div>${o.hearts!=null?`<div class="qhearts">${'❤️'.repeat(o.hearts)}${'🤍'.repeat(o.maxH-o.hearts)}</div>`:''}
     <h3>${esc(q)}</h3>${name?`<div class="qbig pic">${pic(it)}</div>`:''}<div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch${word?' word':''}" data-i="${i}">${word?esc(cap(c.en)):`<span class="pic">${pic(c)}</span>`}</button>`).join('')}</div>
-    <div class="qbar"><button class="btn ghost" id="qsay">🔊 Encore</button>${o.flee?'':`<button class="mini" id="qx">Plus tard</button>`}</div></div></div>`);
+    <div class="qbar"><button class="btn ghost" id="qsay">🔊 Again<small class="frs">Encore</small></button>${o.flee?'':`<button class="mini" id="qx">Later<small class="frs">Plus tard</small></button>`}</div></div></div>`);
   const speak=()=>{hush();say(listen?q+' '+cap(it.en)+'!':q)};speak();$('#qsay').onclick=speak;const qx=$('#qx');if(qx)qx.onclick=()=>{w3quizClose();o.onClose&&o.onClose()};
   let tries=0;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled)return;
     if(c.en===it.en){b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;if(k.miss&&k.miss[it.en])k.miss[it.en]=Math.max(0,k.miss[it.en]-1);k.words=k.words||{};k.words[it.en]=(k.words[it.en]||0)+1;persist();
@@ -2645,7 +2655,7 @@ function w3full(on){const d=document.documentElement,w=$('#w3wrap');if(on){if(w&
 function w3quizClose(){const ov=$('#w3quiz');if(ov)ov.remove();if(W3){W3.quiz=false;const cv=$('#w3c');cv&&cv.focus();if(W3.wantLock)setTimeout(()=>{if(W3&&!W3.quiz)w3lock()},60)}}
 /* --- quêtes des gardiens --- */
 function w3quest(pt){if(!W3||W3.quiz)return;const p=pt.home,w=WORLDS[p.wi];
-  w3ask(p.wi,{who:`${w.npc} <b>${esc(w.fr)}</b>`,onRight:(it,tries)=>{pt.qnext=performance.now()+40000;const n=(tries?1:2)*comboHit(!tries);if(isPetit()&&Math.random()<.25){const st=giveSticker(W3.k);if(st){persist();setTimeout(()=>toast(`<span class="medal">🌟</span><div><small>Surprise!</small><b>Un nouvel autocollant!</b></div>`),900)}}coinAdd(n);ev('quest');SFX.coin&&SFX.coin();toast(`<span class="medal">🪙</span><div><small>Bonne réponse!</small><b>+${n} pièce${n>1?'s':''}</b></div>`);
+  w3ask(p.wi,{who:`${w.npc} <b>${esc(w.fr)}</b>`,onRight:(it,tries)=>{pt.qnext=performance.now()+40000;const n=(tries?1:2)*comboHit(!tries);if(isPetit()&&Math.random()<.25){const st=giveSticker(W3.k);if(st){persist();setTimeout(()=>toast(`<span class="medal">🌟</span><div><small>Surprise!</small><b>Un nouvel autocollant!</b></div>`),900)}}coinAdd(n);ev('quest');SFX.coin&&SFX.coin();toast(`<span class="medal">🪙</span><div><small>Good answer!</small><b>+${n} pièce${n>1?'s':''}</b></div>`);
       if(W3.pro&&W3.pro.petPlay)W3.pro.petPlay(pt,'dance')},onClose:()=>{pt.qnext=performance.now()+8000}})}
 /* --- boss de fin de monde --- */
 function w3proBoss(){const P=W3.pro,T=P.T,sc=P.sc,k=W3.k;k.boss=k.boss||{};P.bosses=[];
@@ -2661,7 +2671,7 @@ function w3bossTick(dt,now){const P=W3.pro;if(!P||!P.bosses)return;const t=now/1
   P.bosses.forEach(b=>{if(b.dead){const a=(now-b.dead)/1000;b.en.inner.scale.set(1+a*2,Math.max(.05,1-a*3),1+a*2);if(a>.5){b.en.g.visible=false;b.lab.visible=false}return}
     const g=b.en.g,dx=W3.pos[0]-g.position.x,dz=W3.pos[1]-g.position.z,d=Math.hypot(dx,dz);g.rotation.y=Math.atan2(dx,dz);const w=t*4;b.en.feet[0].position.z=.05+Math.sin(w)*.1;b.en.feet[1].position.z=.05-Math.sin(w)*.1;
     b.en.inner.position.y=Math.abs(Math.sin(w))*.05+(b.hit&&now-b.hit<400?Math.sin((now-b.hit)/400*Math.PI)*.4:0);
-    if(d<6&&!b.told){b.told=1;hush();fr(`Le boss de ${WORLDS[b.wi].fr}! Réponds à ses questions pour le battre!`)}
+    if(d<6&&!b.told){b.told=1;hush();ef(`The boss! Answer his questions to win!`,`Le boss de ${WORLDS[b.wi].fr}! Réponds à ses questions pour le battre!`)}
     if(d<4&&!W3.quiz&&now>b.next)w3bossFight(b)})}
 function w3bossFight(b){const w=WORLDS[b.wi],P=W3.pro;
   const round=()=>w3ask(b.wi,{who:`👑 <b>Boss de ${esc(w.fr)}</b>`,hearts:b.hp,maxH:3,last:b.lastW,
@@ -2708,7 +2718,7 @@ function w3compTick(dt){const P=W3.pro,c=P&&P.comp;if(!c)return;const h=c.holder
 async function w3p2Spawn(){const P=W3.pro;if(!P||!P.getModel||W3.p2||W3.p2load)return;W3.p2load=1;
   try{const g=await P.getModel('pet_panda');const T=P.T,o=g.scene.clone();w3fit(T,o,1.6);w3shadow(o);const h=new T.Group();h.add(o);h.position.set(W3.pos[0]+2,0,W3.pos[1]);P.sc.add(h);
     const mx=new T.AnimationMixer(o),A={};g.animations.forEach(c=>{A[c.name]=mx.clipAction(c)});const tag=new T.Sprite(new T.SpriteMaterial({map:labelTex('Joueur 2',null,'#2b8a3e'),transparent:true,depthWrite:false,toneMapped:false}));tag.scale.set(2.6,.65,1);P.sc.add(tag);
-    W3.p2={holder:h,mx,A,cur:null,tag,y:0,vy:0,face:0,gx:0,gz:0,inv:0};P.petPlay(W3.p2,'idle');hush();fr('Joueur 2 est arrivé! Bienvenue le panda!');SFX.win()}catch(e){}W3.p2load=0}
+    W3.p2={holder:h,mx,A,cur:null,tag,y:0,vy:0,face:0,gx:0,gz:0,inv:0};P.petPlay(W3.p2,'idle');hush();ef('Player two is here! Welcome, panda!','Joueur 2 est arrivé! Bienvenue le panda!');SFX.win()}catch(e){}W3.p2load=0}
 function w3p2Tick(dt,now){const q=W3.p2;if(!q)return;const P=W3.pro,h=q.holder,yw=W3.yaw,fw=[-Math.sin(yw),-Math.cos(yw)],rt=[Math.cos(yw),-Math.sin(yw)];
   let vx=fw[0]*q.gz+rt[0]*q.gx,vz=fw[1]*q.gz+rt[1]*q.gx;const sp=Math.hypot(vx,vz);
   if(sp>.15&&!W3.quiz){vx/=sp;vz/=sp;h.position.x+=vx*6*dt;h.position.z+=vz*6*dt;q.face=Math.atan2(vx,vz);P.petPlay(q,'walk')}else P.petPlay(q,'idle');
@@ -2745,16 +2755,16 @@ let xpPrev=null;
 function xpAdd(name,n=1){const k=kid();if(!k)return;const v=XPV[name.split(':')[0]]||0;if(v)xpGive(k,v)}
 function xpGive(k,v){const b=xpLv(k),bt=titleOf(b),me=k===kid();if(me)xpPrev={lv:b,pc:xpPc(k),v};k.xpt=Math.min(XPMAX*100,(k.xpt||0)+v);const a=xpLv(k);
   if(a>b){k.coins=(k.coins||0)+10*(a-b);const t=titleOf(a);let free=null;if(t!==bt){free=WEAR.filter(w=>!k.owned.includes(w.id)).sort((x,y)=>x.c-y.c)[0];if(free)k.owned.push(free.id)}
-    if(me)setTimeout(()=>{toast(`<span class="medal gold">${t[2]}</span><div><small>Niveau ${a}!</small><b>${t!==bt?'Tu es '+t[1]+'!':'+10 pièces'}${free?' Cadeau : '+free.fr:''}</b></div>`);SFX.win();try{confetti(50)}catch(e){};hush();fr(`Bravo! Tu passes au niveau ${a}!${t!==bt?' Tu es maintenant '+t[1]+'!':''}${free?' Tu as gagné '+free.fr+'!':''}`)},900)}
+    if(me)setTimeout(()=>{toast(`<span class="medal gold">${t[2]}</span><div><small>Level ${a}! · Niveau ${a}</small><b>${t!==bt?'Tu es '+t[1]+'!':'+10 pièces'}${free?' Cadeau : '+free.fr:''}</b></div>`);SFX.win();try{confetti(50)}catch(e){};hush();ef(`Great job! Level ${a}!${t!==bt?' You are a new '+(TITLES_EN[t[1]]||'hero')+'!':''}${free?' And a gift for you!':''}`,`Bravo! Tu passes au niveau ${a}!${t!==bt?' Tu es maintenant '+t[1]+'!':''}${free?' Tu as gagné '+free.fr+'!':''}`)},900)}
   persist();if(me){xpHdr(true);const b3=$('#w3lv');if(b3)b3.innerHTML=lvlHTML(k)}}
-function xpHdr(bump){const k=kid(),p=$('#xpPill');if(!p)return;p.hidden=!k;if(!k)return;$('#xpL').textContent='Niv. '+xpLv(k);$('#xpI').style.width=xpPc(k)+'%';p.title=`${titleOf(xpLv(k))[1]} · ${xpPc(k)} / 100 XP`;if(bump){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+function xpHdr(bump){const k=kid(),p=$('#xpPill');if(!p)return;p.hidden=!k;if(!k)return;$('#xpL').textContent='Lv. '+xpLv(k);$('#xpI').style.width=xpPc(k)+'%';p.title=`${titleOf(xpLv(k))[1]} · ${xpPc(k)} / 100 XP`;if(bump){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
 function lvlHTML(k){const L=xpLv(k),t=titleOf(L);return `${t[2]} <b>Niv. ${L}</b><span class="lvbar"><i style="width:${xpPc(k)}%"></i></span>`}
 function xpEndHTML(){const k=kid();if(!k)return'';const L=xpLv(k),t=titleOf(L),P=xpPrev;const from=P?(P.lv<L?0:P.pc):xpPc(k);
-  return `<div class="xpend"><span class="xpt">${t[2]} Niveau <b>${L}</b></span><span class="xpbar big"><i data-to="${xpPc(k)}" style="width:${from}%"></i></span><span class="xpg">${P?'+'+P.v+' XP':''}</span></div>`}
+  return `<div class="xpend"><span class="xpt">${t[2]} Level <b>${L}</b></span><span class="xpbar big"><i data-to="${xpPc(k)}" style="width:${from}%"></i></span><span class="xpg">${P?'+'+P.v+' XP':''}</span></div>`}
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
 let rdLast=null,rdT=0;
 function readAloud(e){if(!isPetit()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
-  if(el.id==='mic')return;let t=(el.getAttribute('aria-label')||el.innerText||'').replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();fr(t)}catch(_){}return true}
+  if(el.id==='mic')return;const frEl=[...el.querySelectorAll('.frs,.gtx small')];let frT='';if(frEl.length&&!el.getAttribute('aria-label')){const cl=el.cloneNode(true);cl.querySelectorAll('.frs,.gtx small').forEach(x=>x.remove());frT=frEl.map(x=>x.innerText).join(' ').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').trim();var enT=cl.innerText}let t=(frT?enT:(el.getAttribute('aria-label')||el.innerText||'')).replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();if(frT){const my2=seq;Promise.resolve(say(t)).then(()=>{if(seq===my2&&rdLast===el)fr(frT)})}else fr(t)}catch(_){}return true}
 let rdTouch=0,rdHold=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!isPetit()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
 let rdEat=0;document.addEventListener('click',e=>{if(Date.now()-rdEat<2500){rdEat=0;e.preventDefault();e.stopPropagation()}},true);
@@ -2796,8 +2806,8 @@ function w3sandTick(dt,now){const P=W3.pro,btn=$('#w3dig'),L=(P&&P.sands)||[];co
     if(Sd.anim)Sd.anim(dt,t);if(Sd.aura)Sd.aura(dt,t)});
   if(!W3.digging){let best=null,bd=2.2;L.forEach(Sd=>{if(Sd.found)return;const d=Math.hypot(Sd.x-W3.pos[0],Sd.z-W3.pos[1]);if(d<bd){bd=d;best=Sd}});P.sand=best}
   const Sd=P&&P.sand,near=!!Sd&&!Sd.found&&!W3.digging&&W3.y<.3;
-  if(btn){const kE=W3.fine>0?' (E)':'',lbl=Sd&&Sd.dug?`🪏 Continuer ${Sd.dug}/4${kE}`:'🪏 Creuser!'+kE;if(btn.textContent!==lbl)btn.textContent=lbl}
-  if(near!==W3.sandNear){W3.sandNear=near;if(btn)btn.hidden=!near;if(near){SFX.tick&&SFX.tick();if(!Sd.told){Sd.told=1;hush();fr('Oh! Un tas de sable! Réponds à 4 questions pour creuser et trouver le trésor!')}}}}
+  if(btn){const kE=W3.fine>0?' (E)':'',lbl=Sd&&Sd.dug?`🪏 Keep digging ${Sd.dug}/4${kE}`:'🪏 Dig!'+kE;if(btn.textContent!==lbl)btn.textContent=lbl}
+  if(near!==W3.sandNear){W3.sandNear=near;if(btn)btn.hidden=!near;if(near){SFX.tick&&SFX.tick();if(!Sd.told){Sd.told=1;hush();ef('Oh! A sand pile! Answer 4 questions to dig up the treasure!','Oh! Un tas de sable! Réponds à 4 questions pour creuser et trouver le trésor!')}}}}
 function w3shovel(T){const g=new T.Group(),wood=new T.MeshStandardMaterial({color:'#8b5a2b',roughness:.7}),metal=new T.MeshStandardMaterial({color:'#c9d1d9',metalness:.8,roughness:.25}),red=new T.MeshStandardMaterial({color:'#e03131',roughness:.5});
   const h=new T.Mesh(new T.CylinderGeometry(.045,.045,1.1,10),wood);h.position.y=.55;const grip=new T.Mesh(new T.BoxGeometry(.28,.07,.07),red);grip.position.y=1.12;
   const bl=new T.Mesh(new T.BoxGeometry(.32,.38,.04),metal);bl.position.y=-.12;const tip=new T.Mesh(new T.ConeGeometry(.16,.16,4),metal);tip.rotation.z=Math.PI;tip.rotation.y=Math.PI/4;tip.scale.z=.25;tip.position.y=-.38;
@@ -2820,17 +2830,17 @@ function w3dig(){const P=W3&&W3.pro,Sd=P&&P.sand;if(!Sd||Sd.found||W3.digging||W
   const ask=()=>{if(!W3||W3.gen!==my)return;W3.quiz=true;
     w3ask(wi,{who:`🪏 <b>Trésor caché</b> — question ${Sd.dug+1} / ${N}<div class="qdig">${'⛏️'.repeat(Sd.dug)}${'▫️'.repeat(N-Sd.dug)}</div>`,last,
       onRight:it=>{last=it.en;W3.quiz=true;state='stroke';ph=0},
-      onClose:()=>{stop();hush();fr(Sd.dug?`Le trésor t'attend! Il reste ${N-Sd.dug} coup${N-Sd.dug>1?'s':''} de pelle.`:'Reviens creuser quand tu veux!')}})};
+      onClose:()=>{stop();hush();ef(Sd.dug?`The treasure is waiting! ${N-Sd.dug} more to go!`:'Come back to dig any time!',Sd.dug?`Le trésor t'attend! Il reste ${N-Sd.dug} coup${N-Sd.dug>1?'s':''} de pelle.`:'Reviens creuser quand tu veux!')}})};
   Sd.anim=(dt,t)=>{if(!W3||W3.gen!==my)return;
     if(state==='stroke'){ph+=dt*2.2;sh.rotation.x=ph<.5?-1.1*Math.sin(ph*Math.PI*2):.25*Math.sin((ph-.5)*Math.PI*2);
       if(ph>=1){sh.rotation.x=0;Sd.dug++;spray(9);tone(140,0,.12,'sawtooth',.05,60);tone(90,.05,.12,'triangle',.07,50);gpRumble(.3,.2,90);Sd.pile.scale.y=Math.max(.06,.55*(1-Sd.dug/N));Sd.pile.scale.x=Sd.pile.scale.z=1.25+Sd.dug*.08;
-        if(Sd.dug>=N){state='rise';tr=w3treasure(T);tr.g.position.y=-.7;Sd.g.add(tr.g);tone(330,0,.4,'triangle',.1,660);tt=0;hush();fr('Je vois le coffre!')}
-        else{state='wait';if(Sd.dug===N-1){hush();fr('Encore une! Je sens quelque chose!')}setTimeout(ask,450)}}}
+        if(Sd.dug>=N){state='rise';tr=w3treasure(T);tr.g.position.y=-.7;Sd.g.add(tr.g);tone(330,0,.4,'triangle',.1,660);tt=0;hush();ef('I can see the chest!','Je vois le coffre!')}
+        else{state='wait';if(Sd.dug===N-1){hush();ef('One more! I can feel something!','Encore une! Je sens quelque chose!')}setTimeout(ask,450)}}}
     else if(state==='rise'){sh.rotation.x*=.85;tt+=dt;tr.g.position.y=Math.min(0,-.7+tt*1.2);tr.g.rotation.y=Math.sin(tt*14)*.08;if(tt>.8){state='open';tt=0;SFX.chest()}}
     else if(state==='open'){tt+=dt;tr.hinge.rotation.x=-Math.min(1.9,tt*3.2);tr.glow.visible=true;tr.g.rotation.y*=.9;if(tt>.7){state='done';w3treasureWin(Sd,tr,T)}}
     else if(state==='party'){tt+=dt;const M=P.model;if(M)M.bob.rotation.y=Math.min(1,tt/.9)*Math.PI*2;tr.g.rotation.y+=dt*1.5}};
   Sd.setParty=()=>{state='party';tt=0};
-  hush();SFX.flip();if(!Sd.dug)fr('Chaque bonne réponse donne un coup de pelle!');setTimeout(ask,Sd.dug?200:1400)}
+  hush();SFX.flip();if(!Sd.dug)ef('Every good answer is one dig!','Chaque bonne réponse donne un coup de pelle!');setTimeout(ask,Sd.dug?200:1400)}
 function w3aura(Sd,T){const g=new T.Group();Sd.g.add(g);const add=T.AdditiveBlending;
   const tex=w3ctex(64,256,(c)=>{const gr=c.createLinearGradient(0,256,0,0);gr.addColorStop(0,'rgba(255,215,64,1)');gr.addColorStop(.5,'rgba(255,200,40,.45)');gr.addColorStop(1,'rgba(255,190,0,0)');c.fillStyle=gr;c.fillRect(0,0,64,256)});
   const beamM=new T.MeshBasicMaterial({map:tex,transparent:true,blending:add,depthWrite:false,side:T.DoubleSide,opacity:0});
@@ -2866,7 +2876,7 @@ function w3treasureWin(Sd,tr,T){const k=W3.k,r=W3.forceLegend?0:Math.random();Sd
   SFX.win();setTimeout(()=>SFX.chest(),250);try{confetti(tier[2]==='legend'?160:tier[2]==='rare'?110:80)}catch(e){};gpRumble(.9,.9,500);
   const what=[coins?`+${coins} pièces`:'',stars?`+${stars} étoile${stars>1?'s':''}`:'',st?'+ un autocollant':''].filter(Boolean).join(' · ');
   toast(`<span class="medal gold">${tier[0]}</span><div><small>${tier[1]}</small><b>${what}</b></div>`);
-  hush();const nm=k.name;fr(tier[2]==='legend'?`OH WOW! ${nm}! C'est le trésor légendaire! C'est super rare! Tu es incroyable!`:tier[2]==='rare'?`Wow ${nm}! Un trésor rare plein d'étoiles! Bravo!`:`Youpi! ${nm}, tu as trouvé un trésor! ${coins?coins+' pièces':''}${coins&&stars?' et ':''}${stars?stars+(stars>1?' étoiles':' étoile'):''}!`);
+  hush();const nm=k.name;ef(tier[2]==='legend'?`OH WOW! ${nm}! The legendary treasure! It is super rare! You are amazing!`:tier[2]==='rare'?`Wow ${nm}! A rare treasure full of stars!`:`Yay! ${nm}, you found a treasure!`,tier[2]==='legend'?`OH WOW! ${nm}! C'est le trésor légendaire! C'est super rare! Tu es incroyable!`:tier[2]==='rare'?`Wow ${nm}! Un trésor rare plein d'étoiles! Bravo!`:`Youpi! ${nm}, tu as trouvé un trésor! ${coins?coins+' pièces':''}${coins&&stars?' et ':''}${stars?stars+(stars>1?' étoiles':' étoile'):''}!`);
   try{announce(rr)}catch(e){}
   setTimeout(()=>{if(!W3||!W3.pro||!(W3.pro.sands||[]).includes(Sd))return;Sd.shovel&&Sd.shovel.parent&&Sd.shovel.parent.remove(Sd.shovel);const M=W3.pro.model;if(M)M.bob.rotation.y=0;W3.digging=false;W3.quiz=false;
     let f=1;const fade=setInterval(()=>{f-=Sd.aura?.03:.08;Sd.g.scale.setScalar(Math.max(.01,f));if(f<=0){clearInterval(fade);Sd.g.parent&&Sd.g.parent.remove(Sd.g);if(W3&&W3.pro){W3.pro.sands=(W3.pro.sands||[]).filter(o=>o!==Sd);if(W3.pro.sand===Sd)W3.pro.sand=null}}},40)},Sd.aura?6500:3200)}
@@ -2880,7 +2890,7 @@ function w3proChests(){const P=W3.pro,T=P.T,sc=P.sc,k=W3.k;k.chests=k.chests||[]
     g.position.set(x,h+.07,z);sc.add(g);P.chests.push({id,g,x,z,top:h+.07})})}
 function w3chestTick(dt,now){const P=W3.pro;if(!P||!P.chests)return;const k=W3.k;P.chests=P.chests.filter(c=>{c.g.rotation.y+=dt*.8;
   if(Math.hypot(c.x-W3.pos[0],c.z-W3.pos[1])<1.2&&Math.abs(W3.y-c.top)<.6){k.chests.push(c.id);coinAdd(isPetit()?8:12);ev('chest');const st=giveSticker(k);persist();SFX.win();try{confetti(40)}catch(e){};gpRumble(.6,.6,300);
-    toast(`<span class="medal gold">🧰</span><div><small>Coffre secret!</small><b>+${isPetit()?8:12} pièces${st?' + un autocollant':''}</b></div>`);hush();say('A secret treasure! Wow!');c.g.scale.setScalar(1.3);setTimeout(()=>{c.g.visible=false},600);return false}return true})}
+    toast(`<span class="medal gold">🧰</span><div><small>Secret chest!</small><b>+${isPetit()?8:12} pièces${st?' + un autocollant':''}</b></div>`);hush();say('A secret treasure! Wow!');c.g.scale.setScalar(1.3);setTimeout(()=>{c.g.visible=false},600);return false}return true})}
 /* --- collection --- */
 function collectHTML(k){const met=k.met||[],all=Object.keys(PETSND);const words=k.words||{};
   const th=THEMES.map(t=>{const n=t.items.filter(i=>words[i.en]).length;return `<div class="crow"><span>${t.icon}</span><b>${esc(t.fr)}</b><span class="meter"><i style="width:${Math.round(n/t.items.length*100)}%"></i></span><small>${n}/${t.items.length}</small></div>`}).join('');
@@ -3015,7 +3025,7 @@ function gpAuto(){const a=document.activeElement;if(a&&a!==document.body&&docume
   for(const q of pref){const e=[...document.querySelectorAll(q)].find(x=>gpVisible(x)&&!x.matches('.back,#bk,.hbtn,.chip'));if(e){e.focus({preventScroll:true});return}}}
 function gpLoop(){let g=null,g2=null;try{const pads=[...(navigator.getGamepads?navigator.getGamepads():[])].filter(p=>p&&p.connected);g=pads[0]||null;g2=pads[1]||null}catch(e){}
   if(g2&&view==='world3d'&&W3&&W3.pro){if(!W3.p2)w3p2Spawn();else{const a0=g2.axes[0]||0,a1=g2.axes[1]||0,bb=i=>!!(g2.buttons[i]&&g2.buttons[i].pressed);W3.p2.gx=(Math.abs(a0)>.22?a0:0)+(bb(15)?1:0)-(bb(14)?1:0);W3.p2.gz=(Math.abs(a1)>.22?-a1:0)+(bb(12)?1:0)-(bb(13)?1:0);if(bb(0)&&!GP.p2j)w3p2Jump();GP.p2j=bb(0)}}
-  if(g){if(!GP.on){GP.on=true;document.documentElement.classList.add('gp');try{hush();fr('Manette connectée! Croix pour choisir, rond pour revenir, triangle pour réentendre le mot.')}catch(e){}}
+  if(g){if(!GP.on){GP.on=true;document.documentElement.classList.add('gp');try{hush();ef('Controller connected! Cross to choose, circle to go back.','Manette connectée! Croix pour choisir, rond pour revenir, triangle pour réentendre le mot.')}catch(e){}}
     const b=i=>!!(g.buttons[i]&&g.buttons[i].pressed),pr=i=>b(i)&&!GP.prev[i],ax=g.axes[0]||0,ay=g.axes[1]||0,rx=g.axes[2]||0,ry=g.axes[3]||0,dz=.22;
     if(view==='world3d'&&W3&&!W3.quiz){W3.gx=(Math.abs(ax)>dz?ax:0)+(b(15)?1:0)-(b(14)?1:0);W3.gz=(Math.abs(ay)>dz?-ay:0)+(b(12)?1:0)-(b(13)?1:0);
       if(Math.abs(rx)>dz)W3.yaw-=rx*.05;if(Math.abs(ry)>dz)W3.dist=Math.max(6,Math.min(18,W3.dist+ry*.25));
