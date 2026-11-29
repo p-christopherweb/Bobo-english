@@ -614,7 +614,7 @@ html,body{overscroll-behavior:none}
 @media (max-height:500px) and (orientation:landscape){.xpend{margin:2px auto 4px}.xpbar.big{height:12px}}
 .w3dig{position:absolute;right:14px;bottom:108px;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-size:22px;font-weight:800;color:#5c3a00;background:linear-gradient(#ffe066,#fab005);box-shadow:0 5px 0 #c77d00,0 0 0 4px rgba(255,255,255,.7);cursor:pointer;z-index:4;animation:digp 1s ease-in-out infinite;touch-action:none}@keyframes digp{50%{transform:scale(1.08)}}
 @media (max-height:500px){.w3dig{bottom:96px;font-size:19px;padding:9px 16px}}
-.skh{margin:14px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.skh small{font-size:15px;font-weight:600;opacity:.75}.tileb.skin img{width:84px;height:84px;object-fit:contain}.tileb.skin.buy{background:linear-gradient(#fff9db,#ffec99)}.tileb.skin.soon{cursor:default;opacity:.85;border:3px dashed var(--line);box-shadow:none}
+.skh{margin:14px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.skh small{font-size:15px;font-weight:600;opacity:.75}.tileb.skin img{width:110px;height:110px;object-fit:contain}.tileb.skin.buy{background:linear-gradient(#fff9db,#ffec99)}.tileb.skin.soon{cursor:default;opacity:.85;border:3px dashed var(--line);box-shadow:none}
 .phr{font-size:30px;font-weight:800;line-height:1.35;margin:10px 4px;text-align:center}.phr span{display:inline-block;padding:0 4px;border-radius:10px;transition:background .3s,color .3s}.phr span.ok{background:#d3f9d8;color:#2b8a3e}.phr span.no{background:#ffe3e3;color:#c92a2a}.dphr{font-size:22px;font-weight:800;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 @media (max-height:500px) and (orientation:landscape){.phr{font-size:24px;margin:4px}}
 .mlev{height:14px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin:8px 0;max-width:340px}.mlev i{display:block;height:100%;width:0;background:#fab005;transition:width .08s}
@@ -747,7 +747,7 @@ S.el=S.el||{key:'',ve:'',vf:''};const normK=k=>{k.spent=k.spent||0;k.owned=k.own
 let syHook=null;const persist=()=>{try{syHook&&syHook.stamp();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{syHook&&syHook.push()}catch(e){}};
 const kid=()=>S.kids.find(k=>k.id===S.cur);
 /* skins 3D achetables avec des étoiles : ajoute {id,fr,i,file,price} ici (fichier .glb dans le dossier skins/) */
-const SKINS=[];const SKIN_PRICE=100;
+const SKINS=[{id:'panda',fr:'Bibi le panda',i:'🐼',file:'skins/panda.glb',img:'skins/panda.png'},{id:'lion',fr:'Léo le lion',i:'🦁',file:'skins/lion.glb',img:'skins/lion.png'},{id:'tiger',fr:'Tigo le tigre',i:'🐯',file:'skins/tiger.glb',img:'skins/tiger.png'},{id:'elf',fr:'Milo l’elfe champignon',i:'🍄',file:'skins/elf.glb',img:'skins/elf.png'},{id:'knight',fr:'Kiko le chevalier',i:'⚔️',file:'skins/knight.glb',img:'skins/knight.png'},{id:'foot',fr:'Toto le footballeur',i:'⚽',file:'skins/foot.glb',img:'skins/foot.png'},{id:'monkey',fr:'Momo le singe explorateur',i:'🐵',file:'skins/monkey.glb',img:'skins/monkey.png'},{id:'ninja',fr:'Nino le ninja',i:'🥷',file:'skins/ninja.glb',img:'skins/ninja.png'}];const SKIN_PRICE=100;
 const starsAvail=k=>Math.max(0,(k.stars||0)-(k.starSpent||0));
 const need=i=>Math.max(0,(i-3)*4);
 const unl=i=>S.unlockAll||i<4||(kid()?.stars||0)>=need(i);
@@ -1044,7 +1044,7 @@ function shop(keep){if(!keep)reset();else noEnter=true;view='shop';hdr();const k
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${COIN} ${k.coins||0} pièces</span></div><h2>La boutique de Bobo</h2>
   <h3 class="skh">✨ Skins 3D <small>${SKIN_PRICE} ⭐ chacun · tu as <b>${starsAvail(k)} ⭐</b></small></h3>
   <div class="grid skg">${[{id:'bobo',fr:'Bobo classique',i:'🐻',price:0},...SKINS].map(sk=>{const own=sk.id==='bobo'||(k.skins||[]).includes(sk.id),on=(k.skin||'bobo')===sk.id;
-    return `<button class="tileb skin${on?' worn':''}${own?'':' buy'}" data-sk="${sk.id}">${sk.img?`<img src="${sk.img}" alt="">`:`<span class="i">${sk.i||'🧸'}</span>`}<b>${esc(sk.fr)}</b><small>${on?'✔ Bobo est comme ça':own?'Clique pour choisir':(sk.price||SKIN_PRICE)+' ⭐'}</small></button>`}).join('')}
+    return `<button class="tileb skin${on?' worn':''}${own?'':' buy'}" data-sk="${sk.id}">${sk.img?`<img src="${sk.img}" alt="" onerror="this.outerHTML='<span class=i>${sk.i}</span>'">`:`<span class="i">${sk.i||'🧸'}</span>`}<b>${esc(sk.fr)}</b><small>${on?'✔ Bobo est comme ça':own?'Clique pour choisir':(sk.price||SKIN_PRICE)+' ⭐'}</small></button>`}).join('')}
   ${SKINS.length?'':'<div class="tileb skin soon"><span class="i">🎁</span><b>De nouveaux skins arrivent bientôt!</b><small>Ramasse des étoiles en attendant</small></div>'}</div>
   <h3 class="skh">👕 Vêtements <small>avec tes pièces</small></h3>
   <p class="lead">Clique un objet que tu as déjà pour le mettre ou l'enlever.</p>
