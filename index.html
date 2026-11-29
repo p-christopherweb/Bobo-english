@@ -609,6 +609,9 @@ main{grid-template-columns:150px minmax(0,1fr);align-items:start;max-width:none}
 .gamemode .mem .mc{max-height:calc((100dvh - 90px)/2)}
 }
 html,body{overscroll-behavior:none}
+.xpPill{gap:6px}.xpPill b{font-size:15px;white-space:nowrap}.xpbar{display:inline-block;width:70px;height:10px;border-radius:9px;background:rgba(0,0,0,.12);overflow:hidden;flex:none}.xpbar i{display:block;height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,#7c4dff,#22c1ff);transition:width .9s cubic-bezier(.2,.8,.2,1)}.xpPill.bump{animation:xpb .6s}@keyframes xpb{40%{transform:scale(1.15)}}
+.xpend{display:flex;align-items:center;justify-content:center;gap:10px;margin:6px auto 10px;flex-wrap:wrap}.xpend .xpt{font-size:18px}.xpbar.big{width:min(260px,55vw);height:16px}.xpend .xpg{font-weight:800;color:#7c4dff;font-size:18px}
+@media (max-height:500px) and (orientation:landscape){.xpend{margin:2px auto 4px}.xpbar.big{height:12px}}
 </style>
 </head>
 <body>
@@ -623,7 +626,7 @@ html,body{overscroll-behavior:none}
 <header>
   <div class="logo"><svg viewBox="0 0 64 64" width="40" height="40" aria-hidden="true"><circle cx="15" cy="22" r="9" fill="#b9733a"/><circle cx="49" cy="22" r="9" fill="#b9733a"/><circle cx="32" cy="37" r="22" fill="#c98448"/><path d="M10 31Q10 8 32 8T54 31Q32 24 10 31Z" fill="#2457d6"/><circle cx="24" cy="37" r="3.5" fill="#2a1608"/><circle cx="40" cy="37" r="3.5" fill="#2a1608"/><ellipse cx="32" cy="47" rx="9" ry="7" fill="#f1cf9f"/><ellipse cx="32" cy="44" rx="3.5" ry="2.5" fill="#2a1608"/></svg><span style="color:inherit">Bobo</span> <span>English</span></div>
   <button class="chip" id="kidChip" title="Changer de joueur" hidden></button>
-  <div class="pill" id="starPill" title="Étoiles" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffb300" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
+  <div class="pill xpPill" id="xpPill" title="Niveau" hidden><b id="xpL">Niv. 0</b><span class="xpbar"><i id="xpI"></i></span></div><div class="pill" id="starPill" title="Étoiles" hidden><svg width="24" height="24" viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z" fill="#ffb300" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="stars">0</span></div>
   <div class="pill" id="coinPill" title="Pièces" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#e09b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e09b00" stroke-width="1.5"/><path d="M10.5 9h2v6" stroke="#b37400" stroke-width="2" fill="none" stroke-linecap="round"/></svg><span id="coins">0</span></div>
   <div class="pill" id="streakPill" title="Jours joués" hidden><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6c4 10 16 14 16 30a16 16 0 01-32 0c0-8 5-12 7-18 2 6 6 8 6 8 0-8 1-14 3-20z" fill="#ff8a3d" stroke="#1d1a4d" stroke-width="3" stroke-linejoin="round"/><path d="M32 31c3 5 8 7 8 13a8 8 0 01-16 0c0-5 4-8 8-13z" fill="#ffd23f"/></svg><span id="streak">0</span></div>
   <button class="hbtn" id="albumBtn" hidden><svg viewBox="0 0 64 64" aria-hidden="true" id="i_album"></svg>Album</button>
@@ -1009,7 +1012,7 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
     const counted=e.items.filter(q=>q.type!=='listen-skip'),good=counted.filter(q=>q.ok).length;e.score=Math.round(good/Math.max(1,counted.length)*100);e.st=e.score>=70?'pass':'fail';
     k.examNews=k.examNews||[];const R={wi:e.wi,score:e.score,pass:e.st==='pass'};
     if(R.pass){k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(e.wi))k.diplomas.push(e.wi)}
-    if(e.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}
+    xpGive(k,R.pass?50:10);if(e.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}
     k.examNews.push(R);persist();SFX.good();parent(true)})}
 function examNews(k){const N=k.examNews||[];if(!N.length)return;k.examNews=[];persist();
   N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w=WORLDS[r.wi];
@@ -1267,7 +1270,7 @@ function pic(it){
   return `<span class="emo">${it.p}</span>`}
 function hdr(){const k=kid();['kidChip','starPill','coinPill','streakPill','albumBtn'].forEach(id=>$('#'+id).hidden=!k);
   if(k){$('#kidChip').innerHTML=`<span>${k.av}</span>${esc(k.name)}`;$('#stars').textContent=k.stars;$('#coins').textContent=k.coins||0;$('#streak').textContent=k.days||1}
-  const d=diff();document.documentElement.dataset.age=k?(d.tiny?'tiny':d.hard?'big':'mid'):'';applyWear();applyPet()}
+  xpHdr();const d=diff();document.documentElement.dataset.age=k?(d.tiny?'tiny':d.hard?'big':'mid'):'';applyWear();applyPet()}
 function learned(it){const k=kid();if(!k)return;const first=!k.words[it.en];k.words[it.en]=(k.words[it.en]||0)+1;todayLog(k).ok++;k.coins=(k.coins||0)+1;
   if(first){newWords.push(it);ev('new')}ev('ok');if(theme)ev('ok:'+theme.id);persist();const c=$('#coins');if(c)c.textContent=k.coins}
 function launch(c,icn,title,cb){SFX.flip();if(S.calm||matchMedia('(prefers-reduced-motion: reduce)').matches)return cb();
@@ -1488,10 +1491,10 @@ function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{con
   if(Math.floor(k.stars/8)>Math.floor(before/8))newSt=giveSticker(k);
   const newly=S.unlockAll?-1:THEMES.findIndex((t,i)=>i>=4&&before<need(i)&&k.stars>=need(i));
   const trophies=checkTrophies(k),badges=checkBadges(k);persist();hdr();return{newSt,newly,trophies,badges}}
-function endScreen(st,title,sub,r,btns,o={}){const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
+function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .xpbar i');if(b)b.style.width=b.dataset.to+'%';xpPrev=null},450);const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
   panel.innerHTML=`<div class="end"><div class="rays" aria-hidden="true"></div><div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
   <h2>${title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
-  <div class="loot">${coins?`<span class="lootc" id="lootc">${COIN}<b>+${coins}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${st}</b></span></div>
+  ${xpEndHTML()}<div class="loot">${coins?`<span class="lootc" id="lootc">${COIN}<b>+${coins}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${st}</b></span></div>
   ${nw.length?`<div class="neww"><small>Nouveaux mots dans ton album</small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
   ${o.prog!=null?`<div class="eprog"><small>${o.progLabel}</small><span class="meter big"><i style="width:${o.prog}%;background:var(--green)"></i></span></div>`:''}
   ${r.newSt?`<div class="newst"><span>${r.newSt}</span>Nouvel autocollant dans ton album!</div>`:''}
@@ -2657,19 +2660,26 @@ function w3panel(tab){const k=W3.k;let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz
       return `<div class="mrow${m.done?' done':''}"><span>${m.done?'✅':'⬜'}</span><b>${esc(d.fr)}</b><span class="meter"><i style="width:${pc}%"></i></span><small>${Math.min(m.p,d.goal)} / ${d.goal}</small></div>`}).join('')}</div>
       <p class="lead" style="font-size:16px">Réussis les 3 missions pour ouvrir le coffre du jour à l'accueil!</p>`}
   else{const wk=Date.now()-7*864e5,rows=S.kids.map(x=>({x,w:(x.hist||[]).filter(h=>h.d>wk).reduce((a,h)=>a+h.st,0)})).sort((a,b)=>b.w-a.w);
-    body=`<h3>🏆 La famille cette semaine</h3><div class="mlist">${rows.map((r,i)=>`<div class="mrow"><span>${['🥇','🥈','🥉'][i]||'⭐'}</span><b>${r.x.av} ${esc(r.x.name)}</b><small>${LEVELS[lvlOf(r.x.xp||0)][2]} ${LEVELS[lvlOf(r.x.xp||0)][1]} · ${r.w} ⭐ cette semaine · ${r.x.stars} ⭐ en tout · ${Object.keys(r.x.boss||{}).length} boss battus</small></div>`).join('')}</div>`}
+    body=`<h3>🏆 La famille cette semaine</h3><div class="mlist">${rows.map((r,i)=>`<div class="mrow"><span>${['🥇','🥈','🥉'][i]||'⭐'}</span><b>${r.x.av} ${esc(r.x.name)}</b><small>${titleOf(xpLv(r.x))[2]} Niv. ${xpLv(r.x)} · ${r.w} ⭐ cette semaine · ${r.x.stars} ⭐ en tout · ${Object.keys(r.x.boss||{}).length} boss battus</small></div>`).join('')}</div>`}
   $('#w3wrap').insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox">${body}<div class="qbar"><button class="btn green" id="qx">OK</button></div></div></div>`);
   $('#qx').onclick=w3quizClose;setTimeout(()=>$('#qx')&&$('#qx').focus(),60)}
 /* ===================== S'ADAPTER À L'ÂGE : petits (≤5) et grands (≥8), niveaux, chasse du jour, coffres, collection ===================== */
 const kAge=()=>{const k=kid();return k?(k.age||6):6},isPetit=()=>kAge()<=5,isGrand=()=>kAge()>=8;
-const LEVELS=[[0,'Apprenti','🐣'],[100,'Explorateur','🧭'],[250,'Aventurier','🎒'],[500,'Héros','🦸'],[900,'Champion','🏆'],[1400,'Légende','🌟'],[2100,'Super Légende','👑']];
-const XPV={ok:5,new:5,stars:5,quest:10,stomp:2,coin3d:1,boss:50,sound:2,hunt:5,chest:30,song:10,story:15,simon:10,say:2};
-function lvlOf(xp){let i=0;LEVELS.forEach((l,j)=>{if(xp>=l[0])i=j});return i}
-function xpAdd(name,n=1){const k=kid();if(!k)return;const v=(XPV[name.split(':')[0]]||0)*(name==='stars'?n:Math.max(1,Math.min(n,3)));if(!v)return;const before=lvlOf(k.xp||0);k.xp=(k.xp||0)+v;const after=lvlOf(k.xp);
-  if(after>before){const L=LEVELS[after];coinAdd(10);const free=WEAR.filter(w=>!k.owned.includes(w.id)).sort((a,b)=>a.c-b.c)[0];if(free)k.owned.push(free.id);persist();
-    setTimeout(()=>{toast(`<span class="medal gold">${L[2]}</span><div><small>Niveau ${after+1}!</small><b>Tu es ${L[1]}!${free?' Cadeau : '+free.fr:''}</b></div>`);SFX.win();try{confetti(50)}catch(e){};hush();fr(`Bravo! Tu es maintenant ${L[1]}!${free?' Tu as gagné '+free.fr+'!':''}`)},400)}
-  const b=$('#w3lv');if(b)b.innerHTML=lvlHTML(k)}
-function lvlHTML(k){const i=lvlOf(k.xp||0),L=LEVELS[i],N=LEVELS[i+1],pc=N?Math.round(((k.xp||0)-L[0])/(N[0]-L[0])*100):100;return `${L[2]} <b>${L[1]}</b><span class="lvbar"><i style="width:${pc}%"></i></span>`}
+const XPV={game:25,song:10,story:10,simon:10,quest:10,boss:25,chest:10,hunt:5};
+const TITLES=[[0,'Apprenti','🐣'],[5,'Explorateur','🧭'],[15,'Aventurier','🎒'],[30,'Héros','🦸'],[60,'Champion','🏆'],[120,'Légende','🌟'],[250,'Super Légende','👑'],[500,'Maître de l’anglais','🧙'],[1000,'Bobo Suprême','💎']];
+const XPMAX=1000;S.kids.forEach(k=>{if(k.xpt==null)k.xpt=Math.round((k.xp||0)/2)});
+const xpLv=k=>Math.min(XPMAX,Math.floor((k.xpt||0)/100)),xpPc=k=>xpLv(k)>=XPMAX?100:(k.xpt||0)%100;
+const titleOf=L=>{let t=TITLES[0];TITLES.forEach(x=>{if(L>=x[0])t=x});return t};
+let xpPrev=null;
+function xpAdd(name,n=1){const k=kid();if(!k)return;const v=XPV[name.split(':')[0]]||0;if(v)xpGive(k,v)}
+function xpGive(k,v){const b=xpLv(k),bt=titleOf(b),me=k===kid();if(me)xpPrev={lv:b,pc:xpPc(k),v};k.xpt=Math.min(XPMAX*100,(k.xpt||0)+v);const a=xpLv(k);
+  if(a>b){k.coins=(k.coins||0)+10*(a-b);const t=titleOf(a);let free=null;if(t!==bt){free=WEAR.filter(w=>!k.owned.includes(w.id)).sort((x,y)=>x.c-y.c)[0];if(free)k.owned.push(free.id)}
+    if(me)setTimeout(()=>{toast(`<span class="medal gold">${t[2]}</span><div><small>Niveau ${a}!</small><b>${t!==bt?'Tu es '+t[1]+'!':'+10 pièces'}${free?' Cadeau : '+free.fr:''}</b></div>`);SFX.win();try{confetti(50)}catch(e){};hush();fr(`Bravo! Tu passes au niveau ${a}!${t!==bt?' Tu es maintenant '+t[1]+'!':''}${free?' Tu as gagné '+free.fr+'!':''}`)},900)}
+  persist();if(me){xpHdr(true);const b3=$('#w3lv');if(b3)b3.innerHTML=lvlHTML(k)}}
+function xpHdr(bump){const k=kid(),p=$('#xpPill');if(!p)return;p.hidden=!k;if(!k)return;$('#xpL').textContent='Niv. '+xpLv(k);$('#xpI').style.width=xpPc(k)+'%';p.title=`${titleOf(xpLv(k))[1]} · ${xpPc(k)} / 100 XP`;if(bump){p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+function lvlHTML(k){const L=xpLv(k),t=titleOf(L);return `${t[2]} <b>Niv. ${L}</b><span class="lvbar"><i style="width:${xpPc(k)}%"></i></span>`}
+function xpEndHTML(){const k=kid();if(!k)return'';const L=xpLv(k),t=titleOf(L),P=xpPrev;const from=P?(P.lv<L?0:P.pc):xpPc(k);
+  return `<div class="xpend"><span class="xpt">${t[2]} Niveau <b>${L}</b></span><span class="xpbar big"><i data-to="${xpPc(k)}" style="width:${from}%"></i></span><span class="xpg">${P?'+'+P.v+' XP':''}</span></div>`}
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
 let rdLast=null,rdT=0;
 function readAloud(e){if(!isPetit()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
