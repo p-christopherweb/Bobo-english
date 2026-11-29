@@ -617,6 +617,7 @@ html,body{overscroll-behavior:none}
 .skh{margin:14px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.skh small{font-size:15px;font-weight:600;opacity:.75}.tileb.skin img{width:84px;height:84px;object-fit:contain}.tileb.skin.buy{background:linear-gradient(#fff9db,#ffec99)}.tileb.skin.soon{cursor:default;opacity:.85;border:3px dashed var(--line);box-shadow:none}
 .phr{font-size:30px;font-weight:800;line-height:1.35;margin:10px 4px;text-align:center}.phr span{display:inline-block;padding:0 4px;border-radius:10px;transition:background .3s,color .3s}.phr span.ok{background:#d3f9d8;color:#2b8a3e}.phr span.no{background:#ffe3e3;color:#c92a2a}.dphr{font-size:22px;font-weight:800;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
 @media (max-height:500px) and (orientation:landscape){.phr{font-size:24px;margin:4px}}
+.mlev{height:14px;border-radius:9px;background:rgba(0,0,0,.1);overflow:hidden;margin:8px 0;max-width:340px}.mlev i{display:block;height:100%;width:0;background:#fab005;transition:width .08s}
 </style>
 </head>
 <body>
@@ -796,19 +797,24 @@ const SFX={
 };
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
-function listen(maxMs=8000){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;
+function listen(maxMs=8000,o={}){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;const ph=!!o.phrase;let segs=[];
   const end=v=>{if(done)return;done=true;slog('🎤 micro fermé, entendu: '+(v&&v.length?'«'+v[0]+'»':'rien'));clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
+  const out=()=>{if(!ph)return got;const full=segs.filter(Boolean).map(a=>a[0]).join(' ').trim();const alts=[];if(full)alts.push(full);if(segs.length===1&&segs[0])segs[0].slice(1).forEach(a=>alts.push(a));return alts.concat(got.filter(g=>!alts.includes(g)))};
   const start=()=>{slog('🎤 micro ouvert');try{r=new SR()}catch(e){end(null);return}
-    r.lang='en-US';r.maxAlternatives=5;r.interimResults=true;r.continuous=false;
-    r.onresult=e=>{for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i];for(const a of R)if(a.transcript.trim())got.push(a.transcript);if(R.isFinal)heardAny=true}
-      clearTimeout(fin);fin=setTimeout(()=>end(got),heardAny?150:1400)};
+    r.lang='en-US';r.maxAlternatives=ph?3:8;r.interimResults=true;r.continuous=ph;
+    r.onresult=e=>{let fnl=false;for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],A=[...R].map(a=>a.transcript.trim()).filter(Boolean);if(ph)segs[i]=A;else A.forEach(a=>got.push(a));if(R.isFinal){heardAny=true;fnl=true}else if(ph)A.forEach(a=>got.push(a))}
+      clearTimeout(fin);fin=setTimeout(()=>end(out()),ph?(fnl?1300:2000):(heardAny?250:1400))};
     r.onerror=e=>{slog('🎤 erreur: '+e.error);if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
-    r.onend=()=>{if(done)return;if(got.length)return end(got);if(Date.now()-t0<maxMs&&++tries<3)setTimeout(()=>{if(!done)start()},350);else end(got)};
+    r.onend=()=>{if(done)return;const v=out();if(v.length)return end(v);if(Date.now()-t0<maxMs&&++tries<3)setTimeout(()=>{if(!done)start()},300);else end(v)};
     try{r.start()}catch(e){end(got.length?got:null)}};
-  setTimeout(()=>end(got),maxMs+1500);start()})}
+  setTimeout(()=>end(out()),maxMs+1500);start()})}
+/* clé phonétique simple : rend la comparaison plus indulgente pour les accents d'enfants */
+const phon=w=>{w=String(w).toLowerCase().replace(/[^a-z]/g,'');if(!w)return'';w=w.replace(/^kn/,'n').replace(/^wr/,'r').replace(/ph/g,'f').replace(/th/g,'t').replace(/ck/g,'k').replace(/sh|ch/g,'s').replace(/c(?=[eiy])/g,'s').replace(/[cq]/g,'k').replace(/x/g,'ks').replace(/z/g,'s').replace(/v/g,'f').replace(/[bp]/g,'p').replace(/[dt]/g,'t').replace(/[gk]/g,'k').replace(/y/g,'i');
+  const f=w[0];let r=f+w.slice(1).replace(/[aeiouhw]/g,'');r=r.replace(/(.)\1+/g,'$1');if(/[aeiou]/.test(f))r='a'+r.slice(1);return r};
+const wEq=(w,t)=>w===t||(t.length>3&&lev(w,t)<=1)||(t.length>5&&lev(w,t)<=2)||(t.length>=3&&w.length>=2&&phon(w)===phon(t))||(S.micEasy&&t.length>=3&&lev(w,t)<=Math.ceil(t.length/2));
 const norm=s=>s.toLowerCase().replace(/[^a-z0-9 ]/g,'').replace(/\s+/g,' ').trim();
 function lev(a,b){const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]}
-const match=(heard,it)=>{const T=[it.en,...it.alt].map(norm);return heard.some(h=>{h=norm(h);return T.some(t=>h===t||(' '+h+' ').includes(' '+t+' ')||lev(h,t)<=Math.max(1,Math.floor(t.length/3))||(t.length>3&&h.split(' ').some(w=>lev(w,t)<=Math.max(1,Math.floor(t.length/3)))))})};
+const match=(heard,it)=>{const T=[it.en,...it.alt].map(norm);if(S.micEasy&&isPetit()&&heard.some(h=>norm(h).length>=2))return true;return heard.some(h=>{h=norm(h);return T.some(t=>h===t||h.split(' ').some(w=>wEq(w,t))||phon(h)===phon(t)||(' '+h+' ').includes(' '+t+' ')||lev(h,t)<=Math.max(1,Math.floor(t.length/3))||(t.length>3&&h.split(' ').some(w=>lev(w,t)<=Math.max(1,Math.floor(t.length/3)))))})};
 
 /* ---------- aides ---------- */
 let view='',seq=0,busy=false,theme=null,mode='',round=[],idx=0,errors=0,pairsN=0;
@@ -1011,6 +1017,13 @@ function examParentHTML(){const P=[];S.kids.forEach(k=>(k.exams||[]).forEach(e=>
       return `<tr><td>${i+1}</td><td>${kind}</td><td><b>${esc(q.en)}</b> <span class="expic">${q.t==='color'?`<i style="background:${q.p}"></i>`:esc(String(q.p).slice(0,4))}</span></td><td>${ans}</td><td class="exok"><button class="mini${v===1?' on':''}" data-g="${e.id}|${i}|1">✔</button><button class="mini${v===0?' on no':''}" data-g="${e.id}|${i}|0">✘</button></td></tr>`}).join('')}</tbody></table>
     <div class="row" style="justify-content:flex-start"><button class="btn green" data-fin="${k.id}|${e.id}">✔ Terminer la correction</button><small class="lead" id="exs-${e.id}"></small></div></details>`}).join(''):'<p class="lead" style="font-size:16px">Aucun examen à corriger pour l’instant.</p>'}
   ${done.length?`<details class="pk2"><summary><span class="av">📚</span><span><b>Examens corrigés</b><br><small>${done.length} au total</small></span></summary><ul class="hist">${done.slice(0,15).map(([k,e])=>`<li>${k.av} ${esc(k.name)} · ${esc(WORLDS[e.wi].fr)} · <b>${e.score} %</b> ${e.st==='pass'?'✅':'🔁'}</li>`).join('')}</ul></details>`:''}`}
+function micTestBind(){const b=$('#mtb');if(!b)return;b.onclick=async()=>{const m=$('#mtm'),lv=$('#mlv');b.disabled=true;hush();let st=null,ac=null,peak=0,raf=0;
+  try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
+    const loop=()=>{an.getByteTimeDomainData(buf);let mx=0;for(const v of buf)mx=Math.max(mx,Math.abs(v-128));const p=Math.min(100,mx/128*100*1.6);peak=Math.max(peak,p);if(lv){lv.style.width=p+'%';lv.style.background=p>70?'#e03131':p>18?'#37b24d':'#fab005'}raf=requestAnimationFrame(loop)};loop()}catch(e){m.textContent='❌ Impossible d’ouvrir le micro : autorise le micro pour Bobo dans le navigateur (icône 🔒 ou 🎤 dans la barre d’adresse).';b.disabled=false;return}
+  m.textContent='🎤 Parle maintenant…';const heard=SR?await listen(7000,{phrase:1}):[];cancelAnimationFrame(raf);try{st.getTracks().forEach(t=>t.stop());ac.close()}catch(e){}
+  const vol=peak<12?'🔈 Volume TRÈS FAIBLE : dans Windows, va dans Paramètres → Système → Son → Entrée et monte le volume du micro à 90-100.':peak<25?'🔉 Volume un peu faible : rapproche-toi ou monte le volume du micro.':peak>95?'🔊 Volume très fort, peut saturer : baisse un peu le micro.':'✅ Volume du micro correct.';
+  const sc=heard&&heard.length?phrScore(heard,'Hello Bobo, I like cats.'):null;
+  m.innerHTML=`${vol}<br>${!SR?'❌ Ce navigateur ne fait pas la reconnaissance vocale : utilise Edge ou Chrome.':heard===null?'❌ La reconnaissance vocale est bloquée.':!heard.length?'❓ Bobo n’a rien compris.':`Bobo a compris : « ${esc(heard[0])} » — ${Math.round(sc.pc*100)} % des mots`}`;b.disabled=false}}
 function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (k.exams||[]))if(e.id===id)return[k,e];return[null,null]};
   $$('[data-play]').forEach(b=>b.onclick=async()=>{const blob=await dget('exam|'+b.dataset.play);if(blob)new Audio(URL.createObjectURL(blob)).play();else b.textContent='(audio introuvable)'});
   $$('[data-g]').forEach(b=>b.onclick=()=>{const[id,i,v]=b.dataset.g.split('|'),[k,e]=find(id);if(!e)return;e.items[+i].ok=v==='1';persist();const td=b.parentElement;td.querySelectorAll('button').forEach(x=>x.classList.remove('on','no'));b.classList.add('on');if(v==='0')b.classList.add('no')});
@@ -1453,9 +1466,9 @@ const sentPool=()=>(SENT[theme.id]||SENT.phrases).map(([s,e])=>({s,e,en:s}));
 const phrPool=d=>{let P=sentPool();P=shuffle(P);if(d.tiny||d.easy)P.sort((a,b)=>a.s.split(' ').length-b.s.split(' ').length);return P.slice(0,d.tiny?3:d.easy?4:5)};
 const NUMW={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten'};
 const phrWords=t=>norm(String(t).replace(/\d+/g,n=>' '+(NUMW[n]||n)+' ').replace(/'/g,'')).split(/\s+/).filter(Boolean);
-function phrScore(heard,target){const T=phrWords(target);let best={n:0,hit:[]};(heard||[]).forEach(h=>{const H=phrWords(h);const hit=T.map(t=>H.some(w=>w===t||(t.length>3&&lev(w,t)<=1)||(t.length>5&&lev(w,t)<=2)));const n=hit.filter(Boolean).length;if(n>best.n)best={n,hit}});return{pc:best.n/Math.max(1,T.length),hit:best.hit.length?best.hit:T.map(()=>false),T}}
+function phrScore(heard,target){const T=phrWords(target);let best={n:0,hit:[]};(heard||[]).forEach(h=>{const H=phrWords(h);const hit=T.map(t=>H.some(w=>wEq(w,t)));const n=hit.filter(Boolean).length;if(n>best.n)best={n,hit}});return{pc:best.n/Math.max(1,T.length),hit:best.hit.length?best.hit:T.map(()=>false),T}}
 async function phrases(){if(idx>=round.length)return finish();
-  view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=d.tiny?.5:d.easy?.6:.75;
+  view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=(d.tiny?.5:d.easy?.6:.75)-(S.micEasy?.2:0);
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="phr" id="phr">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
   <div class="row"><button class="btn ghost" id="again">🔊 Encore</button><button class="btn ghost" id="slow">🐢 Lentement</button><button class="btn big" id="mic"></button></div>
@@ -1468,7 +1481,7 @@ async function phrases(){if(idx>=round.length)return finish();
   const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(1);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
-    const heard=await listen(9000);if(my!==seq)return;setMic(false);busy=false;
+    const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){busy=true;await fr("Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
     const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
@@ -1655,7 +1668,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   <p class="lab">Affichage et progression</p><div class="set">
     <label><input type="checkbox" id="cm"${S.calm?' checked':''}> Réduire les animations</label>
     <label><input type="checkbox" id="ua"${S.unlockAll?' checked':''}> Ouvrir tous les mondes tout de suite</label>
-    <label><input type="checkbox" id="rd"${S.noRead?'':' checked'}> Bobo lit les boutons à voix haute pour les 5 ans et moins</label></div>
+    <label><input type="checkbox" id="rd"${S.noRead?'':' checked'}> Bobo lit les boutons à voix haute pour les 5 ans et moins</label><label><input type="checkbox" id="me"${S.micEasy?' checked':''}> 🎤 Micro indulgent (accepte une prononciation approximative — conseillé si le micro capte mal)</label></div>
   <p class="lab">Bobo en 3D (ton propre modèle)</p><div class="set"><small class="lead" style="font-size:15px">Fais ton Bobo en 3D sur Meshy ou Tripo, télécharge-le en <b>.glb</b>, puis choisis le fichier ici. Il remplace le Bobo de base dans le monde 3D, avec ses animations s’il en a.</small>
     <label>Fichier .glb <input type="file" id="glb" accept=".glb,model/gltf-binary"></label><div class="row" style="justify-content:flex-start;margin:0"><button class="mini warn" id="glbx">Revenir au Bobo de base</button></div><p class="heard" id="glbm" style="text-align:left"></p></div>
   <p class="lab">Voix ElevenLabs (optionnel)</p>
@@ -1663,8 +1676,8 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <label>Clé API <input type="password" id="ek" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.key||'')}"></label>
     <label>Voice ID (anglais) <input id="ev" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.ve||'')}" placeholder="Copie le Voice ID depuis ElevenLabs"></label>
     <label>Voice ID (français, optionnel) <input id="ef" class="inp" style="font-size:16px" autocomplete="off" value="${esc(S.el.vf||'')}" placeholder="Vide = même voix"></label>
-    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>🔧 Journal du son</h3><p style="margin:.3em 0">Si la voix de Bobo coupe : joue jusqu’à ce que ça coupe, reviens ici et fais une capture de ce journal.</p><pre id="slg" style="white-space:pre-wrap;font-size:13px;max-height:260px;overflow:auto;background:rgba(0,0,0,.06);padding:8px;border-radius:10px;margin:0">${esc(SLOG.slice().reverse().join('\n')||'(vide pour l’instant)')}</pre></div><div class="card" style="text-align:left"><h3>💾 Sauvegarde / transfert vers un autre appareil</h3><p style="margin:.3em 0">Exporte les profils, la progression, la maison, les réglages et la voix ElevenLabs dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver.</p><p style="margin:.3em 0;color:#b4452f">⚠️ Le fichier contient ta clé ElevenLabs : garde-le pour toi.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="bkx">⬇️ Exporter</button><label class="mini" style="cursor:pointer">⬆️ Importer<input type="file" id="bki" accept=".json,application/json" style="display:none"></label></div><p class="heard" id="bkm" style="text-align:left"></p></div><div class="card" style="text-align:left" id="syc"></div>`;
-  $('#bk').onclick=()=>{document.documentElement.classList.remove('parentmode');kid()?hub():profiles()};examParentBind();syUI();
+    <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="es">💾 Enregistrer et tester</button><button class="mini" id="eo">Revenir aux voix de Windows</button></div><p class="heard" id="em" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>🎙️ Test du micro</h3><p style="margin:.3em 0">Clique « Tester », puis dis <b>« Hello Bobo, I like cats »</b> normalement.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="mtb">▶ Tester</button></div><div class="mlev"><i id="mlv"></i></div><p class="heard" id="mtm" style="text-align:left"></p></div><div class="card" style="text-align:left"><h3>🔧 Journal du son</h3><p style="margin:.3em 0">Si la voix de Bobo coupe : joue jusqu’à ce que ça coupe, reviens ici et fais une capture de ce journal.</p><pre id="slg" style="white-space:pre-wrap;font-size:13px;max-height:260px;overflow:auto;background:rgba(0,0,0,.06);padding:8px;border-radius:10px;margin:0">${esc(SLOG.slice().reverse().join('\n')||'(vide pour l’instant)')}</pre></div><div class="card" style="text-align:left"><h3>💾 Sauvegarde / transfert vers un autre appareil</h3><p style="margin:.3em 0">Exporte les profils, la progression, la maison, les réglages et la voix ElevenLabs dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver.</p><p style="margin:.3em 0;color:#b4452f">⚠️ Le fichier contient ta clé ElevenLabs : garde-le pour toi.</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="bkx">⬇️ Exporter</button><label class="mini" style="cursor:pointer">⬆️ Importer<input type="file" id="bki" accept=".json,application/json" style="display:none"></label></div><p class="heard" id="bkm" style="text-align:left"></p></div><div class="card" style="text-align:left" id="syc"></div>`;
+  $('#bk').onclick=()=>{document.documentElement.classList.remove('parentmode');kid()?hub():profiles()};examParentBind();syUI();micTestBind();
   $('#bkx').onclick=()=>{const d=new Date().toISOString().slice(0,10),u=URL.createObjectURL(new Blob([JSON.stringify({app:'bobo-english',v:1,date:d,S})],{type:'application/json'})),x=document.createElement('a');x.href=u;x.download='bobo-sauvegarde-'+d+'.json';document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);$('#bkm').textContent='✔ Fichier téléchargé. Envoie-le sur ton cell et fais « Importer ».'};
   $('#bki').onchange=async e=>{const f=e.target.files[0],m=$('#bkm');if(!f)return;try{const j=JSON.parse(await f.text()),n=j&&j.S;if(!n||!Array.isArray(n.kids))throw 0;if(!confirm('Remplacer tout ce qui est sur cet appareil par la sauvegarde ('+n.kids.map(k=>k.name).join(', ')+') ?'))return;localStorage.setItem(KEY,JSON.stringify(n));m.textContent='✔ Importé! Redémarrage…';setTimeout(()=>location.reload(),600)}catch(_){m.textContent='❌ Ce fichier n’est pas une sauvegarde Bobo.'}};
   aGet('bobo.glb').then(b=>{const m=$('#glbm');if(m)m.textContent=b?`✅ Modèle installé (${(b.byteLength/1048576).toFixed(1)} Mo)`:'Aucun modèle perso pour l’instant.'});
@@ -1678,7 +1691,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $$('[data-lim]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.lim;persist();parent(true)});
   $$('[data-vol]').forEach(r=>r.oninput=()=>{S.vol[r.dataset.vol]=+r.value;r.nextElementSibling.textContent=Math.round(r.value*100)+' %';persist();setMG()});
   $$('[data-vol]').forEach(r=>r.onchange=()=>{if(r.dataset.vol==='sfx')SFX.good();if(r.dataset.vol==='voice'){hush();say('Hello!')}});
-  $('#ua').onchange=e=>{S.unlockAll=e.target.checked;persist()};$('#rd').onchange=e=>{S.noRead=!e.target.checked;persist()};$('#cm').onchange=e=>{S.calm=e.target.checked;persist();document.documentElement.classList.toggle('calm',S.calm)};
+  $('#ua').onchange=e=>{S.unlockAll=e.target.checked;persist()};$('#rd').onchange=e=>{S.noRead=!e.target.checked;persist()};$('#me').onchange=e=>{S.micEasy=e.target.checked;persist()};$('#cm').onchange=e=>{S.calm=e.target.checked;persist();document.documentElement.classList.toggle('calm',S.calm)};
   $('#ve').onchange=e=>{S.vEn=e.target.value;persist()};$('#vf').onchange=e=>{S.vFr=e.target.value;persist()};
   $('#te').onclick=()=>{hush();say("Hello! I'm Bobo. Let's learn English together!")};$('#tf').onclick=()=>{hush();fr('Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};
   $('#es').onclick=async()=>{S.el={key:$('#ek').value.trim(),ve:$('#ev').value.trim(),vf:$('#ef').value.trim()};persist();elFail=false;const m=$('#em');
