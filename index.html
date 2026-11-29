@@ -1041,11 +1041,12 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
     e.items.forEach(q=>{if(q.ok==null&&q.type==='write'&&q.guess)q.ok=true});const miss=e.items.filter(q=>q.ok==null&&q.type!=='listen-skip');
     if(miss.length){$('#exs-'+e.id).textContent=`Il reste ${miss.length} réponse${miss.length>1?'s':''} à corriger (✔ ou ✘).`;return}
     const counted=e.items.filter(q=>q.type!=='listen-skip'),good=counted.filter(q=>q.ok).length;e.score=Math.round(good/Math.max(1,counted.length)*100);e.st=e.score>=70?'pass':'fail';
-    k.examNews=k.examNews||[];const R={wi:e.wi,score:e.score,pass:e.st==='pass'};
-    if(R.pass){k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(e.wi))k.diplomas.push(e.wi)}
-    xpGive(k,R.pass?50:10);if(e.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}
-    k.examNews.push(R);persist();SFX.good();parent(true)})}
-function examNews(k){const N=k.examNews||[];if(!N.length)return;k.examNews=[];persist();
+    e.ct=Date.now();k.examNews=k.examNews||[];k.examNews.push({eid:e.id,wi:e.wi,score:e.score,pass:e.st==='pass'});persist();SFX.good();parent(true);setTimeout(()=>{try{syPushNow()}catch(_){}},300)})}
+/* récompenses d'examen : données sur l'appareil de l'enfant quand il voit sa note (évite les conflits de synchro) */
+function examReward(k,R){k.newsSeen=k.newsSeen||[];if(R.eid){if(k.newsSeen.includes(R.eid))return false;k.newsSeen.push(R.eid);if(k.newsSeen.length>200)k.newsSeen=k.newsSeen.slice(-200)}else return true;
+  if(R.pass){k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;k.owned=k.owned||[];if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(R.wi))k.diplomas.push(R.wi)}
+  try{xpGive(k,R.pass?50:10)}catch(_){}if(R.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}return true}
+function examNews(k){let N=k.examNews||[];if(!N.length)return;k.examNews=[];N=N.filter(r=>examReward(k,r));persist();hdr();
   N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w=WORLDS[r.wi];
     if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();ef(`Great job ${k.name}! You got ${r.score} percent! You win ${r.coins} coins!${r.up?' Wow! Level up! The games get a little harder.':''}`,`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!${r.up?' Wow, tu es tellement bon que tu passes au niveau supérieur! Les jeux seront un peu plus difficiles.':''}`);if(r.up)setTimeout(()=>{if(view==='hub')toast(`<span class="medal gold">🚀</span><div><small>Level up!</small><b>Les jeux deviennent plus difficiles</b></div>`)},3000)}
     else{toast(`<span class="medal">📝</span><div><small>Examen corrigé : ${r.score} %</small><b>Tu peux le refaire pour gagner la surprise!</b></div>`);hush();ef(`You got ${r.score} percent. Good start! You can try again.`,`Tu as eu ${r.score} pour cent à l'examen de ${w.fr}. C'est un bon début! Tu peux le refaire quand tu veux.`)}},1200+i*3500))}
@@ -3049,9 +3050,17 @@ const FB_CFG={apiKey:"AIzaSyDuQJbC04zA2AXXwegWtO_ElUyvfP78g9U",authDomain:"bobo-
 const SY={user:null,db:null,auth:null,t:null,last:'',ok:0,msg:'',pulled:false,busy:false};
 const kidSig={};const sigOf=k=>{const c={...k};delete c.upd;return JSON.stringify(c)};
 S.kids.forEach(k=>{kidSig[k.id]=sigOf(k);if(!k.upd)k.upd=1});
+function exPick(x,y){const done=e=>e&&(e.st==='pass'||e.st==='fail');if(done(x)!==done(y))return done(x)?x:y;if(done(x))return (x.ct||0)>=(y.ct||0)?x:y;const nx=(x.items||[]).filter(q=>q.ok!=null).length,ny=(y.items||[]).filter(q=>q.ok!=null).length;return nx>=ny?x:y}
+function kidMerge(w,l){if(!l||w===l)return w;const E={};(l.exams||[]).forEach(e=>E[e.id]=e);let ch=false;
+  const ex=(w.exams||[]).map(e=>{const o=E[e.id];delete E[e.id];if(!o)return e;let p=exPick(e,o);const other=p===e?o:e;
+    if((p.items||[]).some((q,i)=>!q.up&&other.items&&other.items[i]&&other.items[i].up)){p={...p,items:p.items.map((q,i)=>other.items[i]&&other.items[i].up&&!q.up?{...q,up:1}:q)}}if(p!==e)ch=true;return p});
+  Object.values(E).forEach(e=>{ex.push(e);ch=true});ex.sort((a,b)=>(a.d||0)-(b.d||0));
+  const seen=[...new Set([...(w.newsSeen||[]),...(l.newsSeen||[])])];const nm={};[...(w.examNews||[]),...(l.examNews||[])].forEach(r=>{const id=r.eid||JSON.stringify(r);if(!(r.eid&&seen.includes(r.eid)))nm[id]=r});const news=Object.values(nm);
+  if(seen.length!==(w.newsSeen||[]).length||news.length!==(w.examNews||[]).length)ch=true;
+  return ch?{...w,exams:ex,examNews:news,newsSeen:seen}:w}
 function syMerge(a,b){const del={...(a.del||{})};for(const id in (b.del||{}))del[id]=Math.max(b.del[id],del[id]||0);
   const out=[],seen={};const bm={};(b.kids||[]).forEach(k=>bm[k.id]=k);
-  (a.kids||[]).forEach(k=>{const r=bm[k.id];out.push(r&&(r.upd||0)>(k.upd||0)?r:k);seen[k.id]=1});
+  (a.kids||[]).forEach(k=>{const r=bm[k.id];const w=r&&(r.upd||0)>(k.upd||0)?r:k;out.push(r?kidMerge(w,w===r?k:r):k);seen[k.id]=1});
   (b.kids||[]).forEach(k=>{if(!seen[k.id])out.push(k)});
   return{kids:out.filter(k=>!(del[k.id]&&del[k.id]>=(k.upd||0))),del}}
 const syLocal=()=>({kids:S.kids,del:S.del||{}});
