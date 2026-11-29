@@ -2723,7 +2723,7 @@ function w3proSand(){const P=W3.pro,T=P.T,sc=P.sc,k=W3.k,d=dayKey();k.sand=k.san
 function w3sandTick(dt,now){const P=W3.pro,Sd=P&&P.sand,btn=$('#w3dig');if(!Sd){if(btn&&!btn.hidden)btn.hidden=true;W3.sandNear=false;return}const t=now/1000;
   Sd.sp.forEach((m,i)=>{const a=t*1.6+i*1.57;m.position.set(Math.sin(a)*.7,1+Math.sin(t*3+i)*.25+(W3.digging?.4:0),Math.cos(a)*.7);m.rotation.y=t*3;m.visible=!Sd.found});
   (Sd.bits||[]).forEach(b=>{b.v[1]-=9.8*dt;b.m.position.x+=b.v[0]*dt;b.m.position.y+=b.v[1]*dt;b.m.position.z+=b.v[2]*dt;b.m.rotation.x+=dt*5;if(b.m.position.y<-.2&&b.v[1]<0)b.m.visible=false});
-  if(Sd.anim)Sd.anim(dt,t);
+  if(Sd.anim)Sd.anim(dt,t);if(Sd.aura)Sd.aura(dt,t);
   const near=!Sd.found&&!W3.digging&&Math.hypot(Sd.x-W3.pos[0],Sd.z-W3.pos[1])<2.2&&W3.y<.3;
   if(near!==W3.sandNear){W3.sandNear=near;if(btn)btn.hidden=!near;if(near){SFX.tick&&SFX.tick();if(!Sd.told){Sd.told=1;hush();fr('Oh! Un tas de sable! Il y a peut-être un trésor dessous. Creuse!')}}}}
 function w3shovel(T){const g=new T.Group(),wood=new T.MeshStandardMaterial({color:'#8b5a2b',roughness:.7}),metal=new T.MeshStandardMaterial({color:'#c9d1d9',metalness:.8,roughness:.25}),red=new T.MeshStandardMaterial({color:'#e03131',roughness:.5});
@@ -2753,7 +2753,26 @@ function w3dig(){const P=W3&&W3.pro,Sd=P&&P.sand;if(!Sd||Sd.found||W3.digging)re
     else if(state==='open'){tt+=dt;tr.hinge.rotation.x=-Math.min(1.9,tt*3.2);tr.glow.visible=true;tr.g.rotation.y*=.9;if(tt>.7){state='done';w3treasureWin(Sd,tr,T)}}
     else if(state==='party'){tt+=dt;const M=P.model;if(M)M.bob.rotation.y=Math.min(1,tt/.9)*Math.PI*2;tr.g.rotation.y+=dt*1.5}};
   Sd.setParty=()=>{state='party';tt=0};Sd.shovel=sh}
-function w3treasureWin(Sd,tr,T){const k=W3.k,r=Math.random();Sd.found=1;k.sand.n++;
+function w3aura(Sd,T){const g=new T.Group();Sd.g.add(g);const add=T.AdditiveBlending;
+  const tex=w3ctex(64,256,(c)=>{const gr=c.createLinearGradient(0,256,0,0);gr.addColorStop(0,'rgba(255,215,64,1)');gr.addColorStop(.5,'rgba(255,200,40,.45)');gr.addColorStop(1,'rgba(255,190,0,0)');c.fillStyle=gr;c.fillRect(0,0,64,256)});
+  const beamM=new T.MeshBasicMaterial({map:tex,transparent:true,blending:add,depthWrite:false,side:T.DoubleSide,opacity:0});
+  const beam=new T.Mesh(new T.CylinderGeometry(1.1,1.5,9,32,1,true),beamM);beam.position.y=4.5;g.add(beam);
+  const beam2=new T.Mesh(new T.CylinderGeometry(.55,.8,7,24,1,true),beamM.clone());beam2.position.y=3.5;g.add(beam2);
+  const halo=w3ctex(128,128,(c)=>{const gr=c.createRadialGradient(64,64,0,64,64,64);gr.addColorStop(0,'rgba(255,240,150,1)');gr.addColorStop(.35,'rgba(255,200,40,.7)');gr.addColorStop(1,'rgba(255,180,0,0)');c.fillStyle=gr;c.fillRect(0,0,128,128)});
+  const glow=new T.Sprite(new T.SpriteMaterial({map:halo,transparent:true,blending:add,depthWrite:false,opacity:0}));glow.scale.set(4.5,4.5,1);glow.position.y=.8;g.add(glow);
+  const ringM=new T.MeshBasicMaterial({color:'#ffd43b',transparent:true,blending:add,depthWrite:false,opacity:0,side:T.DoubleSide});
+  const rings=[1.4,2.1].map((r,i)=>{const m=new T.Mesh(new T.RingGeometry(r-.12,r,64),ringM.clone());m.rotation.x=-Math.PI/2;m.position.y=.05+i*.02;g.add(m);return m});
+  const spM=new T.MeshBasicMaterial({color:'#fff3bf',transparent:true,blending:add,depthWrite:false});
+  const sps=[...Array(16)].map((_,i)=>{const m=new T.Mesh(new T.OctahedronGeometry(.09),spM);g.add(m);return{m,a:i/16*Math.PI*2,r:1+Math.random()*.9,h:Math.random()*3,s:.6+Math.random()*.8}});
+  const L=new T.PointLight('#ffc107',0,14,1.6);L.position.y=1.6;g.add(L);
+  let tt=0;Sd.aura=(dt,t)=>{tt+=dt;const inn=Math.min(1,tt/.6),pulse=.75+Math.sin(t*5)*.25,f=Sd.g.scale.x;
+    beamM.opacity=.85*inn*pulse;beam2.material.opacity=.6*inn;beam.rotation.y+=dt*.6;beam2.rotation.y-=dt*1.1;
+    glow.material.opacity=inn*(.8+Math.sin(t*7)*.2);const gs=4.2+Math.sin(t*4)*.5;glow.scale.set(gs,gs,1);
+    rings.forEach((m,i)=>{m.material.opacity=inn*(.75-i*.2)*pulse;const sc=1+((tt*.5+i*.5)%1)*.35;m.scale.setScalar(sc);m.rotation.z+=dt*(i?-.8:.8)});
+    sps.forEach(p=>{p.a+=dt*p.s*1.6;p.h=(p.h+dt*p.s)%3.2;p.m.position.set(Math.sin(p.a)*p.r,.2+p.h,Math.cos(p.a)*p.r);p.m.rotation.y+=dt*4;p.m.scale.setScalar(1-p.h/3.6)});
+    L.intensity=inn*(3+Math.sin(t*6)*1.2)*f};
+  setTimeout(()=>{try{SFX.chest()}catch(e){}},500);try{tone(523,0,.5,'sine',.1);tone(784,.15,.6,'sine',.1);tone(1047,.3,.9,'sine',.1);tone(1568,.45,1.2,'triangle',.07)}catch(e){}}
+function w3treasureWin(Sd,tr,T){const k=W3.k,r=W3.forceLegend?0:Math.random();Sd.found=1;k.sand.n++;
   let coins=0,stars=0,tier;
   if(r<.02){coins=100;stars=5;tier=['💎','TRÉSOR LÉGENDAIRE!!!','legend']}
   else if(r<.08){stars=3+Math.floor(Math.random()*3);tier=['🌟','Trésor rare!','rare']}
@@ -2764,6 +2783,7 @@ function w3treasureWin(Sd,tr,T){const k=W3.k,r=Math.random();Sd.found=1;k.sand.n
   for(let i=0;i<(coins?Math.min(14,4+coins/6):0);i++){const m=new T.Mesh(new T.CylinderGeometry(.13,.13,.04,14),gold);m.position.y=.5;m.rotation.x=Math.PI/2;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.4,5+Math.random()*3,Math.cos(a)*1.4]})}
   for(let i=0;i<stars*2;i++){const m=new T.Mesh(new T.OctahedronGeometry(.2),starM);m.position.y=.5;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.2,6+Math.random()*3,Math.cos(a)*1.2]})}
   let st=null,rr={};if(coins)coinAdd(coins);if(stars)rr=award(stars);if(tier[2]==='legend'){st=giveSticker(k)}ev('chest');persist();hdr();
+  if(tier[2]==='legend')w3aura(Sd,T);
   Sd.setParty();W3.vy=6.5;setTimeout(()=>{if(W3&&W3.digging)W3.vy=6.5},700);
   SFX.win();setTimeout(()=>SFX.chest(),250);try{confetti(tier[2]==='legend'?160:tier[2]==='rare'?110:80)}catch(e){};gpRumble(.9,.9,500);
   const what=[coins?`+${coins} pièces`:'',stars?`+${stars} étoile${stars>1?'s':''}`:'',st?'+ un autocollant':''].filter(Boolean).join(' · ');
@@ -2771,7 +2791,7 @@ function w3treasureWin(Sd,tr,T){const k=W3.k,r=Math.random();Sd.found=1;k.sand.n
   hush();const nm=k.name;fr(tier[2]==='legend'?`OH WOW! ${nm}! C'est le trésor légendaire! C'est super rare! Tu es incroyable!`:tier[2]==='rare'?`Wow ${nm}! Un trésor rare plein d'étoiles! Bravo!`:`Youpi! ${nm}, tu as trouvé un trésor! ${coins?coins+' pièces':''}${coins&&stars?' et ':''}${stars?stars+(stars>1?' étoiles':' étoile'):''}!`);
   try{announce(rr)}catch(e){}
   setTimeout(()=>{if(!W3||!W3.pro||W3.pro.sand!==Sd)return;Sd.shovel&&Sd.shovel.parent&&Sd.shovel.parent.remove(Sd.shovel);const M=W3.pro.model;if(M)M.bob.rotation.y=0;W3.digging=false;W3.quiz=false;
-    let f=1;const fade=setInterval(()=>{f-=.08;Sd.g.scale.setScalar(Math.max(.01,f));if(f<=0){clearInterval(fade);Sd.g.parent&&Sd.g.parent.remove(Sd.g);if(W3&&W3.pro&&W3.pro.sand===Sd)W3.pro.sand=null}},40)},3200)}
+    let f=1;const fade=setInterval(()=>{f-=Sd.aura?.03:.08;Sd.g.scale.setScalar(Math.max(.01,f));if(f<=0){clearInterval(fade);Sd.g.parent&&Sd.g.parent.remove(Sd.g);if(W3&&W3.pro&&W3.pro.sand===Sd)W3.pro.sand=null}},40)},Sd.aura?6500:3200)}
 function w3proChests(){const P=W3.pro,T=P.T,sc=P.sc,k=W3.k;k.chests=k.chests||[];P.chests=[];const stone=new T.MeshStandardMaterial({color:'#a8b5c2',roughness:.9}),moss=new T.MeshStandardMaterial({color:'#8ce99a',roughness:.9});
   const wood=new T.MeshStandardMaterial({color:'#9c5b2e',roughness:.7}),gold=new T.MeshStandardMaterial({color:'#ffd43b',metalness:.7,roughness:.25,emissive:new T.Color('#ff922b'),emissiveIntensity:.3});
   W3.P.forEach((p,i)=>{if(!p.first||i===0)return;const id='c'+p.wi;if(k.chests.includes(id))return;const r=Math.hypot(p.x,p.z)||1,ox=-p.z/r,oz=p.x/r;
