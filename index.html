@@ -615,6 +615,8 @@ html,body{overscroll-behavior:none}
 .w3dig{position:absolute;right:14px;bottom:108px;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-size:22px;font-weight:800;color:#5c3a00;background:linear-gradient(#ffe066,#fab005);box-shadow:0 5px 0 #c77d00,0 0 0 4px rgba(255,255,255,.7);cursor:pointer;z-index:4;animation:digp 1s ease-in-out infinite;touch-action:none}@keyframes digp{50%{transform:scale(1.08)}}
 @media (max-height:500px){.w3dig{bottom:96px;font-size:19px;padding:9px 16px}}
 .skh{margin:14px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.skh small{font-size:15px;font-weight:600;opacity:.75}.tileb.skin img{width:84px;height:84px;object-fit:contain}.tileb.skin.buy{background:linear-gradient(#fff9db,#ffec99)}.tileb.skin.soon{cursor:default;opacity:.85;border:3px dashed var(--line);box-shadow:none}
+.phr{font-size:30px;font-weight:800;line-height:1.35;margin:10px 4px;text-align:center}.phr span{display:inline-block;padding:0 4px;border-radius:10px;transition:background .3s,color .3s}.phr span.ok{background:#d3f9d8;color:#2b8a3e}.phr span.no{background:#ffe3e3;color:#c92a2a}.dphr{font-size:22px;font-weight:800;background:#fff;border-radius:16px;padding:8px 14px;box-shadow:0 3px 0 rgba(0,0,0,.1)}
+@media (max-height:500px) and (orientation:landscape){.phr{font-size:24px;margin:4px}}
 </style>
 </head>
 <body>
@@ -1197,7 +1199,7 @@ const IC={
  flame:`<path d="M32 6c4 10 16 14 16 30a16 16 0 01-32 0c0-8 5-12 7-18 2 6 6 8 6 8 0-8 1-14 3-20z" fill="#ff8a3d" ${O}/><path d="M32 31c3 5 8 7 8 13a8 8 0 01-16 0c0-5 4-8 8-13z" fill="#ffd23f"/>`,
  gift:`<rect x="10" y="27" width="44" height="28" rx="4" fill="#ff5d73" ${O}/><rect x="7" y="19" width="50" height="10" rx="3" fill="#ff8a9b" ${O}/><path d="M32 19v36" stroke="#ffd23f" stroke-width="7"/><path d="M32 19c-6-10-16-8-12-2 2 3 12 2 12 2zM32 19c6-10 16-8 12-2-2 3-12 2-12 2z" fill="#ffd23f" ${O}/>`};
 const ic=(n,s=64)=>`<svg viewBox="0 0 64 64" width="${s}" height="${s}" aria-hidden="true">${IC[n]||''}</svg>`;
-const MIC={learn:'mic',find:'find',yesno:'yesno',bubbles:'bubbles',memory:'cards',race:'watch',spell:'abc'};
+const MIC={phrases:'mic',learn:'mic',find:'find',yesno:'yesno',bubbles:'bubbles',memory:'cards',race:'watch',spell:'abc'};
 const gcard=o=>`<button class="gcard" style="--c:${o.c}" ${o.attr||''}><span class="art"><i class="sp s1"></i><i class="sp s2"></i>${ic(o.ic)}</span><span class="gtx"><b>${o.t}</b><small>${o.d}</small>${o.extra||''}</span></button>`;
 let noEnter=false;
 new MutationObserver(()=>{if(noEnter){noEnter=false;return}panel.classList.remove('enter');void panel.offsetWidth;panel.classList.add('enter')}).observe(panel,{childList:true});
@@ -1217,6 +1219,7 @@ Object.assign(IC,{
  puzzle:`<path d="M10 22h12a6 6 0 1112 0h12v12a6 6 0 110 12v12H34a6 6 0 10-12 0H10V46a6 6 0 100-12z" fill="#ffd23f" ${O}/>`,
  point:`<path d="M24 60c-7 0-11-4-13-9L5 38c-1-4 3-6 6-4l7 6V10a5 5 0 0110 0v19c2-2 6-2 7 1 2-2 6-2 7 1 2-1 6 0 7 3v14c0 9-6 14-14 14z" fill="#f3c48f" ${O}/>`});
 MIC.build='puzzle';
+MODES.push({id:'phrases',fr:'Répète la phrase',i:'🗣️',d:'Bobo dit une phrase, tu la répètes',c:'#f76707',ins:'Écoute la phrase de Bobo, puis répète-la au complet!'});
 MODES.push({id:'build',fr:'Construis la phrase',i:'🧩',d:'Place les mots dans le bon ordre',c:'#12b886',ins:'Place les mots dans le bon ordre pour faire une phrase!'});
 const COIN='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="#ffc83d" stroke="#e09b00" stroke-width="2"/><circle cx="12" cy="12" r="6.5" fill="none" stroke="#e09b00" stroke-width="1.5"/><path d="M10.5 9h2v6" stroke="#b37400" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 const BEAR='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="15" cy="22" r="9" fill="#b9733a"/><circle cx="49" cy="22" r="9" fill="#b9733a"/><circle cx="32" cy="37" r="22" fill="#c98448"/><path d="M10 31Q10 8 32 8T54 31Q32 24 10 31Z" fill="#2457d6"/><circle cx="24" cy="37" r="3.5" fill="#2a1608"/><circle cx="40" cy="37" r="3.5" fill="#2a1608"/><ellipse cx="32" cy="47" rx="9" ry="7" fill="#f1cf9f"/><ellipse cx="32" cy="44" rx="3.5" ry="2.5" fill="#2a1608"/></svg>';
@@ -1398,8 +1401,8 @@ function modes(){view='modes';reset();hdr();const k=kid(),w=WORLDS[worldOf(theme
   $('#bk').onclick=themes;bub.textContent=theme.en+'!';
   $$('.gcard[data-m]').forEach(b=>b.onclick=()=>{const m=MODES.find(x=>x.id===b.dataset.m),go=()=>launch(m.c,MIC[m.id],m.fr,()=>start(m.id));(k.demo||{})[m.id]?go():demo(m.id,go)})}
 function start(m){mode=m;idx=0;errors=0;newWords=[];const d=diff();
-  round=shuffle(m==='spell'?spellPool():m==='build'?sentPool():theme.items).slice(0,m==='build'?5:d.n);
-  ({learn,find,yesno,bubbles,memory,spell,race,build})[m]()}
+  round=m==='phrases'?phrPool(d):shuffle(m==='spell'?spellPool():m==='build'?sentPool():theme.items).slice(0,m==='build'?5:d.n);
+  ({learn,find,yesno,bubbles,memory,spell,race,build,phrases})[m]()}
 
 /* ---------- démo animée « comment jouer » ---------- */
 function demo(m,then){const t=theme||THEMES[0],its=shuffle(t.items).slice(0,3),k=kid(),md=MODES.find(x=>x.id===m);const P=o=>`<span class="dpic">${pic(o)}</span>`;
@@ -1411,6 +1414,7 @@ function demo(m,then){const t=theme||THEMES[0],its=shuffle(t.items).slice(0,3),k
    memory:`<div class="d-mem">${[0,1,2,3].map(i=>`<span class="dm m${i}"><b>?</b>${P(its[i===0||i===3?0:1])}</span>`).join('')}</div>`,
    race:`<div class="dtrack"><i></i></div><div class="d-row low">${its.map((o,i)=>`<span class="dt${i===2?' tgt':''}">${P(o)}</span>`).join('')}</div>`,
    spell:`<div class="d-sp"><span class="dslots"><i>C</i><i>A</i><i>T</i></span><span class="dletters"><i class="l1">A</i><i class="l0">C</i><i class="l2">T</i></span></div>`,
+   phrases:`<div class="dl"><span class="dphr">« I like cats. »</span><span class="dmic">${ic('mic',72)}<i></i><i></i></span></div>`,
    build:`<div class="d-sp"><span class="dslots w"><i>I</i><i>like</i><i>cats</i></span><span class="dletters w"><i class="l1">like</i><i class="l2">cats</i><i class="l0">I</i></span></div>`}[m];
   const o=document.createElement('div');o.className='demo';o.style.setProperty('--c',md.c);
   o.innerHTML=`<div class="dbox" role="dialog" aria-label="Comment jouer"><b class="dt1">${ic(MIC[m],44)} ${md.fr}</b><div class="dstage d-${m}">${body}<svg class="finger" viewBox="0 0 64 64" aria-hidden="true">${IC.point}</svg></div><p>${md.ins}</p><button class="btn green" id="dok">J'ai compris! ▶</button></div>`;
@@ -1445,6 +1449,37 @@ const SENT={animals:[['The cat is small.','🐱'],['I have a dog.','🐶'],['The
  alphabet:[['A is for apple.','🍎'],['B is for bear.','🐻'],['C is for cat.','🐱'],['D is for dog.','🐶']],
  phrases:[['How are you today?','🙂'],['Thank you very much.','🙏'],['Good night, Bobo.','🌙'],['I love you.','❤️'],['Hello, my name is Bobo.','👋']]};
 const sentPool=()=>(SENT[theme.id]||SENT.phrases).map(([s,e])=>({s,e,en:s}));
+/* ---------- répète la phrase ---------- */
+const phrPool=d=>{let P=sentPool();P=shuffle(P);if(d.tiny||d.easy)P.sort((a,b)=>a.s.split(' ').length-b.s.split(' ').length);return P.slice(0,d.tiny?3:d.easy?4:5)};
+const NUMW={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine',10:'ten'};
+const phrWords=t=>norm(String(t).replace(/\d+/g,n=>' '+(NUMW[n]||n)+' ').replace(/'/g,'')).split(/\s+/).filter(Boolean);
+function phrScore(heard,target){const T=phrWords(target);let best={n:0,hit:[]};(heard||[]).forEach(h=>{const H=phrWords(h);const hit=T.map(t=>H.some(w=>w===t||(t.length>3&&lev(w,t)<=1)||(t.length>5&&lev(w,t)<=2)));const n=hit.filter(Boolean).length;if(n>best.n)best={n,hit}});return{pc:best.n/Math.max(1,T.length),hit:best.hit.length?best.hit:T.map(()=>false),T}}
+async function phrases(){if(idx>=round.length)return finish();
+  view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=d.tiny?.5:d.easy?.6:.75;
+  panel.innerHTML=top(dots())+`<div class="card big"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="phr" id="phr">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
+  <div class="row"><button class="btn ghost" id="again">🔊 Encore</button><button class="btn ghost" id="slow">🐢 Lentement</button><button class="btn big" id="mic"></button></div>
+  <p class="heard" id="heard"></p><button class="link" id="skip">Passer ➜</button></div>`;
+  bindBack();const next=()=>{idx++;phrases()};$('#skip').onclick=()=>{errors++;hush();next()};
+  const sayIt=()=>{hush();say(it.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
+  $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
+  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.textContent=on?"👂 J'écoute…":micOK?'🎤 À toi!':"✋ Je l'ai dit!"};setMic();
+  const paint=hit=>$$('#phr span').forEach((e,i)=>{const t=phrWords(words[i])[0];const j=phrWords(it.s).indexOf(t);e.className=hit?(hit[i]?'ok':'no'):''});
+  const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
+  $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(1);
+    hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
+    const heard=await listen(9000);if(my!==seq)return;setMic(false);busy=false;
+    if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
+    if(!heard.length){busy=true;await fr("Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
+    const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
+    if(r.pc>=need)return win(r.pc);
+    tries++;errors++;SFX.bad();anim('sad');busy=true;
+    if(tries>=3){await say('Good try! '+it.s);if(my===seq){busy=false;next()}return}
+    const miss1=words.filter((w,i)=>!r.hit[i]).map(w=>w.replace(/[.?!,]/g,''));
+    await fr(r.pc>=.4?'Presque! Écoute bien les mots en rouge.':'Écoute encore et répète toute la phrase.');if(my!==seq)return;
+    if(r.pc>=.4&&miss1.length&&miss1.length<=3){for(const w of miss1){if(my!==seq)return;await say(w);await wait(150)}}
+    await say(it.s);busy=false};
+  if(!await intro(my))return;await say(it.s);if(my!==seq)return;await say(rand(['Your turn!','Now you say it!','Say it with me!']))}
 async function build(){if(idx>=round.length)return finish();
   view='game';reset();const my=seq,it=round[idx],W=it.s.replace(/[.?!,]/g,'').split(' '),punct=(it.s.match(/[.?!]$/)||['.'])[0];let pos=0;const tiles=shuffle(W.map(w=>w));
   panel.innerHTML=top(dots())+`<div class="card"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="slots ws">${W.map(()=>'<span></span>').join('')}<em>${punct}</em></div>
