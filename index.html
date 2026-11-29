@@ -614,6 +614,7 @@ html,body{overscroll-behavior:none}
 @media (max-height:500px) and (orientation:landscape){.xpend{margin:2px auto 4px}.xpbar.big{height:12px}}
 .w3dig{position:absolute;right:14px;bottom:108px;border:0;border-radius:99px;padding:12px 20px;font:inherit;font-size:22px;font-weight:800;color:#5c3a00;background:linear-gradient(#ffe066,#fab005);box-shadow:0 5px 0 #c77d00,0 0 0 4px rgba(255,255,255,.7);cursor:pointer;z-index:4;animation:digp 1s ease-in-out infinite;touch-action:none}@keyframes digp{50%{transform:scale(1.08)}}
 @media (max-height:500px){.w3dig{bottom:96px;font-size:19px;padding:9px 16px}}
+.skh{margin:14px 0 6px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.skh small{font-size:15px;font-weight:600;opacity:.75}.tileb.skin img{width:84px;height:84px;object-fit:contain}.tileb.skin.buy{background:linear-gradient(#fff9db,#ffec99)}.tileb.skin.soon{cursor:default;opacity:.85;border:3px dashed var(--line);box-shadow:none}
 </style>
 </head>
 <body>
@@ -742,6 +743,9 @@ try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
 S.el=S.el||{key:'',ve:'',vf:''};const normK=k=>{k.spent=k.spent||0;k.owned=k.owned||[];k.wear=k.wear||{};k.log=k.log||{};k.miss=k.miss||{};k.race=k.race||{};k.storyDone=k.storyDone||[];k.chest=k.chest||''};S.kids.forEach(normK);S.del=S.del||{};
 let syHook=null;const persist=()=>{try{syHook&&syHook.stamp();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{syHook&&syHook.push()}catch(e){}};
 const kid=()=>S.kids.find(k=>k.id===S.cur);
+/* skins 3D achetables avec des étoiles : ajoute {id,fr,i,file,price} ici (fichier .glb dans le dossier skins/) */
+const SKINS=[];const SKIN_PRICE=100;
+const starsAvail=k=>Math.max(0,(k.stars||0)-(k.starSpent||0));
 const need=i=>Math.max(0,(i-3)*4);
 const unl=i=>S.unlockAll||i<4||(kid()?.stars||0)>=need(i);
 
@@ -1023,10 +1027,19 @@ function examNews(k){const N=k.examNews||[];if(!N.length)return;k.examNews=[];pe
 
 function shop(keep){if(!keep)reset();else noEnter=true;view='shop';hdr();const k=kid();if(!k)return profiles();
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${COIN} ${k.coins||0} pièces</span></div><h2>La boutique de Bobo</h2>
-  <p class="lead">Achète des vêtements avec tes pièces! Clique un objet que tu as déjà pour le mettre ou l'enlever.</p>
+  <h3 class="skh">✨ Skins 3D <small>${SKIN_PRICE} ⭐ chacun · tu as <b>${starsAvail(k)} ⭐</b></small></h3>
+  <div class="grid skg">${[{id:'bobo',fr:'Bobo classique',i:'🐻',price:0},...SKINS].map(sk=>{const own=sk.id==='bobo'||(k.skins||[]).includes(sk.id),on=(k.skin||'bobo')===sk.id;
+    return `<button class="tileb skin${on?' worn':''}${own?'':' buy'}" data-sk="${sk.id}">${sk.img?`<img src="${sk.img}" alt="">`:`<span class="i">${sk.i||'🧸'}</span>`}<b>${esc(sk.fr)}</b><small>${on?'✔ Bobo est comme ça':own?'Clique pour choisir':(sk.price||SKIN_PRICE)+' ⭐'}</small></button>`}).join('')}
+  ${SKINS.length?'':'<div class="tileb skin soon"><span class="i">🎁</span><b>De nouveaux skins arrivent bientôt!</b><small>Ramasse des étoiles en attendant</small></div>'}</div>
+  <h3 class="skh">👕 Vêtements <small>avec tes pièces</small></h3>
+  <p class="lead">Clique un objet que tu as déjà pour le mettre ou l'enlever.</p>
   <div class="grid">${WEAR.map(w=>{const own=k.owned.includes(w.id),worn=k.wear[w.s]===w.id;
     return `<button class="tileb${worn?' worn':''}" data-w="${w.id}"><span class="i">${w.i}</span><b>${w.fr}</b><small>${worn?'✔ Bobo le porte':own?'Clique pour mettre':w.exam?'🎓 Réussis un examen':w.c*3+' pièces'}</small></button>`}).join('')}</div><p class="heard" id="msg"></p>`;
   $('#bk').onclick=hub;
+  $$('.tileb[data-sk]').forEach(b=>b.onclick=()=>{const id=b.dataset.sk,sk=SKINS.find(x=>x.id===id)||{id:'bobo',fr:'Bobo classique',price:0};k.skins=k.skins||[];const own=id==='bobo'||k.skins.includes(id),price=sk.price||SKIN_PRICE;
+    if(own){k.skin=id;persist();SFX.tick();anim('jump');hush();fr(id==='bobo'?'Bobo reprend son look classique!':'Bobo est maintenant '+sk.fr+'! Va le voir dans l’aventure!');shop(true);return}
+    if(starsAvail(k)>=price){k.starSpent=(k.starSpent||0)+price;k.skins.push(id);k.skin=id;persist();hdr();SFX.win();try{confetti(70)}catch(e){};anim('jump');hush();fr(`Wow! Tu as acheté le skin ${sk.fr}! Va voir Bobo dans l’aventure!`);toast(`<span class="medal gold">${sk.i||'✨'}</span><div><small>Nouveau skin!</small><b>${esc(sk.fr)}</b></div>`);shop(true)}
+    else{SFX.bad();anim('sad');const m=price-starsAvail(k);$('#msg').textContent=`Il te manque ${m} étoile${m>1?'s':''}. Joue encore pour en gagner!`;hush();fr(`Il te manque ${m} étoiles!`)}});
   $$('.tileb[data-w]').forEach(b=>b.onclick=()=>{const w=WEAR.find(x=>x.id===b.dataset.w);
     if(k.owned.includes(w.id)){if(k.wear[w.s]===w.id){delete k.wear[w.s];SFX.flip()}else{k.wear[w.s]=w.id;anim('jump');SFX.tick();hush();say(rand(['I love it!','So cool!','Looking good!']))}persist();applyWear();shop(true)}
     else if((k.coins||0)>=w.c*3){k.coins-=w.c*3;k.owned.push(w.id);k.wear[w.s]=w.id;announce({badges:checkBadges(k)});persist();hdr();applyWear();SFX.win();confetti(30);anim('jump');hush();say('Wow! Thank you!');shop(true)}
@@ -1271,7 +1284,7 @@ function pic(it){
   if(it.t==='letter')return `<span class="ltr">${it.en.toUpperCase()}</span><span class="lex">${it.p}</span>`;
   return `<span class="emo">${it.p}</span>`}
 function hdr(){const k=kid();['kidChip','starPill','coinPill','streakPill','albumBtn'].forEach(id=>$('#'+id).hidden=!k);
-  if(k){$('#kidChip').innerHTML=`<span>${k.av}</span>${esc(k.name)}`;$('#stars').textContent=k.stars;$('#coins').textContent=k.coins||0;$('#streak').textContent=k.days||1}
+  if(k){$('#kidChip').innerHTML=`<span>${k.av}</span>${esc(k.name)}`;$('#stars').textContent=starsAvail(k);$('#coins').textContent=k.coins||0;$('#streak').textContent=k.days||1}
   xpHdr();const d=diff();document.documentElement.dataset.age=k?(d.tiny?'tiny':d.hard?'big':'mid'):'';applyWear();applyPet()}
 function learned(it){const k=kid();if(!k)return;const first=!k.words[it.en];k.words[it.en]=(k.words[it.en]||0)+1;todayLog(k).ok++;k.coins=(k.coins||0)+1;
   if(first){newWords.push(it);ev('new')}ev('ok');if(theme)ev('ok:'+theme.id);persist();const c=$('#coins');if(c)c.textContent=k.coins}
@@ -2293,7 +2306,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
 
 /* ---------- écran 3D ---------- */
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${k.stars} ⭐</span><span class="w3lvl" id="w3lv">${lvlHTML(k)}</span><button class="mini" id="w3h" title="Aide" aria-label="Aide : comment jouer">❓</button><button class="mini" id="w3m">🎯 Missions</button><button class="mini" id="w3c2">📖 Collection</button><button class="mini" id="w3f">🏆 Famille</button><button class="mini" id="w3s">🛍️ Boutique</button><button class="mini" id="w3g" title="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}" aria-label="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}">${S.gfx==='simple'?'✨':'⚡'}</button><button class="mini" id="w2d" title="Carte classique" aria-label="Carte classique">🗺️</button></div>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Accueil</button><span class="score">${starsAvail(k)} ⭐</span><span class="w3lvl" id="w3lv">${lvlHTML(k)}</span><button class="mini" id="w3h" title="Aide" aria-label="Aide : comment jouer">❓</button><button class="mini" id="w3m">🎯 Missions</button><button class="mini" id="w3c2">📖 Collection</button><button class="mini" id="w3f">🏆 Famille</button><button class="mini" id="w3s">🛍️ Boutique</button><button class="mini" id="w3g" title="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}" aria-label="${S.gfx==='simple'?'Beaux graphismes':'Mode simple'}">${S.gfx==='simple'?'✨':'⚡'}</button><button class="mini" id="w2d" title="Carte classique" aria-label="Carte classique">🗺️</button></div>
   <div class="w3wrap" id="w3wrap"><canvas id="w3c" tabindex="0" aria-label="Monde 3D de Bobo"></canvas>
    
    <div class="w3prompt" id="w3p" hidden></div><div class="w3fsbar"><button class="w3fsb" id="w3home" aria-label="Accueil">🏠</button><button class="w3fsb" id="w3fs" aria-label="Plein écran">⛶</button></div><div class="w3rot" id="w3rot"><div>📱↻<b>Tourne ton téléphone!</b><small>Le monde de Bobo est plus beau à l’horizontale.</small><button class="btn ghost" id="w3rotok">Continuer comme ça</button></div></div><div class="w3hunt" id="w3hunt" hidden></div>
@@ -2782,7 +2795,7 @@ function w3treasureWin(Sd,tr,T){const k=W3.k,r=W3.forceLegend?0:Math.random();Sd
   const P=W3.pro,gold=Sd.gold,starM=new T.MeshStandardMaterial({color:'#ffe066',emissive:new T.Color('#ffd43b'),emissiveIntensity:1});
   for(let i=0;i<(coins?Math.min(14,4+coins/6):0);i++){const m=new T.Mesh(new T.CylinderGeometry(.13,.13,.04,14),gold);m.position.y=.5;m.rotation.x=Math.PI/2;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.4,5+Math.random()*3,Math.cos(a)*1.4]})}
   for(let i=0;i<stars*2;i++){const m=new T.Mesh(new T.OctahedronGeometry(.2),starM);m.position.y=.5;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.2,6+Math.random()*3,Math.cos(a)*1.2]})}
-  let st=null,rr={};if(coins)coinAdd(coins);if(stars)rr=award(stars);if(tier[2]==='legend'){st=giveSticker(k)}ev('chest');persist();hdr();$$('.top .score').forEach(e=>e.textContent=k.stars+' ⭐');
+  let st=null,rr={};if(coins)coinAdd(coins);if(stars)rr=award(stars);if(tier[2]==='legend'){st=giveSticker(k)}ev('chest');persist();hdr();$$('.top .score').forEach(e=>e.textContent=starsAvail(k)+' ⭐');
   if(tier[2]==='legend')w3aura(Sd,T);
   Sd.setParty();W3.vy=6.5;setTimeout(()=>{if(W3&&W3.digging)W3.vy=6.5},700);
   SFX.win();setTimeout(()=>SFX.chest(),250);try{confetti(tier[2]==='legend'?160:tier[2]==='rare'?110:80)}catch(e){};gpRumble(.9,.9,500);
@@ -2895,7 +2908,7 @@ function w3proBuild(){const P=W3.pro,T=P.T,sc=P.sc,U=P.U,R=rng(91);
     const s=.7+R()*.7;m4.compose(v.set(x,0,z),q.setFromEuler(e.set(0,R()*6.28,0)),sv.set(s,s*(.8+R()*.5),s));im.setMatrixAt(n,m4);im.setColorAt(n,cc.setHSL(BB.tuft[0]+R()*.05,BB.tuft[1]+R()*.15,BB.tuft[2]+R()*.12));n++}
   im.count=n;im.receiveShadow=true;sc.add(im);
   // le modèle 3D perso de Bobo (importé dans l'espace parents)
-  aGet('bobo.glb').then(buf=>{if(!W3||W3.pro!==P)return;if(buf)return loadGLTF().then(L=>new Promise((res,rej)=>new L().parse(buf,'',res,rej)));return w3assets(P).then(ok=>ok?P.getModel('bobo').catch(()=>null):null)}).then(g=>{if(g&&W3&&W3.pro===P)w3proModel(g)}).catch(e=>console.warn('modèle Bobo',e));
+  const skin=SKINS.find(x=>x.id===(W3.k.skin||'bobo'));(skin?fetch(skin.file).then(r=>{if(!r.ok)throw new Error('skin '+r.status);return r.arrayBuffer()}).catch(e=>{console.warn('skin',e);return null}):Promise.resolve(null)).then(sb=>sb||aGet('bobo.glb')).then(buf=>{if(!W3||W3.pro!==P)return;if(buf)return loadGLTF().then(L=>new Promise((res,rej)=>new L().parse(buf,'',res,rej)));return w3assets(P).then(ok=>ok?P.getModel('bobo').catch(()=>null):null)}).then(g=>{if(g&&W3&&W3.pro===P)w3proModel(g)}).catch(e=>console.warn('modèle Bobo',e));
   w3assets(P).then(ok=>{if(!ok||!W3||W3.pro!==P)return;w3companion();w3proNature().catch(e=>console.warn('nature',e));w3proPets().catch(e=>console.warn('animaux',e))})}
 function w3proModel(g){const P=W3.pro,T=P.T,m=g.scene;m.updateMatrixWorld(true);m.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true}if(o.isSkinnedMesh){o.frustumCulled=false;o.skeleton.update();o.computeBoundingBox();o.computeBoundingSphere()}});
   const box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3());m.scale.setScalar(2.15/Math.max(.001,sz.y));
