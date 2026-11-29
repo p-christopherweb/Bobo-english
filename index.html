@@ -2870,16 +2870,19 @@ function netListen(name,path,cb){netUnlisten(name);if(!netOK())return;const L={t
 function netUnlisten(name){const L=NET.sse[name];if(!L)return;L.dead=true;clearInterval(L.timer);try{L.es&&L.es.close()}catch(_){}delete NET.sse[name]}
 /* --- l'île à deux --- */
 function netIslandStart(){if(!netOK()||!W3||!W3.pro)return;NET.players={};NET.joinTold={};NET.sendT=0;NET.msgSeen={};
-  netListen('pl','/players',tree=>{const now=performance.now();for(const id in tree){if(id===NET.dev)continue;const p=tree[id];if(!p||typeof p!=='object')continue;const was=NET.players[id];NET.players[id]={...p,rt:now};
+  netListen('pl','/players',tree=>{const now=performance.now();for(const id in tree){if(id===NET.dev)continue;const p=tree[id];if(!p||typeof p!=='object')continue;const was=NET.players[id];if(was&&p.s&&was.s&&p.s<was.s)continue;if(!was||p.s!==was.s)NET.rx=(NET.rx||0)+1;NET.players[id]={...p,rt:now};
       if(!was&&!NET.joinTold[id]&&p.n){NET.joinTold[id]=1;toast(`<span class="medal">🧸</span><div><small>Online!</small><b>${esc(p.n)} is on the island!</b></div>`);SFX.tick&&SFX.tick();hush();ef(p.n+' is here! Let\'s play together!',p.n+' est sur l\'île! Jouez ensemble!')}
       if(p.msg&&p.msg.id&&!NET.msgSeen[p.msg.id]){NET.msgSeen[p.msg.id]=1;if(Date.now()-(p.msg.t||0)<60000||!p.msg.t)netShowMsg(id,p)}}
     for(const id in NET.players)if(!tree[id])delete NET.players[id]});
   netSend(true)}
 function netListenSands(){if(!netOK()||!NET.sandDay)return;netListen('sd','/sands/'+NET.sandDay,tree=>{for(const id in tree)w3sandRemote(id,tree[id])})}
 function netIslandStop(){netUnlisten('pl');netUnlisten('sd');if(netOK())netReq('/players/'+NET.dev,'DELETE').catch(()=>{});for(const id in NET.av){const a=NET.av[id];try{a.holder&&a.holder.parent&&a.holder.parent.remove(a.holder)}catch(_){}}NET.av={};NET.players={};NET.sandDay=null;const b=$('#w3net');if(b)b.hidden=true;const m=$('#w3netm');if(m)m.remove()}
-function netSend(force){if(!netOK()||!W3||!W3.k)return;const now=performance.now(),mv=!!W3.moving||W3.y>.05;if(!force&&now-NET.sendT<(mv?130:4000))return;NET.sendT=now;
-  const k=W3.k;const rec={n:k.name,av:k.av,sk:k.skin||'bobo',x:Math.round(W3.pos[0]*100)/100,z:Math.round(W3.pos[1]*100)/100,y:Math.round(W3.y*100)/100,f:Math.round(W3.face*100)/100,m:mv?1:0,t:{'.sv':'timestamp'}};if(NET.myMsg)rec.msg=NET.myMsg;
-  if(NET.busy){NET.pend=1;return}NET.busy=1;netReq('/players/'+NET.dev,'PUT',rec).catch(()=>{}).then(()=>{NET.busy=0;if(NET.pend){NET.pend=0;netSend(true)}})}
+function netSend(force){if(!netOK()||!W3||!W3.k)return;const now=performance.now(),mv=!!W3.moving||W3.y>.05;
+  if(NET.lp){const dt=(now-NET.lp[2])/1000;if(dt>0.02){const vx=(W3.pos[0]-NET.lp[0])/dt,vz=(W3.pos[1]-NET.lp[1])/dt;NET.v=[(NET.v?NET.v[0]:0)*.5+vx*.5,(NET.v?NET.v[1]:0)*.5+vz*.5];NET.lp=[W3.pos[0],W3.pos[1],now]}}else NET.lp=[W3.pos[0],W3.pos[1],now];
+  if(!mv)NET.v=[0,0];const stop=NET.wasMv&&!mv;NET.wasMv=mv;
+  if(!force&&!stop&&now-NET.sendT<(mv?150:4000))return;NET.sendT=now;
+  const k=W3.k;const v=NET.v||[0,0];const rec={n:k.name,av:k.av,sk:k.skin||'bobo',x:Math.round(W3.pos[0]*100)/100,z:Math.round(W3.pos[1]*100)/100,y:Math.round(W3.y*100)/100,f:Math.round(W3.face*100)/100,vx:Math.round(v[0]*100)/100,vz:Math.round(v[1]*100)/100,m:mv?1:0,s:(NET.seq=(NET.seq||0)+1),t:{'.sv':'timestamp'}};if(NET.myMsg)rec.msg=NET.myMsg;
+  if((NET.fly||0)>=3)return;NET.fly=(NET.fly||0)+1;netReq('/players/'+NET.dev,'PUT',rec).catch(()=>{}).then(()=>{NET.fly--})}
 function netAvatarLoad(id,p){const P=W3.pro,T=P.T;const A={sk:p.sk,holder:new T.Group(),bob:new T.Group(),mix:null,acts:{},cur:null,pos:[p.x,p.z],y:p.y||0,f:p.f||0};A.holder.add(A.bob);P.sc.add(A.holder);A.holder.position.set(p.x,p.y||0,p.z);
   const lab=w3ctex(256,64,c=>{c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.roundRect(4,8,248,48,24);c.fill();c.fillStyle='#1d1a4d';c.font='bold 30px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText((p.av||'')+' '+(p.n||''),128,33)});
   const sp=new T.Sprite(new T.SpriteMaterial({map:lab,depthTest:false,transparent:true}));sp.scale.set(2.2,.55,1);sp.position.y=2.75;sp.renderOrder=9;A.holder.add(sp);A.label=sp;
@@ -2889,11 +2892,11 @@ function netAvatarLoad(id,p){const P=W3.pro,T=P.T;const A={sk:p.sk,holder:new T.
     const box=new T.Box3().setFromObject(m),sz=box.getSize(new T.Vector3());m.scale.setScalar(2.15/Math.max(.001,sz.y));const b2=new T.Box3().setFromObject(m),c=b2.getCenter(new T.Vector3());m.position.set(-c.x,-b2.min.y,-c.z);
     A.bob.remove(A.tmp);A.bob.add(m);if(g.animations&&g.animations.length){A.mix=new T.AnimationMixer(m);const fd=re=>g.animations.find(a=>re.test(a.name));const AC={idle:fd(/idle|stand|breath/i),walk:fd(/walk/i)||fd(/run|jog/i),jump:fd(/jump/i)};for(const k in AC)if(AC[k])A.acts[k]=A.mix.clipAction(AC[k])}}).catch(()=>{});
   return A}
-function netIslandTick(dt,now){if(!netOK()||!W3||!W3.pro)return;netSend(false);const P=W3.pro;let n=0;
+function netIslandTick(dt,now){if(!netOK()||!W3||!W3.pro)return;netSend(false);if(now-(NET.rxT||0)>10000){if(NET.rxT&&Object.keys(NET.players).length)slog('🌐 réseau : '+((NET.rx||0)/((now-NET.rxT)/1000)).toFixed(1)+' mises à jour/s reçues, '+(NET.fly||0)+' envois en cours');NET.rx=0;NET.rxT=now}const P=W3.pro;let n=0;
   for(const id in NET.players){const p=NET.players[id];if(now-p.rt>20000){delete NET.players[id];continue}n++;let A=NET.av[id];
     if(A&&A.sk!==p.sk){try{A.holder.parent.remove(A.holder)}catch(_){}A=null;delete NET.av[id]}
     if(!A)A=NET.av[id]=netAvatarLoad(id,p);
-    const k=Math.min(1,dt*10);A.pos[0]+=(p.x-A.pos[0])*k;A.pos[1]+=(p.z-A.pos[1])*k;A.y+=((p.y||0)-A.y)*k;let df=(p.f||0)-A.f;while(df>Math.PI)df-=Math.PI*2;while(df<-Math.PI)df+=Math.PI*2;A.f+=df*k;
+    const ag=Math.min(1.2,(now-p.rt)/1000),tx=p.x+(p.m?(p.vx||0)*ag:0),tz=p.z+(p.m?(p.vz||0)*ag:0);const far=Math.hypot(tx-A.pos[0],tz-A.pos[1])>12;const k=far?1:Math.min(1,dt*7);A.pos[0]+=(tx-A.pos[0])*k;A.pos[1]+=(tz-A.pos[1])*k;A.y+=((p.y||0)-A.y)*Math.min(1,dt*10);let df=(p.f||0)-A.f;while(df>Math.PI)df-=Math.PI*2;while(df<-Math.PI)df+=Math.PI*2;A.f+=df*k;
     A.holder.position.set(A.pos[0],A.y,A.pos[1]);A.holder.rotation.y=A.f;
     const w=(p.y||0)>.05&&A.acts.jump?'jump':p.m?(A.acts.walk?'walk':'idle'):(A.acts.idle?'idle':null);
     if(A.mix){if(w!==A.cur){const nx=w&&A.acts[w],pv=A.cur&&A.acts[A.cur];if(nx)nx.reset().fadeIn(.2).play();if(pv)pv.fadeOut(.2);A.cur=w}A.mix.update(dt)}else{A.bob.position.y=p.m?Math.abs(Math.sin(now/120))*.12:0}
