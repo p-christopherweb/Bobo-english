@@ -2782,7 +2782,7 @@ function w3treasureWin(Sd,tr,T){const k=W3.k,r=W3.forceLegend?0:Math.random();Sd
   const P=W3.pro,gold=Sd.gold,starM=new T.MeshStandardMaterial({color:'#ffe066',emissive:new T.Color('#ffd43b'),emissiveIntensity:1});
   for(let i=0;i<(coins?Math.min(14,4+coins/6):0);i++){const m=new T.Mesh(new T.CylinderGeometry(.13,.13,.04,14),gold);m.position.y=.5;m.rotation.x=Math.PI/2;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.4,5+Math.random()*3,Math.cos(a)*1.4]})}
   for(let i=0;i<stars*2;i++){const m=new T.Mesh(new T.OctahedronGeometry(.2),starM);m.position.y=.5;Sd.g.add(m);const a=Math.random()*Math.PI*2;Sd.bits.push({m,v:[Math.sin(a)*1.2,6+Math.random()*3,Math.cos(a)*1.2]})}
-  let st=null,rr={};if(coins)coinAdd(coins);if(stars)rr=award(stars);if(tier[2]==='legend'){st=giveSticker(k)}ev('chest');persist();hdr();
+  let st=null,rr={};if(coins)coinAdd(coins);if(stars)rr=award(stars);if(tier[2]==='legend'){st=giveSticker(k)}ev('chest');persist();hdr();$$('.top .score').forEach(e=>e.textContent=k.stars+' ⭐');
   if(tier[2]==='legend')w3aura(Sd,T);
   Sd.setParty();W3.vy=6.5;setTimeout(()=>{if(W3&&W3.digging)W3.vy=6.5},700);
   SFX.win();setTimeout(()=>SFX.chest(),250);try{confetti(tier[2]==='legend'?160:tier[2]==='rare'?110:80)}catch(e){};gpRumble(.9,.9,500);
