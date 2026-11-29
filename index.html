@@ -1001,7 +1001,7 @@ async function examRun(wi){const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';
       $('#ok').onclick=async()=>{if(blob){await dput('exam|'+ex.id+'|'+qi,blob);q.rec=1}q.ok=null;next()}}
     else{shell(`<h3>✏️ Écris le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn green" id="ok">Suivant ➜</button></div>`);
       hush();fr('Écris le mot en anglais!');setTimeout(()=>$('#wr')&&$('#wr').focus(),100);const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase()===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
-  const finishEx=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();ev('stars',1);SFX.win();try{confetti(40)}catch(e){}
+  const finishEx=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();setTimeout(()=>{try{syAudioFlush()}catch(e){}},1500);ev('stars',1);SFX.win();try{confetti(40)}catch(e){}
     panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Examen terminé!</h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction. Si tu as 70 % ou plus, tu gagnes une surprise!</p><div class="row"><button class="btn green" id="ok">← Mes examens</button></div></div>`;
     $('#ok').onclick=examHub;hush();fr('Bravo! Ton examen est envoyé à papa ou maman. Tu auras ta note bientôt!')};
   show()}
@@ -1025,7 +1025,7 @@ function micTestBind(){const b=$('#mtb');if(!b)return;b.onclick=async()=>{const 
   const sc=heard&&heard.length?phrScore(heard,'Hello Bobo, I like cats.'):null;
   m.innerHTML=`${vol}<br>${!SR?'❌ Ce navigateur ne fait pas la reconnaissance vocale : utilise Edge ou Chrome.':heard===null?'❌ La reconnaissance vocale est bloquée.':!heard.length?'❓ Bobo n’a rien compris.':`Bobo a compris : « ${esc(heard[0])} » — ${Math.round(sc.pc*100)} % des mots`}`;b.disabled=false}}
 function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (k.exams||[]))if(e.id===id)return[k,e];return[null,null]};
-  $$('[data-play]').forEach(b=>b.onclick=async()=>{const blob=await dget('exam|'+b.dataset.play);if(blob)new Audio(URL.createObjectURL(blob)).play();else b.textContent='(audio introuvable)'});
+  $$('[data-play]').forEach(b=>b.onclick=async()=>{const key='exam|'+b.dataset.play,old=b.textContent;b.textContent='⏳';let blob=await dget(key);if(!blob)blob=await syAudioGet(key);b.textContent=old;if(blob){const a=new Audio(URL.createObjectURL(blob));a.play().catch(()=>{b.textContent='(format illisible ici)'})}else b.textContent=SY.user?'(audio pas encore envoyé — ouvre Bobo sur l’appareil de l’examen)':'(audio sur l’autre appareil — connecte la synchro)'});
   $$('[data-g]').forEach(b=>b.onclick=()=>{const[id,i,v]=b.dataset.g.split('|'),[k,e]=find(id);if(!e)return;e.items[+i].ok=v==='1';persist();const td=b.parentElement;td.querySelectorAll('button').forEach(x=>x.classList.remove('on','no'));b.classList.add('on');if(v==='0')b.classList.add('no')});
   $$('[data-fin]').forEach(b=>b.onclick=()=>{const[kid0,id]=b.dataset.fin.split('|'),[k,e]=find(id);if(!e)return;
     e.items.forEach(q=>{if(q.ok==null&&q.type==='write'&&q.guess)q.ok=true});const miss=e.items.filter(q=>q.ok==null&&q.type!=='listen-skip');
@@ -3051,7 +3051,19 @@ const syErr=e=>({EMAIL_EXISTS:'Ce courriel a déjà un compte : clique « Se con
 function syInit(){let c=null;try{c=JSON.parse(localStorage.getItem(SYK))}catch(e){}if(c&&c.rt){SY.user={email:c.email,uid:c.uid};syPull()}}
 async function syPull(force){if(!SY.user||SY.busy)return;if(!force&&!SY_SAFE.includes(view)&&SY.pulled)return;
   SY.busy=true;try{const g=await syGet();if(g.r){if(SY_SAFE.includes(view)||!SY.pulled)syApply(g.r);SY.last=JSON.stringify(g.r)}
-    SY.pulled=true;SY.msg='';SY.ok=Date.now();SY.busy=false;await syPushNow()}catch(e){SY.busy=false;SY.msg=syErr(e);slog('☁️ '+SY.msg)}syUI()}
+    SY.pulled=true;SY.msg='';SY.ok=Date.now();SY.busy=false;await syPushNow();syAudioFlush()}catch(e){SY.busy=false;SY.msg=syErr(e);slog('☁️ '+SY.msg)}syUI()}
+/* enregistrements d'examens : copie dans le nuage pour corriger depuis un autre appareil */
+const b64of=blob=>new Promise(r=>{const fr2=new FileReader();fr2.onload=()=>r(String(fr2.result).split(',')[1]||'');fr2.onerror=()=>r('');fr2.readAsDataURL(blob)});
+const audId=key=>key.replace(/^exam\|/,'').replace(/\|/g,'_');
+async function syAudioPut(key,blob){if(!SY.user||!blob)return false;try{const t=await syToken();const b=await b64of(blob);if(!b||b.length>900000)return false;
+  const r=await xf(FSU+SY.user.uid+'/audio/'+audId(key),{method:'PATCH',headers:{Authorization:'Bearer '+t,'Content-Type':'application/json'},body:JSON.stringify({fields:{b:{bytesValue:b},m:{stringValue:blob.type||'audio/webm'},t:{integerValue:String(Date.now())}}})});
+  if(!r.ok){slog('☁️ audio refusé ('+r.st+')');if(r.st===403)SY.audErr=1;return false}return true}catch(e){return false}}
+async function syAudioGet(key){if(!SY.user)return null;try{const t=await syToken();const r=await xf(FSU+SY.user.uid+'/audio/'+audId(key),{headers:{Authorization:'Bearer '+t}});if(!r.ok||!r.j||!r.j.fields)return null;
+  const b=atob(r.j.fields.b.bytesValue),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);const blob=new Blob([u],{type:(r.j.fields.m||{}).stringValue||'audio/webm'});dput(key,blob);return blob}catch(e){return null}}
+let syAudBusy=false;
+async function syAudioFlush(){if(!SY.user||syAudBusy)return;syAudBusy=true;let ch=false;
+  try{for(const k of S.kids)for(const e of (k.exams||[]))for(let i=0;i<(e.items||[]).length;i++){const q=e.items[i];if(!q.rec||q.up)continue;const key='exam|'+e.id+'|'+i;const blob=await dget(key);if(!blob)continue;if(await syAudioPut(key,blob)){q.up=1;ch=true}else break}}catch(e){}
+  syAudBusy=false;if(ch){persist();slog('☁️ enregistrements d’examen envoyés')}}
 async function syPushNow(){if(!SY.user||!SY.pulled)return;const mine=JSON.stringify(syLocal());if(mine===SY.last)return;
   try{for(let i=0;i<4;i++){const g=await syGet();const m=syMerge(syLocal(),g.r||{kids:[],del:{}});const str=JSON.stringify(m);if(await syPut(str,g.ut)){SY.last=str;SY.ok=Date.now();SY.msg='';break}}}catch(e){SY.msg=syErr(e);slog('☁️ '+SY.msg)}syUI()}
 syHook={stamp(){const now=Date.now();S.kids.forEach(k=>{const g=sigOf(k);if(kidSig[k.id]!==g){k.upd=Math.max(now,(k.upd||0)+1);kidSig[k.id]=g}})},
