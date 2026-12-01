@@ -1024,7 +1024,9 @@ const SPR=[ // pronoms
  {e:'🙋',s:'___ am Bobo!',a:'I',o:['I','He','They'],fr:'Je suis Bobo!'},{e:'🫵',s:'___ are my friend.',a:'You',o:['You','He','It'],fr:'Tu es mon ami.'},
  {e:'👨‍👩‍👧',s:'___ are a family. (me too!)',a:'We',o:['We','It','He'],fr:'Nous sommes une famille.'},{e:'👴',s:'___ is my grandpa.',a:'He',o:['He','She','We'],fr:'C\'est mon grand-papa.'},
  {e:'👵',s:'___ is my grandma.',a:'She',o:['She','He','It'],fr:'C\'est ma grand-maman.'},{e:'🐱',s:'___ is small.',a:'It',o:['It','We','They'],fr:'Il est petit.'},
- {e:'👧👧',s:'___ are sisters.',a:'They',o:['They','She','It'],fr:'Elles sont sœurs.'},{e:'👦',s:'___ can run fast.',a:'He',o:['He','She','I'],fr:'Il court vite.'}];
+ {e:'👧👧',s:'___ are sisters.',a:'They',o:['They','She','It'],fr:'Elles sont sœurs.'},{e:'👦',s:'___ can run fast.',a:'He',o:['He','She','I'],fr:'Il court vite.'},
+ {e:'🧒🧒',s:'___ are brothers.',a:'They',o:['They','He','It'],fr:'Ce sont des frères.'},{e:'🐱',s:'___ is a cat.',a:'It',o:['It','He','We'],fr:'C\'est un chat.'},{e:'👩‍🏫',s:'___ is my teacher.',a:'She',o:['She','He','It'],fr:'C\'est ma prof.'},
+ {e:'🙋‍♂️',s:'___ like pizza.',a:'I',o:['I','She','It'],fr:'J\'aime la pizza.'},{e:'👨‍👩‍👧‍👦',s:'___ play together.',a:'We',o:['We','He','It'],fr:'Nous jouons ensemble.'},{e:'👨‍🚀',s:'___ is an astronaut.',a:'He',o:['He','They','We'],fr:'Il est astronaute.'}];
 const SVB=[ // verbes
  {e:'📖',s:'I ___ a book.',a:'read',o:['read','eat','swim'],fr:'Je lis un livre.'},{e:'🍎',s:'I ___ an apple.',a:'eat',o:['eat','read','sing'],fr:'Je mange une pomme.'},
  {e:'🐟',s:'The fish can ___.',a:'swim',o:['swim','fly','write'],fr:'Le poisson sait nager.'},{e:'🐦',s:'Birds ___ in the sky.',a:'fly',o:['fly','swim','sleep'],fr:'Les oiseaux volent.'},
@@ -1032,28 +1034,38 @@ const SVB=[ // verbes
  {e:'🐕',s:'Dogs ___ fast.',a:'run',o:['run','read','sing'],fr:'Les chiens courent vite.'},{e:'🛏️',s:'I ___ in my bed.',a:'sleep',o:['sleep','eat','fly'],fr:'Je dors dans mon lit.'},
  {e:'✍️',s:'I ___ my name.',a:'write',o:['write','swim','drink'],fr:'J\'écris mon nom.'},{e:'⚽',s:'We ___ soccer.',a:'play',o:['play','sleep','read'],fr:'Nous jouons au soccer.'},
  {e:'🪥',s:'I ___ my teeth.',a:'brush',o:['brush','fly','sing'],fr:'Je brosse mes dents.'},{e:'🐸',s:'Frogs ___ high.',a:'jump',o:['jump','write','drink'],fr:'Les grenouilles sautent haut.'},
- {e:'👧📖',s:'She ___ a book.',a:'reads',o:['reads','read','reading'],fr:'Elle lit un livre.',big:1},{e:'👦⚽',s:'He ___ soccer.',a:'plays',o:['plays','play','playing'],fr:'Il joue au soccer.',big:1}];
+ {e:'👧📖',s:'She ___ a book.',a:'reads',o:['reads','read','reading'],fr:'Elle lit un livre.',big:1},{e:'👦⚽',s:'He ___ soccer.',a:'plays',o:['plays','play','playing'],fr:'Il joue au soccer.',big:1},
+ {e:'💃',s:'We ___ at the party.',a:'dance',o:['dance','sleep','read'],fr:'Nous dansons à la fête.'},{e:'🛝',s:'Kids ___ in the park.',a:'play',o:['play','write','sleep'],fr:'Les enfants jouent au parc.'},{e:'🧗',s:'I can ___ a tree.',a:'climb',o:['climb','drink','read'],fr:'Je sais grimper à un arbre.'},
+ {e:'🧹',s:'I ___ my room.',a:'clean',o:['clean','fly','drink'],fr:'Je range ma chambre.'},{e:'🎨',s:'She likes to ___.',a:'draw',o:['draw','swim','sleep'],fr:'Elle aime dessiner.'},{e:'🍳',s:'Dad can ___ eggs.',a:'cook',o:['cook','fly','read'],fr:'Papa sait faire cuire des œufs.'}];
 const SAD=[ // adverbes
  {e:'🐢',s:'The turtle walks ___.',a:'slowly',o:['slowly','quickly','loudly'],fr:'La tortue marche lentement.'},{e:'🐆',s:'The cheetah runs ___.',a:'quickly',o:['quickly','slowly','quietly'],fr:'Le guépard court vite.'},
  {e:'🦁',s:'The lion roars ___.',a:'loudly',o:['loudly','quietly','slowly'],fr:'Le lion rugit fort.'},{e:'👶',s:'The baby sleeps ___.',a:'quietly',o:['quietly','loudly','quickly'],fr:'Le bébé dort tranquillement.'},
  {e:'😊',s:'She smiles ___.',a:'happily',o:['happily','sadly','loudly'],fr:'Elle sourit joyeusement.'},{e:'😢',s:'He cries ___.',a:'sadly',o:['sadly','happily','quickly'],fr:'Il pleure tristement.'},
  {e:'🥚',s:'Carry the eggs ___!',a:'carefully',o:['carefully','loudly','quickly'],fr:'Porte les œufs prudemment!'},{e:'🐌',s:'The snail moves ___.',a:'slowly',o:['slowly','quickly','loudly'],fr:'L\'escargot avance lentement.'},
  {e:'🐭',s:'The mouse walks ___.',a:'quietly',o:['quietly','loudly','sadly'],fr:'La souris marche sans bruit.'},{e:'🥁',s:'He plays the drum ___.',a:'loudly',o:['loudly','quietly','slowly'],fr:'Il joue du tambour fort.'},
- {e:'🐦',s:'The bird sings ___.',a:'beautifully',o:['beautifully','sadly','slowly'],fr:'L\'oiseau chante joliment.'},{e:'🚀',s:'The rocket flies ___.',a:'fast',o:['fast','slowly','quietly'],fr:'La fusée vole vite.'}];
+ {e:'🐦',s:'The bird sings ___.',a:'beautifully',o:['beautifully','sadly','slowly'],fr:'L\'oiseau chante joliment.'},{e:'🚀',s:'The rocket flies ___.',a:'fast',o:['fast','slowly','quietly'],fr:'La fusée vole vite.'},
+ {e:'🦉',s:'The owl talks ___.',a:'quietly',o:['quietly','loudly','quickly'],fr:'Le hibou parle doucement.'},{e:'🐝',s:'The bee flies ___.',a:'quickly',o:['quickly','slowly','sadly'],fr:'L\'abeille vole vite.'},{e:'🐻',s:'The bear walks ___.',a:'slowly',o:['slowly','quickly','happily'],fr:'L\'ours marche lentement.'},
+ {e:'📣',s:'The coach yells ___.',a:'loudly',o:['loudly','quietly','slowly'],fr:'L\'entraîneur crie fort.'},{e:'🐶',s:'The puppy plays ___.',a:'happily',o:['happily','sadly','slowly'],fr:'Le chiot joue joyeusement.'},{e:'✏️',s:'Write your name ___.',a:'carefully',o:['carefully','loudly','sadly'],fr:'Écris ton nom soigneusement.'}];
 const IRR=[ // verbes irréguliers, 5 à la fois
  [['go','went','🚶','Yesterday I ___ to the park.','Hier, je suis allé au parc.'],['eat','ate','🍕','Yesterday I ___ pizza.','Hier, j\'ai mangé de la pizza.'],['see','saw','👀','I ___ a big dog.','J\'ai vu un gros chien.'],['have','had','🎁','I ___ a party.','J\'ai eu une fête.'],['run','ran','🏃','She ___ very fast.','Elle a couru très vite.']],
  [['come','came','👋','My friend ___ to my house.','Mon ami est venu chez moi.'],['make','made','🧁','We ___ a cake.','Nous avons fait un gâteau.'],['take','took','📸','I ___ a picture.','J\'ai pris une photo.'],['give','gave','🤲','Mom ___ me a hug.','Maman m\'a fait un câlin.'],['sing','sang','🎤','We ___ a song.','Nous avons chanté une chanson.']],
  [['drink','drank','🥤','I ___ some juice.','J\'ai bu du jus.'],['swim','swam','🏊','We ___ in the lake.','Nous avons nagé dans le lac.'],['write','wrote','✍️','I ___ a letter.','J\'ai écrit une lettre.'],['sleep','slept','😴','The baby ___ all night.','Le bébé a dormi toute la nuit.'],['read','read','📖','Dad ___ me a story.','Papa m\'a lu une histoire.']],
  [['fly','flew','✈️','The bird ___ away.','L\'oiseau s\'est envolé.'],['buy','bought','🛒','Mom ___ some apples.','Maman a acheté des pommes.'],['sit','sat','🪑','I ___ on the chair.','Je me suis assis sur la chaise.'],['get','got','📦','I ___ a present.','J\'ai reçu un cadeau.'],['draw','drew','🎨','She ___ a cat.','Elle a dessiné un chat.']],
- [['ride','rode','🚲','I ___ my bike.','J\'ai fait du vélo.'],['throw','threw','⚾','He ___ the ball.','Il a lancé la balle.'],['find','found','🔍','I ___ my toy.','J\'ai trouvé mon jouet.'],['fall','fell','🍂','The leaf ___ down.','La feuille est tombée.'],['win','won','🏆','We ___ the game!','Nous avons gagné la partie!']]];
+ [['ride','rode','🚲','I ___ my bike.','J\'ai fait du vélo.'],['throw','threw','⚾','He ___ the ball.','Il a lancé la balle.'],['find','found','🔍','I ___ my toy.','J\'ai trouvé mon jouet.'],['fall','fell','🍂','The leaf ___ down.','La feuille est tombée.'],['win','won','🏆','We ___ the game!','Nous avons gagné la partie!']],
+ [['break','broke','💔','I ___ my toy.','J\'ai brisé mon jouet.'],['catch','caught','🧤','He ___ the ball.','Il a attrapé la balle.'],['think','thought','🤔','I ___ about you.','J\'ai pensé à toi.'],['tell','told','🗣️','Grandma ___ me a story.','Grand-maman m\'a raconté une histoire.'],['know','knew','💡','I ___ the answer!','Je savais la réponse!']],
+ [['wear','wore','🧥','I ___ my red coat.','J\'ai porté mon manteau rouge.'],['build','built','🏰','We ___ a sandcastle.','Nous avons construit un château de sable.'],['feel','felt','🤒','I ___ sick yesterday.','Je me sentais malade hier.'],['hear','heard','👂','I ___ a funny noise.','J\'ai entendu un drôle de bruit.'],['keep','kept','🗝️','She ___ the secret.','Elle a gardé le secret.']],
+ [['leave','left','🚪','Dad ___ for work.','Papa est parti travailler.'],['lose','lost','😢','I ___ my hat.','J\'ai perdu ma tuque.'],['meet','met','🤝','We ___ a new friend.','Nous avons rencontré un nouvel ami.'],['say','said','💬','Bobo ___ hello.','Bobo a dit bonjour.'],['send','sent','✉️','I ___ a letter to Santa.','J\'ai envoyé une lettre au père Noël.']],
+ [['speak','spoke','🎙️','The teacher ___ English.','La prof a parlé anglais.'],['stand','stood','🧍','We ___ in a line.','Nous étions debout en ligne.'],['teach','taught','👩‍🏫','Mom ___ me to swim.','Maman m\'a appris à nager.'],['bring','brought','🎒','I ___ my lunch.','J\'ai apporté mon dîner.'],['begin','began','🎬','The movie ___.','Le film a commencé.']],
+ [['blow','blew','🎂','I ___ out the candles.','J\'ai soufflé les bougies.'],['hide','hid','🙈','The cat ___ under the bed.','Le chat s\'est caché sous le lit.'],['wake','woke','⏰','I ___ up early.','Je me suis réveillé tôt.'],['sell','sold','🍋','We ___ lemonade.','Nous avons vendu de la limonade.'],['shine','shone','☀️','The sun ___ all day.','Le soleil a brillé toute la journée.']]];
 const TNS=[ // temps : [base, 3e personne, passé, complément, emoji]
  ['play','plays','played','soccer','⚽'],['eat','eats','ate','an apple','🍎'],['drink','drinks','drank','milk','🥛'],['go','goes','went','to school','🏫'],['read','reads','read','a book','📖'],
- ['swim','swims','swam','in the pool','🏊'],['watch','watches','watched','TV','📺'],['jump','jumps','jumped','high','🐸'],['sing','sings','sang','a song','🎤'],['ride','rides','rode','my bike','🚲']];
+ ['swim','swims','swam','in the pool','🏊'],['watch','watches','watched','TV','📺'],['jump','jumps','jumped','high','🐸'],['sing','sings','sang','a song','🎤'],['ride','rides','rode','my bike','🚲'],['dance','dances','danced','at school','💃'],['draw','draws','drew','a picture','🎨'],['make','makes','made','a cake','🧁'],['see','sees','saw','a bird','🐦'],['run','runs','ran','in the park','🏃']];
 const PLANETS=[
  {id:'pron',en:'Pronoun Planet',fr:'Planète des pronoms',pl:'pl:neptune',c:'#4263eb'},
  {id:'verb',en:'Verb Planet',fr:'Planète des verbes',pl:'pl:mars',c:'#e8590c'},
  {id:'adv',en:'Adverb Planet',fr:'Planète des adverbes',pl:'pl:uranus',c:'#1098ad'},
  {id:'irr',en:'Irregular Verb Moon',fr:'Lune des verbes irréguliers',pl:'pl:moon',c:'#868e96'},
+ {id:'say',en:'Talking Comet',fr:'La comète qui parle : dis des phrases',pl:'☄️',c:'#f76707'},
  {id:'time',en:'Time Planet',fr:'Planète du temps : présent, passé, futur',pl:'pl:saturn',c:'#b08b2e'}];
 function spaceQs(id,k){const d=diff(),n=d.tiny?4:d.easy?5:6,big=d.age>=7;
   if(id==='pron')return shuffle(SPR).slice(0,n).map(q=>({...q,o:shuffle(d.tiny?q.o.slice(0,2):q.o)}));
@@ -1074,12 +1086,12 @@ function space(){const k=kid();if(!k)return profiles();view='space';SPRET='';res
   <div class="planets">${PLANETS.map(p=>`<button class="planet" data-p="${p.id}" style="--c:${p.c}"><span class="pic">${stk(p.pl)}</span><b>${p.en}</b><small>${p.fr}</small><span class="mini-st">${'★'.repeat(sb[p.id]||0)}${'☆'.repeat(3-(sb[p.id]||0))}</span>${p.id==='irr'?`<small class="irrn">Set ${Math.min(irrN+1,IRR.length)} / ${IRR.length}</small>`:''}</button>`).join('')}
   <button class="planet ship" id="shipb"><span class="pic">🛸</span><b>My spaceship</b><small>Mon vaisseau spatial</small></button></div>`;
   $('#bk').onclick=()=>{SPACEMODE=false;hub()};$('#shipb').onclick=()=>{SFX.flip();shipMap()};
-  $$('.planet[data-p]').forEach(b=>b.onclick=()=>{SFX.flip();const id=b.dataset.p;id==='irr'?irrPlay():spacePlay(id)});
+  $$('.planet[data-p]').forEach(b=>b.onclick=()=>{SFX.flip();spGo(b.dataset.p)});
   bub.textContent='Let\'s fly!';hush();ef('Welcome to space! Pick a planet!','Bienvenue dans l\'espace! Choisis une planète!')}
 function spaceFinish(id,errs,total){const k=kid(),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.sbest=k.sbest||{};k.sbest[id]=Math.max(k.sbest[id]||0,st);const before=k.sst||0;k.sst=before+st;
-  ev('game:space');ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.35)r.newSt=giveSticker(k,true);persist();
+  ev('game:space');ev('planet:'+id);ev('sst',st);ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.35)r.newSt=giveSticker(k,true);persist();
   const nr=SHIP_ROOMS.find(x=>x.need>before&&x.need<=k.sst);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>New room in your spaceship!</small><b>${nr.fr}</b></div>`),2600);
-  view='end';reset();endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>id==='irr'?irrPlay():spacePlay(id)],['sp',SPRET==='adv'?`🌙 Moon<small class="frs">Retour à la lune</small>`:`🚀 Space<small class="frs">L'espace</small>`,'blue',spBack]],{coins:st*3,enc:''})}
+  view='end';reset();endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>spGo(id)],['sp',SPRET==='adv'?`🌙 Moon<small class="frs">Retour à la lune</small>`:`🚀 Space<small class="frs">L'espace</small>`,'blue',spBack]],{coins:st*3,enc:''})}
 function spacePlay(id){const k=kid(),P=PLANETS.find(p=>p.id===id),Q=spaceQs(id,k);let i=0,errs=0;SPACEMODE=true;
   const show=()=>{if(i>=Q.length)return spaceFinish(id,errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i];let tries=0,lock=false;
     const sent=q.s.replace('___','<span class="blank">___</span>');
@@ -1151,14 +1163,14 @@ async function recAudio(ms){const st=await navigator.mediaDevices.getUserMedia({
 /* --- correction dans l'espace parents --- */
 function examParentHTML(){const P=[];S.kids.forEach(k=>(k.exams||[]).forEach(e=>{if(e.st==='pending')P.push([k,e])}));
   const done=[];S.kids.forEach(k=>(k.exams||[]).forEach(e=>{if(e.st==='pass'||e.st==='fail')done.push([k,e])}));done.sort((a,b)=>b[1].d-a[1].d);
-  return `<p class="lab">📝 Examens à corriger ${P.length?`<span class="exbadge">${P.length}</span>`:''}</p>${P.length?P.map(([k,e])=>{const w=WORLDS[e.wi];
+  return `<p class="lab">📝 Examens à corriger ${P.length?`<span class="exbadge">${P.length}</span>`:''}</p>${P.length?P.map(([k,e])=>{const w={fr:exWName(e.wi)};
     return `<details class="pk2 exp" open><summary><span class="av">${k.av}</span><span><b>${esc(k.name)}</b> · ${esc(w.fr)}<br><small>${new Date(e.d).toLocaleString('fr-CA',{dateStyle:'medium',timeStyle:'short'})} · ${e.items.length} questions</small></span></summary>
-    <table class="ptab extab"><thead><tr><th>#</th><th>Question</th><th>Bonne réponse</th><th>Réponse de l’enfant</th><th>Correct?</th></tr></thead><tbody>${e.items.map((q,i)=>{const kind={listen:'🔊 Écoute et choisis',say:'🎤 Dire le mot',write:'✏️ Écrire le mot','listen-skip':'🎤 (micro absent)'}[q.type]||q.type;
-      const ans=q.type==='listen'?(q.ans?`${esc(q.ans)}`:'—'):q.type==='say'?(q.rec?`<button class="mini" data-play="${e.id}|${i}">▶ Écouter</button>`:'—'):q.type==='write'?`<b>${esc(q.ans||'—')}</b>`:'—';
+    <table class="ptab extab"><thead><tr><th>#</th><th>Question</th><th>Bonne réponse</th><th>Réponse de l’enfant</th><th>Correct?</th></tr></thead><tbody>${e.items.map((q,i)=>{const kind={listen:'🔊 Écoute et choisis',pick:'☑️ Choisir le mot',say:q.s?'🎤 Dire la phrase':'🎤 Dire le mot',write:q.s?'✏️ Écrire le mot manquant':'✏️ Écrire le mot','listen-skip':'🎤 (micro absent)'}[q.type]||q.type;
+      const ans=q.type==='listen'||q.type==='pick'?(q.ans?`${esc(q.ans)}`:'—'):q.type==='say'?(q.rec?`<button class="mini" data-play="${e.id}|${i}">▶ Écouter</button>`:'—'):q.type==='write'?`<b>${esc(q.ans||'—')}</b>`:'—';
       const v=q.ok===true?1:q.ok===false?0:(q.type==='write'&&q.guess?1:null);
-      return `<tr><td>${i+1}</td><td>${kind}</td><td><b>${esc(q.en)}</b> <span class="expic">${q.t==='color'?`<i style="background:${q.p}"></i>`:esc(String(q.p).slice(0,4))}</span></td><td>${ans}</td><td class="exok"><button class="mini${v===1?' on':''}" data-g="${e.id}|${i}|1">✔</button><button class="mini${v===0?' on no':''}" data-g="${e.id}|${i}|0">✘</button></td></tr>`}).join('')}</tbody></table>
+      return `<tr><td>${i+1}</td><td>${kind}</td><td>${q.s&&q.type!=='say'?`<small>${esc(q.s)}</small><br>`:''}<b>${esc(q.en)}</b> <span class="expic">${q.t==='color'?`<i style="background:${q.p}"></i>`:esc(Array.from(String(q.p)).slice(0,3).join(''))}</span></td><td>${ans}</td><td class="exok"><button class="mini${v===1?' on':''}" data-g="${e.id}|${i}|1">✔</button><button class="mini${v===0?' on no':''}" data-g="${e.id}|${i}|0">✘</button></td></tr>`}).join('')}</tbody></table>
     <div class="row" style="justify-content:flex-start"><button class="btn green" data-fin="${k.id}|${e.id}">✔ Terminer la correction</button><small class="lead" id="exs-${e.id}"></small></div></details>`}).join(''):'<p class="lead" style="font-size:16px">Aucun examen à corriger pour l’instant.</p>'}
-  ${done.length?`<details class="pk2"><summary><span class="av">📚</span><span><b>Examens corrigés</b><br><small>${done.length} au total</small></span></summary><ul class="hist">${done.slice(0,15).map(([k,e])=>`<li>${k.av} ${esc(k.name)} · ${esc(WORLDS[e.wi].fr)} · <b>${e.score} %</b> ${e.st==='pass'?'✅':'🔁'}</li>`).join('')}</ul></details>`:''}`}
+  ${done.length?`<details class="pk2"><summary><span class="av">📚</span><span><b>Examens corrigés</b><br><small>${done.length} au total</small></span></summary><ul class="hist">${done.slice(0,15).map(([k,e])=>`<li>${k.av} ${esc(k.name)} · ${esc(exWName(e.wi))} · <b>${e.score} %</b> ${e.st==='pass'?'✅':'🔁'}</li>`).join('')}</ul></details>`:''}`}
 function micTestBind(){const b=$('#mtb');if(!b)return;b.onclick=async()=>{const m=$('#mtm'),lv=$('#mlv');b.disabled=true;hush();let st=null,ac=null,peak=0,raf=0;
   try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});ac=new (window.AudioContext||window.webkitAudioContext)();const an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(st).connect(an);const buf=new Uint8Array(an.fftSize);
     const loop=()=>{an.getByteTimeDomainData(buf);let mx=0;for(const v of buf)mx=Math.max(mx,Math.abs(v-128));const p=Math.min(100,mx/128*100*1.6);peak=Math.max(peak,p);if(lv){lv.style.width=p+'%';lv.style.background=p>70?'#e03131':p>18?'#37b24d':'#fab005'}raf=requestAnimationFrame(loop)};loop()}catch(e){m.textContent='❌ Impossible d’ouvrir le micro : autorise le micro pour Bobo dans le navigateur (icône 🔒 ou 🎤 dans la barre d’adresse).';b.disabled=false;return}
@@ -1176,10 +1188,10 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
     e.ct=Date.now();k.examNews=k.examNews||[];k.examNews.push({eid:e.id,wi:e.wi,score:e.score,pass:e.st==='pass'});persist();SFX.good();parent(true);setTimeout(()=>{try{syPushNow()}catch(_){}},300)})}
 /* récompenses d'examen : données sur l'appareil de l'enfant quand il voit sa note (évite les conflits de synchro) */
 function examReward(k,R){k.newsSeen=k.newsSeen||[];if(R.eid){if(k.newsSeen.includes(R.eid))return false;k.newsSeen.push(R.eid);if(k.newsSeen.length>200)k.newsSeen=k.newsSeen.slice(-200)}else return true;
-  if(R.pass){k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;k.owned=k.owned||[];if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(R.wi))k.diplomas.push(R.wi)}
+  if(R.pass){if(String(R.wi).startsWith('L2:'))k.sst=(k.sst||0)+5;k.coins=(k.coins||0)+30;R.coins=30;const st=giveSticker(k);if(st)R.sticker=st;k.owned=k.owned||[];if(!k.owned.includes('grad')){k.owned.push('grad');R.grad=1}k.diplomas=k.diplomas||[];if(!k.diplomas.includes(R.wi))k.diplomas.push(R.wi)}
   try{xpGive(k,R.pass?50:10)}catch(_){}if(R.score>=90&&(k.lvl||0)<lvlMax(k)){k.lvl=Math.min(lvlMax(k),Math.round(((k.lvl||0)+.5)*2)/2);R.up=effAge(k)}return true}
 function examNews(k){let N=k.examNews||[];if(!N.length)return;k.examNews=[];N=N.filter(r=>examReward(k,r));persist();hdr();
-  N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w=WORLDS[r.wi];
+  N.forEach((r,i)=>setTimeout(()=>{if(view!=='hub')return;const w={fr:exWName(r.wi)};
     if(r.pass){SFX.win();try{confetti(60)}catch(e){};toast(`<span class="medal gold">🎓</span><div><small>Examen corrigé : ${r.score} %!</small><b>+${r.coins} pièces${r.sticker?' + autocollant':''}${r.grad?' + chapeau de diplômé':''}</b></div>`);hush();ef(`Great job ${k.name}! You got ${r.score} percent! You win ${r.coins} coins!${r.up?' Wow! Level up! The games get a little harder.':''}`,`Bravo ${k.name}! Tu as eu ${r.score} pour cent à l'examen de ${w.fr}! Tu gagnes ${r.coins} pièces${r.grad?' et le chapeau de diplômé':''}!${r.up?' Wow, tu es tellement bon que tu passes au niveau supérieur! Les jeux seront un peu plus difficiles.':''}`);if(r.up)setTimeout(()=>{if(view==='hub')toast(`<span class="medal gold">🚀</span><div><small>Level up!</small><b>Les jeux deviennent plus difficiles</b></div>`)},3000)}
     else{toast(`<span class="medal">📝</span><div><small>Examen corrigé : ${r.score} %</small><b>Tu peux le refaire pour gagner la surprise!</b></div>`);hush();ef(`You got ${r.score} percent. Good start! You can try again.`,`Tu as eu ${r.score} pour cent à l'examen de ${w.fr}. C'est un bon début! Tu peux le refaire quand tu veux.`)}},1200+i*3500))}
 
@@ -1262,18 +1274,39 @@ const STORIES=[
   cow:{e:'🐮🥛',t:'Here is the cow! The cow gives milk. Bobo says: Thank you, cow!',f:'Voici la vache! La vache donne du lait. Bobo dit : Merci, la vache!',c:[['Drink the milk','Boire le lait','milk'],['Look for eggs','Chercher des œufs','eggs']]},
   milk:{e:'🥛😋',t:'Mmm! The milk is good. Now Bobo is hungry.',f:'Miam! Le lait est bon. Maintenant, Bobo a faim.',c:[['Look for eggs','Chercher des œufs','eggs']]},
   eggs:{e:'🐔🥚🥚🥚',t:'The hen has three eggs. One, two, three!',f:'La poule a trois œufs. Un, deux, trois!',c:[['Make breakfast','Faire le déjeuner','bf']]},
-  bf:{e:'🍳🥞🐻',t:'Bobo makes breakfast for all the animals. What a great day!',f:'Bobo fait le déjeuner pour tous les animaux. Quelle belle journée!',end:1}}}];
-function stories(){view='stories';reset();hdr();bgm('home');const k=kid();
+  bf:{e:'🍳🥞🐻',t:'Bobo makes breakfast for all the animals. What a great day!',f:'Bobo fait le déjeuner pour tous les animaux. Quelle belle journée!',end:1}}},
+ {t:'Bobo va sur la lune',i:'🚀',l2:1,n:{
+  s:{e:'🐻🚀🌙',t:'Yesterday, Bobo built a rocket. Today, he wants to fly to the moon!',f:'Hier, Bobo a construit une fusée. Aujourd\'hui, il veut voler jusqu\'à la lune!',c:[['Count down: 3, 2, 1!','Compter : 3, 2, 1!','go'],['Put on the helmet first','Mettre le casque d\'abord','helm']]},
+  helm:{e:'🐻👨‍🚀',t:'Bobo puts on his big white helmet. He is ready. He is very brave!',f:'Bobo met son gros casque blanc. Il est prêt. Il est très courageux!',c:[['Count down: 3, 2, 1!','Compter : 3, 2, 1!','go']]},
+  go:{e:'🔥🚀✨',t:'Whoosh! The rocket flew up quickly. Bobo saw the Earth. It was blue and green.',f:'Whoosh! La fusée est montée vite. Bobo a vu la Terre. Elle était bleue et verte.',c:[['Land on the moon','Atterrir sur la lune','moon']]},
+  moon:{e:'🌙👽🐻',t:'On the moon, Bobo met a little alien. The alien said: Hello! Do you want to play?',f:'Sur la lune, Bobo a rencontré un petit extraterrestre. Il a dit : Salut! Veux-tu jouer?',c:[['Play hide and seek','Jouer à la cachette','hide'],['Jump very high','Sauter très haut','jump']]},
+  hide:{e:'🙈👽🪨',t:'The alien hid behind a rock. Bobo found him! They laughed happily.',f:'L\'extraterrestre s\'est caché derrière une roche. Bobo l\'a trouvé! Ils ont ri joyeusement.',c:[['Go home','Rentrer à la maison','end']]},
+  jump:{e:'🐻⬆️⭐',t:'On the moon, you can jump very high! Bobo jumped up to the stars.',f:'Sur la lune, on peut sauter très haut! Bobo a sauté jusqu\'aux étoiles.',c:[['Go home','Rentrer à la maison','end']]},
+  end:{e:'🚀🏠😴',t:'Bobo flew home. He was tired but very happy. Good night, Bobo!',f:'Bobo est rentré à la maison. Il était fatigué mais très content. Bonne nuit, Bobo!',end:1}}},
+ {t:'Le robot perdu',i:'🤖',l2:1,n:{
+  s:{e:'🛸🤖❓',t:'In the spaceship, Bobo found a little robot. The robot was sad. He lost his battery.',f:'Dans le vaisseau, Bobo a trouvé un petit robot. Le robot était triste. Il avait perdu sa pile.',c:[['Look in the lab','Chercher dans le labo','lab'],['Look in the cockpit','Chercher dans le poste de pilotage','cock']]},
+  lab:{e:'🧪🔬🐻',t:'In the lab, Bobo looked carefully. He saw a plant and a big bottle. No battery!',f:'Dans le labo, Bobo a regardé soigneusement. Il a vu une plante et une grosse bouteille. Pas de pile!',c:[['Go to the cockpit','Aller au poste de pilotage','cock']]},
+  cock:{e:'🧑‍✈️🎛️🔋',t:'In the cockpit, the battery was under the seat! Bobo took it.',f:'Dans le poste de pilotage, la pile était sous le siège! Bobo l\'a prise.',c:[['Give it to the robot','La donner au robot','give']]},
+  give:{e:'🐻🔋🤖',t:'Bobo gave the battery to the robot. Beep beep! The robot woke up!',f:'Bobo a donné la pile au robot. Bip bip! Le robot s\'est réveillé!',c:[['Dance with the robot','Danser avec le robot','dance']]},
+  dance:{e:'🤖💃🐻',t:'The robot and Bobo danced happily. Now they are best friends!',f:'Le robot et Bobo ont dansé joyeusement. Maintenant, ce sont des meilleurs amis!',end:1}}},
+ {t:'La comète magique',i:'☄️',l2:1,n:{
+  s:{e:'🔭☄️🐻',t:'Last night, Bobo looked at the sky. He saw a big comet with a long tail.',f:'Hier soir, Bobo a regardé le ciel. Il a vu une grosse comète avec une longue queue.',c:[['Make a wish','Faire un vœu','wish'],['Follow the comet','Suivre la comète','follow']]},
+  wish:{e:'🐻🙏✨',t:'Bobo closed his eyes and made a wish: I want to visit all the planets!',f:'Bobo a fermé les yeux et a fait un vœu : Je veux visiter toutes les planètes!',c:[['Follow the comet','Suivre la comète','follow']]},
+  follow:{e:'🚀☄️🪐',t:'Bobo flew his spaceship slowly behind the comet. They went to Saturn!',f:'Bobo a piloté son vaisseau lentement derrière la comète. Ils sont allés jusqu\'à Saturne!',c:[['Touch the rings','Toucher les anneaux','ring'],['Say hello to Saturn','Dire bonjour à Saturne','hi']]},
+  ring:{e:'🪐💎🐻',t:'The rings were made of ice and little rocks. They were cold and shiny!',f:'Les anneaux étaient faits de glace et de petites roches. Ils étaient froids et brillants!',c:[['Go home','Rentrer','end']]},
+  hi:{e:'🪐👋🐻',t:'Hello, Saturn! You are so big and beautiful!',f:'Bonjour, Saturne! Tu es tellement grosse et belle!',c:[['Go home','Rentrer','end']]},
+  end:{e:'🏠🛏️🌟',t:'Bobo went home and slept. Tomorrow, he will visit Jupiter!',f:'Bobo est rentré et a dormi. Demain, il va visiter Jupiter!',end:1}}}];
+function stories(lv){view='stories';reset();hdr();bgm('home');const k=kid();lv=lv===2?2:1;if(lv===2)document.documentElement.classList.add('spacemode');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Les histoires de Bobo</h2><p class="lead">Écoute l'histoire et choisis ce que Bobo va faire!</p>
-  <div class="grid">${STORIES.map((s,i)=>`<button class="tileb" data-i="${i}"><span class="i">${s.i}</span><b>${s.t}</b><small>${(k.storyDone||[]).includes(i)?'✔ Lue':'Nouvelle!'}</small></button>`).join('')}</div>`;
+  <div class="grid">${STORIES.map((s,i)=>(lv===2)!==!!s.l2?'':`<button class="tileb" data-i="${i}"><span class="i">${s.i}</span><b>${s.t}</b><small>${(k.storyDone||[]).includes(i)?'✔ Lue':'Nouvelle!'}</small></button>`).join('')}</div>`;
   $('#bk').onclick=hub;$$('.tileb').forEach(b=>b.onclick=()=>story(+b.dataset.i,'s'));bub.textContent='Once upon a time…'}
 async function story(si,node){view='story';reset();const my=seq,s=STORIES[si],n=s.n[node];
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Histoires</button></div><div class="card"><div class="scene">${n.e}</div><p class="stxt">${esc(n.t)}</p><p class="ftxt" id="ft" hidden>${esc(n.f)}</p>
   <div class="row"><button class="mini" id="tr">🔤 En français</button><button class="mini" id="ag">🔊 Réécouter</button></div>
   <div class="chs">${n.end?`<button class="btn green" id="fin">⭐ The end!</button>`:n.c.map((c,i)=>`<button class="btn ${i%2?'ghost':''}" data-i="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('')}</div></div>`;
-  $('#bk').onclick=stories;$('#tr').onclick=()=>{$('#ft').hidden=!$('#ft').hidden};$('#ag').onclick=()=>{hush();say(n.t)};
-  if(n.end){$('#fin').onclick=()=>{const k=kid();k.storyDone=k.storyDone||[];if(!k.storyDone.includes(si))k.storyDone.push(si);ev('story');coinFly(6,panel);const r=award(2);view='end';reset();
-    endScreen(3,'Fin de l’histoire!','+2 étoiles',r,[['ag','🔁 Relire','',()=>story(si,'s')],['ls','Autres histoires','ghost',stories],['hb','Accueil','blue',hub]])}}
+  $('#bk').onclick=()=>stories(s.l2?2:1);$('#tr').onclick=()=>{$('#ft').hidden=!$('#ft').hidden};$('#ag').onclick=()=>{hush();say(n.t)};
+  if(n.end){$('#fin').onclick=()=>{const k=kid();k.storyDone=k.storyDone||[];if(!k.storyDone.includes(si))k.storyDone.push(si);ev('story');if(s.l2)ev('story2');coinFly(6,panel);const r=award(2);view='end';reset();
+    endScreen(3,'Fin de l’histoire!','+2 étoiles',r,[['ag','🔁 Relire','',()=>story(si,'s')],['ls','Autres histoires','ghost',()=>stories(s.l2?2:1)],['hb','Accueil','blue',hub]])}}
   else $$('.chs .btn').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;const c=n.c[+b.dataset.i];SFX.tick();hush();await say(c[0]);if(my===seq)story(si,c[2])});
   await say(n.t)}
 
@@ -1741,31 +1774,36 @@ const MIS=[
  {id:'say5',en:'Say 5 words to the mic',fr:'Prononce 5 mots au micro',goal:5,ev:'say',min:4,mic:1},{id:'song',en:'Sing a song',fr:'Chante une chanson',goal:1,ev:'song'},
  {id:'story',en:'Read a story',fr:'Lis une histoire',goal:1,ev:'story',min:5},{id:'st3',en:'Win 3 stars',fr:'Gagne 3 étoiles',goal:3,ev:'stars'},
  {id:'simon',en:'Play Bobo says',fr:'Joue à Bobo dit',goal:1,ev:'simon'},
- {id:'stomp5',en:'Stomp 5 bad guys on the island',fr:'Écrase 5 méchants sur l’île',goal:5,ev:'stomp',isl:1},{id:'sound3',en:'Hear 3 animal sounds',fr:'Écoute le bruit de 3 animaux',goal:3,ev:'sound',isl:1},{id:'quest3',en:'Help 3 island guards',fr:'Réponds à 3 gardiens de l’île',goal:3,ev:'quest',isl:1},{id:'coin10',en:'Pick up 10 coins on the island',fr:'Ramasse 10 pièces sur l’île',goal:10,ev:'coin3d',isl:1},{id:'boss1',en:'Beat a boss',fr:'Bats un boss',goal:1,ev:'boss',isl:1,min:6},{id:'spell2',en:'Spell 2 words',fr:'Épelle 2 mots',goal:2,ev:'spell',min:7},{id:'race',en:'Do a 60-second race',fr:'Fais une course de 60 secondes',goal:1,ev:'mode:race',min:5}];
+ {id:'stomp5',en:'Stomp 5 bad guys on the island',fr:'Écrase 5 méchants sur l’île',goal:5,ev:'stomp',isl:1},{id:'sound3',en:'Hear 3 animal sounds',fr:'Écoute le bruit de 3 animaux',goal:3,ev:'sound',isl:1},{id:'quest3',en:'Help 3 island guards',fr:'Réponds à 3 gardiens de l’île',goal:3,ev:'quest',isl:1},{id:'coin10',en:'Pick up 10 coins on the island',fr:'Ramasse 10 pièces sur l’île',goal:10,ev:'coin3d',isl:1},{id:'boss1',en:'Beat a boss',fr:'Bats un boss',goal:1,ev:'boss',isl:1,min:6},{id:'spell2',en:'Spell 2 words',fr:'Épelle 2 mots',goal:2,ev:'spell',min:7},{id:'race',en:'Do a 60-second race',fr:'Fais une course de 60 secondes',goal:1,ev:'mode:race',min:5},
+ {id:'crys2',en:'Mine 2 magic crystals on the moon',fr:'Mine 2 cristaux magiques sur la lune',goal:2,ev:'crystal',l2:1,moon:1},{id:'pl2',en:'Finish 2 planet games',fr:'Termine 2 jeux de planètes',goal:2,ev:'game:space',l2:1},
+ {id:'irr1',en:'Learn irregular verbs',fr:'Joue aux verbes irréguliers',goal:1,ev:'planet:irr',l2:1},{id:'time1',en:'Visit the Time Planet',fr:'Va sur la planète du temps',goal:1,ev:'planet:time',l2:1},
+ {id:'talk3',en:'Say 3 sentences to the mic',fr:'Dis 3 phrases au micro',goal:3,ev:'say2',l2:1,mic:1},{id:'sst3',en:'Win 3 space stars',fr:'Gagne 3 étoiles de l\'espace',goal:3,ev:'sst',l2:1},
+ {id:'npc2',en:'Say hi to 2 friends on the moon',fr:'Dis bonjour à 2 amis sur la lune',goal:2,ev:'npc',l2:1,moon:1},{id:'ok12s',en:'Give 12 good answers',fr:'Donne 12 bonnes réponses',goal:12,ev:'ok',l2:1},
+ {id:'story2',en:'Read a space story',fr:'Lis une histoire de l\'espace',goal:1,ev:'story2',l2:1}];
 function hashS(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-function missions(k){const d=dayKey();if(k.mis&&k.mis.d===d)return k.mis;const age=diff().age,pool=MIS.filter(m=>(!m.min||age>=m.min)&&(!m.mic||micOK));let h=hashS(d+k.id);const pick=[];
+function missions(k){const d=dayKey(),L2=!!(k.lv===2&&lvl2Open(k)),key=L2?'mis2':'mis';if(k[key]&&k[key].d===d)return k[key];const age=diff().age,pool=MIS.filter(m=>(!m.min||age>=m.min)&&(!m.mic||micOK)&&(!!m.l2===L2));let h=hashS(d+k.id);const pick=[];
   while(pick.length<3&&pool.length){pick.push(pool.splice(h%pool.length,1)[0]);h=(Math.imul(h,48271)>>>0)||7}
-  if(!pick.some(m=>m.isl)){const isl=pool.filter(m=>m.isl&&m.id!=='boss1');if(isl.length)pick[pick.length-1]=isl[h%isl.length]}
-  k.mis={d,list:pick.map(m=>({id:m.id,p:0})),told:''};persist();return k.mis}
-function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}const M=missions(k);M.list.forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.ev===name&&!m.done){m.p+=n;if(m.p>=def.goal){m.done=1;toast(`<span class="medal">🎯</span><div><small>Mission complete!</small><b>${def.en||def.fr}</b></div>`);SFX.good()}}});persist()}
+  const fk=L2?'moon':'isl';if(!pick.some(m=>m[fk])){const isl=pool.filter(m=>m[fk]&&m.id!=='boss1');if(isl.length)pick[pick.length-1]=isl[h%isl.length]}
+  k[key]={d,list:pick.map(m=>({id:m.id,p:0})),told:''};persist();return k[key]}
+function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}missions(k);const dk=dayKey();[k.mis,k.mis2].filter(x=>x&&x.d===dk).flatMap(x=>x.list).forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.ev===name&&!m.done){m.p+=n;if(m.p>=def.goal){m.done=1;toast(`<span class="medal">🎯</span><div><small>Mission complete!</small><b>${def.en||def.fr}</b></div>`);SFX.good()}}});persist()}
 
 /* ---------- accueil de l'enfant ---------- */
 function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return profiles();const d=diff();missions(k);SPRET='';W3SPACE=false;
   const L2=lvl2Open(k),LV=L2&&k.lv===2?2:1;document.documentElement.classList.toggle('spacemode',LV===2);
-  let A=LV===2?[['sadv','map','Moon adventure',"L'aventure sur la lune",'#5f3dc4'],['planets','star','Planets','Les planètes','#3b5bdb'],['ship','house','My spaceship','Mon vaisseau spatial','#e03131'],['songs','music','Songs','Chansons','#ff5d73'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']]:[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
+  let A=LV===2?[['sadv','map','Moon adventure',"L'aventure sur la lune",'#5f3dc4'],['planets','star','Planets','Les planètes','#3b5bdb'],['ship','house','My spaceship','Mon vaisseau spatial','#e03131'],['stories2','book','Space stories',"Histoires de l'espace",'#8a6cff'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam2','star','Space tests','Examens de l\'espace','#12b886']]:[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
   if(d.tiny&&LV===1)A=A.filter(a=>['map','house','songs','simon','album','exam'].includes(a[0]));
-  const M=k.mis.list;
+  const MM=missions(k),M=MM.list;
   panel.innerHTML=`<div class="lvtabs" role="tablist"><button class="lvt${LV===1?' on':''}" data-lv="1" role="tab">🏝️ Level 1<small>Niveau 1 · L'île</small></button><button class="lvt${LV===2?' on':''}${L2?'':' lk'}" data-lv="2" role="tab">${L2?'🚀':'🔒'} Level 2<small>${L2?'Niveau 2 · L\'espace':`Niveau 2 · ${lvl2Got(k)}/${lvl2Need(k)} examens`}</small></button></div><h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
   ${k.chest!==dayKey()?`<button class="chest" id="chest"><span>${ic('gift',52)}</span><b>Your daily gift! Click!<small class="frs">Ton cadeau du jour t'attend!</small></b></button>`:''}
   <div class="mis"><div class="mhead">${ic('target',34)}<b>Daily missions<small class="frs">Missions du jour</small></b><small>Only if you want! · Facultatives</small></div>
   ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
   <div class="gcards">${A.map(a=>gcard({c:a[4],ic:a[1],t:a[2],d:a[3],attr:`data-a="${a[0]}"`})).join('')}</div>`;
-  const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub(),space:()=>space(),sadv:()=>spaceAdv(),planets:()=>space(),ship:()=>{shipMap();SPRET='hub';const b=$('#bk');if(b)b.innerHTML='← Home<small class="frs">Accueil</small>'}};
+  const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub(),space:()=>space(),sadv:()=>spaceAdv(),stories2:()=>stories(2),exam2:()=>examHub2(),planets:()=>space(),ship:()=>{shipMap();SPRET='hub';const b=$('#bk');if(b)b.innerHTML='← Home<small class="frs">Accueil</small>'}};
   $$('.lvt').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(v===2&&!L2){SFX.bad();return space()}if(v===LV)return;k.lv=v;persist();SFX.flip();hub();hush();v===2?ef('Level 2! Welcome to space!','Niveau 2! Bienvenue dans l\'espace!'):ef('Level 1! Back to the island!','Niveau 1! Retour sur l\'île!')});
   $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});
   $$('.mrow .go').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.m];if(m.claimed)return;m.claimed=1;bump(k,'missions');persist();coinFly(15,b);SFX.chest();act('clap',1200);hush();say('Mission complete! Well done!');announce({badges:checkBadges(k)});persist();setTimeout(()=>{if(view==='hub'){noEnter=true;hub()}},1500)});
   if($('#chest')){$('#chest').onclick=openChest;bub.textContent='A present for you!'}act('greet',1500);
-  examNews(k);if(k.mis.told!==dayKey()){k.mis.told=dayKey();persist();setTimeout(()=>{if(view==='hub'&&!bobo.classList.contains('talk'))ef('Here are your missions for today. Only if you want!','Voici tes missions du jour. Seulement si tu en as envie!')},1200)}}
+  examNews(k);if(MM.told!==dayKey()){MM.told=dayKey();persist();setTimeout(()=>{if(view==='hub'&&!bobo.classList.contains('talk'))ef('Here are your missions for today. Only if you want!','Voici tes missions du jour. Seulement si tu en as envie!')},1200)}}
 
 /* ---------- album ---------- */
 function album(tab='words',ti=0){view='album';reset();const k=kid();if(!k)return profiles();hdr();if(typeof tab!=='string')tab='words';
@@ -3120,19 +3158,19 @@ function netListen(name,path,cb){netUnlisten(name);if(!netOK())return;const L={t
 function netUnlisten(name){const L=NET.sse[name];if(!L)return;L.dead=true;clearInterval(L.timer);try{L.es&&L.es.close()}catch(_){}delete NET.sse[name]}
 /* --- l'île à deux --- */
 function netIslandStart(){if(!netOK()||!W3||!W3.pro)return;NET.players={};NET.joinTold={};NET.sendT=0;NET.msgSeen={};
-  netListen('pl','/players',tree=>{const now=performance.now();for(const id in tree){if(id===NET.dev)continue;const p=tree[id];if(!p||typeof p!=='object')continue;const was=NET.players[id];if(was&&p.s&&was.s&&p.s<was.s)continue;if(!was||p.s!==was.s)NET.rx=(NET.rx||0)+1;NET.players[id]={...p,rt:now};
-      if(!was&&!NET.joinTold[id]&&p.n){NET.joinTold[id]=1;toast(`<span class="medal">🧸</span><div><small>Online!</small><b>${esc(p.n)} is on the island!</b></div>`);SFX.tick&&SFX.tick();hush();ef(p.n+' is here! Let\'s play together!',p.n+' est sur l\'île! Jouez ensemble!')}
+  NET.pp=W3&&W3.space?'/mplayers':'/players';netListen('pl',NET.pp,tree=>{const now=performance.now();for(const id in tree){if(id===NET.dev)continue;const p=tree[id];if(!p||typeof p!=='object')continue;const was=NET.players[id];if(was&&p.s&&was.s&&p.s<was.s)continue;if(!was||p.s!==was.s)NET.rx=(NET.rx||0)+1;NET.players[id]={...p,rt:now};
+      if(!was&&!NET.joinTold[id]&&p.n){NET.joinTold[id]=1;toast(`<span class="medal">🧸</span><div><small>Online!</small><b>${esc(p.n)} is on the ${W3&&W3.space?'moon':'island'}!</b></div>`);SFX.tick&&SFX.tick();hush();ef(p.n+' is here! Let\'s play together!',p.n+(W3&&W3.space?' est sur la lune!':' est sur l\'île!')+' Jouez ensemble!')}
       if(p.msg&&p.msg.id&&!NET.msgSeen[p.msg.id]){NET.msgSeen[p.msg.id]=1;if(Date.now()-(p.msg.t||0)<60000||!p.msg.t)netShowMsg(id,p)}}
     for(const id in NET.players)if(!tree[id])delete NET.players[id]});
   netSend(true)}
 function netListenSands(){if(!netOK()||!NET.sandDay)return;netListen('sd','/sands/'+NET.sandDay,tree=>{for(const id in tree)w3sandRemote(id,tree[id])})}
-function netIslandStop(){netUnlisten('pl');netUnlisten('sd');if(netOK())netReq('/players/'+NET.dev,'DELETE').catch(()=>{});for(const id in NET.av){const a=NET.av[id];try{a.holder&&a.holder.parent&&a.holder.parent.remove(a.holder)}catch(_){}}NET.av={};NET.players={};NET.sandDay=null;const b=$('#w3net');if(b)b.hidden=true;const m=$('#w3netm');if(m)m.remove()}
+function netIslandStop(){netUnlisten('pl');netUnlisten('sd');if(netOK())netReq((NET.pp||'/players')+'/'+NET.dev,'DELETE').catch(()=>{});for(const id in NET.av){const a=NET.av[id];try{a.holder&&a.holder.parent&&a.holder.parent.remove(a.holder)}catch(_){}}NET.av={};NET.players={};NET.sandDay=null;const b=$('#w3net');if(b)b.hidden=true;const m=$('#w3netm');if(m)m.remove()}
 function netSend(force){if(!netOK()||!W3||!W3.k)return;const now=performance.now(),mv=!!W3.moving||W3.y>.05;
   if(NET.lp){const dt=(now-NET.lp[2])/1000;if(dt>0.02){const vx=(W3.pos[0]-NET.lp[0])/dt,vz=(W3.pos[1]-NET.lp[1])/dt;NET.v=[(NET.v?NET.v[0]:0)*.5+vx*.5,(NET.v?NET.v[1]:0)*.5+vz*.5];NET.lp=[W3.pos[0],W3.pos[1],now]}}else NET.lp=[W3.pos[0],W3.pos[1],now];
   if(!mv)NET.v=[0,0];const stop=NET.wasMv&&!mv;NET.wasMv=mv;
   if(!force&&!stop&&now-NET.sendT<(mv?150:4000))return;NET.sendT=now;
   const k=W3.k;const v=NET.v||[0,0];const rec={n:k.name,av:k.av,sk:k.skin||'bobo',x:Math.round(W3.pos[0]*100)/100,z:Math.round(W3.pos[1]*100)/100,y:Math.round(W3.y*100)/100,f:Math.round(W3.face*100)/100,vx:Math.round(v[0]*100)/100,vz:Math.round(v[1]*100)/100,m:mv?1:0,s:(NET.seq=(NET.seq||0)+1),t:{'.sv':'timestamp'}};if(NET.myMsg)rec.msg=NET.myMsg;
-  if((NET.fly||0)>=3)return;NET.fly=(NET.fly||0)+1;netReq('/players/'+NET.dev,'PUT',rec).catch(()=>{}).then(()=>{NET.fly--})}
+  if((NET.fly||0)>=3)return;NET.fly=(NET.fly||0)+1;netReq((NET.pp||'/players')+'/'+NET.dev,'PUT',rec).catch(()=>{}).then(()=>{NET.fly--})}
 function netAvatarLoad(id,p){const P=W3.pro,T=P.T;const A={sk:p.sk,holder:new T.Group(),bob:new T.Group(),mix:null,acts:{},cur:null,pos:[p.x,p.z],y:p.y||0,f:p.f||0};A.holder.add(A.bob);P.sc.add(A.holder);A.holder.position.set(p.x,p.y||0,p.z);
   const lab=w3ctex(256,64,c=>{c.fillStyle='rgba(255,255,255,.92)';c.beginPath();c.roundRect(4,8,248,48,24);c.fill();c.fillStyle='#1d1a4d';c.font='bold 30px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText((p.av||'')+' '+(p.n||''),128,33)});
   const sp=new T.Sprite(new T.SpriteMaterial({map:lab,depthTest:false,transparent:true}));sp.scale.set(2.2,.55,1);sp.position.y=2.75;sp.renderOrder=9;A.holder.add(sp);A.label=sp;
@@ -3373,6 +3411,83 @@ function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;
       if(w!==M.cur){const nx=w&&M.acts[w],pv=M.cur&&M.acts[M.cur];if(nx)nx.reset().fadeIn(.2).play();if(pv)pv.fadeOut(.2);M.cur=w}M.mix.update(dt)}
     if(!M.mix||!M.acts.walk){M.bob.position.y=W3.moving?Math.abs(Math.sin(W3.walk))*.12:Math.sin(tl*2.2)*.02;M.bob.rotation.z=W3.moving?Math.sin(W3.walk)*.07:0}}
   P.R.render(P.sc,P.cam)}
+/* ===================== NIVEAU 2 : parler, examens ===================== */
+const spGo=id=>id==='irr'?irrPlay():id==='say'?sayPlay():spacePlay(id);
+const exWName=wi=>typeof wi==='string'&&wi.startsWith('L2:')?'🚀 '+((PLANETS.find(p=>p.id===wi.slice(3))||{}).fr||'Niveau 2'):((WORLDS[wi]||{}).fr||'');
+/* toutes les phrases complètes du niveau 2 (pour parler et pour les examens) */
+function l2Sentences(id,k){const fill=q=>({s:q.s.replace('___',q.a).replace(/ \(me too!\)/,''),e:q.e,fr:q.fr,a:q.a});
+  if(id==='pron')return SPR.map(fill);if(id==='verb')return SVB.map(fill);if(id==='adv')return SAD.map(fill);
+  if(id==='irr'){const n=Math.max(1,Math.min(IRR.length,(k&&k.irr)||1));return IRR.slice(0,n).flat().map(v=>({s:v[3].replace('___',v[1]),e:v[2],fr:v[4],a:v[1],v}))}
+  if(id==='time'){const L=[];TNS.forEach(v=>{L.push({s:`Every day, I ${v[0]} ${v[3]}.`,e:v[4]+' 📅',a:v[0]},{s:`Yesterday, I ${v[2]} ${v[3]}.`,e:v[4]+' ⏪',a:v[2]},{s:`Tomorrow, I will ${v[0]} ${v[3]}.`,e:v[4]+' ⏩',a:'will '+v[0]},{s:`Every day, she ${v[1]} ${v[3]}.`,e:v[4]+' 📅',a:v[1]})});return L}
+  return['pron','verb','adv','time','irr'].flatMap(x=>l2Sentences(x,k))}
+/* --- la comète qui parle : répète des phrases du niveau 2 au micro --- */
+function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sentences('all',k).filter(x=>x.s.split(' ').length<=(d.tiny?5:d.easy?6:9));const Q=shuffle(pool).slice(0,n);let i=0,errs=0;SPACEMODE=true;
+  const show=async()=>{if(i>=Q.length)return spaceFinish('say',errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i],words=q.s.split(' ');let tries=0;const need=(d.tiny?.5:d.easy?.6:.75)-(S.micEasy?.2:0);
+    panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk('☄️')} <b>Talking Comet</b></div><div class="emo">${q.e}</div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>
+      ${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
+    $('#bk').onclick=spBack;const next=()=>{i++;show()};$('#skip').onclick=()=>{errs++;hush();next()};
+    const sayIt=()=>{hush();say(q.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
+    $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
+    const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
+    const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});
+    const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say2');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
+    $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(1);hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
+      const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
+      if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
+      if(!heard.length){busy=true;await ef("I can't hear you. Say the whole sentence!","Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
+      const r=phrScore(heard,q.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win(r.pc);
+      tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;
+      if(tries>=3){await say('Good try! '+q.s);if(my===seq){busy=false;next()}return}
+      const miss1=words.filter((w,j)=>!r.hit[j]).map(w=>w.replace(/[.?!,]/g,''));
+      await ef(r.pc>=.4?'Almost! Listen to the red words.':'Listen again and say the whole sentence.',r.pc>=.4?'Presque! Écoute bien les mots en rouge.':'Écoute encore et répète toute la phrase.');if(my!==seq)return;
+      if(r.pc>=.4&&miss1.length&&miss1.length<=3){for(const w of miss1){if(my!==seq)return;await say(w);await wait(150)}}await say(q.s);busy=false};
+    if(i===0){await ef('Listen to the sentence, then say it all!','Écoute la phrase, puis répète-la au complet!');if(my!==seq)return}
+    await say(q.s);if(my!==seq)return;await say(rand(['Your turn!','Now you say it!','Say it with me!']))};
+  show()}
+/* --- examens du niveau 2 : un par planète --- */
+const l2ExReady=(k,id)=>S.unlockAll||k.test||(id==='irr'?(k.irr||0)>=1||((k.sbest||{}).irr||0)>0:((k.sbest||{})[id]||0)>0);
+function examHub2(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();document.documentElement.classList.add('spacemode');
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><button class="mini" id="ex1">🏝️ Examens du niveau 1</button></div><h2>📝 Space tests<small class="frs">Examens du niveau 2</small></h2>
+  <p class="lead">Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!</p>
+  <div class="exlist">${PLANETS.map(p=>{const e=examOf(k,'L2:'+p.id),ready=l2ExReady(k,p.id);let st,btn='';
+    if(e&&e.st==='pass'){st=`✅ Réussi : ${e.score} %`;btn=`<button class="mini" data-x="${p.id}">Refaire</button>`}
+    else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
+    else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${p.id}">Refaire</button>`}
+    else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${p.id}">Commencer</button>`}else st='🔒 Joue d’abord à cette planète';
+    return `<div class="exrow${ready?'':' lock'}" style="--c1:${p.c}"><span class="exi">${stk(p.pl)}</span><div><b>${esc(p.en)}</b><small>${esc(p.fr)} · ${st}</small></div>${btn}</div>`}).join('')}</div>`;
+  $('#bk').onclick=hub;$('#ex1').onclick=()=>examHub();$$('[data-x]').forEach(b=>b.onclick=()=>examRun2(b.dataset.x));
+  setTimeout(()=>{if(view==='examhub')ef('Pick a space test! Mom or dad will check it.','Choisis un examen de l\'espace. Papa ou maman va le corriger!')},500)}
+async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=effAge(k);view='exam';reset();hdr();document.documentElement.classList.add('spacemode');const my=seq,canMic=micRec();
+  const nPick=age<=5?5:4,nSay=canMic?(age<=5?2:3):0,nWrite=age>=7?3:age>=6?1:0;let items=[];
+  if(pid==='irr'){const V=shuffle(l2Sentences('irr',k));const verbs=V.map(x=>x.v);
+    V.slice(0,nPick).forEach(x=>{const v=x.v;items.push({type:'pick',s:x.s.replace(v[1],'___'),en:v[1],p:v[2],o:shuffle([v[1],v[0],v[0]+'ed'].filter((y,j,a)=>a.indexOf(y)===j))})});
+    V.slice(nPick,nPick+nWrite).forEach(x=>{const v=x.v;items.push({type:'write',s:`Today: ${v[0]} · Yesterday: ___`,en:v[1],p:v[2]})});
+    V.slice(nPick+nWrite,nPick+nWrite+nSay).forEach(x=>items.push({type:'say',s:x.s,en:x.s,p:x.e}))}
+  else{const Q=[];for(let t=0;t<3&&Q.length<nPick+nWrite;t++)Q.push(...spaceQs(pid,k));const seen=new Set(),U=Q.filter(q=>!seen.has(q.s+q.a)&&seen.add(q.s+q.a));
+    U.slice(0,nPick).forEach(q=>items.push({type:'pick',s:q.s,en:q.a,p:q.e,o:q.o}));U.slice(nPick,nPick+nWrite).forEach(q=>items.push({type:'write',s:q.s,en:q.a,p:q.e}));
+    shuffle(l2Sentences(pid,k)).slice(0,nSay).forEach(x=>items.push({type:'say',s:x.s,en:x.s,p:x.e}))}
+  const ex={id:'ex'+Date.now().toString(36),wi:'L2:'+pid,d:Date.now(),items,st:'run'};let qi=0;
+  const shell=inner=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
+    <div class="exhead" style="--c1:${P.c}">${stk(P.pl)} Test : ${esc(P.en)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;$('#bk').onclick=()=>{hush();examHub2()}};
+  const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return fin();show()};
+  const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
+  const show=()=>{if(my!==seq)return;const q=items[qi];
+    if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
+      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
+    else if(q.type==='say'){shell(`<h3>🎤 Say the sentence<small class="frs">Dis la phrase en anglais</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${esc(q.s)}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
+      const sp=()=>{hush();say(q.s)};$('#again').onclick=sp;hush();ef('Listen, then say the sentence!','Écoute, puis dis la phrase!').then(()=>{if(my===seq)sp()});let blob=null;
+      $('#rec').onclick=async()=>{const b=$('#rec');b.disabled=true;b.textContent='🔴 Je t’écoute…';hush();try{blob=await recAudio(5500)}catch(e){blob=null}if(my!==seq)return;b.disabled=false;b.textContent='🎤 Appuie et parle';
+        if(!blob){$('#rmsg').textContent='Le micro ne marche pas. On passe à la suite.';q.type='listen-skip';q.ok=null;setTimeout(next,1200);return}$('#after').hidden=false;$('#rmsg').textContent='Bravo! Écoute-toi ou passe à la suite.'};
+      $('#play').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};$('#redo').onclick=()=>$('#rec').click();
+      $('#ok').onclick=async()=>{if(blob){await dput('exam|'+ex.id+'|'+qi,blob);q.rec=1}q.ok=null;next()}}
+    else{shell(`<h3>✏️ Write the missing word<small class="frs">Écris le mot qui manque</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${blank(q.s)}</p><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div>`);
+      const sp=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=sp;sp();setTimeout(()=>$('#wr')&&$('#wr').focus(),100);
+      const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase().replace(/\s+/g,' ')===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
+  const fin=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();setTimeout(()=>{try{syAudioFlush()}catch(e){}},1500);ev('stars',1);SFX.win();try{confetti(40)}catch(e){}
+    panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Test finished!<small class="frs">Examen terminé!</small></h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction. À 70 % ou plus : surprise + 5 🌟!</p><div class="row"><button class="btn green" id="ok">← Space tests<small class="frs">Examens de l'espace</small></button></div></div>`;
+    $('#ok').onclick=examHub2;hush();ef('Great job! Your test goes to mom or dad.','Bravo! Ton examen est envoyé à papa ou maman.')};
+  show()}
+
 /* ===================== NIVEAU 2 : AVENTURE DANS L'ESPACE (monde 3D lunaire) ===================== */
 let W3SPACE=false,SPRET='';
 const spBack=()=>SPRET==='adv'?spaceAdv():SPRET==='hub'?hub():space();
@@ -3381,7 +3496,7 @@ let SXA=null;
 function sxAssets(){if(window.SPACE_ASSETS)return Promise.resolve(window.SPACE_ASSETS);if(SXA)return SXA;
   const add=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window.SPACE_ASSETS?res(window.SPACE_ASSETS):rej(new Error('vide'));s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)});
   return SXA=add('modeles/space-assets.js').catch(()=>add('https://p-christopherweb.github.io/Bobo-english/modeles/space-assets.js')).catch(e=>{SXA=null;throw e})}
-const SXPOS={pron:[-16,-8],verb:[-6,-19],adv:[9,-18],time:[18,-5],irr:[14,11],ship:[-14,10]};
+const SXPOS={pron:[-16,-8],verb:[-6,-19],adv:[9,-18],time:[18,-5],irr:[14,11],say:[2,22],ship:[-14,10]};
 const SXD=()=>dayKey();
 function sxCrystals(k){const d=SXD();if(!k.sx||k.sx.d!==d)k.sx={d,got:[]};const R=rng(hashS(d+'cr')%100000+3),L=[];
   for(let n=0;n<400&&L.length<6;n++){const a=R()*6.283,r=14+R()*(ISL-30),x=Math.cos(a)*r,z=Math.sin(a)*r;if(Object.values(SXPOS).some(([px,pz])=>Math.hypot(px-x,pz-z)<7)||Math.hypot(x,z)<9||L.some(c=>Math.hypot(c.x-x,c.z-z)<14))continue;L.push({id:d+'-'+L.length,x,z})}
@@ -3395,7 +3510,7 @@ function w3spaceBuild(k){const S3=[],TR=[],P=[],R=rng(321);
   const DEC=[];const add=(m,x,z,h,ry,col)=>{DEC.push({m,x,z,h,ry:ry==null?R()*6.28:ry});if(col)TR.push([x,z,col])};
   add('hangar_roundGlass',-26,-26,4.2,.6,3.4);add('hangar_largeA',28,-26,4,-.7,4);add('hangar_roundA',-30,6,3.6,1.2,3);add('hangar_smallA',30,22,3,2.3,2.6);add('hangar_smallA',-6,30,3,3.1,2.6);
   add('satelliteDish_large',4,-32,5,0,1.6);add('satelliteDish_detailed',-20,-36,3.4,null,1.2);add('machine_generator',22,-14,2.2,null,1.2);add('machine_wireless',-24,-14,2.6,null,.8);
-  add('barrels',24,-30,1.2,null,1);add('barrel',-28,-8,.9,null,.5);add('structure_detailed',34,4,4,null,2.2);add('craft_cargoA',-34,26,2.2,.4,2.8);add('craft_miner',36,-12,2,2,2);add('craft_speederA',6,26,1.3,1.8,1.6);
+  add('barrels',24,-30,1.2,null,1);add('barrel',-28,-8,.9,null,.5);add('structure_detailed',34,4,4,null,2.2);add('craft_cargoA',-34,26,2.2,.4,2.8);add('craft_miner',36,-12,2,2,2);add('craft_speederA',20,30,1.3,1.8,1.6);
   add('platform_large',-14,10,.5,0,0);
   for(let i=0;i<46;i++){const a=i/46*6.283+R()*.08,r=ISL-4+R()*3;add(R()<.5?'rock_largeA':'rock_largeB',Math.cos(a)*r,Math.sin(a)*r,3+R()*3,null,0)}
   const near=(x,z,m)=>Object.values(SXPOS).some(([a,b])=>Math.hypot(a-x,b-z)<m)||Math.hypot(x,z)<8||DEC.some(d=>Math.hypot(d.x-x,d.z-z)<4);
@@ -3431,6 +3546,7 @@ function w3spaceProBuild(){const P=W3.pro,T=P.T,sc=P.sc,U=P.U,R=rng(17),k=W3.k;
     p.sL=mk(p.label,4.4,1.1);p.sL.position.set(p.x,p.sp==='ship'?9.6:5.9,p.z);
     if(p.sp!=='ship'){const g=new T.Group(),c=new T.Color(p.pl.c);const m=new T.Mesh(new T.SphereGeometry(.85,40,28),new T.MeshStandardMaterial({color:c,roughness:.55,emissive:c,emissiveIntensity:.25}));m.castShadow=true;g.add(m);
       if(p.sp==='time'||p.sp==='adv'){const rg=new T.Mesh(new T.RingGeometry(1.15,1.6,48),new T.MeshStandardMaterial({color:'#ffe8a3',side:T.DoubleSide,roughness:.6}));rg.rotation.x=1.25;g.add(rg)}
+      if(p.sp==='say'){const tl=new T.Mesh(new T.ConeGeometry(.6,2.6,24,1,true),new T.MeshBasicMaterial({color:'#ffd8a8',transparent:true,opacity:.55,depthWrite:false,blending:T.AdditiveBlending}));tl.rotation.z=Math.PI/2;tl.position.x=-1.6;g.add(tl)}
       if(p.sp==='irr'){[[.3,.4,.6],[-.4,-.2,.68],[.1,-.5,.6]].forEach(([a,b,c3])=>{const cr=new T.Mesh(new T.SphereGeometry(.18,16,12),new T.MeshStandardMaterial({color:'#5c636a'}));cr.position.set(a,b,c3);g.add(cr)})}
       g.position.set(p.x,4.4,p.z);sc.add(g);p.orb=g}});
   {const ar=new T.Mesh(new T.ConeGeometry(.42,1.1,4).rotateX(Math.PI/2),new T.MeshStandardMaterial({color:'#ffd43b',emissive:new T.Color('#ffa94d'),emissiveIntensity:.5,roughness:.3,metalness:.3}));ar.castShadow=true;sc.add(ar);P.arrow=ar;
@@ -3440,7 +3556,7 @@ function w3spaceProBuild(){const P=W3.pro,T=P.T,sc=P.sc,U=P.U,R=rng(17),k=W3.k;
    const dot=w3ctex(64,64,(x,w)=>{const gr=x.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.35,'rgba(170,210,255,.7)');gr.addColorStop(1,'rgba(120,160,255,0)');x.fillStyle=gr;x.fillRect(0,0,w,w)});
    const pts=new T.Points(g,new T.PointsMaterial({map:dot,size:.25,transparent:true,depthWrite:false,blending:T.AdditiveBlending,toneMapped:false}));sc.add(pts);P.dust=pts}
   const skin=SKINS.find(x=>x.id===(W3.k.skin||'bobo'));(skin?fetch(skin.file).then(r=>{if(!r.ok)throw new Error('skin '+r.status);return r.arrayBuffer()}).catch(()=>fetch('https://p-christopherweb.github.io/Bobo-english/'+skin.file).then(r=>{if(!r.ok)throw new Error('skin '+r.status);return r.arrayBuffer()})).catch(e=>{console.warn('skin',e);return null}):Promise.resolve(null)).then(sb=>sb||aGet('bobo.glb')).then(buf=>{if(!W3||W3.pro!==P)return;if(buf)return loadGLTF().then(L=>new Promise((res,rej)=>new L().parse(buf,'',res,rej)));return w3assets(P).then(ok=>ok?P.getModel('bobo').catch(()=>null):null)}).then(g=>{if(g&&W3&&W3.pro===P)w3proModel(g)}).catch(e=>console.warn('modèle Bobo',e));
-  P.sx={npcs:[],ufos:[],crys:[],movers:[],fx:[]};
+  P.sx={npcs:[],ufos:[],crys:[],movers:[],fx:[]};try{netIslandStart()}catch(e){}
   sxAssets().then(A=>loadGLTF().then(L=>{if(!W3||W3.pro!==P)return;const cache={};
     const get=n=>cache[n]||(cache[n]=new Promise((res,rej)=>A.glb[n]?new L().parse(b64buf(A.glb[n]),'',g=>res(g.scene),rej):rej(new Error(n))));
     const put=(n,x,z,h,ry,y=0)=>get(n).then(s=>{if(!W3||W3.pro!==P)return null;const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material&&!m.material._fx){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(q=>{q.metalness=Math.min(q.metalness??0,.1);q.roughness=Math.max(q.roughness??1,.55);q._fx=1})}});w3fit(T,o,h);{const bb=new T.Box3().setFromObject(o),cc=bb.getCenter(new T.Vector3());o.position.x-=cc.x;o.position.z-=cc.z}const g=new T.Group();g.add(o);g.position.set(x,y,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return g});
@@ -3468,12 +3584,12 @@ function w3spaceTick(dt,now){const P=W3.pro,X=P&&P.sx;if(!X)return;const t=now/1
   X.ufos.forEach(u=>{u.a+=u.sp*dt;u.s.position.set(Math.cos(u.a)*u.r+W3.pos[0]*.15,u.y+Math.sin(t*2+u.r)*.5,Math.sin(u.a)*u.r+W3.pos[1]*.15)});
   X.movers.forEach(m=>{m.a+=m.s*dt;const x=Math.cos(m.a)*m.r,z=Math.sin(m.a)*m.r;m.g.position.set(x,m.y+(m.fly?Math.sin(t*1.3+m.r)*.6:0),z);m.g.rotation.y=Math.atan2(-Math.sin(m.a)*Math.sign(m.s),Math.cos(m.a)*Math.sign(m.s))+(m.fly?0:0);if(m.fly)m.g.rotation.z=-Math.sign(m.s)*.25});
   X.npcs.forEach(n=>{const d=Math.hypot(n.x-W3.pos[0],n.z-W3.pos[1]);n.g.position.y=Math.abs(Math.sin(t*3+n.x))*(d<6?.25:.05);if(d<6)n.g.rotation.y=Math.atan2(W3.pos[0]-n.x,W3.pos[1]-n.z);
-    if(d<2.8&&!n.told&&!W3.quiz){n.told=1;hush();ef(n.en,n.fr);setTimeout(()=>{n.told=0},20000)}});
+    if(d<2.8&&!n.told&&!W3.quiz){n.told=1;if(!n.met){n.met=1;ev('npc')}hush();ef(n.en,n.fr);setTimeout(()=>{n.told=0},20000)}});
   let cn=null,cd=2.6;X.crys.forEach(c=>{c.aura.material.opacity=.12+Math.sin(t*2+c.x)*.07;c.aura.rotation.y=t;const d=Math.hypot(c.x-W3.pos[0],c.z-W3.pos[1]);if(d<cd&&!c.done){cd=d;cn=c}});
   X.fx=X.fx.filter(f=>{f.v[1]-=9*dt;f.m.position.x+=f.v[0]*dt;f.m.position.y+=f.v[1]*dt;f.m.position.z+=f.v[2]*dt;f.life-=dt;if(f.life<=0){P.sc.remove(f.m);return false}return true});
   if(cn!==W3.crysNear){W3.crysNear=cn;const b=$('#w3dig');if(b){b.hidden=!cn;b.innerHTML=cn?`💎 Mine!${W3.fine>0?' (E)':''}`:''}if(cn&&!W3.quiz){hush();ef('A magic crystal! Press E to mine it!','Un cristal magique! Appuie sur E pour le miner!')}}}
 function sxEnter(){if(!W3||W3.quiz)return;const c=W3.crysNear;if(c&&!c.done)return sxMine(c);const p=W3.near;if(!p||!p.sp)return;{const d=Math.hypot(...W3.pos)||1,f=Math.max(.2,1-3.2/d);W3.k.s3pos=[W3.pos[0]*f,W3.pos[1]*f]}persist();SPRET='adv';
-  if(p.sp==='ship'){SFX.flip();return shipMap()}if(p.sp==='irr')return irrPlay();spacePlay(p.sp)}
+  if(p.sp==='ship'){SFX.flip();return shipMap()}spGo(p.sp)}
 function sxMine(c){const k=W3.k,N=4,my=W3.gen,ids=['pron','verb','adv','time'];let Q=[];ids.forEach(id=>{try{Q.push(...spaceQs(id,k).slice(0,2))}catch(e){}});Q=shuffle(Q).slice(0,N);if(!Q.length)return;
   W3.keys={};W3.target=null;const dx=c.x-W3.pos[0],dz=c.z-W3.pos[1];W3.face=Math.atan2(dx,dz);
   const ask=()=>{if(!W3||W3.gen!==my)return;if(c.dug>=N)return sxWin(c);const q=Q[c.dug];W3.quiz=true;if(document.pointerLockElement){W3.unlocking=true;w3unlock()}
@@ -3490,7 +3606,7 @@ function sxMine(c){const k=W3.k,N=4,my=W3.gen,ids=['pron','verb','adv','time'];l
   hush();SFX.flip();if(!c.dug){ef('Every good answer breaks a piece of the crystal!','Chaque bonne réponse casse un morceau du cristal!');setTimeout(()=>{if(W3&&W3.gen===my&&!W3.quiz)ask()},2600)}else ask()}
 function sxSpark(c){const P=W3.pro,T=P.T;for(let i=0;i<14;i++){const m=new T.Mesh(new T.OctahedronGeometry(.12),new T.MeshBasicMaterial({color:i%2?'#74c0fc':'#e599f7'}));m.position.set(c.x,1.4,c.z);P.sc.add(m);P.sx.fx.push({m,v:[(Math.random()-.5)*6,3+Math.random()*4,(Math.random()-.5)*6],life:1.2})}try{tone(1318,0,.15,'triangle',.12);tone(1760,.08,.2,'sine',.08)}catch(e){}}
 function sxWin(c){const k=W3.k,P=W3.pro;c.done=true;P.sc.remove(c.g);W3.TR=W3.TR.filter(t=>!(t[0]===c.x&&t[1]===c.z));W3.crysNear=null;$('#w3dig').hidden=true;
-  k.sx=k.sx&&k.sx.d===SXD()?k.sx:{d:SXD(),got:[]};k.sx.got.push(c.id);const before=k.sst||0;k.sst=before+1;coinAdd(8);ev('chest');let st=null;if(Math.random()<.5)st=giveSticker(k,true);persist();
+  k.sx=k.sx&&k.sx.d===SXD()?k.sx:{d:SXD(),got:[]};k.sx.got.push(c.id);const before=k.sst||0;k.sst=before+1;coinAdd(8);ev('chest');ev('crystal');ev('sst',1);let st=null;if(Math.random()<.5)st=giveSticker(k,true);persist();
   for(let i=0;i<3;i++)sxSpark(c);SFX.win();try{confetti(60)}catch(e){};gpRumble(.6,.6,300);
   toast(`<span class="medal gold">💎</span><div><small>Magic crystal!</small><b>+1 🌟 space star · +8 ${COIN}</b></div>`);
   const nr=SHIP_ROOMS.find(x=>x.need>before&&x.need<=k.sst);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>New room in your spaceship!</small><b>${nr.fr}</b></div>`),2400);
