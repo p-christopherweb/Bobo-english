@@ -3365,7 +3365,7 @@ function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;
   W3.P.forEach((p,i)=>{w3sync1(p.ring);if(p.sI)p.sI.position.y=1.75+Math.sin(tl*2+i)*.12;if(p.sN)p.sN.position.set(p.x+2.6,1.1+Math.abs(Math.sin(tl*2.5+i))*.4,p.z-1.4)});
   if(P.spk){const a=P.spk.sg.attributes.position.array;P.spk.sp.forEach((s,i)=>{const h=(s.o+tl*s.v*.4)%1,an=s.a+tl*s.v;a[i*3]=s.p.x+Math.cos(an)*s.r;a[i*3+1]=.5+h*3;a[i*3+2]=s.p.z+Math.sin(an)*s.r});P.spk.sg.attributes.position.needsUpdate=true}
   if(P.foam){P.foam.material.opacity=.35+Math.sin(tl*1.4)*.18;P.foam.scale.setScalar(1+Math.sin(tl*1.4)*.006)}if(W3.space)w3spaceTick(dt,now);
-  w3petsTick(dt);w3parkTick(dt,now);w3bossTick(dt,now);w3compTick(dt);w3p2Tick(dt,now);w3huntTick(dt,now);w3chestTick(dt,now);w3sandTick(dt,now);try{netIslandTick(dt,now)}catch(e){}if(now>(P.hT||0)){P.hT=now+500;const hb=$('#w3hunt');if(hb){const t=huntText();if(hb.innerHTML!==t)hb.innerHTML=t;hb.hidden=!t}}
+  w3petsTick(dt);w3parkTick(dt,now);w3bossTick(dt,now);w3compTick(dt);w3p2Tick(dt,now);w3huntTick(dt,now);w3chestTick(dt,now);if(!W3.space)w3sandTick(dt,now);try{netIslandTick(dt,now)}catch(e){}if(now>(P.hT||0)){P.hT=now+500;const hb=$('#w3hunt');if(hb){const t=huntText();if(hb.innerHTML!==t)hb.innerHTML=t;hb.hidden=!t}}
   {const tg=W3.P.find(p=>p.u&&(!p.played||(p.gate&&!p.gate.open)));const ar=P.arrow,bm=P.beam;
    if(tg){const dx=tg.x-W3.pos[0],dz=tg.z-W3.pos[1],d=Math.hypot(dx,dz);bm.visible=true;bm.position.x=tg.x;bm.position.z=tg.z;bm.material.opacity=.22+Math.sin(tl*2)*.06;
      ar.visible=d>7;const a=Math.atan2(dx,dz);ar.position.set(W3.pos[0]+Math.sin(a)*1.6,W3.y+.35+Math.sin(tl*4)*.08,W3.pos[1]+Math.cos(a)*1.6);ar.rotation.set(0,a,0)}else{ar.visible=false;bm.visible=false}}const M=P.model;if(M){M.holder.position.set(W3.pos[0],W3.y,W3.pos[1]);M.holder.rotation.y=W3.face;
@@ -3443,10 +3443,10 @@ function w3spaceProBuild(){const P=W3.pro,T=P.T,sc=P.sc,U=P.U,R=rng(17),k=W3.k;
   P.sx={npcs:[],ufos:[],crys:[],movers:[],fx:[]};
   sxAssets().then(A=>loadGLTF().then(L=>{if(!W3||W3.pro!==P)return;const cache={};
     const get=n=>cache[n]||(cache[n]=new Promise((res,rej)=>A.glb[n]?new L().parse(b64buf(A.glb[n]),'',g=>res(g.scene),rej):rej(new Error(n))));
-    const put=(n,x,z,h,ry,y=0)=>get(n).then(s=>{if(!W3||W3.pro!==P)return null;const o=s.clone(true);w3fit(T,o,h);const g=new T.Group();g.add(o);g.position.set(x,y,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return g});
+    const put=(n,x,z,h,ry,y=0)=>get(n).then(s=>{if(!W3||W3.pro!==P)return null;const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material&&!m.material._fx){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(q=>{q.metalness=Math.min(q.metalness??0,.1);q.roughness=Math.max(q.roughness??1,.55);q._fx=1})}});w3fit(T,o,h);const g=new T.Group();g.add(o);g.position.set(x,y,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return g});
     W3.DEC.forEach(d=>put(d.m,d.x,d.z,d.h,d.ry));
     W3.P.forEach(p=>{if(p.sp==='ship'){put('platform_large',p.x,p.z,.45,0);
-        const parts=['rocket_baseA','rocket_fuelA','rocket_sidesA','rocket_topA'];Promise.all(parts.map(get)).then(ss=>{const g=new T.Group();let y=0;ss.forEach(s=>{const o=s.clone(true);o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);o.position.y=y-b.min.y;y+=b.max.y-b.min.y;g.add(o)});
+        const parts=['rocket_baseA','rocket_fuelA','rocket_sidesA','rocket_topA'];Promise.all(parts.map(get)).then(ss=>{const g=new T.Group();let y=0;ss.forEach(s=>{const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material){m.material.metalness=Math.min(m.material.metalness??0,.1);m.material.roughness=Math.max(m.material.roughness??1,.55)}});o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);o.position.y=y-b.min.y;y+=b.max.y-b.min.y;g.add(o)});
           const b=new T.Box3().setFromObject(g),sc2=7.5/Math.max(.01,b.max.y-b.min.y);g.scale.setScalar(sc2);g.position.set(p.x+2.6,.45,p.z-2.6);w3shadow(g);sc.add(g);p.rocket=g})}
       else put('gate_complex',p.x,p.z,3.4,Math.atan2(-p.x,-p.z)).then(g=>{if(g)g.position.y=0})});
     // personnages
@@ -3487,7 +3487,7 @@ function sxMine(c){const k=W3.k,N=4,my=W3.gen,ids=['pron','verb','adv','time'];l
         c.dug++;sxSpark(c);c.g.scale.setScalar(1-c.dug*.15);w3quizClose();setTimeout(ask,500)}
       else{tries++;b.disabled=true;b.classList.add('ko');SFX.bad();const f=$('#frh');if(f)f.hidden=false;hush();say('Try again!');if(tries>=2){lock=true;$('#sxs').innerHTML=esc(q.s).replace('___',`<span class="blank ok">${esc(q.a)}</span>`);await say(q.s.replace('___',q.a));if(!W3||W3.gen!==my)return;Q.push(q);Q.splice(c.dug,1);w3quizClose();setTimeout(ask,400)}}});
     setTimeout(()=>{const f=$('#w3quiz .ch');f&&f.focus()},60)};
-  hush();SFX.flip();if(!c.dug){ef('Every good answer breaks a piece of the crystal!','Chaque bonne réponse casse un morceau du cristal!').then(()=>{if(W3&&W3.gen===my&&!W3.quiz)ask()})}else ask()}
+  hush();SFX.flip();if(!c.dug){ef('Every good answer breaks a piece of the crystal!','Chaque bonne réponse casse un morceau du cristal!');setTimeout(()=>{if(W3&&W3.gen===my&&!W3.quiz)ask()},2600)}else ask()}
 function sxSpark(c){const P=W3.pro,T=P.T;for(let i=0;i<14;i++){const m=new T.Mesh(new T.OctahedronGeometry(.12),new T.MeshBasicMaterial({color:i%2?'#74c0fc':'#e599f7'}));m.position.set(c.x,1.4,c.z);P.sc.add(m);P.sx.fx.push({m,v:[(Math.random()-.5)*6,3+Math.random()*4,(Math.random()-.5)*6],life:1.2})}try{tone(1318,0,.15,'triangle',.12);tone(1760,.08,.2,'sine',.08)}catch(e){}}
 function sxWin(c){const k=W3.k,P=W3.pro;c.done=true;P.sc.remove(c.g);W3.TR=W3.TR.filter(t=>!(t[0]===c.x&&t[1]===c.z));W3.crysNear=null;$('#w3dig').hidden=true;
   k.sx=k.sx&&k.sx.d===SXD()?k.sx:{d:SXD(),got:[]};k.sx.got.push(c.id);const before=k.sst||0;k.sst=before+1;coinAdd(8);ev('chest');let st=null;if(Math.random()<.5)st=giveSticker(k,true);persist();
