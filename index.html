@@ -3443,7 +3443,7 @@ function w3spaceProBuild(){const P=W3.pro,T=P.T,sc=P.sc,U=P.U,R=rng(17),k=W3.k;
   P.sx={npcs:[],ufos:[],crys:[],movers:[],fx:[]};
   sxAssets().then(A=>loadGLTF().then(L=>{if(!W3||W3.pro!==P)return;const cache={};
     const get=n=>cache[n]||(cache[n]=new Promise((res,rej)=>A.glb[n]?new L().parse(b64buf(A.glb[n]),'',g=>res(g.scene),rej):rej(new Error(n))));
-    const put=(n,x,z,h,ry,y=0)=>get(n).then(s=>{if(!W3||W3.pro!==P)return null;const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material&&!m.material._fx){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(q=>{q.metalness=Math.min(q.metalness??0,.1);q.roughness=Math.max(q.roughness??1,.55);q._fx=1})}});w3fit(T,o,h);const g=new T.Group();g.add(o);g.position.set(x,y,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return g});
+    const put=(n,x,z,h,ry,y=0)=>get(n).then(s=>{if(!W3||W3.pro!==P)return null;const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material&&!m.material._fx){const ms=Array.isArray(m.material)?m.material:[m.material];ms.forEach(q=>{q.metalness=Math.min(q.metalness??0,.1);q.roughness=Math.max(q.roughness??1,.55);q._fx=1})}});w3fit(T,o,h);{const bb=new T.Box3().setFromObject(o),cc=bb.getCenter(new T.Vector3());o.position.x-=cc.x;o.position.z-=cc.z}const g=new T.Group();g.add(o);g.position.set(x,y,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return g});
     W3.DEC.forEach(d=>put(d.m,d.x,d.z,d.h,d.ry));
     W3.P.forEach(p=>{if(p.sp==='ship'){put('platform_large',p.x,p.z,.45,0);
         const parts=['rocket_baseA','rocket_fuelA','rocket_sidesA','rocket_topA'];Promise.all(parts.map(get)).then(ss=>{const g=new T.Group();let y=0;ss.forEach(s=>{const o=s.clone(true);o.traverse(m=>{if(m.isMesh&&m.material){m.material.metalness=Math.min(m.material.metalness??0,.1);m.material.roughness=Math.max(m.material.roughness??1,.55)}});o.updateMatrixWorld(true);const b=new T.Box3().setFromObject(o);o.position.y=y-b.min.y;y+=b.max.y-b.min.y;g.add(o)});
@@ -3472,7 +3472,7 @@ function w3spaceTick(dt,now){const P=W3.pro,X=P&&P.sx;if(!X)return;const t=now/1
   let cn=null,cd=2.6;X.crys.forEach(c=>{c.aura.material.opacity=.12+Math.sin(t*2+c.x)*.07;c.aura.rotation.y=t;const d=Math.hypot(c.x-W3.pos[0],c.z-W3.pos[1]);if(d<cd&&!c.done){cd=d;cn=c}});
   X.fx=X.fx.filter(f=>{f.v[1]-=9*dt;f.m.position.x+=f.v[0]*dt;f.m.position.y+=f.v[1]*dt;f.m.position.z+=f.v[2]*dt;f.life-=dt;if(f.life<=0){P.sc.remove(f.m);return false}return true});
   if(cn!==W3.crysNear){W3.crysNear=cn;const b=$('#w3dig');if(b){b.hidden=!cn;b.innerHTML=cn?`💎 Mine!${W3.fine>0?' (E)':''}`:''}if(cn&&!W3.quiz){hush();ef('A magic crystal! Press E to mine it!','Un cristal magique! Appuie sur E pour le miner!')}}}
-function sxEnter(){if(!W3||W3.quiz)return;const c=W3.crysNear;if(c&&!c.done)return sxMine(c);const p=W3.near;if(!p||!p.sp)return;W3.k.s3pos=[...W3.pos];persist();SPRET='adv';
+function sxEnter(){if(!W3||W3.quiz)return;const c=W3.crysNear;if(c&&!c.done)return sxMine(c);const p=W3.near;if(!p||!p.sp)return;{const d=Math.hypot(...W3.pos)||1,f=Math.max(.2,1-3.2/d);W3.k.s3pos=[W3.pos[0]*f,W3.pos[1]*f]}persist();SPRET='adv';
   if(p.sp==='ship'){SFX.flip();return shipMap()}if(p.sp==='irr')return irrPlay();spacePlay(p.sp)}
 function sxMine(c){const k=W3.k,N=4,my=W3.gen,ids=['pron','verb','adv','time'];let Q=[];ids.forEach(id=>{try{Q.push(...spaceQs(id,k).slice(0,2))}catch(e){}});Q=shuffle(Q).slice(0,N);if(!Q.length)return;
   W3.keys={};W3.target=null;const dx=c.x-W3.pos[0],dz=c.z-W3.pos[1];W3.face=Math.atan2(dx,dz);
