@@ -624,6 +624,17 @@ html,body{overscroll-behavior:none}
 .w3netb{position:absolute;right:14px;top:58px;width:54px;height:54px;border-radius:50%;border:0;background:#fff;font-size:26px;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;z-index:4}
 .w3netm{position:absolute;right:76px;top:58px;display:flex;flex-direction:column;gap:6px;background:rgba(255,255,255,.95);border-radius:18px;padding:10px;z-index:5;box-shadow:0 8px 24px rgba(0,0,0,.2);max-height:70%;overflow:auto}.w3netm .mini{font-size:17px;text-align:left}
 .duelsc{display:flex;justify-content:space-between;align-items:center;background:var(--card);border-radius:18px;padding:6px 16px;margin:6px 0;font-size:24px}.duelsc b{font-size:30px}
+html.spacemode .world{background:radial-gradient(ellipse at 30% 15%,#4b3bb0 0,#1a1650 45%,#07061a 100%)!important}html.spacemode .world>*{opacity:.12}html.spacemode .world::after{content:'';position:absolute;inset:0;background-image:radial-gradient(2px 2px at 20% 30%,#fff,transparent),radial-gradient(1.5px 1.5px at 70% 20%,#fff,transparent),radial-gradient(2px 2px at 45% 70%,#ffe066,transparent),radial-gradient(1.5px 1.5px at 85% 60%,#fff,transparent),radial-gradient(1px 1px at 10% 80%,#fff,transparent),radial-gradient(1.5px 1.5px at 60% 45%,#fff,transparent),radial-gradient(1px 1px at 30% 55%,#fff,transparent);background-size:420px 420px}
+.spacehd h2{color:inherit}.planets{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-top:10px}
+.planet{font:inherit;border:0;border-radius:24px;padding:14px 10px;cursor:pointer;color:#fff;background:linear-gradient(160deg,var(--c,#4263eb),#1b1747);box-shadow:0 6px 0 rgba(0,0,0,.35),0 0 24px rgba(120,120,255,.25);display:flex;flex-direction:column;align-items:center;gap:4px;transition:transform .15s}
+.planet:hover{transform:translateY(-4px) scale(1.03)}.planet .pic{width:84px;height:84px;display:grid;place-items:center;font-size:64px}.planet .pic svg{width:84px;height:84px;filter:drop-shadow(0 0 10px rgba(255,255,255,.35))}
+.planet b{font-size:18px}.planet small{opacity:.85;font-size:13px}.planet .mini-st{color:#ffd43b;letter-spacing:2px}.planet.ship{--c:#7048e8}.irrn{background:rgba(255,255,255,.18);border-radius:99px;padding:1px 8px}
+.spq .sph{display:flex;align-items:center;gap:8px;justify-content:center;font-size:15px;opacity:.85}.spq .sph svg{width:28px;height:28px}.spq .emo{font-size:72px;line-height:1.1;text-align:center}
+.sent{font-size:30px!important}.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid #7048e8;color:#7048e8;text-align:center}.blank.ok{color:#2b8a3e;border-color:#2b8a3e}
+.wch .ch.word{font-size:26px;font-weight:800;min-height:70px}.tnh{text-align:center;font-weight:800;font-size:20px;color:#7048e8}.frhint{color:#868e96}
+.irrc{display:flex;justify-content:center;align-items:center;gap:16px;font-size:44px;font-weight:900}.irrc .past{color:#7048e8}
+.plst{width:1em;height:1em;vertical-align:middle}.stks.space .stk{display:flex;flex-direction:column;align-items:center}.stks.space .stk svg{width:52px;height:52px}.stks.space .stk small{font-size:11px}.newst span svg{width:60px;height:60px}
+@media (max-height:500px) and (orientation:landscape){.spq .emo{font-size:44px}.sent{font-size:22px!important}.planet .pic,.planet .pic svg{width:56px;height:56px;font-size:44px}}
 </style>
 </head>
 <body>
@@ -749,7 +760,7 @@ const COLS=['#ff5d73','#22b3c6','#ffd23f','#7bd389','#2457d6'];
 const KEY='bobo-english-v2';
 let S={kids:[],cur:null,unlockAll:false,sfx:true,el:{key:'',ve:'',vf:''},vEn:'',vFr:'',rate:.9};
 try{Object.assign(S,JSON.parse(localStorage.getItem(KEY))||{})}catch(e){}
-S.el=S.el||{key:'',ve:'',vf:''};const normK=k=>{k.spent=k.spent||0;k.owned=k.owned||[];k.wear=k.wear||{};k.log=k.log||{};k.miss=k.miss||{};k.race=k.race||{};k.storyDone=k.storyDone||[];k.chest=k.chest||''};S.kids.forEach(normK);S.del=S.del||{};
+S.el=S.el||{key:'',ve:'',vf:''};const normK=k=>{if(k.inShip&&k._house){k.ship=k.home;k.home=k._house;delete k._house;delete k.inShip}k.spent=k.spent||0;k.owned=k.owned||[];k.wear=k.wear||{};k.log=k.log||{};k.miss=k.miss||{};k.race=k.race||{};k.storyDone=k.storyDone||[];k.chest=k.chest||''};S.kids.forEach(normK);S.del=S.del||{};
 let syHook=null;const persist=()=>{try{syHook&&syHook.stamp();localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}try{syHook&&syHook.push()}catch(e){}};
 const kid=()=>S.kids.find(k=>k.id===S.cur);
 /* skins 3D achetables avec des étoiles : ajoute {id,fr,i,file,price} ici (fichier .glb dans le dossier skins/) */
@@ -839,7 +850,7 @@ const starsRow=n=>`<span class="st">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span
 const dots=()=>`<div class="prog">${round.map((_,i)=>`<i class="${i<idx?'done':i===idx?'now':''}"></i>`).join('')}</div>`;
 const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Games<small class="frs">Jeux</small></button>${extra}</div>`;
 const bindBack=()=>{$('#bk').onclick=()=>modes()};
-function reset(){++seq;hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
+function reset(){++seq;try{if(view!=='house'){const kk=kid();if(kk&&kk.inShip)shipExit(kk)}if(view!=='space'&&view!=='game'&&view!=='end'){SPACEMODE=false;document.documentElement.classList.remove('spacemode')}}catch(_){}hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
 async function praise(it,next){const my=seq;busy=true;SFX.good();learned(it);act('clap',1300);confetti();await say(rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
 
 /* ---------- écrans ---------- */
@@ -960,7 +971,7 @@ const FRW={};THEMES.forEach(t=>t.items.forEach(i=>FRW[i.en]=i.fr));
 
 /* ---------- récompenses ---------- */
 const avail=k=>k.stars-(k.spent||0);
-function giveSticker(k){const left=STICK.filter(s=>!k.stickers.includes(s));if(!left.length)return null;const s=rand(left);k.stickers.push(s);return s}
+function giveSticker(k,sp){const pool=(sp||SPACEMODE)&&lvl2Open(k)?SPACEST:STICK;let left=pool.filter(s=>!k.stickers.includes(s));if(!left.length&&pool!==STICK)left=STICK.filter(s=>!k.stickers.includes(s));if(!left.length)return null;const s=rand(left);k.stickers.push(s);return s}
 /* ---------- accueil de l'enfant ---------- */
 /* ---------- carte d'aventure ---------- */
 /* ---------- boutique ---------- */
@@ -979,6 +990,116 @@ WEAR.push({id:'grad',s:'head',i:'🎓',fr:'Chapeau de diplômé',c:9999,exam:1})
 function worldReady(k,wi){return WORLDS[wi].th.map(tIdx).filter(i=>i>=0).every(ti=>MODES.some(m=>(k.best[THEMES[ti].id+'.'+m.id]||0)>0))}
 function examOf(k,wi){return (k.exams||[]).filter(e=>e.wi===wi).sort((a,b)=>b.d-a.d)[0]||null}
 const micRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+/* ===================== NIVEAU 2 : L'ESPACE ===================== */
+const lvl2Need=k=>WORLDS.length;
+const lvl2Got=k=>WORLDS.filter((w,wi)=>{const e=(k.exams||[]).filter(x=>x.wi===wi&&x.st==='pass');return e.length||(k.diplomas||[]).includes(wi)}).length;
+const lvl2Open=k=>!!k&&(S.unlockAll||k.lvl2||lvl2Got(k)>=lvl2Need(k));
+let SPACEMODE=false;
+/* --- autocollants du système solaire --- */
+const SPACEST=['pl:sun','pl:mercury','pl:venus','pl:earth','pl:moon','pl:mars','pl:jupiter','pl:saturn','pl:uranus','pl:neptune','pl:pluto','🚀','🛰️','👨‍🚀','👩‍🚀','🔭','🌌','👽','🛸','☄️','🌠','💫','🌙','🪐'];
+const PLN={sun:['Sun','Soleil'],mercury:['Mercury','Mercure'],venus:['Venus','Vénus'],earth:['Earth','Terre'],moon:['Moon','Lune'],mars:['Mars','Mars'],jupiter:['Jupiter','Jupiter'],saturn:['Saturn','Saturne'],uranus:['Uranus','Uranus'],neptune:['Neptune','Neptune'],pluto:['Pluto','Pluton']};
+function stk(s){if(!s||!String(s).startsWith('pl:'))return s;const n=s.slice(3),G={sun:['#fff3bf','#ffd43b','#f08c00'],mercury:['#e9ecef','#adb5bd','#868e96'],venus:['#fff3bf','#f2c97d','#d9a441'],earth:['#a5d8ff','#339af0','#1864ab'],moon:['#f8f9fa','#ced4da','#868e96'],mars:['#ffc9a9','#e8590c','#a33b06'],jupiter:['#ffe8cc','#e0a86b','#9c6b3c'],saturn:['#fff3bf','#e9c46a','#b08b2e'],uranus:['#e3fafc','#66d9e8','#1098ad'],neptune:['#a5d8ff','#4263eb','#1c2f8f'],pluto:['#f1e3d3','#c8a98a','#8d6e52']}[n]||['#fff','#ccc','#888'];const id='g'+n;
+  let x=`<svg viewBox="-24 -24 48 48" class="plst" aria-label="${(PLN[n]||[n])[0]}"><defs><radialGradient id="${id}" cx="35%" cy="32%" r="70%"><stop offset="0" stop-color="${G[0]}"/><stop offset=".55" stop-color="${G[1]}"/><stop offset="1" stop-color="${G[2]}"/></radialGradient></defs>`;
+  if(n==='sun')x+=[...Array(12)].map((_,i)=>`<path d="M0-22L3-15H-3Z" fill="#ffa94d" transform="rotate(${i*30})"/>`).join('');
+  if(n==='saturn')x+=`<ellipse rx="23" ry="7" fill="none" stroke="#d4a373" stroke-width="3" transform="rotate(-18)"/>`;
+  x+=`<circle r="${n==='sun'?15:n==='pluto'||n==='moon'||n==='mercury'?11:n==='jupiter'?17:14}" fill="url(#${id})"/>`;
+  if(n==='earth')x+=`<path d="M-8-6q4-5 8-1 2 4-3 6-5-1-5-5zM3 4q5-2 7 2-3 5-7 2z" fill="#51cf66"/>`;
+  if(n==='jupiter')x+=`<path d="M-16-5h32M-17 2h34M-14 9h28" stroke="#b5835a" stroke-width="2.5" opacity=".7"/><ellipse cx="6" cy="5" rx="4" ry="2.5" fill="#c0392b" opacity=".8"/>`;
+  if(n==='moon'||n==='mercury')x+=`<circle cx="-4" cy="-3" r="2.5" fill="#adb5bd"/><circle cx="4" cy="4" r="1.8" fill="#adb5bd"/>`;
+  if(n==='mars')x+=`<circle cx="-4" cy="2" r="2" fill="#a33b06" opacity=".6"/><circle cx="5" cy="-4" r="1.5" fill="#a33b06" opacity=".6"/>`;
+  if(n==='saturn')x+=`<path d="M-21 6A23 7-18 0 0 21-6" fill="none" stroke="#d4a373" stroke-width="3" transform="rotate(-18)"/>`;
+  return x+'</svg>'}
+/* --- contenu de grammaire --- */
+const SPR=[ // pronoms
+ {e:'👦',s:'___ is happy.',a:'He',o:['He','She','They'],fr:'Il est content.'},{e:'👧',s:'___ likes cats.',a:'She',o:['She','He','We'],fr:'Elle aime les chats.'},
+ {e:'👫',s:'___ are friends.',a:'They',o:['They','He','She'],fr:'Ils sont amis.'},{e:'🐶',s:'___ is a dog.',a:'It',o:['It','She','They'],fr:'C\'est un chien.'},
+ {e:'🙋',s:'___ am Bobo!',a:'I',o:['I','He','They'],fr:'Je suis Bobo!'},{e:'🫵',s:'___ are my friend.',a:'You',o:['You','He','It'],fr:'Tu es mon ami.'},
+ {e:'👨‍👩‍👧',s:'___ are a family. (me too!)',a:'We',o:['We','It','He'],fr:'Nous sommes une famille.'},{e:'👴',s:'___ is my grandpa.',a:'He',o:['He','She','We'],fr:'C\'est mon grand-papa.'},
+ {e:'👵',s:'___ is my grandma.',a:'She',o:['She','He','It'],fr:'C\'est ma grand-maman.'},{e:'🐱',s:'___ is small.',a:'It',o:['It','We','They'],fr:'Il est petit.'},
+ {e:'👧👧',s:'___ are sisters.',a:'They',o:['They','She','It'],fr:'Elles sont sœurs.'},{e:'👦',s:'___ can run fast.',a:'He',o:['He','She','I'],fr:'Il court vite.'}];
+const SVB=[ // verbes
+ {e:'📖',s:'I ___ a book.',a:'read',o:['read','eat','swim'],fr:'Je lis un livre.'},{e:'🍎',s:'I ___ an apple.',a:'eat',o:['eat','read','sing'],fr:'Je mange une pomme.'},
+ {e:'🐟',s:'The fish can ___.',a:'swim',o:['swim','fly','write'],fr:'Le poisson sait nager.'},{e:'🐦',s:'Birds ___ in the sky.',a:'fly',o:['fly','swim','sleep'],fr:'Les oiseaux volent.'},
+ {e:'🎤',s:'We ___ a song.',a:'sing',o:['sing','drink','run'],fr:'Nous chantons une chanson.'},{e:'🥛',s:'I ___ milk.',a:'drink',o:['drink','write','jump'],fr:'Je bois du lait.'},
+ {e:'🐕',s:'Dogs ___ fast.',a:'run',o:['run','read','sing'],fr:'Les chiens courent vite.'},{e:'🛏️',s:'I ___ in my bed.',a:'sleep',o:['sleep','eat','fly'],fr:'Je dors dans mon lit.'},
+ {e:'✍️',s:'I ___ my name.',a:'write',o:['write','swim','drink'],fr:'J\'écris mon nom.'},{e:'⚽',s:'We ___ soccer.',a:'play',o:['play','sleep','read'],fr:'Nous jouons au soccer.'},
+ {e:'🪥',s:'I ___ my teeth.',a:'brush',o:['brush','fly','sing'],fr:'Je brosse mes dents.'},{e:'🐸',s:'Frogs ___ high.',a:'jump',o:['jump','write','drink'],fr:'Les grenouilles sautent haut.'},
+ {e:'👧📖',s:'She ___ a book.',a:'reads',o:['reads','read','reading'],fr:'Elle lit un livre.',big:1},{e:'👦⚽',s:'He ___ soccer.',a:'plays',o:['plays','play','playing'],fr:'Il joue au soccer.',big:1}];
+const SAD=[ // adverbes
+ {e:'🐢',s:'The turtle walks ___.',a:'slowly',o:['slowly','quickly','loudly'],fr:'La tortue marche lentement.'},{e:'🐆',s:'The cheetah runs ___.',a:'quickly',o:['quickly','slowly','quietly'],fr:'Le guépard court vite.'},
+ {e:'🦁',s:'The lion roars ___.',a:'loudly',o:['loudly','quietly','slowly'],fr:'Le lion rugit fort.'},{e:'👶',s:'The baby sleeps ___.',a:'quietly',o:['quietly','loudly','quickly'],fr:'Le bébé dort tranquillement.'},
+ {e:'😊',s:'She smiles ___.',a:'happily',o:['happily','sadly','loudly'],fr:'Elle sourit joyeusement.'},{e:'😢',s:'He cries ___.',a:'sadly',o:['sadly','happily','quickly'],fr:'Il pleure tristement.'},
+ {e:'🥚',s:'Carry the eggs ___!',a:'carefully',o:['carefully','loudly','quickly'],fr:'Porte les œufs prudemment!'},{e:'🐌',s:'The snail moves ___.',a:'slowly',o:['slowly','quickly','loudly'],fr:'L\'escargot avance lentement.'},
+ {e:'🐭',s:'The mouse walks ___.',a:'quietly',o:['quietly','loudly','sadly'],fr:'La souris marche sans bruit.'},{e:'🥁',s:'He plays the drum ___.',a:'loudly',o:['loudly','quietly','slowly'],fr:'Il joue du tambour fort.'},
+ {e:'🐦',s:'The bird sings ___.',a:'beautifully',o:['beautifully','sadly','slowly'],fr:'L\'oiseau chante joliment.'},{e:'🚀',s:'The rocket flies ___.',a:'fast',o:['fast','slowly','quietly'],fr:'La fusée vole vite.'}];
+const IRR=[ // verbes irréguliers, 5 à la fois
+ [['go','went','🚶','Yesterday I ___ to the park.','Hier, je suis allé au parc.'],['eat','ate','🍕','Yesterday I ___ pizza.','Hier, j\'ai mangé de la pizza.'],['see','saw','👀','I ___ a big dog.','J\'ai vu un gros chien.'],['have','had','🎁','I ___ a party.','J\'ai eu une fête.'],['run','ran','🏃','She ___ very fast.','Elle a couru très vite.']],
+ [['come','came','👋','My friend ___ to my house.','Mon ami est venu chez moi.'],['make','made','🧁','We ___ a cake.','Nous avons fait un gâteau.'],['take','took','📸','I ___ a picture.','J\'ai pris une photo.'],['give','gave','🤲','Mom ___ me a hug.','Maman m\'a fait un câlin.'],['sing','sang','🎤','We ___ a song.','Nous avons chanté une chanson.']],
+ [['drink','drank','🥤','I ___ some juice.','J\'ai bu du jus.'],['swim','swam','🏊','We ___ in the lake.','Nous avons nagé dans le lac.'],['write','wrote','✍️','I ___ a letter.','J\'ai écrit une lettre.'],['sleep','slept','😴','The baby ___ all night.','Le bébé a dormi toute la nuit.'],['read','read','📖','Dad ___ me a story.','Papa m\'a lu une histoire.']],
+ [['fly','flew','✈️','The bird ___ away.','L\'oiseau s\'est envolé.'],['buy','bought','🛒','Mom ___ some apples.','Maman a acheté des pommes.'],['sit','sat','🪑','I ___ on the chair.','Je me suis assis sur la chaise.'],['get','got','📦','I ___ a present.','J\'ai reçu un cadeau.'],['draw','drew','🎨','She ___ a cat.','Elle a dessiné un chat.']],
+ [['ride','rode','🚲','I ___ my bike.','J\'ai fait du vélo.'],['throw','threw','⚾','He ___ the ball.','Il a lancé la balle.'],['find','found','🔍','I ___ my toy.','J\'ai trouvé mon jouet.'],['fall','fell','🍂','The leaf ___ down.','La feuille est tombée.'],['win','won','🏆','We ___ the game!','Nous avons gagné la partie!']]];
+const TNS=[ // temps : [base, 3e personne, passé, complément, emoji]
+ ['play','plays','played','soccer','⚽'],['eat','eats','ate','an apple','🍎'],['drink','drinks','drank','milk','🥛'],['go','goes','went','to school','🏫'],['read','reads','read','a book','📖'],
+ ['swim','swims','swam','in the pool','🏊'],['watch','watches','watched','TV','📺'],['jump','jumps','jumped','high','🐸'],['sing','sings','sang','a song','🎤'],['ride','rides','rode','my bike','🚲']];
+const PLANETS=[
+ {id:'pron',en:'Pronoun Planet',fr:'Planète des pronoms',pl:'pl:neptune',c:'#4263eb'},
+ {id:'verb',en:'Verb Planet',fr:'Planète des verbes',pl:'pl:mars',c:'#e8590c'},
+ {id:'adv',en:'Adverb Planet',fr:'Planète des adverbes',pl:'pl:uranus',c:'#1098ad'},
+ {id:'irr',en:'Irregular Verb Moon',fr:'Lune des verbes irréguliers',pl:'pl:moon',c:'#868e96'},
+ {id:'time',en:'Time Planet',fr:'Planète du temps : présent, passé, futur',pl:'pl:saturn',c:'#b08b2e'}];
+function spaceQs(id,k){const d=diff(),n=d.tiny?4:d.easy?5:6,big=d.age>=7;
+  if(id==='pron')return shuffle(SPR).slice(0,n).map(q=>({...q,o:shuffle(d.tiny?q.o.slice(0,2):q.o)}));
+  if(id==='verb')return shuffle(SVB.filter(q=>big||!q.big)).slice(0,n).map(q=>({...q,o:shuffle(d.tiny?q.o.slice(0,2):q.o)}));
+  if(id==='adv')return shuffle(SAD).slice(0,n).map(q=>({...q,o:shuffle(d.tiny?q.o.slice(0,2):q.o)}));
+  if(id==='time'){const W=[['Every day,','📅','pres'],['Yesterday,','⏪','past'],['Tomorrow,','⏩','fut']],subs=big?['I','We','They','He','She']:['I','We','They'];
+    return shuffle(TNS).slice(0,n).map(v=>{const w=rand(W),sb=rand(subs),three=sb==='He'||sb==='She',pres=three?v[1]:v[0],ans=w[2]==='pres'?pres:w[2]==='past'?v[2]:'will '+v[0];
+      return{e:v[4]+' '+w[1],s:`${w[0]} ${sb==='I'?'I':sb.toLowerCase()} ___ ${v[3]}.`,a:ans,o:shuffle([pres,v[2],'will '+v[0]].filter((x,i,a)=>a.indexOf(x)===i)),hint:w[2]}})}
+  return[]}
+/* --- écran de l'espace --- */
+function space(){const k=kid();if(!k)return profiles();view='space';reset();hdr();bgm('map');SPACEMODE=true;document.documentElement.classList.add('spacemode');
+  if(!lvl2Open(k)){panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home</button></div><div class="spacehd"><h2>🚀 Space<small class="frs">L'espace — niveau 2</small></h2><p class="lead">🔒 Pass all your tests to fly to space!<small class="frs">Réussis tous tes examens du niveau 1 pour aller dans l'espace : <b>${lvl2Got(k)} / ${lvl2Need(k)}</b></small></p><span class="meter big"><i style="width:${Math.round(lvl2Got(k)/lvl2Need(k)*100)}%"></i></span><div class="row"><button class="btn" id="ex">📝 My tests<small class="frs">Mes examens</small></button></div></div>`;
+    $('#bk').onclick=hub;$('#ex').onclick=examHub;hush();ef('Pass all your tests to fly to space!','Réussis tous tes examens pour aller dans l\'espace!');return}
+  if(!k.lvl2){k.lvl2=1;k.sst=k.sst||0;persist();setTimeout(()=>{try{confetti(120)}catch(e){};SFX.win();toast(`<span class="medal gold">🚀</span><div><small>Level 2!</small><b>Welcome to space! · Bienvenue dans l'espace!</b></div>`)},300)}
+  const sb=k.sbest||{},irrN=k.irr||0;
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">🌟 ${k.sst||0} space stars</span></div>
+  <div class="spacehd"><h2>🚀 Space<small class="frs">L'espace — niveau 2</small></h2></div>
+  <div class="planets">${PLANETS.map(p=>`<button class="planet" data-p="${p.id}" style="--c:${p.c}"><span class="pic">${stk(p.pl)}</span><b>${p.en}</b><small>${p.fr}</small><span class="mini-st">${'★'.repeat(sb[p.id]||0)}${'☆'.repeat(3-(sb[p.id]||0))}</span>${p.id==='irr'?`<small class="irrn">Set ${Math.min(irrN+1,IRR.length)} / ${IRR.length}</small>`:''}</button>`).join('')}
+  <button class="planet ship" id="shipb"><span class="pic">🛸</span><b>My spaceship</b><small>Mon vaisseau spatial</small></button></div>`;
+  $('#bk').onclick=()=>{SPACEMODE=false;hub()};$('#shipb').onclick=()=>{SFX.flip();ship()};
+  $$('.planet[data-p]').forEach(b=>b.onclick=()=>{SFX.flip();const id=b.dataset.p;id==='irr'?irrPlay():spacePlay(id)});
+  bub.textContent='Let\'s fly!';hush();ef('Welcome to space! Pick a planet!','Bienvenue dans l\'espace! Choisis une planète!')}
+function spaceFinish(id,errs,total){const k=kid(),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.sbest=k.sbest||{};k.sbest[id]=Math.max(k.sbest[id]||0,st);const before=k.sst||0;k.sst=before+st;
+  ev('game:space');ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.35)r.newSt=giveSticker(k,true);persist();
+  const nr=SHIP_ROOMS.find(x=>x.need>before&&x.need<=k.sst);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>New room in your spaceship!</small><b>${nr.fr}</b></div>`),2600);
+  view='end';reset();endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>id==='irr'?irrPlay():spacePlay(id)],['sp',`🚀 Space<small class="frs">L'espace</small>`,'blue',space]],{coins:st*3,enc:''})}
+function spacePlay(id){const k=kid(),P=PLANETS.find(p=>p.id===id),Q=spaceQs(id,k);let i=0,errs=0;SPACEMODE=true;
+  const show=()=>{if(i>=Q.length)return spaceFinish(id,errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i];let tries=0,lock=false;
+    const sent=q.s.replace('___','<span class="blank">___</span>');
+    panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk(P.pl)} <b>${P.en}</b></div><div class="emo">${q.e}</div>${q.hint?`<div class="tnh">${{pres:'📅 Every day · tous les jours',past:'⏪ Yesterday · hier',fut:'⏩ Tomorrow · demain'}[q.hint]}</div>`:''}<p class="ask sent" id="sent">${sent}</p>
+      <div class="choices${q.o.length===3?' c3':''} wch" id="ch">${q.o.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}</div>`;
+    $('#bk').onclick=space;const speak=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=speak;
+    $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.j];
+      if(o===q.a){lock=true;b.classList.add('ok');$('#sent').innerHTML=q.s.replace('___',`<span class="blank ok">${esc(q.a)}</span>`);SFX.good();act('clap',1000);ev('ok');coinAdd(1);hush();await say(q.s.replace('___',q.a));if(my!==seq)return;await say(rand(GOOD));if(my===seq){i++;show()}}
+      else{tries++;errs++;b.disabled=true;b.classList.add('no');SFX.bad();anim('sad');const f=$('#frh');if(f&&tries>=1)f.hidden=false;hush();say('Try again!');if(tries>=2){lock=true;$('#sent').innerHTML=q.s.replace('___',`<span class="blank ok">${esc(q.a)}</span>`);await say(q.s.replace('___',q.a));if(my===seq){i++;show()}}}});
+    if(i===0){hush();ef({pron:'Pick the right word: I, you, he, she, it, we or they!',verb:'Pick the right action word!',adv:'How does it do it? Pick the right word!',time:'Every day, yesterday or tomorrow? Pick the right verb!'}[id],{pron:'Choisis le bon pronom : I, you, he, she, it, we ou they!',verb:'Choisis le bon verbe d\'action!',adv:'Comment il le fait? Choisis le bon adverbe!',time:'Tous les jours, hier ou demain? Choisis le bon verbe!'}[id]).then(()=>{if(my===seq)speak()})}else speak()};
+  show()}
+/* --- verbes irréguliers : 5 à la fois (apprendre → associer → phrase) --- */
+function irrPlay(){const k=kid();SPACEMODE=true;const si=Math.min(k.irr||0,IRR.length-1),set=IRR[si];let step=0,i=0,errs=0;const order=shuffle(set.map((v,j)=>j));
+  const shell=(inner)=>{view='game';reset();document.documentElement.classList.add('spacemode');panel.innerHTML=top(`<span class="score">${['Learn','Match','Sentence'][step]} · ${i+1}/5</span>`)+`<div class="card big spq"><div class="sph">${stk('pl:moon')} <b>Irregular verbs · set ${si+1}</b></div>${inner}</div>`;$('#bk').onclick=space};
+  const next=()=>{i++;if(i>=5){i=0;step++}if(step>2){if((k.irr||0)===si&&errs<=4){k.irr=si+1;persist();if(si+1<IRR.length)setTimeout(()=>toast(`<span class="medal gold">🌙</span><div><small>New verbs unlocked!</small><b>Set ${si+2} · 5 nouveaux verbes</b></div>`),2400)}return spaceFinish('irr',errs,10)}run()};
+  const run=()=>{const my=seq+1,v=set[step===0?i:order[i]];
+    if(step===0){shell(`<div class="emo">${v[2]}</div><div class="irrc"><span>${v[0]}</span><b>➜</b><span class="past">${v[1]}</span></div><p class="ask sent">${v[3].replace('___',`<span class="blank ok">${v[1]}</span>`)}</p><p class="tip">🇫🇷 ${esc(v[4])}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="nx">Next ➜<small class="frs">Suivant</small></button></div>`);
+      const sp=async()=>{hush();await say(v[0]+'.');await wait(150);await say(v[1]+'!');await wait(200);await say(v[3].replace('___',v[1]))};$('#again').onclick=sp;$('#nx').onclick=next;if(i===0){hush();ef('Five new verbs! Listen: today and yesterday.','Cinq nouveaux verbes! Écoute : aujourd\'hui et hier.').then(sp)}else sp();return}
+    const opts=step===1?shuffle([v[1],v[0]+'ed',rand(set.filter(x=>x!==v))[1]].filter((x,j,a)=>a.indexOf(x)===j)):shuffle([v[1],v[0],v[0]+'ing'].filter((x,j,a)=>a.indexOf(x)===j));
+    const q=step===1?`<div class="emo">${v[2]}</div><p class="ask sent">Today: <b>${v[0]}</b> · Yesterday: <span class="blank" id="bl">___</span></p>`:`<div class="emo">${v[2]}</div><p class="ask sent" id="sent">${v[3].replace('___','<span class="blank" id="bl">___</span>')}</p>`;
+    shell(q+`<div class="choices${opts.length===3?' c3':''} wch" id="ch">${opts.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>`);
+    const say1=()=>{hush();say(step===1?`${v[0]}. Yesterday?`:v[3].replace('___','hmm'))};$('#again').onclick=say1;let lock=false,tr=0;
+    $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=opts[+b.dataset.j];const my2=seq;
+      if(o===v[1]){lock=true;b.classList.add('ok');$('#bl').textContent=v[1];$('#bl').classList.add('ok');SFX.good();act('clap',900);ev('ok');coinAdd(1);hush();await say(step===1?`${v[0]}, ${v[1]}!`:v[3].replace('___',v[1]));if(my2===seq)next()}
+      else{tr++;errs++;b.disabled=true;b.classList.add('no');SFX.bad();hush();say('Try again!');if(tr>=2){lock=true;$('#bl').textContent=v[1];await say(v[1]+'!');if(my2===seq)next()}}});
+    if(i===0&&step===1){hush();ef('Now match! What is yesterday?','Maintenant, associe! C\'est quoi au passé?').then(say1)}else if(i===0&&step===2){hush();ef('Now use the verb in a sentence!','Maintenant, utilise le verbe dans une phrase!').then(say1)}else say1()};
+  run()}
+
 function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>📝 Mes examens</h2>
   <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!</p>
@@ -1576,7 +1697,7 @@ function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .
   ${xpEndHTML()}<div class="loot">${coins?`<span class="lootc" id="lootc">${COIN}<b>+${coins}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${st}</b></span></div>
   ${nw.length?`<div class="neww"><small>New words in your album<small class="frs">Nouveaux mots dans ton album</small></small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
   ${o.prog!=null?`<div class="eprog"><small>${o.progLabel}</small><span class="meter big"><i style="width:${o.prog}%;background:var(--green)"></i></span></div>`:''}
-  ${r.newSt?`<div class="newst"><span>${r.newSt}</span>New sticker in your album!<small class="frs">Nouvel autocollant dans ton album!</small></div>`:''}
+  ${r.newSt?`<div class="newst"><span>${stk(r.newSt)}</span>New sticker in your album!<small class="frs">Nouvel autocollant dans ton album!</small></div>`:''}
   ${r.newly>=0?`<p class="unlock">🔓 Nouveau monde ouvert : ${THEMES[r.newly].icon} ${THEMES[r.newly].fr}!</p>`:''}
   <div class="row">${btns.map(b=>`<button class="btn ${b[2]}" id="e_${b[0]}">${b[1]}</button>`).join('')}</div></div>`;
   btns.forEach(b=>$('#e_'+b[0]).onclick=b[3]);
@@ -1622,7 +1743,7 @@ function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}con
 
 /* ---------- accueil de l'enfant ---------- */
 function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return profiles();const d=diff();missions(k);
-  let A=[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
+  let A=[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886'],['space','star',lvl2Open(k)?'🚀 Space · Level 2':'🔒 Space · Level 2',lvl2Open(k)?'L\'espace — niveau 2':`L'espace : réussis tes examens (${lvl2Got(k)}/${lvl2Need(k)})`,'#3b2f8f']];
   if(d.tiny)A=A.filter(a=>['map','house','songs','simon','album','exam'].includes(a[0]));
   const M=k.mis.list;
   panel.innerHTML=`<h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
@@ -1630,7 +1751,7 @@ function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return p
   <div class="mis"><div class="mhead">${ic('target',34)}<b>Daily missions<small class="frs">Missions du jour</small></b><small>Only if you want! · Facultatives</small></div>
   ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
   <div class="gcards">${A.map(a=>gcard({c:a[4],ic:a[1],t:a[2],d:a[3],attr:`data-a="${a[0]}"`})).join('')}</div>`;
-  const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub()};
+  const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub(),space:()=>space()};
   $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});
   $$('.mrow .go').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.m];if(m.claimed)return;m.claimed=1;bump(k,'missions');persist();coinFly(15,b);SFX.chest();act('clap',1200);hush();say('Mission complete! Well done!');announce({badges:checkBadges(k)});persist();setTimeout(()=>{if(view==='hub'){noEnter=true;hub()}},1500)});
   if($('#chest')){$('#chest').onclick=openChest;bub.textContent='A present for you!'}act('greet',1500);
@@ -1642,7 +1763,7 @@ function album(tab='words',ti=0){view='album';reset();const k=kid();if(!k)return
   if(tab==='words'){const t=THEMES[ti],got=t.items.filter(i=>k.words[i.en]).length,showFr=diff().age>=5,tot=THEMES.reduce((s,x)=>s+x.items.filter(i=>k.words[i.en]).length,0);
     body=`<div class="chips">${THEMES.map((x,i)=>`<button class="chipb${i===ti?' on':''}" data-ti="${i}">${x.icon} ${x.fr}</button>`).join('')}</div><p class="lead">${got} / ${t.items.length} cartes ici · ${tot} au total · Clique une carte pour l’écouter</p>
     <div class="wcards">${t.items.map((it,i)=>{const o=!!k.words[it.en];return `<button class="wcard${o?'':' off'}" data-w="${i}"${o?'':' aria-label="Carte à découvrir"'}><span class="pic">${pic(it)}</span><b>${o?esc(cap(it.en)):'?'}</b>${o&&showFr?`<small>${esc(it.fr)}</small>`:''}</button>`}).join('')}</div>`}
-  else if(tab==='stick')body=`<p class="lead">${k.stickers.length} / ${STICK.length} autocollants · Prochain dans ${8-(k.stars%8)} ⭐</p><div class="stks">${STICK.map(s=>k.stickers.includes(s)?`<div class="stk">${s}</div>`:'<div class="stk off">?</div>').join('')}</div>`;
+  else if(tab==='stick')body=`<p class="lead">${k.stickers.filter(s=>STICK.includes(s)).length} / ${STICK.length} autocollants · Prochain dans ${8-(k.stars%8)} ⭐</p><div class="stks">${STICK.map(s=>k.stickers.includes(s)?`<div class="stk">${s}</div>`:'<div class="stk off">?</div>').join('')}</div>${lvl2Open(k)?`<h3 style="margin-top:14px">🪐 Solar system · Système solaire <small>${k.stickers.filter(s=>SPACEST.includes(s)).length} / ${SPACEST.length}</small></h3><div class="stks space">${SPACEST.map(s=>k.stickers.includes(s)?`<div class="stk" title="${s.startsWith('pl:')?PLN[s.slice(3)].join(' · '):''}">${stk(s)}${s.startsWith('pl:')?`<small>${PLN[s.slice(3)][0]}</small>`:''}</div>`:'<div class="stk off">?</div>').join('')}</div>`:''}`;
   else if(tab==='badges')body=`<div class="bgs">${BADGES.map(b=>{const o=(k.badges||[]).includes(b[0]);return `<div class="bg${o?'':' off'}"><span class="medal">${o?b[1]:'?'}</span><b>${b[2]}</b><small>${b[3]}</small></div>`}).join('')}</div>`;
   else body=`<div class="bgs">${WORLDS.map(w=>{const o=(k.trophies||[]).includes(w.id),ws=worldStars(k,w),nd=9*w.th.length;return `<div class="bg${o?'':' off'}"><span class="medal gold">${o?'🏆':w.npc}</span><b>${w.fr}</b><small>${o?'Trophée gagné!':`${Math.min(ws,nd)} / ${nd} ⭐`}</small></div>`}).join('')}</div>`;
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>L'album de ${esc(k.name)}</h2><div class="tabs">${tabs.map(t=>`<button class="tab${t[0]===tab?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
@@ -1670,7 +1791,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     ${report(k)}
     <div class="pgrid"><div><p class="lab">Progression par catégorie</p><table class="ptab"><thead><tr><th>Thème</th><th>Mots</th><th>Étoiles</th><th><span class="sr">Barre</span></th></tr></thead><tbody>${cats}</tbody></table></div>
     <div><p class="lab">Dernières activités</p><ul class="hist">${hist}</ul>
-    <p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
+    <p class="lab">🚀 Niveau 2 (l'espace) : ${lvl2Open(k)?'<b>débloqué</b>':`examens réussis ${lvl2Got(k)}/${lvl2Need(k)} <button class="mini" data-l2="${esc(k.id)}">Débloquer maintenant</button>`}</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
@@ -1703,7 +1824,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $('#add').onclick=()=>kidForm(null,()=>parent());
   $$('[data-e]').forEach(b=>b.onclick=()=>kidForm(S.kids.find(k=>k.id===b.dataset.e),()=>parent()));
   $$('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.del=S.del||{};S.del[b.dataset.d]=Date.now();S.kids=S.kids.filter(k=>k.id!==b.dataset.d);if(S.cur===b.dataset.d)S.cur=null;persist();hdr();parent(true)}else{b.dataset.c=1;b.textContent='Sûr? Clique encore'}});
-  $$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
+  $$('[data-l2]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.l2);if(k){k.lvl2=1;openKid=k.id;persist();parent(true)}});$$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
   $$('[data-lim]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.lim;persist();parent(true)});
   $$('[data-vol]').forEach(r=>r.oninput=()=>{S.vol[r.dataset.vol]=+r.value;r.nextElementSibling.textContent=Math.round(r.value*100)+' %';persist();setMG()});
   $$('[data-vol]').forEach(r=>r.onchange=()=>{if(r.dataset.vol==='sfx')SFX.good();if(r.dataset.vol==='voice'){hush();say('Hello!')}});
@@ -1781,6 +1902,22 @@ const HITEMS=[
  {id:'wp_cream',cat:'surf',fr:'Papier peint crème',en:'wallpaper',c:0,surf:'wall',pat:'pcream'},{id:'wp_blue',cat:'surf',fr:'Papier peint étoiles',en:'wallpaper',c:15,surf:'wall',pat:'pblue'},
  {id:'wp_pink',cat:'surf',fr:'Papier peint à pois',en:'wallpaper',c:15,surf:'wall',pat:'ppink'},{id:'wp_mint',cat:'surf',fr:'Papier peint menthe',en:'wallpaper',c:15,surf:'wall',pat:'pmint'},
  {id:'wp_lilac',cat:'surf',fr:'Papier peint lavande',en:'wallpaper',c:20,surf:'wall',pat:'plilac'},{id:'wp_night',cat:'surf',fr:'Papier peint ciel étoilé',en:'wallpaper',c:40,need:20,surf:'wall',pat:'pnight'},
+ {id:'pod',ship:1,cat:'bed',fr:'Capsule de sommeil',en:'sleep pod',c:0,w:2,d:3,act:'sleep',draw:st=>fshadow(2,3)+box(0,0,2,3,16,'#9aa7b8',0,{t:'#c5ced9'})+box(.1,.1,1.8,2.8,8,'#eef2f7',16)+puff(.35,.3,1.3,.55,8,'#ffffff',22)+(st.sleep?sleepHead(1.05,.7,30):'')+box(.08,1.0,1.84,1.9,10,'#5c7cfa',20,{t:'#748ffc',l:'#5c7cfa',r:'#4c6ef5'})+at(ISO(1,1.6,44),`<ellipse rx="66" ry="34" fill="#a5d8ff" opacity=".18" stroke="#e7f5ff" stroke-opacity=".7" stroke-width="2"/>`)+[.3,.6,.9].map((u,i)=>at(ISO(u,3,9),`<circle r="2.6" fill="${['#69db7c','#ffd43b','#ff6b6b'][i]}"/>`)).join('')},
+ {id:'pilot_seat',ship:1,cat:'seat',fr:'Siège de pilote',en:'pilot seat',c:0,w:1,d:1,act:'sit',draw:()=>fshadow(1,1)+cyl(.5,.5,.12,14,'#868e96')+box(.15,.15,.7,.7,8,'#495057',14)+box(.15,.12,.7,.12,44,'#e03131',22,{t:'#ff6b6b'})+puff(.2,.22,.6,.56,4,'#ff8787',22,2)},
+ {id:'console',ship:1,cat:'table',fr:'Tableau de bord',en:'control panel',c:50,w:2,d:1,act:'tv',draw:st=>fshadow(2,1)+box(.05,.1,1.9,.85,30,'#9aa7b8',0,{t:'#c5ced9'})+faceL(.15,1.85,.95,6,26,'#343a40')+[0,1,2,3,4,5].map(i=>at(ISO(.3+i*.28,.95,16),`<circle r="3" fill="${['#ff6b6b','#ffd43b','#69db7c','#4dabf7','#da77f2','#ff922b'][i]}"${st.on?' class="gl"':''}/>`)).join('')+box(.25,.3,1.5,.12,40,'#212529',30)+faceL(.3,1.7,.42,34,66,st.on?'#3bc9db':'#1c3d5a')+(st.on?at(ISO(1,.42,52),`<path d="M-30 4l10-8 8 6 10-12 8 10 12-6" stroke="#e3fafc" stroke-width="2" fill="none"/>`):'')},
+ {id:'star_map',ship:1,cat:'light',fr:'Carte des étoiles',en:'star map',c:40,w:1,d:1,act:'light',draw:st=>fshadow(1,1)+cyl(.5,.5,.3,20,'#868e96')+cyl(.5,.5,.32,4,'#adb5bd',20)+at(ISO(.5,.5,52),`<circle r="17" fill="${st.on?'#74c0fc':'#4dabf7'}" opacity="${st.on?.95:.65}"/><ellipse rx="24" ry="6" fill="none" stroke="#d0ebff" stroke-width="2"/><circle cx="-6" cy="-5" r="4" fill="#69db7c" opacity=".9"/><circle cx="7" cy="4" r="2.5" fill="#fff"/>`)},
+ {id:'locker',ship:1,cat:'store',fr:'Casier',en:'locker',c:30,w:1,d:1,draw:()=>fshadow(1,1)+box(.1,.15,.8,.75,88,'#adb5bd',0,{t:'#ced4da'})+faceL(.15,.48,.9,6,82,'#dee2e6',OL)+faceL(.52,.85,.9,6,82,'#dee2e6',OL)+at(ISO(.44,.9,46),`<rect x="-1.5" y="-7" width="3" height="14" rx="1" fill="#495057"/>`)+at(ISO(.56,.9,46),`<rect x="-1.5" y="-7" width="3" height="14" rx="1" fill="#495057"/>`)+at(ISO(.3,.9,74),`<path d="M-6 0h12M-6 3h12" stroke="#868e96" stroke-width="1.5"/>`)},
+ {id:'robot',ship:1,cat:'toy',fr:'Petit robot',en:'robot',c:45,w:1,d:1,walk:1,act:'toy',draw:()=>at(ISO(.5,.5,0),`<ellipse cy="2" rx="13" ry="4.5" fill="#4a2a10" opacity=".16"/><rect x="-9" y="-6" width="6" height="7" rx="2" fill="#868e96"/><rect x="3" y="-6" width="6" height="7" rx="2" fill="#868e96"/><rect x="-12" y="-28" width="24" height="23" rx="6" fill="#ced4da" ${OL}/><circle cy="-17" r="5" fill="#4dabf7"/><rect x="-10" y="-48" width="20" height="17" rx="5" fill="#e9ecef" ${OL}/><circle cx="-4" cy="-40" r="3" fill="#212529"/><circle cx="4" cy="-40" r="3" fill="#212529"/><path d="M-4-35q4 3 8 0" stroke="#212529" fill="none"/><line y1="-48" y2="-56" stroke="#868e96" stroke-width="2"/><circle cy="-58" r="3" fill="#ff6b6b"/>`)},
+ {id:'alien',ship:1,cat:'toy',fr:'Peluche extraterrestre',en:'alien',c:35,w:1,d:1,walk:1,act:'toy',draw:()=>at(ISO(.5,.5,0),`<ellipse cy="2" rx="13" ry="4.5" fill="#4a2a10" opacity=".16"/><ellipse cy="-12" rx="12" ry="13" fill="#8ce99a" ${OL}/><ellipse cy="-32" rx="15" ry="13" fill="#8ce99a" ${OL}/><ellipse cx="-6" cy="-33" rx="4" ry="6" fill="#212529"/><ellipse cx="6" cy="-33" rx="4" ry="6" fill="#212529"/><circle cx="-5" cy="-35" r="1.4" fill="#fff"/><circle cx="7" cy="-35" r="1.4" fill="#fff"/><path d="M-7-48l-4-8M7-48l4-8" stroke="#69db7c" stroke-width="2"/><circle cx="-11" cy="-57" r="3" fill="#ffd43b"/><circle cx="11" cy="-57" r="3" fill="#ffd43b"/>`)},
+ {id:'telescope',ship:1,cat:'store',fr:'Télescope',en:'telescope',c:55,w:1,d:1,act:'toy',draw:()=>at(ISO(.5,.5,0),`<ellipse cy="2" rx="14" ry="5" fill="#4a2a10" opacity=".16"/><path d="M0-30L-12 0M0-30L12 0M0-30L0 2" stroke="#495057" stroke-width="3"/><g transform="translate(0 -34) rotate(-28)"><rect x="-24" y="-6" width="40" height="12" rx="4" fill="#4263eb" ${OL}/><rect x="14" y="-8" width="8" height="16" rx="2" fill="#364fc7"/><rect x="-28" y="-4" width="6" height="8" fill="#adb5bd"/></g>`)},
+ {id:'space_plant',ship:1,cat:'plant',fr:'Plante sous cloche',en:'space plant',c:25,w:1,d:1,draw:()=>fshadow(1,1)+cyl(.5,.5,.32,12,'#868e96')+at(ISO(.5,.5,12),`<path d="M0 0v-22M0-12q-10-6-12-14M0-16q10-6 12-14M0-22q-4-10 0-16q4 6 0 16" stroke="#40c057" stroke-width="3" fill="none"/><circle cx="-12" cy="-26" r="4" fill="#da77f2"/><circle cx="12" cy="-30" r="4" fill="#ff8787"/><path d="M-22 0Q-22-46 0-46Q22-46 22 0Z" fill="#d0ebff" opacity=".35" stroke="#e7f5ff" stroke-width="1.5"/>`)},
+ {id:'moon_lamp',ship:1,cat:'light',fr:'Lampe lune',en:'moon lamp',c:25,w:1,d:1,act:'light',draw:st=>fshadow(1,1)+cyl(.5,.5,.18,6,'#495057')+cyl(.5,.5,.03,30,'#868e96',6)+at(ISO(.5,.5,50),`${st.on?'<circle r="26" fill="#fff3bf" opacity=".35"/>':''}<circle r="15" fill="${st.on?'#fff9db':'#dee2e6'}" ${OL}/><circle cx="-5" cy="-4" r="3" fill="#ced4da"/><circle cx="5" cy="4" r="2.2" fill="#ced4da"/><circle cx="4" cy="-6" r="1.6" fill="#ced4da"/>`)},
+ {id:'planet_rug',ship:1,cat:'plant',fr:'Tapis planète',en:'planet rug',c:30,w:2,d:2,kind:'rug',walk:1,draw:()=>ell(1,1,0,.98,'none','stroke="#ffd43b" stroke-width="4"')+ell(1,1,0,.72,'#7950f2')+ell(1,1,0,.5,'#9775fa')+ell(1,1,0,.24,'#b197fc')},
+ {id:'porthole',ship:1,cat:'wall',fr:'Hublot',en:'window',c:0,wall:1,draw:()=>`<circle r="24" fill="#adb5bd" ${OL}/><circle r="19" fill="#0b0b2e"/><circle cx="-8" cy="-6" r="1.2" fill="#fff"/><circle cx="7" cy="-10" r="1" fill="#fff"/><circle cx="-4" cy="9" r=".9" fill="#ffe066"/><circle cx="6" cy="6" r="6" fill="#4dabf7"/><path d="M3 5q3-3 6 0" stroke="#69db7c" stroke-width="2" fill="none"/>`+[0,90,180,270].map(a=>`<circle cx="${(21.5*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(21.5*Math.sin(a*Math.PI/180)).toFixed(1)}" r="1.6" fill="#495057"/>`).join('')},
+ {id:'poster_planets',ship:1,cat:'wall',fr:'Affiche des planètes',en:'poster',c:20,wall:1,draw:()=>`<rect x="-30" y="-22" width="60" height="44" rx="3" fill="#1b1b4d" ${OL}/><circle cx="-30" cy="0" r="12" fill="#ffd43b"/>`+[['#adb5bd',2],['#f2c97d',3],['#339af0',3.5],['#e8590c',3],['#e0a86b',6],['#e9c46a',5],['#66d9e8',4],['#4263eb',4]].map(([c,r],i)=>`<circle cx="${-14+i*6}" cy="${(i%2?4:-3)}" r="${r*.7}" fill="${c}"/>`).join('')},
+ {id:'radar',ship:1,cat:'wall',fr:'Écran radar',en:'radar',c:30,wall:1,glow:1,draw:()=>`<rect x="-26" y="-20" width="52" height="40" rx="4" fill="#343a40" ${OL}/><circle r="15" fill="#0b3d2e"/><circle r="10" fill="none" stroke="#51cf66" stroke-width="1"/><circle r="5" fill="none" stroke="#51cf66" stroke-width="1"/><path d="M0 0L13-7" stroke="#8ce99a" stroke-width="2" class="gl"/><circle cx="6" cy="5" r="1.8" fill="#ffd43b" class="gl"/>`},
+ {id:'wp_ship',ship:1,cat:'surf',fr:'Panneaux de métal',en:'metal wall',c:0,surf:'wall',pat:'pship'},{id:'wp_ship2',ship:1,cat:'surf',fr:'Panneaux mauves',en:'purple wall',c:20,surf:'wall',pat:'pship2'},{id:'wp_space',ship:1,cat:'surf',fr:'Mur galaxie',en:'galaxy wall',c:35,surf:'wall',pat:'pnight'},
+ {id:'fl_metal',ship:1,cat:'surf',fr:'Plancher de métal',en:'metal floor',c:0,surf:'floor',tile:['#cfd8e3','#aeb9c7']},{id:'fl_grid',ship:1,cat:'surf',fr:'Grille bleue',en:'blue floor',c:25,surf:'floor',tile:['#3b4a6b','#2f3c57']},
  {id:'fl_wood',cat:'surf',fr:'Plancher de bois',en:'floor',c:0,surf:'floor',fl:['#d9a066','#cf9558','#e0ab72','#c98c4f']},{id:'fl_dark',cat:'surf',fr:'Bois foncé',en:'floor',c:25,surf:'floor',fl:['#9a6238','#8f5a32','#a56a3e','#865230']},
  {id:'fl_tile',cat:'surf',fr:'Tuiles menthe',en:'floor',c:25,surf:'floor',tile:['#d8efe6','#9fd3c0']},{id:'fl_pink',cat:'surf',fr:'Tapis rose',en:'floor',c:30,surf:'floor',fl:['#f4c3cf','#f0b6c4','#f7ccd6','#eeb0bf']},
  {id:'cat',cat:'pet',fr:'Chaton',en:'cat',c:50,pet:{body:'#f4a259',dark:'#d9803a',belly:'#ffe3c4',ear:'pointy',tail:'long',stripes:1,snd:'Meow!'}},
@@ -1872,6 +2009,8 @@ function hdefs(ph){const sky=SKY[ph];
   ${pat('plilac','#e4daff','<path d="M12 16C7 12 9 7 12 10 15 7 17 12 12 16Z" fill="#d3c4ff"/>')}
   ${pat('pkitch','#f8f9fa','<rect x="1" y="1" width="10" height="10" fill="#e7f5ff"/><rect x="13" y="13" width="10" height="10" fill="#e7f5ff"/>')}
   ${pat('psky','#a5d8ff','<path d="M4 16q3-5 7-2 3-4 7 0 4 0 3 3z" fill="#fff" opacity=".85"/>')}
+  ${pat('pship','#b8c4d3','<rect x="0" y="0" width="24" height="24" fill="none" stroke="#98a6b8" stroke-width="1.4"/><circle cx="3" cy="3" r="1" fill="#7d8ba0"/><circle cx="21" cy="21" r="1" fill="#7d8ba0"/>')}
+  ${pat('pship2','#5f4b9c','<rect x="0" y="0" width="24" height="24" fill="none" stroke="#4c3a85" stroke-width="1.4"/><circle cx="12" cy="12" r="1.4" fill="#b197fc"/>')}
   ${pat('pnight','#2a2868','<circle cx="5" cy="7" r="1.2" fill="#fff"/><circle cx="17" cy="18" r="1" fill="#ffe066"/><circle cx="19" cy="5" r=".8" fill="#fff"/>')}
   </defs>`}
 
@@ -1893,16 +2032,32 @@ HITEMS.push(
  {id:'wp_sky',cat:'surf',fr:'Ciel bleu',en:'sky',c:20,need:130,surf:'wall',pat:'psky'},
  {id:'fl_grass',cat:'surf',fr:'Gazon',en:'grass',c:20,need:130,surf:'floor',fl:['#69c255','#5fb84b','#74c95f','#58ad45']});
 HI_CATS.splice(HI_CATS.findIndex(c=>c[0]==='surf'),0,['kitchen','Cuisine'],['bath','Salle de bain'],['garden','Jardin']);
-const ROOMS=[
+const HOUSE_ROOMS=[
  {id:'bed',fr:'Ma chambre',en:'bedroom',i:'🛏️',need:0},
  {id:'living',fr:'Le salon',en:'living room',i:'🛋️',need:15,wall:'wp_mint',floor:'fl_dark',start:['sofa','rug_rect','plant_big','lamp_floor']},
  {id:'kitchen',fr:'La cuisine',en:'kitchen',i:'🍳',need:35,wall:'wp_kitch',floor:'fl_tile',start:['fridge','stove','counter','table']},
  {id:'bath',fr:'La salle de bain',en:'bathroom',i:'🛁',need:60,wall:'wp_blue',floor:'fl_tile',start:['bathtub','toilet','bathsink']},
  {id:'play',fr:'La salle de jeux',en:'playroom',i:'🧸',need:90,wall:'wp_lilac',floor:'fl_pink',start:['slide','beanbag','toybox','ball']},
  {id:'garden',fr:'Le jardin',en:'garden',i:'🌳',need:130,wall:'wp_sky',floor:'fl_grass',start:['tree','pool','swing','flowers']}];
-const roomOpen=(k,r)=>S.unlockAll||k.stars>=r.need;
+let ROOMS=HOUSE_ROOMS;
+/* --- vaisseau spatial : même principe que la maison --- */
+const SHIP_ROOMS=[
+ {id:'bed',fr:'La cabine',en:'cabin',i:'🛏️',need:0},
+ {id:'cockpit',fr:'Le poste de pilotage',en:'cockpit',i:'🧑‍✈️',need:6,wall:'wp_ship',floor:'fl_grid',start:['console','pilot_seat','star_map']},
+ {id:'lab',fr:'Le labo',en:'lab',i:'🧪',need:15,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','space_plant']},
+ {id:'green',fr:'La serre',en:'greenhouse',i:'🌱',need:28,wall:'wp_ship',floor:'fl_grid',start:['space_plant','plant_big','moon_lamp']},
+ {id:'obs',fr:'L\'observatoire',en:'observatory',i:'🔭',need:45,wall:'wp_space',floor:'fl_grid',start:['telescope','planet_rug','moon_lamp']},
+ {id:'engine',fr:'La salle des moteurs',en:'engine room',i:'🔧',need:70,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','console']}];
+let SHIPREQ=0;
+function shipNew(){return{own:['pod','pilot_seat','wp_ship','fl_metal','porthole'],wall:'wp_ship',floor:'fl_metal',items:[{u:1,id:'pod',x:0,y:0,r:0},{u:2,id:'pilot_seat',x:5,y:1,r:0}],walls:[{u:3,id:'porthole',s:'L1'}],pet:'',time:'night',rain:false,lamp:{},bed:'pod',ship:1}}
+function shipEnter(k){if(k.inShip)return;k._house=k.home;k.home=k.ship||shipNew();k.home.time='night';k.home.rain=false;k.inShip=1;ROOMS=SHIP_ROOMS;document.documentElement.classList.add('shipmode')}
+function shipExit(k){k=k||kid();if(k&&k.inShip){k.ship=k.home;k.home=k._house;delete k._house;delete k.inShip;persist()}ROOMS=HOUSE_ROOMS;document.documentElement.classList.remove('shipmode')}
+function ship(){const k=kid();if(!k)return profiles();SHIPREQ=1;house()}
+const roomStars=k=>ROOMS===SHIP_ROOMS?(k.sst||0):k.stars;
+
+const roomOpen=(k,r)=>S.unlockAll||roomStars(k)>=r.need;
 function roomSave(h){h.rooms=h.rooms||{};h.rooms[h.cur||'bed']={items:h.items,walls:h.walls,wall:h.wall,floor:h.floor}}
-function roomSwitch(id){const k=kid(),h=k.home,R=ROOMS.find(r=>r.id===id);if(!R)return;if(!roomOpen(k,R)){SFX.bad();hush();ef(`You need ${R.need-k.stars} more stars!`,`Encore ${R.need-k.stars} étoiles pour ouvrir ${R.fr.toLowerCase()}!`);return}
+function roomSwitch(id){const k=kid(),h=k.home,R=ROOMS.find(r=>r.id===id);if(!R)return;if(!roomOpen(k,R)){SFX.bad();hush();ef(`You need ${R.need-roomStars(k)} more ${ROOMS===SHIP_ROOMS?'space ':''}stars!`,`Encore ${R.need-roomStars(k)} étoiles${ROOMS===SHIP_ROOMS?' de l\'espace':''} pour ouvrir ${R.fr.toLowerCase()}!`);return}
   if((h.cur||'bed')===id)return;cancelPreview();roomSave(h);let d=h.rooms[id];
   if(!d){d={items:[],walls:[],wall:R.wall||'wp_cream',floor:R.floor||'fl_wood'};h.items=d.items;h.walls=d.walls;h.wall=d.wall;h.floor=d.floor;
     [R.wall,R.floor].forEach(x=>{if(x&&!h.own.includes(x))h.own.push(x)});(R.start||[]).forEach(sid=>{const it=HX(sid);if(!it)return;if(!h.own.includes(sid))h.own.push(sid);placeNew(it)})}
@@ -1958,23 +2113,23 @@ function winSVG(h,ph){const p=wallXY('R',WIN.t,WIN.z),open=HS&&HS.winOpen,night=
   return s}
 
 /* ---------- écran « Ma maison » ---------- */
-function house(keep,tab){if(!keep)reset();else noEnter=true;view='house';document.documentElement.classList.add('homemode');hdr();const k=kid();if(!k)return profiles();bgm('home');const h=HI(k);
+function house(keep,tab){if(!keep)reset();else noEnter=true;view='house';if(SHIPREQ){SHIPREQ=0;const k0=kid();if(k0)shipEnter(k0)}const SHIPM=ROOMS===SHIP_ROOMS;document.documentElement.classList.add('homemode');hdr();const k=kid();if(!k)return profiles();bgm('home');const h=HI(k);
   if(!HS||HS.kid!==k.id||!keep){const pet=h.pet&&HX(h.pet)?h.pet:'';HS={kid:k.id,my:seq,t:performance.now(),edit:false,sel:null,ghost:null,pv:null,tab:tab||'bed',quest:null,winOpen:false,tv:null,last:Date.now(),
     bobo:{x:3.5,y:4.5,z:0,mode:'idle',face:1,speed:2.2,path:[]},pet:pet?{x:5.5,y:5.5,z:0,mode:'idle',face:1,speed:1.6,path:[],id:pet}:null};}
   HS.my=seq;if(tab)HS.tab=tab;
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${COIN} <span id="hcoins">${k.coins||0}</span></span></div>
-  <div class="hbar"><h2>Ma maison</h2><div class="hctl"><button class="hb" id="hq">🎯 Défi</button><button class="hb" id="hday" title="Moment de la journée">${{auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit',dawn:'🌅 Matin'}[h.time||'auto']}</button><button class="hb${h.rain?' on':''}" id="hrain">🌧️ Pluie</button><button class="hb${HS.edit?' on':''}" id="hedit">✋ Déplacer</button></div></div>
+  <div class="hbar"><h2>${SHIPM?'🛸 My spaceship<small class="frs">Mon vaisseau spatial</small>':'My house<small class="frs">Ma maison</small>'}</h2><div class="hctl"><button class="hb" id="hq">🎯 Défi</button><button class="hb" id="hday" title="Moment de la journée">${{auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit',dawn:'🌅 Matin'}[h.time||'auto']}</button><button class="hb${h.rain?' on':''}" id="hrain">🌧️ Pluie</button><button class="hb${HS.edit?' on':''}" id="hedit">✋ Déplacer</button></div></div>
   <div class="rtabs" id="rtabs"></div><div class="hquest" id="hquest" hidden></div>
   <div class="hwrap" id="hwrap"><div id="hroomw"></div><div class="hbub" id="hbub" hidden></div><div class="hlabel" id="hlabel" hidden></div></div>
   <div class="hsel" id="hsel" hidden></div><div class="hbuy" id="hbuy" hidden></div>
   <div class="tabs" id="htabs"></div><div class="hshop" id="hshop"></div>`;
-  $('#bk').onclick=()=>{cancelPreview();HS=null;hub()};
+  $('#bk').onclick=()=>{cancelPreview();HS=null;if(SHIPM){shipExit();space()}else hub()};if(SHIPM){$('#hday').hidden=true;$('#hrain').hidden=true}
   $('#hday').onclick=()=>{const order=['auto','day','dusk','night'];h.time=order[(order.indexOf(h.time||'auto')+1)%order.length];persist();renderRoom();$('#hday').textContent={auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit'}[h.time];hsay({auto:'Time!',day:'Good morning!',dusk:'Good evening!',night:'Good night!'}[h.time])};
   $('#hrain').onclick=()=>{h.rain=!h.rain;persist();$('#hrain').classList.toggle('on',h.rain);renderRoom();hsay(h.rain?'It is raining!':'No more rain!')};
   $('#hedit').onclick=()=>{HS.edit=!HS.edit;HS.sel=null;$('#hedit').classList.toggle('on',HS.edit);renderRoom();selBar();if(HS.edit)ef('Drag the furniture to move it!','Glisse les meubles pour les déplacer!')};
   $('#hq').onclick=newQuest;
   renderRoom();shopUI();roomTabs();roomNews(k);requestAnimationFrame(hloop);
-  if(!keep)setTimeout(()=>{if(view==='house'){const r=ROOMS.find(x=>x.id===(k.home.cur||'bed'));hsay(r&&r.id!=='bed'?`Welcome to the ${r.en}!`:'Welcome to my room!')}},500)}
+  if(!keep)setTimeout(()=>{if(view==='house'){const r=ROOMS.find(x=>x.id===(k.home.cur||'bed'));hsay(r&&r.id!=='bed'?`Welcome to the ${r.en}!`:SHIPM?'Welcome to my spaceship!':'Welcome to my room!')}},500)}
 function renderRoom(){const k=kid();if(!k||!HS)return;const w=$('#hroomw');if(!w)return;w.innerHTML=roomSVG(k);
   const svg=w.querySelector('svg'),objs=$('#hobjs');
   HS.bEl=document.createElementNS('http://www.w3.org/2000/svg','g');HS.bEl.setAttribute('class','actor bobo m-'+HS.bobo.mode);HS.bEl.innerHTML=`<g class="flip">${HBOBO}</g>`;objs.appendChild(HS.bEl);
@@ -2100,7 +2255,7 @@ function placed(it){const h=kid().home;if(!it.surf&&!it.pet&&Object.entries(h.ro
 function shopUI(){const k=kid(),h=k.home,t=$('#htabs'),s=$('#hshop');if(!t||!s)return;const inv=h.own.map(HX).filter(it=>it&&!it.surf&&!it.pet&&!placed(it));
   t.innerHTML=[['inv',`🎒 Inventaire${inv.length?` (${inv.length})`:''}`],...HI_CATS].map(c=>`<button class="tab${HS.tab===c[0]?' on':''}" data-t="${c[0]}">${c[1]}</button>`).join('');
   t.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{HS.tab=b.dataset.t;shopUI()});
-  const list=HS.tab==='inv'?inv:HITEMS.filter(x=>x.cat===HS.tab);
+  const shipM=ROOMS===SHIP_ROOMS;const list=HS.tab==='inv'?inv:HITEMS.filter(x=>x.cat===HS.tab&&(shipM?(x.ship||x.pet||['rocket','plant_big','plant_small','teddy','ball'].includes(x.id)):!x.ship));
   s.innerHTML=list.length?list.map(it=>{const o=owned(it),p=placed(it),lk=it.need&&k.stars<it.need;
     return `<button class="hcard${p?' on':''}${lk?' lock':''}" data-id="${it.id}">${thumb(it)}<b>${esc(it.fr)}</b><small class="en">${esc(it.en)}</small><small>${p?(it.pet?'✔ Ton animal':it.surf?'✔ Choisi':'✔ Dans la chambre'):o?(it.pet||it.surf?'Clique pour choisir':'Clique pour placer'):lk?`🔒 ${it.need} ⭐`:`${COIN} ${it.c}`}</small></button>`}).join(''):`<p class="lead">${HS.tab==='inv'?'Ton inventaire est vide. Range un meuble avec « ✋ Déplacer » puis « 🎒 Ranger ».':'Rien ici pour l’instant.'}</p>`;
   s.querySelectorAll('.hcard').forEach(b=>b.onclick=()=>pickItem(HX(b.dataset.id)))}
