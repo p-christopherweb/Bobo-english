@@ -636,6 +636,10 @@ html.spacemode .world{background:radial-gradient(ellipse at 30% 15%,#4b3bb0 0,#1
 .plst{width:1em;height:1em;vertical-align:middle}.stks.space .stk{display:flex;flex-direction:column;align-items:center}.stks.space .stk svg{width:52px;height:52px}.stks.space .stk small{font-size:11px}.newst span svg{width:60px;height:60px}
 @media (max-height:500px) and (orientation:landscape){.spq .emo{font-size:44px}.sent{font-size:22px!important}.planet .pic,.planet .pic svg{width:56px;height:56px;font-size:44px}}
 .shiproom .flames ellipse{transform-box:fill-box;transform-origin:100% 50%;animation:flm .25s ease-in-out infinite alternate}.shiproom .flames .fl2{animation-delay:.12s}@keyframes flm{from{transform:scaleX(.8)}to{transform:scaleX(1.12)}}html.shipmode .hwrap{background:#0b0b2e}
+.smapw{display:flex;justify-content:center;padding:6px}.smap{width:min(100%,980px);height:auto;max-height:72vh;border-radius:22px;box-shadow:0 10px 30px #0006}
+.scomp{cursor:pointer;transition:transform .15s}.scomp:hover{filter:brightness(1.12)}.scomp.lock{cursor:not-allowed}
+#smb{transition:none}#smb.climb .bw{animation:smclimb .3s ease-in-out infinite alternate}@keyframes smclimb{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+.hwall.holo{filter:drop-shadow(0 0 6px #74c0fc)}
 </style>
 </head>
 <body>
@@ -1067,7 +1071,7 @@ function space(){const k=kid();if(!k)return profiles();view='space';reset();hdr(
   <div class="spacehd"><h2>🚀 Space<small class="frs">L'espace — niveau 2</small></h2></div>
   <div class="planets">${PLANETS.map(p=>`<button class="planet" data-p="${p.id}" style="--c:${p.c}"><span class="pic">${stk(p.pl)}</span><b>${p.en}</b><small>${p.fr}</small><span class="mini-st">${'★'.repeat(sb[p.id]||0)}${'☆'.repeat(3-(sb[p.id]||0))}</span>${p.id==='irr'?`<small class="irrn">Set ${Math.min(irrN+1,IRR.length)} / ${IRR.length}</small>`:''}</button>`).join('')}
   <button class="planet ship" id="shipb"><span class="pic">🛸</span><b>My spaceship</b><small>Mon vaisseau spatial</small></button></div>`;
-  $('#bk').onclick=()=>{SPACEMODE=false;hub()};$('#shipb').onclick=()=>{SFX.flip();ship()};
+  $('#bk').onclick=()=>{SPACEMODE=false;hub()};$('#shipb').onclick=()=>{SFX.flip();shipMap()};
   $$('.planet[data-p]').forEach(b=>b.onclick=()=>{SFX.flip();const id=b.dataset.p;id==='irr'?irrPlay():spacePlay(id)});
   bub.textContent='Let\'s fly!';hush();ef('Welcome to space! Pick a planet!','Bienvenue dans l\'espace! Choisis une planète!')}
 function spaceFinish(id,errs,total){const k=kid(),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.sbest=k.sbest||{};k.sbest[id]=Math.max(k.sbest[id]||0,st);const before=k.sst||0;k.sst=before+st;
@@ -1951,8 +1955,8 @@ function hstate(){return HS}
 function rng(seed){let s=seed;return()=>((s=Math.imul(s^s>>>15,2246822507)^Math.imul(s^s>>>13,3266489909)>>>0)>>>0)/4294967296}
 function dayPhase(h){const m=h.time==='auto'?(()=>{const hr=new Date().getHours();return hr>=6&&hr<8?'dawn':hr>=8&&hr<18?'day':hr>=18&&hr<20?'dusk':'night'})():h.time;return m}
 const SKY={day:['#6fc8ff','#d8f3ff',0],dawn:['#ffb38a','#ffe6b3',.12],dusk:['#ff8a65','#7b5ea7',.28],night:['#0d1240','#2b2d6e',.42]};
-function occ(h,skip){const g=Array.from({length:RN},()=>Array(RN).fill(0));h.items.forEach(i=>{if(i===skip)return;const it=HX(i.id);if(!it||it.kind==='rug'||it.walk)return;const [w,d]=i.r?[it.d,it.w]:[it.w,it.d];for(let a=i.x;a<i.x+w;a++)for(let b=i.y;b<i.y+d;b++)if(a<RN&&b<RN)g[a][b]=i.u});return g}
-function fits(h,i,x,y,r){const it=HX(i.id),[w,d]=r?[it.d,it.w]:[it.w,it.d];if(x<0||y<0||x+w>RN||y+d>RN)return false;if(it.kind==='rug'||it.walk)return true;const g=occ(h,i);for(let a=x;a<x+w;a++)for(let b=y;b<y+d;b++)if(g[a][b])return false;return true}
+function occ(h,skip){const g=Array.from({length:RN},()=>Array(RN).fill(0)),sh=shipShape();if(sh)for(let a=0;a<RN;a++)for(let b=0;b<RN;b++)if(shapeBlk(a,b,sh))g[a][b]=-1;h.items.forEach(i=>{if(i===skip)return;const it=HX(i.id);if(!it||it.kind==='rug'||it.walk)return;const [w,d]=i.r?[it.d,it.w]:[it.w,it.d];for(let a=i.x;a<i.x+w;a++)for(let b=i.y;b<i.y+d;b++)if(a<RN&&b<RN)g[a][b]=i.u});return g}
+function fits(h,i,x,y,r){const it=HX(i.id),[w,d]=r?[it.d,it.w]:[it.w,it.d];if(x<0||y<0||x+w>RN||y+d>RN)return false;{const sh=shipShape();if(sh)for(let a=x;a<x+w;a++)for(let b=y;b<y+d;b++)if(shapeBlk(a,b,sh))return false}if(it.kind==='rug'||it.walk)return true;const g=occ(h,i);for(let a=x;a<x+w;a++)for(let b=y;b<y+d;b++)if(g[a][b])return false;return true}
 function freeSpot(h,i){const c=[];for(let x=0;x<RN;x++)for(let y=0;y<RN;y++)c.push([x,y,(x===0||y===0?0:6)+Math.abs(x-y)*.15+((x+y)%3)*.05]);c.sort((a,b)=>a[2]-b[2]);for(const [x,y] of c)if(fits(h,i,x,y,i.r||0)){const g=occ(h);const it=HX(i.id),[w,d]=i.r?[it.d,it.w]:[it.w,it.d];let blocks=false;if(!(it.kind==='rug'||it.walk)){for(let a=x;a<x+w;a++)for(let b=y;b<y+d;b++)g[a][b]=1;const free=[];for(let a=0;a<RN;a++)for(let b=0;b<RN;b++)if(!g[a][b])free.push([a,b]);if(free.length){const st=free[0],seen=new Set([st+'']),q=[st];while(q.length){const [a,b]=q.shift();[[1,0],[-1,0],[0,1],[0,-1]].forEach(([dx,dy])=>{const na=a+dx,nb=b+dy;if(na>=0&&nb>=0&&na<RN&&nb<RN&&!g[na][nb]&&!seen.has(na+','+nb)){seen.add(na+','+nb);q.push([na,nb])}})}blocks=seen.size<free.length}}if(!blocks)return[x,y]}return null}
 function wallXY(side,t,z){return side==='L'?ISO(0,t,z):ISO(t,0,z)}
 const WM=side=>side==='L'?'0.894,-0.447,0,1':'0.894,0.447,0,1';
@@ -2044,12 +2048,12 @@ const HOUSE_ROOMS=[
 let ROOMS=HOUSE_ROOMS;
 /* --- vaisseau spatial : même principe que la maison --- */
 const SHIP_ROOMS=[
- {id:'bed',fr:'La cabine',en:'cabin',i:'🛏️',need:0},
- {id:'cockpit',fr:'Le poste de pilotage',en:'cockpit',i:'🧑‍✈️',need:6,wall:'wp_ship',floor:'fl_grid',start:['console','pilot_seat','star_map']},
- {id:'lab',fr:'Le labo',en:'lab',i:'🧪',need:15,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','space_plant']},
- {id:'green',fr:'La serre',en:'greenhouse',i:'🌱',need:28,wall:'wp_ship',floor:'fl_grid',start:['space_plant','plant_big','moon_lamp']},
- {id:'obs',fr:'L\'observatoire',en:'observatory',i:'🔭',need:45,wall:'wp_space',floor:'fl_grid',start:['telescope','planet_rug','moon_lamp']},
- {id:'engine',fr:'La salle des moteurs',en:'engine room',i:'🔧',need:70,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','console']}];
+ {id:'bed',shape:'tunnel',fr:'La cabine',en:'cabin',i:'🛏️',need:0},
+ {id:'cockpit',shape:'dome',fr:'Le poste de pilotage',en:'cockpit',i:'🧑‍✈️',need:6,wall:'wp_ship',floor:'fl_grid',start:['console','pilot_seat','star_map']},
+ {id:'lab',shape:'tunnel',fr:'Le labo',en:'lab',i:'🧪',need:15,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','space_plant']},
+ {id:'green',shape:'dome',fr:'La serre',en:'greenhouse',i:'🌱',need:28,wall:'wp_ship',floor:'fl_grid',start:['space_plant','plant_big','moon_lamp']},
+ {id:'obs',shape:'dome',fr:'L\'observatoire',en:'observatory',i:'🔭',need:45,wall:'wp_space',floor:'fl_grid',start:['telescope','planet_rug','moon_lamp']},
+ {id:'engine',shape:'tunnel',fr:'La salle des moteurs',en:'engine room',i:'🔧',need:70,wall:'wp_ship2',floor:'fl_metal',start:['locker','robot','console']}];
 let SHIPREQ=0;
 function shipNew(){return{own:['pod','pilot_seat','wp_ship','fl_metal','porthole'],wall:'wp_ship',floor:'fl_metal',items:[{u:1,id:'pod',x:0,y:0,r:0},{u:2,id:'pilot_seat',x:5,y:1,r:0}],walls:[{u:3,id:'porthole',s:'L1'}],pet:'',time:'night',rain:false,lamp:{},bed:'pod',ship:1}}
 function shipEnter(k){if(k.inShip)return;k._house=k.home;k.home=k.ship||shipNew();k.home.time='night';k.home.rain=false;k.inShip=1;ROOMS=SHIP_ROOMS;document.documentElement.classList.add('shipmode')}
@@ -2074,6 +2078,64 @@ function roomNews(k){const h=k.home;h.seenRooms=h.seenRooms||['bed'];const nw=RO
   nw.forEach((r,i)=>setTimeout(()=>{toast(`<span class="medal gold">${r.i}</span><div><small>Nouvelle pièce débloquée!</small><b>${esc(r.fr)}</b></div>`);SFX.win();try{confetti(40)}catch(e){};hush();ef(`Great job! A new room! Touch it to visit.`,`Bravo! Tu as débloqué ${r.fr.toLowerCase()}! Clique dessus pour la visiter.`)},600+i*1400))}
 
 /* ---------- dessin de la pièce ---------- */
+/* --- formes des pièces du vaisseau : tunnel arrondi ou module à dôme --- */
+const shipShape=()=>{if(ROOMS!==SHIP_ROOMS)return null;const k=kid();if(!k||!k.home)return null;const r=SHIP_ROOMS.find(x=>x.id===(k.home.cur||'bed'));return r&&r.shape||null};
+const TUNR=2.6;
+function shapeBlk(a,b,sh){sh=sh===undefined?shipShape():sh;if(sh==='tunnel')return a<TUNR&&b<TUNR&&Math.hypot(TUNR-(a+.5),TUNR-(b+.5))>TUNR-.35;
+  if(sh==='dome'){const c=2;return a+b<c||(RN-1-a)+(RN-1-b)<c||a+(RN-1-b)<c||(RN-1-a)+b<c}return false}
+function shipShell(sh,wp,h,k){let s='';
+  if(sh==='tunnel'){const P=[];for(let y=RN;y>=TUNR;y-=.5)P.push([0,y]);for(let i=0;i<=16;i++){const t=Math.PI+i/16*Math.PI/2;P.push([TUNR+TUNR*Math.cos(t),TUNR+TUNR*Math.sin(t)])}for(let x=TUNR+.5;x<=RN;x+=.5)P.push([x,0]);
+    s+=box(-.32,-.32,RN+.32,RN+.32,28,'#4a566b',-28,{l:'#5c6b80',r:'#3e4a5e'});
+    for(let i=0;i<P.length-1;i++){const a=P[i],b=P[i+1],lft=a[0]<.01&&b[0]<.01,rgt=a[1]<.01&&b[1]<.01;const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);const sh2=lft?0:rgt?1:Math.min(1,Math.max(0,(ang+Math.PI/2)/(Math.PI/2)));
+      const fill=lft?`url(#${wp.pat}L)`:rgt?`url(#${wp.pat}R)`:`url(#${wp.pat}${sh2<.5?'L':'R'})`;
+      s+=`<polygon points="${pts([ISO(a[0],a[1],0),ISO(b[0],b[1],0),ISO(b[0],b[1],WH),ISO(a[0],a[1],WH)])}" fill="${fill}"/><polygon points="${pts([ISO(a[0],a[1],0),ISO(b[0],b[1],0),ISO(b[0],b[1],WH),ISO(a[0],a[1],WH)])}" fill="#1b2340" opacity="${(.04+sh2*.12+(!lft&&!rgt?.06:0)).toFixed(2)}"/>`}
+    [0,3,6,9,12,15].forEach(j=>{const i=Math.min(P.length-1,Math.round(P.length*(j+1)/18));const p=P[i];s+=`<line x1="${ISO(p[0],p[1],0)[0]}" y1="${ISO(p[0],p[1],0)[1]}" x2="${ISO(p[0],p[1],WH)[0]}" y2="${ISO(p[0],p[1],WH)[1]}" stroke="#8796aa" stroke-width="5" opacity=".8"/><line x1="${ISO(p[0],p[1],0)[0]}" y1="${ISO(p[0],p[1],0)[1]}" x2="${ISO(p[0],p[1],WH)[0]}" y2="${ISO(p[0],p[1],WH)[1]}" stroke="#e9ecef" stroke-width="1.5" opacity=".7"/>`});
+    s+=`<polyline points="${pts(P.map(p=>ISO(p[0],p[1],WH)))}" fill="none" stroke="#d6dde6" stroke-width="12" stroke-linejoin="round"/><polyline points="${pts(P.map(p=>ISO(p[0],p[1],WH)))}" fill="none" stroke="#8796aa" stroke-width="2"/>`;
+    s+=`<polyline points="${pts(P.map(p=>ISO(p[0],p[1],8)))}" fill="none" stroke="#9aa7b8" stroke-width="14"/><polyline points="${pts(P.map(p=>ISO(p[0],p[1],14)))}" fill="none" stroke="#74c0fc" stroke-width="2.5" opacity=".9" class="gl"/>`;
+    s+=`<polyline points="${pts(P.map(p=>ISO(p[0],p[1],132)))}" fill="none" stroke="#748ffc" stroke-width="4" opacity=".6"/>`;
+    const mid=P[Math.round(P.length/2)];s+=at(ISO(mid[0],mid[1],96),`<circle r="22" fill="#ced4da" stroke="#868e96" stroke-width="3"/><circle r="16" fill="#0b0b2e"/><circle cx="4" cy="3" r="6" fill="#339af0"/><circle cx="-6" cy="-6" r="1.2" fill="#fff"/><circle cx="7" cy="-8" r="1" fill="#fff"/>`);
+    s+=`<polygon points="${pts([ISO(0,RN,WH),ISO(-.32,RN,WH),ISO(-.32,RN,-28),ISO(0,RN,-28)])}" fill="#aab6c6" ${OL}/><polygon points="${pts([ISO(RN,0,WH),ISO(RN,-.32,WH),ISO(RN,-.32,-28),ISO(RN,0,-28)])}" fill="#8e9bb0" ${OL}/>`;
+    s+=shipWin();
+    (h.walls||[]).forEach(wi=>{const it=HX(wi.id);if(!it)return;const sd=wi.s[0];let t=WSLOTS[sd][+wi.s.slice(1)];if(t==null)return;if(t<TUNR+.4)t=TUNR+.6+(+wi.s.slice(1))*.3;const p=wallXY(sd,t,100);
+      s+=`<g class="hwall${HS&&HS.sel===wi.u?' sel':''}" data-w="${wi.u}" transform="matrix(${WM(sd)},${p[0]},${p[1]})">${it.draw({},k)}</g>`});
+    return s}
+  // dôme : plateforme octogonale + dôme de verre
+  const c=2-.25,o=-.3,E=RN+.3,O=[[o+c,o],[E-c,o],[E,o+c],[E,E-c],[E-c,E],[o+c,E],[o,E-c],[o,o+c]];
+  s+=`<polygon points="${pts(O.map(p=>ISO(p[0],p[1],-30)))}" fill="#2f3a4f"/>`;
+  [[2,3],[3,4],[4,5],[5,6]].forEach(([i,j])=>{s+=`<polygon points="${pts([ISO(...O[i],0),ISO(...O[j],0),ISO(...O[j],-30),ISO(...O[i],-30)])}" fill="${i<4?'#3e4a5e':'#5c6b80'}" ${OL}/>`});
+  s+=`<polygon points="${pts(O.map(p=>ISO(p[0],p[1],0)))}" fill="#9aa7b8" ${OL}/>`;
+  [[6,7],[7,0],[0,1]].forEach(([i,j])=>{const a=O[i],b=O[j];for(let t=0;t<=1.001;t+=.25){const x=a[0]+(b[0]-a[0])*t,y=a[1]+(b[1]-a[1])*t;s+=`<line x1="${ISO(x,y,0)[0]}" y1="${ISO(x,y,0)[1]}" x2="${ISO(x,y,34)[0]}" y2="${ISO(x,y,34)[1]}" stroke="#868e96" stroke-width="3"/>`}
+    s+=`<line x1="${ISO(...a,34)[0]}" y1="${ISO(...a,34)[1]}" x2="${ISO(...b,34)[0]}" y2="${ISO(...b,34)[1]}" stroke="#adb5bd" stroke-width="5" stroke-linecap="round"/>`});
+  s+=O.map(p=>`<circle cx="${ISO(p[0],p[1],2)[0]}" cy="${ISO(p[0],p[1],2)[1]}" r="3" fill="#74c0fc" class="gl"/>`).join('');
+  (h.walls||[]).forEach(wi=>{const it=HX(wi.id);if(!it)return;const sd=wi.s[0];let t=WSLOTS[sd][+wi.s.slice(1)];if(t==null)return;if(t<2.4)t=2.4+(+wi.s.slice(1))*.2;const p=wallXY(sd,t,70);
+    s+=`<g class="hwall holo${HS&&HS.sel===wi.u?' sel':''}" data-w="${wi.u}" transform="matrix(${WM(sd)},${p[0]},${p[1]})" opacity=".92">${it.draw({},k)}</g>`});
+  return s+'<g class="hwin"></g>'}
+function shipDome(){const c=ISO(RN/2,RN/2,0);return `<g pointer-events="none"><path d="M${c[0]-300} ${c[1]} A300 330 0 0 1 ${c[0]+300} ${c[1]}" fill="#a5d8ff" opacity=".1" stroke="#d0ebff" stroke-width="4" stroke-opacity=".6"/><path d="M${c[0]-300} ${c[1]} A300 110 0 0 0 ${c[0]+300} ${c[1]}" fill="none" stroke="#d0ebff" stroke-width="3" stroke-opacity=".5"/><path d="M${c[0]-200} ${c[1]-180} Q${c[0]-120} ${c[1]-290} ${c[0]+10} ${c[1]-318}" stroke="#fff" stroke-width="10" stroke-linecap="round" opacity=".35" fill="none"/><path d="M${c[0]} ${c[1]-330} V${c[1]} M${c[0]-300} ${c[1]} Q${c[0]} ${c[1]-160} ${c[0]+300} ${c[1]}" stroke="#d0ebff" stroke-width="2" stroke-opacity=".35" fill="none"/></g>`}
+/* --- vue de côté du vaisseau complet --- */
+const SMAP={bed:[0,0],lab:[1,0],cockpit:[2,0],engine:[0,1],green:[1,1],obs:[2,1]};
+function shipMap(){const k=kid();if(!k)return profiles();view='shipmap';reset();hdr();bgm('map');document.documentElement.classList.add('spacemode');
+  const shp=k.inShip?k.home:(k.ship||shipNew()),cur=shp.cur||'bed',X=c=>-280+c*190,Y=r=>-175+r*200,W=150,H=170;
+  const itemsOf=id=>(id===cur?shp.items:((shp.rooms||{})[id]||{}).items)||[];
+  const comp=R=>{const [c,r]=SMAP[R.id]||[0,0],x=X(c),y=Y(r),open=openS(k,R),its=itemsOf(R.id).map(i=>HX(i.id)).filter(Boolean).slice(0,3);
+    return `<g class="scomp${open?'':' lock'}" data-r="${R.id}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="16" fill="${R.shape==='dome'?'#1b2a4a':'#cfd8e3'}" stroke="#495057" stroke-width="4"/>${R.shape==='dome'?`<path d="M${x+10} ${y+H-30}A${W/2-10} ${H-40} 0 0 1 ${x+W-10} ${y+H-30}" fill="#a5d8ff" opacity=".18" stroke="#d0ebff" stroke-width="2"/>`:''}<rect x="${x}" y="${y+H-30}" width="${W}" height="30" rx="0" fill="#6c7a8f"/><rect x="${x}" y="${y+H-30}" width="${W}" height="4" fill="#74c0fc" opacity=".8"/>
+      ${its.map((it,j)=>thumb(it).replace('<svg ',`<svg x="${x+12+j*50}" y="${y+H-82}" width="48" height="48" `)).join('')}
+      <text x="${x+W/2}" y="${y+34}" text-anchor="middle" font-size="30">${R.i}</text><text x="${x+W/2}" y="${y+60}" text-anchor="middle" font-size="15" font-weight="800" fill="${R.shape==='dome'?'#e7f5ff':'#212529'}">${esc(R.en)}</text><text x="${x+W/2}" y="${y+76}" text-anchor="middle" font-size="11" fill="${R.shape==='dome'?'#a5d8ff':'#495057'}">${esc(R.fr)}</text>
+      ${open?'':`<rect x="${x}" y="${y}" width="${W}" height="${H}" rx="16" fill="#000" opacity=".45"/><text x="${x+W/2}" y="${y+H/2+20}" text-anchor="middle" font-size="22" fill="#fff">🔒 ${R.need} 🌟</text>`}</g>`};
+  const lad=xx=>`<g>${[...Array(9)].map((_,i)=>`<line x1="${xx-12}" x2="${xx+12}" y1="${-165+i*45}" y2="${-165+i*45}" stroke="#ffd43b" stroke-width="4"/>`).join('')}<line x1="${xx-12}" x2="${xx-12}" y1="-175" y2="200" stroke="#fab005" stroke-width="5"/><line x1="${xx+12}" x2="${xx+12}" y1="-175" y2="200" stroke="#fab005" stroke-width="5"/></g>`;
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Space<small class="frs">L'espace</small></button><span class="score">🌟 ${k.sst||0} space stars</span></div><div class="spacehd"><h2>🛸 My spaceship<small class="frs">Mon vaisseau spatial — touche une pièce</small></h2></div>
+  <div class="smapw"><svg viewBox="-430 -300 860 620" class="smap">${shipHull().replace('<rect x="-400" y="-300" width="800" height="640"','<rect x="-430" y="-300" width="860" height="640"')}
+   ${lad(-110)}${lad(80)}${SHIP_ROOMS.map(comp).join('')}<g id="smb"><g transform="scale(1.3)">${HBOBO}</g></g></svg></div>`;
+  $('#bk').onclick=()=>space();
+  const pos=id=>{const [c,r]=SMAP[id]||[0,0];return[X(c)+W-30,Y(r)+H-30]};let at0=pos(cur);const bob=$('#smb');const place=p=>bob.setAttribute('transform',`translate(${p[0]} ${p[1]})`);place(at0);let moving=false;
+  $$('.scomp').forEach(g=>g.onclick=()=>{if(moving)return;const id=g.dataset.r,R=SHIP_ROOMS.find(x=>x.id===id);if(!openS(k,R)){SFX.bad();hush();ef(`You need ${R.need-roomStars0(k)} more space stars!`,`Encore ${R.need-roomStars0(k)} étoiles de l'espace pour ouvrir ${R.fr.toLowerCase()}!`);return}
+    const to=pos(id),fr=at0,way=[fr];if(Math.abs(fr[1]-to[1])>5){const ladX=[-110,80].sort((a,b)=>Math.abs(a-(fr[0]+to[0])/2)-Math.abs(b-(fr[0]+to[0])/2))[0];way.push([ladX,fr[1]],[ladX,to[1]])}way.push(to);
+    moving=true;SFX.flip();hush();say(rand(['Let\'s go!','Here I come!','Off we go!']));let i=0,t0=performance.now(),seg=null;
+    const step=now=>{if(view!=='shipmap'){moving=false;return}if(!seg){if(i>=way.length-1){moving=false;at0=to;openRoom(id);return}const a=way[i],b=way[i+1],d=Math.hypot(b[0]-a[0],b[1]-a[1]);seg={a,b,dur:Math.max(150,d*4.2),t:now};bob.classList.toggle('climb',Math.abs(b[0]-a[0])<2)}
+      const f=Math.min(1,(now-seg.t)/seg.dur);place([seg.a[0]+(seg.b[0]-seg.a[0])*f,seg.a[1]+(seg.b[1]-seg.a[1])*f]);if(f>=1){seg=null;i++}requestAnimationFrame(step)};requestAnimationFrame(step)});
+  hush();ef('Touch a room to go there!','Touche une pièce pour y aller!')}
+const roomStars0=k=>k.sst||0,openS=(k,R)=>S.unlockAll||isTest(k)||(k.sst||0)>=R.need;
+function openRoom(id){SHIPREQ=1;house();const k=kid();if(k&&(k.home.cur||'bed')!==id)setTimeout(()=>{try{roomSwitch(id)}catch(e){}},60)}
+
 /* --- coque du vaisseau autour de la pièce --- */
 function shipHull(){const R=rng(42);let st='';for(let i=0;i<70;i++){const x=-400+R()*800,y=-300+R()*640;st+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${(R()*1.6+.4).toFixed(1)}" fill="${R()<.15?'#ffe066':'#fff'}" opacity="${(.4+R()*.6).toFixed(2)}"/>`}
   return `<defs><linearGradient id="hullg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f7"/><stop offset=".55" stop-color="#c5ced9"/><stop offset="1" stop-color="#8e9bb0"/></linearGradient>
@@ -2096,10 +2158,10 @@ function shipInner(){const L=[0,1,2,3,4,5,6,7].map(i=>i+.5);
 function shipWin(){const p=wallXY('R',WIN.t,WIN.z);return `<g class="hwin" transform="matrix(${WM('R')},${p[0]},${p[1]})"><circle r="44" fill="#ced4da" stroke="#868e96" stroke-width="4"/><circle r="36" fill="#0b0b2e"/>`
   +`<circle cx="-14" cy="-10" r="1.6" fill="#fff"/><circle cx="16" cy="-20" r="1.2" fill="#fff"/><circle cx="-6" cy="18" r="1.1" fill="#ffe066"/><circle cx="22" cy="10" r="1" fill="#fff"/><circle cx="10" cy="6" r="13" fill="#339af0"/><path d="M2 2q6-6 12 0M4 12q5-3 9 1" stroke="#51cf66" stroke-width="3" fill="none"/><circle cx="-18" cy="16" r="5" fill="#e8590c"/>`
   +[0,45,90,135,180,225,270,315].map(a=>`<circle cx="${(40*Math.cos(a*Math.PI/180)).toFixed(1)}" cy="${(40*Math.sin(a*Math.PI/180)).toFixed(1)}" r="2.4" fill="#495057"/>`).join('')+`<path d="M-30-14Q-20-30 0-34" stroke="#fff" stroke-width="3" opacity=".35" fill="none"/></g>`}
-function roomSVG(k){const h=k.home,SH=ROOMS===SHIP_ROOMS,ph=SH?'day':dayPhase(h),dark=SKY[ph][2],wp=HX(HS&&HS.pv&&HS.pv.wall||h.wall)||HX('wp_cream'),fl=HX(HS&&HS.pv&&HS.pv.floor||h.floor)||HX('fl_wood');
+function roomSVG(k){const h=k.home,SH=ROOMS===SHIP_ROOMS,SHP=SH?shipShape():null,ph=SH?'day':dayPhase(h),dark=SKY[ph][2],wp=HX(HS&&HS.pv&&HS.pv.wall||h.wall)||HX('wp_cream'),fl=HX(HS&&HS.pv&&HS.pv.floor||h.floor)||HX('fl_wood');
   const C=SH?{base:'#4a566b',bl:'#5c6b80',br:'#3e4a5e',tr:'#c5ced9',tl:'#d6dde6',trr:'#aab6c6',bb1:'#9aa7b8',bb2:'#8796aa',cap:'#d6dde6',sl:'#aab6c6',sr:'#8e9bb0'}:{base:'#b57a47',bl:'#c98a55',br:'#a56a3e',tr:'#f3dcb8',tl:'#f6e3c4',trr:'#e6c99c',bb1:'#fff6ea',bb2:'#f1e3cf',cap:'#f6e6cc',sl:'#e9cfa8',sr:'#d9b88c'};
-  let s=`<svg class="hroom${SH?' shiproom':''}" viewBox="${SH?'-400 -300 800 640':'-284 -196 568 486'}" role="img" aria-label="${SH?'Le vaisseau de Bobo':'La chambre de Bobo'}">${hdefs(ph)}${SH?shipHull():''}<g id="hroot">`;
-  s+=box(-.32,-.32,RN+.32,RN+.32,28,C.base,-28,{l:C.bl,r:C.br})+box(-.32,-.32,RN+.32,RN+.32,7,C.tr,-7,{noTop:1,l:C.tl,r:C.trr});
+  let s=`<svg class="hroom${SH?' shiproom':''}" viewBox="${SHP==='dome'?'-330 -235 660 520':SH?'-400 -300 800 640':'-284 -196 568 486'}" role="img" aria-label="${SH?'Le vaisseau de Bobo':'La chambre de Bobo'}">${hdefs(ph)}${SH?(SHP==='dome'?shipHull().split('<g class="flames">')[0]:shipHull()):''}<g id="hroot">`;
+  if(SHP)s+=shipShell(SHP,wp,h,k);else{s+=box(-.32,-.32,RN+.32,RN+.32,28,C.base,-28,{l:C.bl,r:C.br})+box(-.32,-.32,RN+.32,RN+.32,7,C.tr,-7,{noTop:1,l:C.tl,r:C.trr});
   const WL=[ISO(0,0,0),ISO(0,RN,0),ISO(0,RN,WH),ISO(0,0,WH)],WR=[ISO(0,0,0),ISO(RN,0,0),ISO(RN,0,WH),ISO(0,0,WH)];
   s+=`<polygon points="${pts(WL)}" fill="url(#${wp.pat}L)"/><polygon points="${pts(WR)}" fill="url(#${wp.pat}R)"/><polygon points="${pts(WR)}" fill="#3a2410" opacity=".07"/>`;
   s+=`<polygon points="${pts([ISO(0,0,0),ISO(0,RN,0),ISO(0,RN,11),ISO(0,0,11)])}" fill="${C.bb1}" ${OL}/><polygon points="${pts([ISO(0,0,0),ISO(RN,0,0),ISO(RN,0,11),ISO(0,0,11)])}" fill="${C.bb2}" ${OL}/>`;
@@ -2109,9 +2171,10 @@ function roomSVG(k){const h=k.home,SH=ROOMS===SHIP_ROOMS,ph=SH?'day':dayPhase(h)
   s+=`<line x1="0" y1="0" x2="0" y2="${-WH}" stroke="#3a2410" stroke-opacity=".12" stroke-width="6"/>`;
   s+=SH?shipWin():winSVG(h,ph);
   (h.walls||[]).forEach(wi=>{const it=HX(wi.id);if(!it)return;const sd=wi.s[0],t=WSLOTS[sd][+wi.s.slice(1)];if(t==null)return;const p=wallXY(sd,t,100);
-    s+=`<g class="hwall${HS&&HS.sel===wi.u?' sel':''}" data-w="${wi.u}" transform="matrix(${WM(sd)},${p[0]},${p[1]})">${it.draw({},k)}</g>`});
+    s+=`<g class="hwall${HS&&HS.sel===wi.u?' sel':''}" data-w="${wi.u}" transform="matrix(${WM(sd)},${p[0]},${p[1]})">${it.draw({},k)}</g>`});}
   s+=`<g id="hfloor">`;
-  if(fl.tile){for(let a=0;a<RN;a++)for(let b=0;b<RN;b++)s+=`<polygon points="${pts([ISO(a,b),ISO(a+1,b),ISO(a+1,b+1),ISO(a,b+1)])}" fill="${fl.tile[(a+b)%2]}" stroke="#fff" stroke-opacity=".5"/>`}
+  if(SHP){for(let a=0;a<RN;a++)for(let b=0;b<RN;b++){if(shapeBlk(a,b,SHP))continue;s+=`<polygon points="${pts([ISO(a,b),ISO(a+1,b),ISO(a+1,b+1),ISO(a,b+1)])}" fill="${fl.tile?fl.tile[(a+b)%2]:fl.fl[(a*3+b*5)%fl.fl.length]}" stroke="#fff" stroke-opacity=".45"/>`}}
+  else if(fl.tile){for(let a=0;a<RN;a++)for(let b=0;b<RN;b++)s+=`<polygon points="${pts([ISO(a,b),ISO(a+1,b),ISO(a+1,b+1),ISO(a,b+1)])}" fill="${fl.tile[(a+b)%2]}" stroke="#fff" stroke-opacity=".5"/>`}
   else{const R=rng(hashS(k.id)%100000+7);for(let r=0;r<RN*2;r++){let x=0,off=(r%2)*.7;const y0=r*.5,y1=y0+.5;let first=true;while(x<RN){let len=first?1.2+off:1.6+R()*1.4;first=false;const x1=Math.min(RN,x+len);
       s+=`<polygon points="${pts([ISO(x,y0),ISO(x1,y0),ISO(x1,y1),ISO(x,y1)])}" fill="${fl.fl[Math.floor(R()*fl.fl.length)]}" stroke="#7a4a2a" stroke-opacity=".28" stroke-width="1"/>`;x=x1}}}
   s+=`<polygon points="${pts([ISO(0,0),ISO(RN,0),ISO(RN,RN),ISO(0,RN)])}" fill="transparent" class="hfl"/></g>`;
@@ -2124,6 +2187,7 @@ function roomSVG(k){const h=k.home,SH=ROOMS===SHIP_ROOMS,ph=SH?'day':dayPhase(h)
     if(it.act==='tv'&&HS&&HS.tv===i.u){const c=ISO(i.x+1,i.y+.6,50);s+=`<circle cx="${c[0]}" cy="${c[1]}" r="90" fill="url(#htvg)" style="mix-blend-mode:screen" opacity="${(.3+dark).toFixed(2)}"/>`}});
   (h.walls||[]).forEach(wi=>{const it=HX(wi.id);if(it&&it.glow&&dark>.2){const sd=wi.s[0],t=WSLOTS[sd][+wi.s.slice(1)],p=wallXY(sd,t,100);s+=`<circle cx="${p[0]}" cy="${p[1]}" r="70" fill="url(#hglow)" style="mix-blend-mode:screen" opacity=".7"/>`}});
   if(ph==='night'){const c=wallXY('R',WIN.t,WIN.z);s+=`<circle cx="${c[0]}" cy="${c[1]}" r="80" fill="#9fb4ff" opacity=".18" style="mix-blend-mode:screen"/>`}
+  if(SHP==='dome')s+=shipDome();
   return s+`</g></g></svg>`}
 function winSVG(h,ph){const p=wallXY('R',WIN.t,WIN.z),open=HS&&HS.winOpen,night=ph==='night';
   let s=`<g class="hwin${open?' open':''}" transform="matrix(${WM('R')},${p[0]},${p[1]})"><rect x="-52" y="-50" width="104" height="100" rx="5" fill="#fff8ee" ${OL}/>
@@ -2143,13 +2207,13 @@ function house(keep,tab){if(!keep)reset();else noEnter=true;view='house';if(SHIP
   if(!HS||HS.kid!==k.id||!keep){const pet=h.pet&&HX(h.pet)?h.pet:'';HS={kid:k.id,my:seq,t:performance.now(),edit:false,sel:null,ghost:null,pv:null,tab:tab||'bed',quest:null,winOpen:false,tv:null,last:Date.now(),
     bobo:{x:3.5,y:4.5,z:0,mode:'idle',face:1,speed:2.2,path:[]},pet:pet?{x:5.5,y:5.5,z:0,mode:'idle',face:1,speed:1.6,path:[],id:pet}:null};}
   HS.my=seq;if(tab)HS.tab=tab;
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">${COIN} <span id="hcoins">${k.coins||0}</span></span></div>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">${SHIPM?'← Ship map<small class="frs">Plan du vaisseau</small>':'← Home<small class="frs">Accueil</small>'}</button><span class="score">${COIN} <span id="hcoins">${k.coins||0}</span></span></div>
   <div class="hbar"><h2>${SHIPM?'🛸 My spaceship<small class="frs">Mon vaisseau spatial</small>':'My house<small class="frs">Ma maison</small>'}</h2><div class="hctl"><button class="hb" id="hq">🎯 Défi</button><button class="hb" id="hday" title="Moment de la journée">${{auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit',dawn:'🌅 Matin'}[h.time||'auto']}</button><button class="hb${h.rain?' on':''}" id="hrain">🌧️ Pluie</button><button class="hb${HS.edit?' on':''}" id="hedit">✋ Déplacer</button></div></div>
   <div class="rtabs" id="rtabs"></div><div class="hquest" id="hquest" hidden></div>
   <div class="hwrap" id="hwrap"><div id="hroomw"></div><div class="hbub" id="hbub" hidden></div><div class="hlabel" id="hlabel" hidden></div></div>
   <div class="hsel" id="hsel" hidden></div><div class="hbuy" id="hbuy" hidden></div>
   <div class="tabs" id="htabs"></div><div class="hshop" id="hshop"></div>`;
-  $('#bk').onclick=()=>{cancelPreview();HS=null;if(SHIPM){shipExit();space()}else hub()};if(SHIPM){$('#hday').hidden=true;$('#hrain').hidden=true}
+  $('#bk').onclick=()=>{cancelPreview();HS=null;if(SHIPM){shipExit();shipMap()}else hub()};if(SHIPM){$('#hday').hidden=true;$('#hrain').hidden=true}
   $('#hday').onclick=()=>{const order=['auto','day','dusk','night'];h.time=order[(order.indexOf(h.time||'auto')+1)%order.length];persist();renderRoom();$('#hday').textContent={auto:'🕒 Auto',day:'☀️ Jour',dusk:'🌇 Soir',night:'🌙 Nuit'}[h.time];hsay({auto:'Time!',day:'Good morning!',dusk:'Good evening!',night:'Good night!'}[h.time])};
   $('#hrain').onclick=()=>{h.rain=!h.rain;persist();$('#hrain').classList.toggle('on',h.rain);renderRoom();hsay(h.rain?'It is raining!':'No more rain!')};
   $('#hedit').onclick=()=>{HS.edit=!HS.edit;HS.sel=null;$('#hedit').classList.toggle('on',HS.edit);renderRoom();selBar();if(HS.edit)ef('Drag the furniture to move it!','Glisse les meubles pour les déplacer!')};
