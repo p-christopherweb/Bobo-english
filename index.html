@@ -829,13 +829,18 @@ const SFX={
 {const b0=SFX.bad;SFX.bad=(...a)=>{const r=b0(...a);try{frHelp()}catch(e){}return r}}
 /* ---------- micro ---------- */
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;
-function listen(maxMs=8000,o={}){return new Promise(res=>{const t0=Date.now(),got=[];let tries=0,done=false,r=null,heardAny=false,fin=null;const ph=!!o.phrase;let segs=[];
-  const end=v=>{if(done)return;done=true;slog('🎤 micro fermé, entendu: '+(v&&v.length?'«'+v[0]+'»':'rien'));clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
-  const out=()=>{if(!ph)return got;const full=segs.filter(Boolean).map(a=>a[0]).join(' ').trim();const alts=[];if(full)alts.push(full);if(segs.length===1&&segs[0])segs[0].slice(1).forEach(a=>alts.push(a));return alts.concat(got.filter(g=>!alts.includes(g)))};
+const MICV={st:null,ac:null,an:null,buf:null,iv:null,peak:0,off:0};
+async function micVol(on){try{if(!on){clearInterval(MICV.iv);MICV.iv=null;$$('.wavebar i').forEach(b=>{b.style.height='';b.style.background=''});clearTimeout(MICV.off);MICV.off=setTimeout(()=>{try{MICV.st&&MICV.st.getTracks().forEach(t=>t.stop());MICV.ac&&MICV.ac.close()}catch(e){}MICV.st=MICV.ac=MICV.an=null},20000);return}
+  clearTimeout(MICV.off);MICV.peak=0;if(!MICV.an){MICV.st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});MICV.ac=new (window.AudioContext||window.webkitAudioContext)();MICV.an=MICV.ac.createAnalyser();MICV.an.fftSize=1024;MICV.ac.createMediaStreamSource(MICV.st).connect(MICV.an);MICV.buf=new Uint8Array(MICV.an.fftSize)}
+  if(MICV.ac.state==='suspended')MICV.ac.resume();clearInterval(MICV.iv);MICV.iv=setInterval(()=>{if(!MICV.an)return;MICV.an.getByteTimeDomainData(MICV.buf);let mx=0;for(const v of MICV.buf)mx=Math.max(mx,Math.abs(v-128));const lv=mx/128;MICV.peak=Math.max(MICV.peak,lv);
+    $$('.wavebar i').forEach((b,i)=>{b.style.height=Math.round(6+Math.min(30,lv*120*(0.6+((i*37)%10)/14)))+'px';b.style.background='#ff6b6b'})},70)}catch(e){MICV.peak=-1}}
+function listen(maxMs=8000,o={}){micVol(true);listen.voice=false;return new Promise(res=>{const t0=Date.now(),got=[],interim=[];let tries=0,done=false,r=null,heardAny=false,fin=null;const ph=!!o.phrase;let segs=[];
+  const end=v=>{if(done)return;done=true;if(v&&!v.length&&interim.length)v=interim.slice(-3).reverse();listen.voice=MICV.peak>.12;micVol(false);slog('🎤 micro fermé, entendu: '+(v&&v.length?'«'+v.slice(0,3).join(' | ')+'»':'rien')+' · volume max '+(MICV.peak<0?'?':Math.round(MICV.peak*100)+' %'));clearTimeout(fin);try{r&&r.abort()}catch(e){}res(v)};
+  const out=()=>{if(!ph)return got.length?got:interim.slice(-3).reverse();const full=segs.filter(Boolean).map(a=>a[0]).join(' ').trim();const alts=[];if(full)alts.push(full);if(segs.length===1&&segs[0])segs[0].slice(1).forEach(a=>alts.push(a));return alts.concat(got.filter(g=>!alts.includes(g)))};
   const start=()=>{slog('🎤 micro ouvert');try{r=new SR()}catch(e){end(null);return}
     r.lang='en-US';r.maxAlternatives=ph?3:8;r.interimResults=true;r.continuous=ph;
-    r.onresult=e=>{let fnl=false;for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],A=[...R].map(a=>a.transcript.trim()).filter(Boolean);if(ph)segs[i]=A;else A.forEach(a=>got.push(a));if(R.isFinal){heardAny=true;fnl=true}else if(ph)A.forEach(a=>got.push(a))}
-      clearTimeout(fin);fin=setTimeout(()=>end(out()),ph?(fnl?1300:2000):(heardAny?250:1400))};
+    r.onresult=e=>{let fnl=false;for(let i=e.resultIndex;i<e.results.length;i++){const R=e.results[i],A=[...R].map(a=>a.transcript.trim()).filter(Boolean);if(ph)segs[i]=A;else if(R.isFinal)A.forEach(a=>got.push(a));else A.forEach(a=>{if(!interim.includes(a))interim.push(a)});if(R.isFinal){heardAny=true;fnl=true}else if(ph)A.forEach(a=>got.push(a))}
+      clearTimeout(fin);fin=setTimeout(()=>end(out()),ph?(fnl?1300:2200):(heardAny?300:1600))};
     r.onerror=e=>{slog('🎤 erreur: '+e.error);if(/not-allowed|service-not-allowed|audio-capture/.test(e.error))end(null)};
     r.onend=()=>{if(done)return;const v=out();if(v.length)return end(v);if(Date.now()-t0<maxMs&&++tries<3)setTimeout(()=>{if(!done)start()},300);else end(v)};
     try{r.start()}catch(e){end(got.length?got:null)}};
@@ -885,7 +890,7 @@ async function learn(){if(idx>=round.length)return finish();
     hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
     const heard=await listen();if(my!==seq)return;setMic(false);if(heard&&heard.length)$('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;await wait(1100);busy=false;if(my!==seq)return;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
-    if(!heard.length){await ef("I can't hear you. Speak louder!","Je n'ai rien entendu. Parle plus fort!");return}
+    if(!heard.length){if(listen.voice){tries++;if(tries>=2){$('#heard').textContent='Bobo t’a entendu! Bravo d’avoir essayé.';ev('say');return praise(it,next)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");return}
     $('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;
     if(match(heard,it)){ev('say');return praise(it,next)}
     tries++;errors++;miss(it);SFX.bad();anim('sad');busy=true;
@@ -1653,7 +1658,7 @@ const NUMW={0:'zero',1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seve
 const phrWords=t=>norm(String(t).replace(/\d+/g,n=>' '+(NUMW[n]||n)+' ').replace(/'/g,'')).split(/\s+/).filter(Boolean);
 function phrScore(heard,target){const T=phrWords(target);let best={n:0,hit:[]};(heard||[]).forEach(h=>{const H=phrWords(h);const hit=T.map(t=>H.some(w=>wEq(w,t)));const n=hit.filter(Boolean).length;if(n>best.n)best={n,hit}});return{pc:best.n/Math.max(1,T.length),hit:best.hit.length?best.hit:T.map(()=>false),T}}
 async function phrases(){if(idx>=round.length)return finish();
-  view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=(d.tiny?.5:d.easy?.6:.75)-(S.micEasy?.2:0);
+  view='game';reset();const my=seq,d=diff(),it=round[idx];let tries=0;const words=it.s.split(' ');const need=(d.tiny?.45:d.easy?.55:.65)-(S.micEasy?.2:0);
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic" style="height:110px"><span class="emo">${it.e}</span></div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="phr" id="phr">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
   <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div>
@@ -1668,7 +1673,7 @@ async function phrases(){if(idx>=round.length)return finish();
     hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
     const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
     if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-    if(!heard.length){busy=true;await ef("I can't hear you. Say the whole sentence!","Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
+    if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
     const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
     if(r.pc>=need)return win(r.pc);
     tries++;errors++;SFX.bad();anim('sad');busy=true;
@@ -3430,8 +3435,8 @@ function l2Sentences(id,k){const fill=q=>({s:q.s.replace('___',q.a).replace(/ \(
   return['pron','verb','adv','time','irr'].flatMap(x=>l2Sentences(x,k))}
 /* --- la comète qui parle : répète des phrases du niveau 2 au micro --- */
 function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sentences('all',k).filter(x=>x.s.split(' ').length<=(d.tiny?5:d.easy?6:9));const Q=shuffle(pool).slice(0,n);let i=0,errs=0;SPACEMODE=true;
-  const show=async()=>{if(i>=Q.length)return spaceFinish('say',errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i],words=q.s.split(' ');let tries=0;const need=(d.tiny?.5:d.easy?.6:.75)-(S.micEasy?.2:0);
-    panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk('☄️')} <b>Talking Comet</b></div><div class="emo">${q.e}</div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>
+  const show=async()=>{if(i>=Q.length)return spaceFinish('say',errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i],words=q.s.split(' ');let tries=0;const need=(d.tiny?.45:d.easy?.55:.65)-(S.micEasy?.2:0);
+    panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk('☄️')} <b>Talking Comet</b></div><div class="emo">${q.e}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>
       ${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
     $('#bk').onclick=spBack;const next=()=>{i++;show()};$('#skip').onclick=()=>{errs++;hush();next()};
     const sayIt=()=>{hush();say(q.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
@@ -3442,7 +3447,7 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
     $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(1);hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
       const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
       if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-      if(!heard.length){busy=true;await ef("I can't hear you. Say the whole sentence!","Je n'ai rien entendu. Dis toute la phrase!");busy=false;return}
+      if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
       const r=phrScore(heard,q.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win(r.pc);
       tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;
       if(tries>=3){await say('Good try! '+q.s);if(my===seq){busy=false;next()}return}
