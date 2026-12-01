@@ -767,7 +767,8 @@ const kid=()=>S.kids.find(k=>k.id===S.cur);
 const SKINS=[{id:'panda',fr:'Bibi le panda',i:'🐼',file:'skins/panda.glb',img:'skins/panda.png'},{id:'lion',fr:'Léo le lion',i:'🦁',file:'skins/lion.glb',img:'skins/lion.png'},{id:'tiger',fr:'Tigo le tigre',i:'🐯',file:'skins/tiger.glb',img:'skins/tiger.png'},{id:'elf',fr:'Milo l’elfe champignon',i:'🍄',file:'skins/elf.glb',img:'skins/elf.png'},{id:'knight',fr:'Kiko le chevalier',i:'⚔️',file:'skins/knight.glb',img:'skins/knight.png'},{id:'foot',fr:'Toto le footballeur',i:'⚽',file:'skins/foot.glb',img:'skins/foot.png'},{id:'monkey',fr:'Momo le singe explorateur',i:'🐵',file:'skins/monkey.glb',img:'skins/monkey.png'},{id:'ninja',fr:'Nino le ninja',i:'🥷',file:'skins/ninja.glb',img:'skins/ninja.png'}];const SKIN_PRICE=100;
 const starsAvail=k=>Math.max(0,(k.stars||0)-(k.starSpent||0));
 const need=i=>Math.max(0,(i-3)*4);
-const unl=i=>S.unlockAll||i<4||(kid()?.stars||0)>=need(i);
+const isTest=k=>!!(k&&k.test);
+const unl=i=>S.unlockAll||isTest(kid())||i<4||(kid()?.stars||0)>=need(i);
 
 /* ---------- voix ---------- */
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices()}catch(e){}};
@@ -987,13 +988,13 @@ function applyWear(){const k=kid(),on=k?Object.values(k.wear||{}):[];
   $('#cap').style.display=k&&k.wear&&k.wear.head?'none':''}
 /* ===================== EXAMENS DE FIN DE NIVEAU (corrigés par les parents) ===================== */
 WEAR.push({id:'grad',s:'head',i:'🎓',fr:'Chapeau de diplômé',c:9999,exam:1});
-function worldReady(k,wi){return WORLDS[wi].th.map(tIdx).filter(i=>i>=0).every(ti=>MODES.some(m=>(k.best[THEMES[ti].id+'.'+m.id]||0)>0))}
+function worldReady(k,wi){if(isTest(k))return true;return WORLDS[wi].th.map(tIdx).filter(i=>i>=0).every(ti=>MODES.some(m=>(k.best[THEMES[ti].id+'.'+m.id]||0)>0))}
 function examOf(k,wi){return (k.exams||[]).filter(e=>e.wi===wi).sort((a,b)=>b.d-a.d)[0]||null}
 const micRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
 /* ===================== NIVEAU 2 : L'ESPACE ===================== */
 const lvl2Need=k=>WORLDS.length;
 const lvl2Got=k=>WORLDS.filter((w,wi)=>{const e=(k.exams||[]).filter(x=>x.wi===wi&&x.st==='pass');return e.length||(k.diplomas||[]).includes(wi)}).length;
-const lvl2Open=k=>!!k&&(S.unlockAll||k.lvl2||lvl2Got(k)>=lvl2Need(k));
+const lvl2Open=k=>!!k&&(S.unlockAll||k.test||k.lvl2||lvl2Got(k)>=lvl2Need(k));
 let SPACEMODE=false;
 /* --- autocollants du système solaire --- */
 const SPACEST=['pl:sun','pl:mercury','pl:venus','pl:earth','pl:moon','pl:mars','pl:jupiter','pl:saturn','pl:uranus','pl:neptune','pl:pluto','🚀','🛰️','👨‍🚀','👩‍🚀','🔭','🌌','👽','🛸','☄️','🌠','💫','🌙','🪐'];
@@ -1795,7 +1796,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
-  <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button></div>
+  <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button><button class="mini" id="tst">🧪 ${S.kids.some(k=>k.test)?'Jouer avec le profil test':'Créer un profil test (tout débloqué)'}</button></div><p style="margin:.2em 0;font-size:14px;opacity:.75">Le profil test a tout débloqué (mondes, examens, niveau 2, vaisseau, pièces) et beaucoup de pièces. Il reste sur cet appareil : il n'est pas synchronisé et n'apparaît pas chez les enfants.</p>
   <p class="lab">Durée des sessions</p><div class="set"><div class="opts">${[0,15,20,30,45].map(v=>`<button class="opt${(S.limit||0)===v?' sel':''}" data-lim="${v}">${v?v+' min':'Aucune limite'}</button>`).join('')}</div><small class="lead" style="font-size:15px">Après ce temps, Bobo propose gentiment une pause. Il ne coupe jamais une partie en cours.</small></div>
   <p class="lab">Son</p><div class="set">${[['music','Musique'],['sfx','Effets sonores'],['voice','Voix de Bobo']].map(([id,l])=>`<label>${l} <input type="range" min="0" max="1" step=".05" value="${S.vol[id]}" data-vol="${id}"> <span>${Math.round(S.vol[id]*100)} %</span></label>`).join('')}
     <label>Voix anglaise <select id="ve">${opt('en',S.vEn)}</select><button class="mini" id="te">▶ Tester</button></label>
@@ -1821,7 +1822,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $('#glb').onchange=async e=>{const f=e.target.files[0],m=$('#glbm');if(!f)return;try{const b=await f.arrayBuffer();if(new TextDecoder().decode(new Uint8Array(b,0,4))!=='glTF')throw 0;await aPut('bobo.glb',b);if(S.gfx==='simple'){S.gfx='';persist()}m.textContent=`✅ Modèle installé (${(b.byteLength/1048576).toFixed(1)} Mo). Va dans l’Aventure pour le voir!`}catch(err){m.textContent='❌ Ce fichier ne marche pas. Il faut un fichier .glb.'}};
   $('#glbx').onclick=async()=>{await aPut('bobo.glb',null);$('#glbm').textContent='Bobo de base remis.'};
   $$('details.pk2').forEach(d=>d.ontoggle=()=>{if(d.open)openKid=d.dataset.k});
-  $('#add').onclick=()=>kidForm(null,()=>parent());
+  $('#add').onclick=()=>kidForm(null,()=>parent());$('#tst').onclick=()=>{let t=S.kids.find(k=>k.test);if(!t){t=newKid('Test','8','🧪');t.age=8;t.test=1;t.coins=99999;t.stars=999;t.sst=999;t.lvl2=1;t.irr=0;t.upd=Date.now();S.kids.push(t)}S.cur=t.id;persist();document.documentElement.classList.remove('parentmode');hdr();hub()};
   $$('[data-e]').forEach(b=>b.onclick=()=>kidForm(S.kids.find(k=>k.id===b.dataset.e),()=>parent()));
   $$('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.del=S.del||{};S.del[b.dataset.d]=Date.now();S.kids=S.kids.filter(k=>k.id!==b.dataset.d);if(S.cur===b.dataset.d)S.cur=null;persist();hdr();parent(true)}else{b.dataset.c=1;b.textContent='Sûr? Clique encore'}});
   $$('[data-l2]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.l2);if(k){k.lvl2=1;openKid=k.id;persist();parent(true)}});$$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
@@ -2055,7 +2056,7 @@ function shipExit(k){k=k||kid();if(k&&k.inShip){k.ship=k.home;k.home=k._house;de
 function ship(){const k=kid();if(!k)return profiles();SHIPREQ=1;house()}
 const roomStars=k=>ROOMS===SHIP_ROOMS?(k.sst||0):k.stars;
 
-const roomOpen=(k,r)=>S.unlockAll||roomStars(k)>=r.need;
+const roomOpen=(k,r)=>S.unlockAll||isTest(k)||roomStars(k)>=r.need;
 function roomSave(h){h.rooms=h.rooms||{};h.rooms[h.cur||'bed']={items:h.items,walls:h.walls,wall:h.wall,floor:h.floor}}
 function roomSwitch(id){const k=kid(),h=k.home,R=ROOMS.find(r=>r.id===id);if(!R)return;if(!roomOpen(k,R)){SFX.bad();hush();ef(`You need ${R.need-roomStars(k)} more ${ROOMS===SHIP_ROOMS?'space ':''}stars!`,`Encore ${R.need-roomStars(k)} étoiles${ROOMS===SHIP_ROOMS?' de l\'espace':''} pour ouvrir ${R.fr.toLowerCase()}!`);return}
   if((h.cur||'bed')===id)return;cancelPreview();roomSave(h);let d=h.rooms[id];
@@ -3330,11 +3331,11 @@ function syMerge(a,b){const del={...(a.del||{})};for(const id in (b.del||{}))del
   (a.kids||[]).forEach(k=>{const r=bm[k.id];const w=r&&(r.upd||0)>(k.upd||0)?r:k;out.push(r?kidMerge(w,w===r?k:r):k);seen[k.id]=1});
   (b.kids||[]).forEach(k=>{if(!seen[k.id])out.push(k)});
   return{kids:out.filter(k=>!(del[k.id]&&del[k.id]>=(k.upd||0))),del}}
-const syLocal=()=>({kids:S.kids,del:S.del||{}});
+const syLocal=()=>({kids:S.kids.filter(k=>!k.test),del:S.del||{}});
 const SY_SAFE=['profiles','hub','parent','map','modes','album','shop','songs','stories','examhub','gate',''];
 function syApply(r){const m=syMerge(syLocal(),r);const lm={};S.kids.forEach(k=>lm[k.id]=k);let ch=false;
   const nk=m.kids.map(k=>{const l=lm[k.id];if(l===k)return l;ch=true;const c=JSON.parse(JSON.stringify(k));normK(c);if(l){for(const x in l)delete l[x];Object.assign(l,c);kidSig[l.id]=sigOf(l);return l}kidSig[c.id]=sigOf(c);return c});
-  if(nk.length!==S.kids.length)ch=true;S.kids=nk;S.del=m.del;if(S.cur&&!kid())S.cur=null;
+  const tk=S.kids.filter(k=>k.test);if(nk.length+tk.length!==S.kids.length)ch=true;S.kids=[...nk,...tk];S.del=m.del;if(S.cur&&!kid())S.cur=null;
   if(ch){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}slog('☁️ progression reçue d’un autre appareil');
     if(view==='profiles')profiles();else if(view==='hub')hub();else if(view==='parent')parent(true);else hdr()}
   return ch}
