@@ -3891,7 +3891,7 @@ function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({co
     W3.P.forEach(p=>{const s=Math.sign(p.hz-rivZ(p.hx)),dk=new T.Group();const d=new T.Mesh(new T.BoxGeometry(2.4,.2,6),M('#a0522d'));d.position.y=.4;dk.add(d);for(let j=0;j<4;j++)[-1.1,1.1].forEach(xx=>{const pl=new T.Mesh(new T.CylinderGeometry(.12,.12,1.2),M('#6c4423'));pl.position.set(xx,.1,-2.6+j*1.75);dk.add(pl)});
       dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk)});
     [-36,-6,18,48].forEach(x=>{const g=new T.Group(),c=rivZ(x);const d=new T.Mesh(new T.BoxGeometry(3,.3,14),M('#b5651d'));d.position.y=.8;g.add(d);[-1.4,1.4].forEach(xx=>{const r=new T.Mesh(new T.BoxGeometry(.15,.15,14),M('#6c4423'));r.position.set(xx,1.6,0);g.add(r);for(let z=-6.5;z<=6.6;z+=1.6){const p2=new T.Mesh(new T.BoxGeometry(.15,.9,.15),M('#6c4423'));p2.position.set(xx,1.15,z);g.add(p2)}});
-      const arch=new T.Mesh(new T.TorusGeometry(2.2,.25,8,20,Math.PI),M('#8d5a2b'));arch.rotation.y=Math.PI/2;arch.position.y=-.9;g.add(arch);g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g)});
+      g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g)});
     // phare au bout de la rivière + collines
     {const x=62,z=rivZ(62)+11,lh=new T.Group();for(let i=0;i<6;i++){const s=new T.Mesh(new T.CylinderGeometry(1.2-i*.13,1.3-i*.13,1.3,20),M(i%2?'#ffffff':'#e03131'));s.position.y=.65+i*1.3;lh.add(s)}const lamp=new T.Mesh(new T.SphereGeometry(.6,16,12),new T.MeshStandardMaterial({color:'#fff3bf',emissive:new T.Color('#ffd43b'),emissiveIntensity:1}));lamp.position.y=8.3;lh.add(lamp);lh.position.set(x,0,z);w3shadow(lh);sc.add(lh);W3.TR.push([x,z,1.6])}
     for(let i=0;i<14;i++){const a=i/14*6.283,r=74+R()*10,h=new T.Mesh(new T.SphereGeometry(14+R()*8,24,12),M(['#6fb256','#5c9e48','#7cc35a'][i%3]));h.scale.y=.45;h.position.set(Math.cos(a)*r,-2,Math.sin(a)*r);sc.add(h)}
@@ -3901,7 +3901,7 @@ function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({co
     const road=(w,l,x,z,rot)=>{const m=new T.Mesh(new T.PlaneGeometry(w,l).rotateX(-Math.PI/2),M('#3d434a',{roughness:.95}));m.position.set(x,.03,z);m.rotation.y=rot||0;m.receiveShadow=true;sc.add(m)};
     road(9,180,0,0);road(9,180,0,0,Math.PI/2);
     const side=(w,l,x,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,.15,l),M('#ced4da'));m.position.set(x,.07,z);m.receiveShadow=true;sc.add(m)};
-    [-1,1].forEach(s=>{side(3,180,s*6,0);side(180,3,0,s*6)});
+    [-1,1].forEach(s=>[-1,1].forEach(h=>{side(3,82,s*6,h*48.5);side(82,3,h*48.5,s*6)}));
     for(let i=-88;i<=88;i+=4){if(Math.abs(i)<6)continue;[[0,i,0],[i,0,Math.PI/2]].forEach(([x,z,r])=>{const d=new T.Mesh(new T.PlaneGeometry(.2,1.8).rotateX(-Math.PI/2),M('#ffd43b'));d.position.set(x,.05,z);d.rotation.y=r;sc.add(d)})}
     [[0,5.2,0],[0,-5.2,0],[5.2,0,Math.PI/2],[-5.2,0,Math.PI/2]].forEach(([x,z,r])=>{for(let j=-3;j<=3;j++){const s=new T.Mesh(new T.PlaneGeometry(.5,2.4).rotateX(-Math.PI/2),M('#ffffff'));s.position.set(x+(r?0:j*1.1),.06,z+(r?j*1.1:0));s.rotation.y=r?0:Math.PI/2;sc.add(s)}});
     // feux de circulation
@@ -3920,10 +3920,10 @@ function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({co
     const car=(c,bus)=>{const g=new T.Group(),b=new T.Mesh(new T.BoxGeometry(1.1,bus?1.4:.6,bus?4.6:2.1),M(c,{roughness:.35}));b.position.y=bus?1:.5;g.add(b);const t=new T.Mesh(new T.BoxGeometry(1,.45,bus?4.4:1.1),M('#d0ebff',{roughness:.15}));t.position.y=bus?1.45:1;g.add(t);[[-.55,.7],[.55,.7],[-.55,-.7],[.55,-.7]].forEach(([x,z])=>{const w=new T.Mesh(new T.CylinderGeometry(.24,.24,.16,14),M('#212529'));w.rotation.z=Math.PI/2;w.position.set(x,.24,z*(bus?2.2:1));g.add(w)});w3shadow(g);sc.add(g);return g};
     [['#fa5252',0,2,1],['#1c7ed6',0,-2,-1],['#fcc419',1,2,1],['#40c057',1,-2,-1],['#f59f00',0,2,1,1],['#7950f2',1,-2,-1]].forEach(([c,ax,lane,dir,bus],i)=>{const g=car(c,bus);P.pmov.push({g,u:i*47,sp:dir*(7+i%3*1.5),f:u=>{const v=((u%180)+180)%180-90;return ax?[v,0,lane]:[lane,0,v]}})})}
   else if(TH==='kingdom'){
-    const road=new T.Mesh(new T.PlaneGeometry(7,90).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:st,roughness:1}));road.position.set(0,.03,0);road.receiveShadow=true;sc.add(road);
-    W3.P.forEach(p=>{const pth=new T.Mesh(new T.PlaneGeometry(Math.abs(p.x)-3.4,2.4).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:st,roughness:1}));pth.position.set((p.x+Math.sign(p.x)*3.4)/2,.025,p.z);sc.add(pth)});
+    const rt=st.clone();rt.needsUpdate=true;rt.wrapS=rt.wrapT=T.RepeatWrapping;rt.repeat.set(2,26);const rt2=st.clone();rt2.needsUpdate=true;rt2.wrapS=rt2.wrapT=T.RepeatWrapping;rt2.repeat.set(3,1);const road=new T.Mesh(new T.PlaneGeometry(7,90).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:rt,roughness:1}));road.position.set(0,.03,0);road.receiveShadow=true;sc.add(road);
+    W3.P.forEach(p=>{const pth=new T.Mesh(new T.PlaneGeometry(Math.abs(p.x)-3.4,2.4).rotateX(-Math.PI/2),new T.MeshStandardMaterial({map:rt2,roughness:1}));pth.position.set((p.x+Math.sign(p.x)*3.4)/2,.025,p.z);sc.add(pth)});
     // château
-    const C=new T.Group(),stone='#c9c3b8',s2='#b3aca0',cz=-50;
+    const C=new T.Group(),stone='#e9e2d6',s2='#d6cdbf',cz=-50;
     const wall=(w,h,d,x,z)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(stone));m.position.set(x,h/2,z);C.add(m);for(let i=-w/2+.6;i<w/2;i+=1.6){const b=new T.Mesh(new T.BoxGeometry(.8,.8,d+.1),M(stone));b.position.set(x+i,h+.4,z);C.add(b)}};
     wall(34,7,2,0,cz+11);wall(34,7,2,0,cz-11);const sw=(x)=>{const m=new T.Mesh(new T.BoxGeometry(2,7,22),M(stone));m.position.set(x,3.5,cz);C.add(m)};sw(-17);sw(17);
     const tower=(x,z,r,h,roof)=>{const t=new T.Mesh(new T.CylinderGeometry(r,r*1.08,h,20),M(s2));t.position.set(x,h/2,z);const rf=new T.Mesh(new T.ConeGeometry(r*1.3,r*2.2,20),M(roof));rf.position.set(x,h+r*1.1,z);const fp=new T.Mesh(new T.CylinderGeometry(.06,.06,2),M('#495057'));fp.position.set(x,h+r*2.2+.9,z);const fl=new T.Mesh(new T.PlaneGeometry(1.4,.8),M(['#fcc419','#c2255c','#1c7ed6'][Math.floor(R()*3)],{side:T.DoubleSide}));fl.position.set(x+.7,h+r*2.2+1.5,z);C.add(t,rf,fp,fl)};
