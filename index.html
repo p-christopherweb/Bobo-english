@@ -1015,7 +1015,7 @@ const micRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&
 /* ===================== NIVEAU 2 : L'ESPACE ===================== */
 const lvl2Need=k=>WORLDS.length;
 const lvl2Got=k=>WORLDS.filter((w,wi)=>{const e=(k.exams||[]).filter(x=>x.wi===wi&&x.st==='pass');return e.length||(k.diplomas||[]).includes(wi)}).length;
-const lvl2Open=k=>!!k&&!!(k.lvu&&k.lvu[5]||(()=>{try{return lvDone(k,4)}catch(e){return false}})())||lvl2Open0(k),lvl2Open0=k=>!!k&&(S.unlockAll||k.test||k.lvl2||lvl2Got(k)>=lvl2Need(k));
+const lvl2Open=k=>{try{return lvOpen(k,5)}catch(e){return lvl2Open0(k)}},lvl2Open0=k=>!!k&&(S.unlockAll||k.test||k.lvl2||lvl2Got(k)>=lvl2Need(k));
 let SPACEMODE=false;
 /* --- autocollants du système solaire --- */
 const SPACEST=['pl:sun','pl:mercury','pl:venus','pl:earth','pl:moon','pl:mars','pl:jupiter','pl:saturn','pl:uranus','pl:neptune','pl:pluto','🚀','🛰️','👨‍🚀','👩‍🚀','🔭','🌌','👽','🛸','☄️','🌠','💫','🌙','🪐'];
@@ -1136,9 +1136,9 @@ function irrPlay(){const k=kid();SPACEMODE=true;const si=Math.min(k.irr||0,IRR.l
 
 function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>📝 Mes examens</h2>
-  <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!</p>
+  <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
   <div class="exlist">${WORLDS.map((w,wi)=>{const e=examOf(k,wi),ready=worldReady(k,wi);let st,btn='';
-    if(e&&e.st==='pass'){st=`✅ Réussi : ${e.score} %`;btn=`<button class="mini" data-x="${wi}">Refaire</button>`}
+    if(e&&e.st==='pass'){st=(e.score||0)>=100||ex100(k,wi)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 % et passer au niveau suivant!`;btn=ex100(k,wi)?`<button class="mini" data-x="${wi}">Refaire</button>`:`<button class="btn green" data-x="${wi}">Refaire</button>`}
     else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${wi}">Refaire</button>`}
     else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${wi}">Commencer</button>`}
@@ -1818,7 +1818,7 @@ function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return p
   let A=LD?[['vadv','map',LD.adv[0],LD.adv[1],LD.c],['vhouses','house',LD.menu[0],LD.menu[1],'#f08c00'],['house','house','My house','Ma maison','#e8590c'],['songs','music','Songs','Chansons','#ff5d73'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['vexam','star','Level '+LV+' tests','Examens du niveau '+LV,'#12b886']]:LV===5?[['sadv','map','Moon adventure',"L'aventure sur la lune",'#5f3dc4'],['planets','star','Planets','Les planètes','#3b5bdb'],['ship','house','My spaceship','Mon vaisseau spatial','#e03131'],['stories2','book','Space stories',"Histoires de l'espace",'#8a6cff'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam2','star','Space tests','Examens de l\'espace','#12b886']]:[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
   if(d.tiny&&LV===1)A=A.filter(a=>['map','house','songs','simon','album','exam'].includes(a[0]));
   const MM=missions(k),M=MM.list;
-  panel.innerHTML=`<div class="lvtabs" role="tablist">${LVTAB.map(([n,ic,nm])=>{const op=lvOpen(k,n);return `<button class="lvt${LV===n?' on':''}${op?'':' lk'}" data-lv="${n}" role="tab"><span class="lvn">${op?ic:'🔒'} ${n}</span><small>${esc(nm)}</small></button>`}).join('')}</div><h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
+  panel.innerHTML=`<div class="lvtabs" role="tablist">${LVTAB.map(([n,ic,nm])=>{const op=lvOpen(k,n);return `<button class="lvt${LV===n?' on':''}${op?'':' lk'}" data-lv="${n}" role="tab"><span class="lvn">${op?ic:'🔒'} ${n}</span><small>${op?esc(nm):`💯 ${lvGot(k,n)}/${lvReq(n).length}`}</small></button>`}).join('')}</div><h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
   ${k.chest!==dayKey()?`<button class="chest" id="chest"><span>${ic('gift',52)}</span><b>Your daily gift! Click!<small class="frs">Ton cadeau du jour t'attend!</small></b></button>`:''}
   <div class="mis"><div class="mhead">${ic('target',34)}<b>Daily missions<small class="frs">Missions du jour</small></b><small>Only if you want! · Facultatives</small></div>
   ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
@@ -1864,7 +1864,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     ${report(k)}
     <div class="pgrid"><div><p class="lab">Progression par catégorie</p><table class="ptab"><thead><tr><th>Thème</th><th>Mots</th><th>Étoiles</th><th><span class="sr">Barre</span></th></tr></thead><tbody>${cats}</tbody></table></div>
     <div><p class="lab">Dernières activités</p><ul class="hist">${hist}</ul>
-    <p class="lab">🎤 Micro : <button class="mini${k.noMic?' no':''}" data-nomic="${esc(k.id)}">${k.noMic?'❌ Désactivé pour '+esc(k.name)+' (cliquer pour réactiver)':'✅ Actif (cliquer si le micro ne marche pas pour '+esc(k.name)+')'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Le niveau 2 s'ouvre avec ${vilNeed} examens de l'île; les suivants quand l'enfant a une étoile dans chaque maison du niveau d'avant.</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
+    <p class="lab">🎤 Micro : <button class="mini${k.noMic?' no':''}" data-nomic="${esc(k.id)}">${k.noMic?'❌ Désactivé pour '+esc(k.name)+' (cliquer pour réactiver)':'✅ Actif (cliquer si le micro ne marche pas pour '+esc(k.name)+')'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Un niveau s'ouvre seulement quand l'enfant a <b>100 %</b> à tous les examens du niveau d'avant (${LVTAB.filter(t=>t[0]>1).map(([n])=>`niv. ${n} : ${lvGot(k,n)}/${lvReq(n).length}`).join(' · ')}). Tu peux quand même débloquer un niveau toi-même.</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
@@ -3563,14 +3563,12 @@ const ALLST=[2,3,4,6].flatMap(L=>LVDEF[L].st.map(h=>(h.L=L,h)));
 const stOf=id=>ALLST.find(h=>h.id===id);
 const lvDone=(k,L)=>!!LVDEF[L]&&LVDEF[L].st.every(h=>((k.vbest||{})[h.id]||0)>0);
 const LVTAB=[[1,'🏝️','L\'île'],[2,'🏘️','Le village'],[3,'🌊','La rivière'],[4,'🏙️','La ville'],[5,'🚀','L\'espace'],[6,'🏰','Le royaume']];
-function lvOpen(k,L){if(L===1)return true;if(!k)return false;if(S.unlockAll||k.test||(k.lvu||{})[L])return true;
-  if(L===2)return vilOpen(k);if(L===3)return lvDone(k,2);if(L===4)return lvDone(k,3);if(L===5)return lvl2Open(k);
-  if(L===6)return PLANETS.filter(p=>p.id!=='say').every(p=>((k.sbest||{})[p.id]||0)>0||(p.id==='irr'&&(k.irr||0)>0));return false}
-function lvLockMsg(k,L){if(L===2)return[`Pass ${Math.max(1,vilNeed-lvl2Got(k))} more tests on the island!`,`Réussis encore ${Math.max(1,vilNeed-lvl2Got(k))} examen(s) sur l'île!`];
-  if(L===3||L===4){const P=LVDEF[L-1];return['Win a star in every house of level '+(L-1)+'!','Gagne une étoile dans chaque maison du niveau '+(L-1)+' ('+P.sh.toLowerCase()+')!']}
-  if(L===5)return['Finish level 4, or pass all the island tests!','Termine le niveau 4, ou réussis tous les examens de l\'île!'];
-  return['Win a star on every planet in space!','Gagne une étoile sur chaque planète de l\'espace!']}
-const vilOpen=k=>!!k&&!!(S.unlockAll||k.test||k.vil||lvl2Open(k)||lvl2Got(k)>=4);
+const ex100=(k,wi)=>(k.exams||[]).some(e=>e.wi===wi&&e.st==='pass'&&(e.score||0)>=100);
+const lvReq=L=>L===2?WORLDS.map((w,i)=>i):L===3?VHOUSES.map(h=>'V:'+h.id):L===4?RHOUSES.map(h=>'V:'+h.id):L===5?CHOUSES.map(h=>'V:'+h.id):L===6?PLANETS.filter(p=>p.id!=='say').map(p=>'L2:'+p.id):[];
+const lvGot=(k,L)=>lvReq(L).filter(wi=>ex100(k,wi)).length;
+function lvOpen(k,L){if(L===1)return true;if(!k)return false;if(S.unlockAll||k.test||(k.lvu||{})[L]||(L===2&&k.vil)||(L===5&&k.lvl2))return true;const R=lvReq(L);return R.length>0&&lvGot(k,L)===R.length}
+function lvLockMsg(k,L){const n=lvReq(L).length,g=lvGot(k,L),pv=LVTAB.find(t=>t[0]===L-1);return[`You need 100% on every test of level ${L-1}! ${g} of ${n}.`,`Il faut 100 % à tous les examens du niveau ${L-1} (${pv?pv[2].toLowerCase():''}) : ${g} sur ${n}.`]}
+const vilOpen=k=>lvOpen(k,2);
 const vilNeed=4;
 const vHouseOpen=(k,i,L=2)=>i===0||S.unlockAll||k.test||((k.vbest||{})[LVDEF[L].st[i-1].id]||0)>0;
 const vWords=s=>s.replace(/[.!?,]/g,'').split(' ').filter(Boolean);
@@ -3629,15 +3627,15 @@ function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5
   if(i===0){hush()}show()}
 function vilFinish(id,errs,total){const k=kid(),H=stOf(id),LV=LVDEF[H.L],doneB=lvDone(k,H.L),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.vbest=k.vbest||{};const was=k.vbest[id]||0;k.vbest[id]=Math.max(was,st);
   ev('game:vil');ev('vhouse:'+id);ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.3)r.newSt=giveSticker(k,true);persist();
-  const hi=LV.st.findIndex(h=>h.id===id),nx=LV.st[hi+1];if(!doneB&&lvDone(k,H.L)){const nl=[2,3,4,5,6].find(x=>x>H.L);if(nl)setTimeout(()=>toast(`<span class="medal gold">${LVTAB.find(t=>t[0]===nl)[1]}</span><div><small>Level ${nl} unlocked!</small><b>Niveau ${nl} débloqué : ${LVTAB.find(t=>t[0]===nl)[2]}!</b></div>`),3400)}if(!was&&nx)setTimeout(()=>toast(`<span class="medal gold">${nx.i}</span><div><small>New house open!</small><b>${esc(nx.fr)}</b></div>`),2600);
+  const hi=LV.st.findIndex(h=>h.id===id),nx=LV.st[hi+1];if(!was&&nx)setTimeout(()=>toast(`<span class="medal gold">${nx.i}</span><div><small>New house open!</small><b>${esc(nx.fr)}</b></div>`),2600);
   view='end';reset();endScreen(st,st===3?'Parfait!':st===2?'Bravo!':'Bien essayé!',`${H.i} ${esc(H.en)}`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>vilPlay(id)],['vb',SPRET==='vadv'?`${LV.i} Back<small class="frs">Retour à l'aventure</small>`:`${LV.i} Houses<small class="frs">Les maisons</small>`,'blue',()=>SPRET==='vadv'?vilAdv(H.L):vilMenu(H.L)]],{coins:st*3,enc:''})}
 /* --- examens du village (un par maison) --- */
 const vExReady=(k,id)=>S.unlockAll||k.test||((k.vbest||{})[id]||0)>0;
 function examHubV(L=2){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;const LV=LVDEF[L];
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><button class="mini" id="ex1">🏝️ Examens du niveau 1</button></div><h2>📝 ${LV.i} Level ${L} tests<small class="frs">Examens du niveau ${L} · ${esc(LV.sh)}</small></h2>
-  <p class="lead">Joue au moins une fois dans une maison pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise!</p>
+  <p class="lead">Joue au moins une fois dans une maison pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
   <div class="exlist">${LV.st.map(h=>{const e=examOf(k,'V:'+h.id),ready=vExReady(k,h.id);let st,btn='';
-    if(e&&e.st==='pass'){st=`✅ Réussi : ${e.score} %`;btn=`<button class="mini" data-x="${h.id}">Refaire</button>`}else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
+    if(e&&e.st==='pass'){st=ex100(k,'V:'+h.id)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 %!`;btn=`<button class="${ex100(k,'V:'+h.id)?'mini':'btn green'}" data-x="${h.id}">Refaire</button>`}else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${h.id}">Refaire</button>`}else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${h.id}">Commencer</button>`}else st='🔒 Joue d’abord dans cette maison';
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${h.c}"><span class="exi">${h.i}</span><div><b>${esc(h.en)}</b><small>${esc(h.fr)} · ${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$('#ex1').onclick=()=>examHub();$$('[data-x]').forEach(b=>b.onclick=()=>examRunV(b.dataset.x));
@@ -3984,9 +3982,9 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
 const l2ExReady=(k,id)=>S.unlockAll||k.test||(id==='irr'?(k.irr||0)>=1||((k.sbest||{}).irr||0)>0:((k.sbest||{})[id]||0)>0);
 function examHub2(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();document.documentElement.classList.add('spacemode');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><button class="mini" id="ex1">🏝️ Examens du niveau 1</button></div><h2>📝 Space tests<small class="frs">Examens du niveau 2</small></h2>
-  <p class="lead">Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!</p>
+  <p class="lead">Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
   <div class="exlist">${PLANETS.map(p=>{const e=examOf(k,'L2:'+p.id),ready=l2ExReady(k,p.id);let st,btn='';
-    if(e&&e.st==='pass'){st=`✅ Réussi : ${e.score} %`;btn=`<button class="mini" data-x="${p.id}">Refaire</button>`}
+    if(e&&e.st==='pass'){st=ex100(k,'L2:'+p.id)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 %!`;btn=`<button class="${ex100(k,'L2:'+p.id)?'mini':'btn green'}" data-x="${p.id}">Refaire</button>`}
     else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${p.id}">Refaire</button>`}
     else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${p.id}">Commencer</button>`}else st='🔒 Joue d’abord à cette planète';
