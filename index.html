@@ -651,6 +651,8 @@ html.spacemode .world{background:radial-gradient(ellipse at 30% 15%,#4b3bb0 0,#1
 .vtiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}.vtile{border:0;border-radius:14px;padding:10px 18px;font-family:inherit;font-weight:800;font-size:24px;background:#ffd43b;box-shadow:0 4px 0 #f08c00;cursor:pointer;color:#3b2a00}.vtile.used{visibility:hidden}
 #hubX{}.lvtabs{gap:6px;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:thin}.lvtabs .lvt{flex:0 0 auto;min-width:86px;max-width:none;padding:6px 10px;font-size:18px}.lvt .lvn{font-weight:900}.lvt small{font-size:11px}.lvchip{display:inline-block;background:#d3f9d8;border-radius:10px;padding:2px 8px;margin:2px;font-size:14px}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.pwl{text-align:left;font-size:18px;line-height:1.7;margin:.4em 0 .8em;padding-left:1.2em}.pwplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
+.pwplan{border:3px solid #ffd43b;border-radius:18px;background:#fffbe6;padding:14px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px}.pwplan b{font-size:28px}.pwplan small{font-size:13px;opacity:.8}
 </style>
 </head>
 <body>
@@ -798,8 +800,9 @@ function pick(lang){if(!voices.length)loadV();const l=lang.toLowerCase(),b=l.sli
   return best}
 const SLOG=[];const slog=m=>{const t=new Date();SLOG.push(t.toTimeString().slice(3,8)+'.'+String(t.getMilliseconds()).padStart(3,'0').slice(0,1)+' '+m);if(SLOG.length>60)SLOG.shift()};
 let elFail=false,elRetry=0,elLast='',curA=null;
-const useEL=()=>S.el&&S.el.key&&S.el.ve&&(!elFail||Date.now()>elRetry);
+const useEL=()=>!COMMERCIAL&&S.el&&S.el.key&&S.el.ve&&(!elFail||Date.now()>elRetry);
 function say(text,lang='en-US',show){bub.textContent=show||text;
+  if(AUD.map){const r=audSay(text,lang,seq);if(r)return r}
   if(useEL()){const my=seq;return elSay(text,lang,my).then(r=>{elFail=false;return r}).catch(e=>{const st=e&&e.st,d=(e&&e.d)||'',quota=/quota|credit|limit/i.test(d)||st===402,bad=st===401&&!quota;elFail=true;elRetry=Date.now()+(quota||bad?10*60000:st?60000:20000);
     elLast=(quota?'Crédits ElevenLabs épuisés':bad?'Clé ElevenLabs refusée':st?'Erreur ElevenLabs '+st:'Pas d’internet pour ElevenLabs')+(d?' ('+d+')':'');slog('❌ '+elLast+' → voix de Windows pour l’instant');
     if((quota||bad)&&!say.told){say.told=1;toast(`<span class="medal">🔇</span><div><small>Voix ElevenLabs</small><b>${esc(quota?'Crédits épuisés : voix de Windows en attendant':'Clé refusée : vérifie la clé dans l’espace parents')}</b></div>`)}
@@ -980,7 +983,7 @@ async function spell(){if(idx>=round.length)return finish();
 
 /* ---------- album ---------- */
 /* ---------- zone parents ---------- */
-function gate(){view='gate';reset();const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
+function gate(){if(COMMERCIAL)return grownUp(()=>parent(),()=>kid()?hub():profiles());view='gate';reset();const a=6+Math.floor(Math.random()*4),b=6+Math.floor(Math.random()*4);
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Retour</button></div><h2>Zone parents</h2><p class="lead">Pour entrer : combien font ${a} × ${b} ?</p>
   <input id="ga" class="inp" inputmode="numeric" autocomplete="off"><div class="row" style="justify-content:flex-start"><button class="btn blue" id="go">Entrer</button></div><p class="heard" id="err" style="text-align:left"></p>`;
   $('#bk').onclick=()=>kid()?hub():profiles();
@@ -1093,7 +1096,7 @@ function spaceQs(id,k){const d=diff(),n=d.tiny?4:d.easy?5:6,big=d.age>=7;
       return{e:v[4]+' '+w[1],s:`${w[0]} ${sb==='I'?'I':sb.toLowerCase()} ___ ${v[3]}.`,a:ans,o:shuffle([pres,v[2],'will '+v[0]].filter((x,i,a)=>a.indexOf(x)===i)),hint:w[2]}})}
   return[]}
 /* --- écran de l'espace --- */
-function space(){const k=kid();if(!k)return profiles();view='space';SPRET='';reset();hdr();bgm('map');SPACEMODE=true;document.documentElement.classList.add('spacemode');
+function space(){if(!freeOK('level',5))return premiumLock(hub);const k=kid();if(!k)return profiles();view='space';SPRET='';reset();hdr();bgm('map');SPACEMODE=true;document.documentElement.classList.add('spacemode');
   if(!lvl2Open(k)){panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home</button></div><div class="spacehd"><h2>🚀 Space<small class="frs">L'espace — niveau 2</small></h2><p class="lead">🔒 Pass all your tests to fly to space!<small class="frs">Réussis tous tes examens du niveau 1 pour aller dans l'espace : <b>${lvl2Got(k)} / ${lvl2Need(k)}</b></small></p><span class="meter big"><i style="width:${Math.round(lvl2Got(k)/lvl2Need(k)*100)}%"></i></span><div class="row"><button class="btn" id="ex">📝 My tests<small class="frs">Mes examens</small></button></div></div>`;
     $('#bk').onclick=hub;$('#ex').onclick=examHub;hush();ef('Pass all your tests to fly to space!','Réussis tous tes examens pour aller dans l\'espace!');return}
   if(!k.lvl2){k.lvl2=1;k.sst=k.sst||0;persist();setTimeout(()=>{try{confetti(120)}catch(e){};SFX.win();toast(`<span class="medal gold">🚀</span><div><small>Level 2!</small><b>Welcome to space! · Bienvenue dans l'espace!</b></div>`)},300)}
@@ -1149,7 +1152,7 @@ function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profi
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${w.c1}"><span class="exn">${wi+1}</span><span class="exi">${w.npc}</span><div><b>${esc(w.fr)}</b><small>${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$$('[data-x]').forEach(b=>b.onclick=()=>examRun(+b.dataset.x));
   setTimeout(()=>{if(view==='examhub')ef('Pick a test! Mom or dad will check it.','Choisis un examen. Papa ou maman va le corriger!')},500)}
-async function examRun(wi){const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';reset();hdr();const my=seq;
+async function examRun(wi){if(!freeOK('world',wi))return premiumLock(examHub);const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';reset();hdr();const my=seq;
   const words=WORLDS[wi].th.map(tIdx).filter(i=>i>=0).flatMap(i=>THEMES[i].items.map(it=>({it,th:THEMES[i]}))).filter(x=>x.it.p).sort(()=>Math.random()-.5);
   const N=Math.min(10,words.length),nL=age<=5?6:age>=8?4:5,nW=age>=8?3:0,canMic=micRec()&&!k.noMic;
   const items=words.slice(0,N).map((x,i)=>({en:x.it.en,p:x.it.p,t:x.it.t,th:x.th.id,type:i<nL?'listen':i<N-nW?(canMic?'say':'listen'):'write'}));
@@ -1607,7 +1610,7 @@ function openWChest(wi,b){const k=kid();if(!k)return;k.chests=k.chests||[];
   if(!b.classList.contains('ready')){SFX.bad();anim('sad');hush();ef('Open the next world to open this chest!','Ouvre le prochain monde pour ouvrir ce coffre!');return}
   k.chests.push(wi);persist();b.classList.remove('ready');b.classList.add('got');b.innerHTML=CHEST(1);SFX.chest();confetti(40);act('clap',1300);coinFly(20,b);
   let st=null;if(Math.random()<.5){st=giveSticker(k);persist()}toast(`<span class="medal gold">${st||'💰'}</span><div><small>Coffre au trésor!</small><b>+20 pièces${st?' et un autocollant':''}</b></div>`);hush();say('Treasure! Wow!')}
-function modes(){view='modes';reset();hdr();const k=kid(),w=WORLDS[worldOf(theme.id)];bgm(w.mus);
+function modes(){if(!freeOK('world',worldOf(theme.id)))return premiumLock(()=>map());view='modes';reset();hdr();const k=kid(),w=WORLDS[worldOf(theme.id)];bgm(w.mus);
   const list=MODES.filter(m=>modeOK(m.id)),got=list.reduce((s,m)=>s+(k.best[theme.id+'.'+m.id]||0),0);
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Map<small class="frs">Carte</small></button></div>
   <div class="wban${w.dark?' dark':''}" style="--c1:${w.c1};--c2:${w.c2}">${scene(w.id)}<div><small>${w.fr}</small><h2>${theme.icon} ${theme.fr} <span>· ${theme.en}</span></h2><span class="meter big"><i style="width:${Math.round(got/(list.length*3)*100)}%"></i></span><small>${got} / ${list.length*3} étoiles dans ce thème</small></div><span class="npcb" aria-hidden="true">${w.npc}</span></div>
@@ -1827,7 +1830,7 @@ function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return p
   ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
   <div class="gcards">${A.map(a=>gcard({c:a[4],ic:a[1],t:a[2],d:a[3],attr:`data-a="${a[0]}"`})).join('')}</div>`;
   const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub(),space:()=>space(),sadv:()=>spaceAdv(),stories2:()=>stories(2),exam2:()=>examHub2(),planets:()=>space(),vadv:()=>vilAdv(LV),vhouses:()=>vilMenu(LV),vexam:()=>examHubV(LV),ship:()=>{shipMap();SPRET='hub';const b=$('#bk');if(b)b.innerHTML='← Home<small class="frs">Accueil</small>'}};
-  $$('.lvt').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(!lvOpen(k,v)){SFX.bad();if(v===5)return space();const m=lvLockMsg(k,v);hush();ef(m[0],m[1]);toast(`<span class="medal">🔒</span><div><small>Niveau ${v}</small><b>${m[1]}</b></div>`);return}if(v===LV)return;k.lv=v;persist();SFX.flip();hub();hush();const t=LVTAB.find(x=>x[0]===v);ef('Level '+v+'!','Niveau '+v+' : '+t[2].toLowerCase()+'!')});
+  $$('.lvt').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(!freeOK('level',v)){SFX.bad();return premiumLock(hub)}if(!lvOpen(k,v)){SFX.bad();if(v===5)return space();const m=lvLockMsg(k,v);hush();ef(m[0],m[1]);toast(`<span class="medal">🔒</span><div><small>Niveau ${v}</small><b>${m[1]}</b></div>`);return}if(v===LV)return;k.lv=v;persist();SFX.flip();hub();hush();const t=LVTAB.find(x=>x[0]===v);ef('Level '+v+'!','Niveau '+v+' : '+t[2].toLowerCase()+'!')});
   $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});
   $$('.mrow .go').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.m];if(m.claimed)return;m.claimed=1;bump(k,'missions');persist();coinFly(15,b);SFX.chest();act('clap',1200);hush();say('Mission complete! Well done!');announce({badges:checkBadges(k)});persist();setTimeout(()=>{if(view==='hub'){noEnter=true;hub()}},1500)});
   if($('#chest')){$('#chest').onclick=openChest;bub.textContent='A present for you!'}act('greet',1500);
@@ -1870,7 +1873,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <p class="lab">🎤 Micro : <button class="mini${k.noMic?' no':''}" data-nomic="${esc(k.id)}">${k.noMic?'❌ Désactivé pour '+esc(k.name)+' (cliquer pour réactiver)':'✅ Actif (cliquer si le micro ne marche pas pour '+esc(k.name)+')'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Un niveau s'ouvre seulement quand l'enfant a <b>100 %</b> à tous les examens du niveau d'avant (${LVTAB.filter(t=>t[0]>1).map(([n])=>`niv. ${n} : ${lvGot(k,n)}/${lvReq(n).length}`).join(' · ')}). Tu peux quand même débloquer un niveau toi-même.</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2>
-  ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
+  ${COMMERCIAL?`<div class="card" style="text-align:left"><h3>⭐ Abonnement</h3><p style="margin:.3em 0">${isPremium()?'Premium actif'+(ENT.src==='cache'?' (vérifié récemment)':''):'Version gratuite'}</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="pw-open">${isPremium()?'Gérer / restaurer':'Voir Premium'}</button></div></div>`:''}${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
   <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button><button class="mini" id="tst">🧪 ${S.kids.some(k=>k.test)?'Jouer avec le profil test':'Créer un profil test (tout débloqué)'}</button></div><p style="margin:.2em 0;font-size:14px;opacity:.75">Le profil test a tout débloqué (mondes, examens, niveau 2, vaisseau, pièces) et beaucoup de pièces. Il reste sur cet appareil : il n'est pas synchronisé et n'apparaît pas chez les enfants.</p>
   <p class="lab">Durée des sessions</p><div class="set"><div class="opts">${[0,15,20,30,45].map(v=>`<button class="opt${(S.limit||0)===v?' sel':''}" data-lim="${v}">${v?v+' min':'Aucune limite'}</button>`).join('')}</div><small class="lead" style="font-size:15px">Après ce temps, Bobo propose gentiment une pause. Il ne coupe jamais une partie en cours.</small></div>
   <p class="lab">Son</p><div class="set">${[['music','Musique'],['sfx','Effets sonores'],['voice','Voix de Bobo']].map(([id,l])=>`<label>${l} <input type="range" min="0" max="1" step=".05" value="${S.vol[id]}" data-vol="${id}"> <span>${Math.round(S.vol[id]*100)} %</span></label>`).join('')}
@@ -1901,6 +1904,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $$('[data-e]').forEach(b=>b.onclick=()=>kidForm(S.kids.find(k=>k.id===b.dataset.e),()=>parent()));
   $$('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.del=S.del||{};S.del[b.dataset.d]=Date.now();S.kids=S.kids.filter(k=>k.id!==b.dataset.d);if(S.cur===b.dataset.d)S.cur=null;persist();hdr();parent(true)}else{b.dataset.c=1;b.textContent='Sûr? Clique encore'}});
   $$('[data-nomic]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.nomic);if(k){k.noMic=k.noMic?0:1;openKid=k.id;persist();parent(true)}});
+  {const po=$('#pw-open');if(po)po.onclick=()=>paywall(()=>parent(true))}
   $$('[data-lu]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.lu.split('|'),k=S.kids.find(x=>x.id===id);if(k){if(+n===2)k.vil=1;if(+n===5)k.lvl2=1;k.lvu=k.lvu||{};k.lvu[n]=1;openKid=k.id;persist();parent(true)}});
   $$('[data-l2]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.l2);if(k){k.lvl2=1;openKid=k.id;persist();parent(true)}});$$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
   $$('[data-lim]').forEach(b=>b.onclick=()=>{S.limit=+b.dataset.lim;persist();parent(true)});
@@ -3586,11 +3590,11 @@ function vilPickQs(id,n){return shuffle(VS[id]).slice(0,n).map(v=>({s:vBlank(v.s
 /* --- le menu des maisons --- */
 function vilMenu(L=2){const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;const LV=LVDEF[L];view='vilmenu';reset();hdr();bgm('home');SPRET='';
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><span class="score">⭐ ${starsAvail(k)}</span></div><div class="vilhd"><h2>${LV.i} ${esc(LV.menu[0])}<small class="frs">Niveau ${L} · ${esc(LV.fr)}</small></h2><p class="lead">Chaque maison t'apprend une petite phrase. Gagne au moins 1 ⭐ pour ouvrir la maison suivante!</p></div>
-  <div class="vgrid">${LV.st.map((h,i)=>{const open=vHouseOpen(k,i,L),st=(k.vbest||{})[h.id]||0;return `<button class="vcard${open?'':' lock'}" data-h="${h.id}" style="--c1:${h.c}"><span class="vi">${open?h.i:'🔒'}</span><b>${esc(h.en)}</b><small>${esc(h.fr)}</small><span class="vtip">${esc(h.tip)}</span><span class="vst">${[1,2,3].map(j=>j<=st?'★':'☆').join('')}</span></button>`}).join('')}</div>`;
-  $('#bk').onclick=hub;$$('.vcard').forEach(b=>b.onclick=()=>{const i=LV.st.findIndex(h=>h.id===b.dataset.h);if(!vHouseOpen(k,i,L)){SFX.bad();hush();ef('First, win a star in the house before!','Gagne d\'abord une étoile dans la maison d\'avant!');return}SFX.flip();vilPlay(b.dataset.h)});
+  <div class="vgrid">${LV.st.map((h,i)=>{const prem=!freeOK('house',h.id),open=vHouseOpen(k,i,L)&&!prem,st=(k.vbest||{})[h.id]||0;return `<button class="vcard${open?'':' lock'}" data-h="${h.id}" style="--c1:${h.c}"><span class="vi">${prem?'⭐':open?h.i:'🔒'}</span><b>${esc(h.en)}</b><small>${esc(h.fr)}</small><span class="vtip">${esc(h.tip)}</span><span class="vst">${[1,2,3].map(j=>j<=st?'★':'☆').join('')}</span></button>`}).join('')}</div>`;
+  $('#bk').onclick=hub;$$('.vcard').forEach(b=>b.onclick=()=>{const i=LV.st.findIndex(h=>h.id===b.dataset.h);if(!freeOK('house',b.dataset.h))return premiumLock(()=>vilMenu(L));if(!vHouseOpen(k,i,L)){SFX.bad();hush();ef('First, win a star in the house before!','Gagne d\'abord une étoile dans la maison d\'avant!');return}SFX.flip();vilPlay(b.dataset.h)});
   setTimeout(()=>{if(view==='vilmenu')ef('Pick a house!','Choisis une maison!')},400)}
 /* --- un jeu de maison : écouter, compléter, construire, dire --- */
-function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5;const pool=shuffle(VS[id]);
+function vilPlay(id){if(!freeOK('house',id))return premiumLock(()=>vilMenu(stOf(id).L));const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5;const pool=shuffle(VS[id]);
   const types=tiny?['listen','pick','listen','say','pick','build']:['listen','pick','build','say','pick','build','say'];
   const Q0=[];const Q=types.map((t,j)=>{let v=pool[j%pool.length];if(t==='build'&&tiny){const sh=pool.find(x=>vWords(x.s).length<=3&&!Q0.includes(x));if(sh)v=sh}Q0.push(v);return{t,v}});let i=0,errs=0;
   const back=()=>SPRET==='vadv'?vilAdv(H.L):vilMenu(H.L);
@@ -3648,7 +3652,7 @@ function examHubV(L=2){view='examhub';reset();hdr();const k=kid();if(!k)return p
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${h.c}"><span class="exi">${h.i}</span><div><b>${esc(h.en)}</b><small>${esc(h.fr)} · ${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$('#ex1').onclick=()=>examHub();$$('[data-x]').forEach(b=>b.onclick=()=>examRunV(b.dataset.x));
   setTimeout(()=>{if(view==='examhub')ef('Pick a test! Mom or dad will check it.','Choisis un examen. Papa ou maman va le corriger!')},500)}
-function examRunV(hid){const k=kid(),H=stOf(hid),age=effAge(k);view='exam';reset();hdr();const my=seq,canMic=micRec()&&!k.noMic;
+function examRunV(hid){if(!freeOK('house',hid))return premiumLock(()=>examHubV(stOf(hid).L));const k=kid(),H=stOf(hid),age=effAge(k);view='exam';reset();hdr();const my=seq,canMic=micRec()&&!k.noMic;
   const V=shuffle(VS[hid]),nPick=age<=5?4:3,nBuild=age<=5?1:2,nSay=canMic?2:0,nWrite=age>=7?2:0;let p=0;const items=[];
   V.slice(p,p+=nPick).forEach(v=>items.push({type:'pick',s:vBlank(v.s,v.k),en:v.k,p:v.e,o:shuffle([v.k,...v.o])}));
   V.slice(p,p+=nBuild).forEach(v=>items.push({type:'build',s:vWords(v.s).join(' '),en:vWords(v.s).join(' '),p:v.e,w:shuffle(vWords(v.s))}));
@@ -3681,7 +3685,7 @@ function examRunV(hid){const k=kid(),H=stOf(hid),age=effAge(k);view='exam';reset
   show()}
 /* --- l'aventure 3D du village --- */
 let W3VIL=0;
-function vilAdv(L=2){const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;if(!lvOpen(k,L))return hub();SPRET='vadv';W3SPACE=false;W3VIL=L;world3d()}
+function vilAdv(L=2){if(!freeOK('level',L))return premiumLock(hub);const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;if(!lvOpen(k,L))return hub();SPRET='vadv';W3SPACE=false;W3VIL=L;world3d()}
 function w3vilBuild(k){const S3=[],TR=[],P=[],R=rng(77),LV=LVDEF[W3VIL]||LVDEF[2],n=LV.st.length,TH=LV.theme;
   if(TH!=='village'){const L=vLayout(TH,LV,k,R);return{S3:L.S3,TR:L.TR,P:L.P,clouds:[],DE:[],decoNodes:[],DEC:L.DEC,spawn:L.spawn,npc:L.npc}}
   LV.st.forEach((h,i)=>{const a=-Math.PI/2+i/n*6.283,hx=Math.cos(a)*24,hz=Math.sin(a)*24,x=Math.cos(a)*19.5,z=Math.sin(a)*19.5;const open=vHouseOpen(k,i,LV.n),st=(k.vbest||{})[h.id]||0;
@@ -3999,7 +4003,7 @@ function examHub2(){view='examhub';reset();hdr();const k=kid();if(!k)return prof
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${p.c}"><span class="exi">${stk(p.pl)}</span><div><b>${esc(p.en)}</b><small>${esc(p.fr)} · ${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$('#ex1').onclick=()=>examHub();$$('[data-x]').forEach(b=>b.onclick=()=>examRun2(b.dataset.x));
   setTimeout(()=>{if(view==='examhub')ef('Pick a space test! Mom or dad will check it.','Choisis un examen de l\'espace. Papa ou maman va le corriger!')},500)}
-async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=effAge(k);view='exam';reset();hdr();document.documentElement.classList.add('spacemode');const my=seq,canMic=micRec()&&!k.noMic;
+async function examRun2(pid){if(!freeOK('level',5))return premiumLock(hub);const k=kid(),P=PLANETS.find(p=>p.id===pid),age=effAge(k);view='exam';reset();hdr();document.documentElement.classList.add('spacemode');const my=seq,canMic=micRec()&&!k.noMic;
   const nPick=age<=5?5:4,nSay=canMic?(age<=5?2:3):0,nWrite=age>=7?3:age>=6?1:0;let items=[];
   if(pid==='irr'){const V=shuffle(l2Sentences('irr',k));const verbs=V.map(x=>x.v);
     V.slice(0,nPick).forEach(x=>{const v=x.v;items.push({type:'pick',s:x.s.replace(v[1],'___'),en:v[1],p:v[2],o:shuffle([v[1],v[0],v[0]+'ed'].filter((y,j,a)=>a.indexOf(y)===j))})});
@@ -4035,7 +4039,7 @@ async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=eff
 /* ===================== NIVEAU 2 : AVENTURE DANS L'ESPACE (monde 3D lunaire) ===================== */
 let W3SPACE=false,SPRET='';
 const spBack=()=>SPRET==='adv'?spaceAdv():SPRET==='vadv'?vilAdv():SPRET==='hub'?hub():space();
-function spaceAdv(){const k=kid();if(!k)return profiles();if(!lvl2Open(k))return space();SPRET='adv';W3VIL=false;W3SPACE=true;world3d()}
+function spaceAdv(){if(!freeOK('level',5))return premiumLock(hub);const k=kid();if(!k)return profiles();if(!lvl2Open(k))return space();SPRET='adv';W3VIL=false;W3SPACE=true;world3d()}
 let SXA=null;
 function sxAssets(){if(window.SPACE_ASSETS)return Promise.resolve(window.SPACE_ASSETS);if(SXA)return SXA;
   const add=src=>new Promise((res,rej)=>{const s=document.createElement('script');s.src=src;s.onload=()=>window.SPACE_ASSETS?res(window.SPACE_ASSETS):rej(new Error('vide'));s.onerror=()=>rej(new Error('script'));document.head.appendChild(s)});
@@ -4156,6 +4160,66 @@ function sxWin(c){const k=W3.k,P=W3.pro;c.done=true;P.sc.remove(c.g);W3.TR=W3.TR
   toast(`<span class="medal gold">💎</span><div><small>Magic crystal!</small><b>+1 🌟 space star · +8 ${COIN}</b></div>`);
   const nr=SHIP_ROOMS.find(x=>x.need>before&&x.need<=k.sst);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>New room in your spaceship!</small><b>${nr.fr}</b></div>`),2400);
   const left=P.sx.crys.filter(x=>!x.done).length;hush();ef(left?`Wow! A space star! ${left} more crystal${left>1?'s':''} to find today!`:'You found all the crystals today! Amazing!',left?`Wow! Une étoile de l'espace! Encore ${left} cristau${left>1?'x':''} à trouver aujourd'hui!`:'Tu as trouvé tous les cristaux aujourd\'hui! Incroyable!')}
+
+/* ===================== ÉDITION COMMERCIALE : Freemium, contrôle parental, audio pré-généré =====================
+   Par défaut l'appli reste en édition « family » (tout débloqué, comme aujourd'hui).
+   Tester l'édition commerciale : ajouter ?edition=commercial à l'adresse (revenir : ?edition=family).
+   L'app Android (Capacitor) définira window.BOBO_EDITION='commercial' et window.BoboBilling (RevenueCat). */
+const EDITION=(()=>{try{const q=new URLSearchParams(location.search).get('edition');if(q==='commercial'||q==='family')localStorage.setItem('bobo-edition',q);return window.BOBO_EDITION||localStorage.getItem('bobo-edition')||'family'}catch(e){return window.BOBO_EDITION||'family'}})();
+const COMMERCIAL=EDITION==='commercial';
+/* Ce qui est gratuit pour toujours (aucune carte, aucun essai automatique) */
+const FREE={worlds:3,houses:{2:2}};
+const PRICES={monthly:{id:'premium_monthly',label:'9,99 $',per:'par mois',total:'9,99 $ facturés chaque mois'},annual:{id:'premium_annual',label:'99,99 $',per:'par année',total:'99,99 $ facturés une fois par année (≈ 8,33 $/mois, économie d’environ 17 % par rapport au mensuel)'}};
+/* Droits Premium : la source de vérité est la boutique (Google Play via RevenueCat), jamais un simple drapeau local.
+   Le cache local ne sert qu'au mode hors ligne, avec une date d'expiration. */
+const ENT={premium:false,exp:0,src:'none',checked:false};
+function entLoad(){try{const c=JSON.parse(localStorage.getItem('bobo-ent')||'null');if(c&&c.exp>Date.now()){ENT.premium=!!c.premium;ENT.exp=c.exp;ENT.src='cache'}}catch(e){}}
+function entSave(){try{localStorage.setItem('bobo-ent',JSON.stringify({premium:ENT.premium,exp:ENT.exp}))}catch(e){}}
+async function entRefresh(){if(!COMMERCIAL)return;const B=window.BoboBilling;if(!B||!B.getEntitlement){ENT.checked=true;return}
+  try{const r=await B.getEntitlement();ENT.premium=!!(r&&r.premium);ENT.exp=ENT.premium?Math.min((r.expiresAt||Date.now()+864e5*3),Date.now()+864e5*7):0;ENT.src='store';entSave()}catch(e){slog('💳 vérification Premium impossible : '+((e&&e.message)||e))}ENT.checked=true}
+const isPremium=()=>!COMMERCIAL||ENT.premium;
+/* Que peut-on ouvrir sans Premium ? */
+function freeOK(kind,id){if(isPremium())return true;
+  if(kind==='world')return id<FREE.worlds;
+  if(kind==='house'){const h=stOf(id);if(!h)return false;const n=FREE.houses[h.L]||0;return LVDEF[h.L].st.findIndex(x=>x.id===h.id)<n}
+  if(kind==='level')return id<=2;
+  return false}
+/* Écran pour l'enfant : aucune pression, il doit demander à un adulte */
+function premiumLock(back){const k=kid();view='plock';reset();hdr();
+  panel.innerHTML=`<div class="card big" style="text-align:center"><div style="font-size:84px">🔒🧸</div><h2>This part is for Bobo Premium!<small class="frs">Cette partie fait partie de Bobo Premium</small></h2>
+  <p class="lead">Tu peux continuer à jouer à tout ce qui est gratuit. Si tu veux plus d'aventures, demande à papa ou maman!</p>
+  <div class="row"><button class="btn green" id="pl-back">← Keep playing<small class="frs">Continuer à jouer</small></button><button class="btn ghost" id="pl-adult">👨‍👩‍👧 Grown-ups<small class="frs">Pour les parents</small></button></div></div>`;
+  $('#pl-back').onclick=()=>back?back():hub();$('#pl-adult').onclick=()=>grownUp(()=>paywall(back),()=>premiumLock(back));
+  hush();ef('This part is for Bobo Premium. Ask a grown-up!','Cette partie est pour Bobo Premium. Demande à un adulte!')}
+/* Contrôle parental plus solide que la multiplication simple : nombres écrits en lettres */
+const NUMFR=['zéro','un','deux','trois','quatre','cinq','six','sept','huit','neuf','dix','onze','douze','treize','quatorze','quinze','seize','dix-sept','dix-huit','dix-neuf','vingt','vingt et un','vingt-deux','vingt-trois','vingt-quatre','vingt-cinq','vingt-six','vingt-sept','vingt-huit','vingt-neuf','trente','trente et un','trente-deux','trente-trois','trente-quatre','trente-cinq','trente-six','trente-sept','trente-huit','trente-neuf','quarante'];
+function grownUp(ok,back){view='gate';reset();const a=12+Math.floor(Math.random()*20),b=3+Math.floor(Math.random()*9);
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Retour</button></div><h2>Réservé aux adultes</h2><p class="lead">Écris la réponse en chiffres : <b>${NUMFR[a]} plus ${NUMFR[b]}</b></p>
+  <input id="ga" class="inp" inputmode="numeric" autocomplete="off"><div class="row" style="justify-content:flex-start"><button class="btn blue" id="go">Continuer</button></div><p class="heard" id="err" style="text-align:left"></p>`;
+  $('#bk').onclick=()=>back?back():hub();let tries=0;
+  const go=()=>{if(+$('#ga').value===a+b)return ok();tries++;$('#err').textContent='Ce n’est pas la bonne réponse.';$('#ga').value='';if(tries>=3)setTimeout(()=>grownUp(ok,back),600)};
+  $('#go').onclick=go;$('#ga').onkeydown=e=>{if(e.key==='Enter')go()};setTimeout(()=>$('#ga')?.focus(),50)}
+/* Page d'abonnement (parents seulement) : prix clairs, total facturé visible, aucune fausse urgence */
+function paywall(back){view='paywall';reset();hdr();const B=window.BoboBilling,can=!!(B&&B.purchase);
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Retour</button></div><h2>⭐ Bobo English Premium</h2>
+  <p class="lead">La version gratuite reste gratuite pour toujours, sans carte bancaire. Premium débloque tout le reste :</p>
+  <ul class="pwl"><li>🗺️ Les 12 mondes de l'île et les 6 niveaux (village, rivière, ville, espace, royaume)</li><li>🎮 Tous les mini-jeux, les aventures 3D et les examens</li><li>🧸 Tous les personnages et la personnalisation</li><li>📊 Le suivi détaillé pour les parents</li><li>🆕 Les nouveaux contenus à mesure qu'ils sortent</li><li>🚫 Aucune publicité, jamais</li></ul>
+  <div class="pwplans">${Object.entries(PRICES).map(([k,p])=>`<button class="pwplan" data-p="${k}"><b>${p.label}</b> <span>${p.per}</span><small>${p.total}</small></button>`).join('')}</div>
+  <p class="tip">Renouvellement automatique : tu peux annuler en tout temps dans Google Play → Paiements et abonnements. L'annulation prend effet à la fin de la période payée.</p>
+  <div class="row" style="justify-content:flex-start"><button class="mini" id="pw-restore">Restaurer mes achats</button></div><p class="heard" id="pw-msg" style="text-align:left">${can?'':'Les abonnements seront offerts dans l’application Google Play. Ici, la version gratuite reste disponible au complet.'}</p>`;
+  $('#bk').onclick=()=>back?back():hub();
+  $$('.pwplan').forEach(b=>b.onclick=async()=>{const m=$('#pw-msg');if(!can){m.textContent='Les abonnements seront offerts dans l’application Google Play.';return}m.textContent='Ouverture de Google Play…';
+    try{await B.purchase(PRICES[b.dataset.p].id);await entRefresh();m.textContent=isPremium()?'✔ Merci! Premium est activé.':'Achat non terminé.';if(isPremium())setTimeout(()=>back?back():hub(),1200)}catch(e){m.textContent='Achat annulé ou impossible : '+((e&&e.message)||'réessaie plus tard')}});
+  $('#pw-restore').onclick=async()=>{const m=$('#pw-msg');if(!B||!B.restore){m.textContent='La restauration se fait dans l’application Google Play.';return}m.textContent='Vérification…';try{await B.restore();await entRefresh();m.textContent=isPremium()?'✔ Premium restauré.':'Aucun abonnement actif trouvé sur ce compte Google.'}catch(e){m.textContent='Impossible pour l’instant : '+((e&&e.message)||'')}}}
+/* Audio pré-généré : en édition commerciale, aucune clé ElevenLabs n'est dans l'appli.
+   Les voix sont générées une fois (tools/build_audio.py) puis livrées comme fichiers mp3. */
+const AUD={map:null,loading:null};
+function audLoad(){if(AUD.map||AUD.loading)return AUD.loading;AUD.loading=fetch('audio/manifest.json',{cache:'force-cache'}).then(r=>r.ok?r.json():{}).then(j=>{AUD.map=j||{}}).catch(()=>{AUD.map={}});return AUD.loading}
+const audKey=(text,lang)=>(lang&&lang.startsWith('fr')?'fr':'en')+'|'+text.trim();
+function audSay(text,lang,my){const f=AUD.map&&AUD.map[audKey(text,lang)];if(!f)return null;
+  return new Promise(res=>{const a=new Audio('audio/'+f);if(curA)try{curA.pause()}catch(e){}curA=a;let done=false;const fin=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;res()};
+    a.volume=S.vol?S.vol.voice:1;a.onplay=()=>talk(1);a.onended=fin;a.onerror=fin;a.onpause=()=>{if(!a.ended)fin()};if(my!==undefined&&my!==seq)return fin();a.play().catch(fin)})}
+entLoad();if(COMMERCIAL){audLoad();setTimeout(entRefresh,500)}
 
 /* ===================== MANETTE (PS5 / Xbox) ===================== */
 const GP={prev:[],on:false,dir:null,rep:0};
