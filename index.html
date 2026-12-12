@@ -4168,7 +4168,7 @@ function sxWin(c){const k=W3.k,P=W3.pro;c.done=true;P.sc.remove(c.g);W3.TR=W3.TR
 const EDITION=(()=>{try{const q=new URLSearchParams(location.search).get('edition');if(q==='commercial'||q==='family')localStorage.setItem('bobo-edition',q);return window.BOBO_EDITION||localStorage.getItem('bobo-edition')||'family'}catch(e){return window.BOBO_EDITION||'family'}})();
 const COMMERCIAL=EDITION==='commercial';
 /* Ce qui est gratuit pour toujours (aucune carte, aucun essai automatique) */
-const FREE={worlds:3,houses:{2:2}};
+const FREE={worlds:1,houses:{}};
 const PRICES={monthly:{id:'premium_monthly',label:'9,99 $',per:'par mois',total:'9,99 $ facturés chaque mois'},annual:{id:'premium_annual',label:'99,99 $',per:'par année',total:'99,99 $ facturés une fois par année (≈ 8,33 $/mois, économie d’environ 17 % par rapport au mensuel)'}};
 /* Droits Premium : la source de vérité est la boutique (Google Play via RevenueCat), jamais un simple drapeau local.
    Le cache local ne sert qu'au mode hors ligne, avec une date d'expiration. */

@@ -6,10 +6,10 @@ Légende : ✅ fait · 🔧 en cours · ⬜ à faire · 💲 dépense à approuv
 
 ### A. Modèle Freemium (dans l'appli)
 - ✅ Édition `family` (par défaut, tout débloqué) et édition `commercial` (`?edition=commercial` ou `window.BOBO_EDITION`)
-- ✅ Contenu gratuit défini : 3 premiers mondes de l'île, 2 premières maisons du village, chansons, île 3D, trésors du jour
+- ✅ Contenu gratuit défini : monde 1 de l'île seulement, chansons, île 3D, trésors du jour
 - ✅ Écran « demande à un adulte » côté enfant, sans pression ; contrôle parental renforcé (nombres écrits en lettres)
 - ✅ Page Premium (parents seulement) : prix mensuel et annuel avec le total facturé, renouvellement expliqué, bouton « Restaurer »
-- ⬜ Revoir avec Chris la taille de la partie gratuite (assez généreuse pour convaincre ?)
+- ✅ Chris : 1 seul monde gratuit (13 déc.)
 - ⬜ Petits cadenas ⭐ sur la carte 2D et sur les portes 3D des mondes Premium
 
 ### B. Abonnements

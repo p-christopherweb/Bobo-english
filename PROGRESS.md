@@ -9,7 +9,7 @@
 **Fait**
 - Audit complet : `PROJECT_AUDIT.md` (état, risques, préparation ≈ 35 %, calendrier), `ROADMAP.md`, `MONETIZATION.md`, `SECURITY.md`, `COST_ANALYSIS.md`, `RELEASE_CHECKLIST.md`.
 - Édition commerciale ajoutée dans `index.html` (bloc « ÉDITION COMMERCIALE »), sans effet sur l'édition familiale :
-  - partie gratuite : mondes 1-3 de l'île et maisons 1-2 du village ; tout le reste demande Premium ;
+  - partie gratuite : monde 1 de l'île seulement (réduit de 3 à 1 le 13 déc. à la demande de Chris) ; tout le reste demande Premium ;
   - écran « demande à un adulte » pour l'enfant, sans pression ;
   - contrôle parental renforcé (addition écrite en lettres) pour la zone parents et la page Premium ;
   - page Premium avec prix mensuel et annuel, total facturé, renouvellement et « Restaurer » ; le paiement réel attend l'app Android ;
@@ -23,7 +23,7 @@
 - Pas encore testé : un vrai paiement (il faut l'app Android et RevenueCat).
 
 **Prochaines étapes**
-1. Chris valide la taille de la partie gratuite et le type de compte Play Console.
+1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).
 3. ⬜ three.js et polices en local, désactivation du débogage en commercial.
 4. ⬜ Projet Capacitor et plugin micro natif.

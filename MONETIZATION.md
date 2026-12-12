@@ -5,15 +5,15 @@
 | | Gratuit (pour toujours) | Premium |
 |---|---|---|
 | Prix | 0 $ — aucune carte, aucun essai qui se change en abonnement | 9,99 $/mois ou 99,99 $/année |
-| Île | Mondes 1 à 3, avec tous leurs mini-jeux et examens | Les 12 mondes |
-| Niveaux | Village : maisons 1 et 2 | Les 6 niveaux complets (village, rivière, ville, espace, royaume) |
+| Île | Monde 1 seulement (tous ses mini-jeux et son examen) | Les 12 mondes |
+| Niveaux | Aucun (le niveau 2 demande 100 % aux 12 examens de l'île) | Les 6 niveaux complets (village, rivière, ville, espace, royaume) |
 | Aventure 3D | Île 3D, trésors du jour | Toutes les aventures 3D |
 | Chansons | Toutes | Toutes |
 | Personnages | Bobo et ceux gagnés dans la partie gratuite | Tous |
 | Suivi parent | De base | Détaillé |
 | Publicité | Aucune | Aucune |
 
-Les limites sont dans `FREE` (fichier `index.html`, bloc « ÉDITION COMMERCIALE ») : `worlds:3`, `houses:{2:2}`. On peut les ajuster sans toucher au reste du code.
+Les limites sont dans `FREE` (fichier `index.html`, bloc « ÉDITION COMMERCIALE ») : `worlds:1`, `houses:{}` (décision de Chris, 13 déc. 2026). On peut les ajuster sans toucher au reste du code.
 
 ## Prix et revenus nets (estimations, avant taxes)
 
@@ -53,6 +53,6 @@ Règles :
 - Les annulations, remboursements et expirations sont gérés par RevenueCat et Google Play ; l'appli revérifie au démarrage.
 
 ## À décider par Chris
-- La partie gratuite est-elle assez généreuse ? Option plus généreuse : 4 mondes et 3 maisons.
+- ✅ Partie gratuite : 1 monde (décidé le 13 déc. 2026).
 - Offrir un **essai gratuit sans carte** ? Ce n'est pas possible tel quel dans Google Play, qui exige un moyen de paiement pour un essai d'abonnement. La version gratuite permanente joue ce rôle.
 - Un abonnement « famille » pour plusieurs enfants est déjà inclus : un abonnement couvre tous les profils de l'appareil et du compte.
