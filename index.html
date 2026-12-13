@@ -651,7 +651,7 @@ html.spacemode .world{background:radial-gradient(ellipse at 30% 15%,#4b3bb0 0,#1
 .vtiles{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}.vtile{border:0;border-radius:14px;padding:10px 18px;font-family:inherit;font-weight:800;font-size:24px;background:#ffd43b;box-shadow:0 4px 0 #f08c00;cursor:pointer;color:#3b2a00}.vtile.used{visibility:hidden}
 #hubX{}.lvtabs{gap:6px;overflow-x:auto;justify-content:flex-start;padding-bottom:4px;scrollbar-width:thin}.lvtabs .lvt{flex:0 0 auto;min-width:86px;max-width:none;padding:6px 10px;font-size:18px}.lvt .lvn{font-weight:900}.lvt small{font-size:11px}.lvchip{display:inline-block;background:#d3f9d8;border-radius:10px;padding:2px 8px;margin:2px;font-size:14px}
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-</style>
+@media (max-width:600px) and (orientation:portrait){header{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px;justify-content:center}}@media (pointer:coarse){.hbtn{min-height:44px;min-width:44px}}</style>
 </head>
 <body>
 <div class="world" aria-hidden="true"><div class="stars"></div><div class="sun"></div>
@@ -881,7 +881,7 @@ async function praise(it,next,how){const my=seq;busy=true;SFX.good();learned(it)
 /* ---------- écrans ---------- */
 function profiles(){view='profiles';reset();bgm('home');S.cur=null;persist();hdr();
   panel.innerHTML=`<h1>Who's playing today?<small class="frs">Qui joue aujourd'hui?</small></h1><p class="lead">Chaque enfant a ses étoiles, son niveau et son album.</p>
-  <div class="kids">${S.kids.filter(k=>!k.test).map(k=>`<button class="kidb" data-id="${esc(k.id)}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><small>${k.age} ans · ${k.stars} ⭐</small></button>`).join('')}
+  <div class="kids">${S.kids.filter(playable).map(k=>`<button class="kidb" data-id="${esc(k.id)}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><small>${k.age} ans · ${k.stars} ⭐</small></button>`).join('')}
   <button class="kidb add" id="addKid"><span class="av">＋</span><b>Add</b><small>Ajouter un enfant</small></button></div>`;
   bub.textContent=S.kids.length?'Who is playing today?':"Hi! I'm Bobo!";
   $$('.kidb[data-id]').forEach(b=>b.onclick=()=>pickKid(b.dataset.id));$('#addKid').onclick=()=>kidForm(null,profiles)}
@@ -897,11 +897,11 @@ async function learn(){if(idx>=round.length)return finish();
   <p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
   bindBack();const next=()=>{idx++;learn()};$('#skip').onclick=()=>{errors++;next()};
   $('#again').onclick=()=>{if(!busy){hush();say(sp(it))}};
-  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
+  const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next,'self');
     hush();busy=true;setMic(true);bub.textContent='I am listening…';await wait(250);
     const heard=await listen();if(my!==seq)return;setMic(false);if(heard&&heard.length)$('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;await wait(1100);busy=false;if(my!==seq)return;
-    if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
+    if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){if(listen.voice){tries++;if(tries>=2){$('#heard').textContent='Bobo t’a entendu! Bravo d’avoir essayé.';ev('say');return praise(it,next,'voice')}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");return}
     $('#heard').textContent=`Bobo a entendu : « ${heard[0]} »`;
     if(match(heard,it)){ev('say');return praise(it,next,'ok')}
@@ -1330,22 +1330,23 @@ async function story(si,node){view='story';reset();const my=seq,s=STORIES[si],n=
   <div class="chs">${n.end?`<button class="btn green" id="fin">⭐ The end!</button>`:n.c.map((c,i)=>`<button class="btn ${i%2?'ghost':''}" data-i="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('')}</div></div>`;
   $('#bk').onclick=()=>stories(s.l2?2:1);$('#tr').onclick=()=>{$('#ft').hidden=!$('#ft').hidden};$('#ag').onclick=()=>{hush();say(n.t)};
   if(n.end){$('#fin').onclick=()=>{const k=kid();k.storyDone=k.storyDone||[];if(!k.storyDone.includes(si))k.storyDone.push(si);ev('story');if(s.l2)ev('story2');coinFly(6,panel);const r=award(2);view='end';reset();
-    endScreen(3,'Fin de l’histoire!','+2 étoiles',r,[['ag','🔁 Relire','',()=>story(si,'s')],['ls','Autres histoires','ghost',()=>stories(s.l2?2:1)],['hb','Accueil','blue',hub]])}}
+    endScreen(2,'Fin de l’histoire!','+2 étoiles · +6 pièces',r,[['ag','🔁 Relire','',()=>story(si,'s')],['ls','Autres histoires','ghost',()=>stories(s.l2?2:1)],['hb','Accueil','blue',hub]],{paid:6})}}
   else $$('.chs .btn').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;const c=n.c[+b.dataset.i];SFX.tick();hush();await say(c[0]);if(my===seq)story(si,c[2])});
   await say(n.t)}
 
 /* ---------- défi en famille ---------- */
-function duel(){view='duel';reset();hdr();bgm('map');const DK=S.kids.filter(k=>!k.test);
+function playable(k){return !!k&&!k.test}
+function duel(){view='duel';reset();hdr();bgm('map');const DK=S.kids.filter(playable);
   if(DK.length<2){panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Défi en famille</h2><p class="lead">Il faut au moins 2 joueurs. Ajoute un profil pour chaque enfant (bouton ⚙️ Zone parents ou l'écran « Qui joue? »).</p><div class="row"><button class="btn blue" id="onl">🌐 Online duel<small class="frs">Duel en ligne</small></button></div>`;$('#bk').onclick=hub;$('#onl').onclick=onlineDuel;return}
-  const sel=new Set(S.kids.slice(0,4).map(k=>k.id));
+  const sel=new Set(DK.slice(0,4).map(k=>k.id));
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>Défi en famille</h2><p class="lead">Qui joue? Chacun son tour. Le plus de bonnes réponses gagne!</p>
   <div class="kids">${DK.map(k=>`<button class="kidb${sel.has(k.id)?' sel':''}" data-id="${esc(k.id)}"><span class="av">${k.av}</span><b>${esc(k.name)}</b><small>${k.age} ans</small></button>`).join('')}</div>
   <div class="row"><button class="btn green big" id="go">C'est parti!</button><button class="btn blue" id="onl">🌐 Online duel<small class="frs">Duel en ligne</small></button></div><p class="heard" id="err"></p>`;
   $('#bk').onclick=hub;$('#onl').onclick=onlineDuel;
   $$('.kidb').forEach(b=>b.onclick=()=>{const id=b.dataset.id;sel.has(id)?sel.delete(id):sel.add(id);b.classList.toggle('sel',sel.has(id))});
-  $('#go').onclick=()=>{if(sel.size<2){$('#err').textContent='Choisis au moins 2 joueurs!';return}duelPlay(S.kids.filter(k=>sel.has(k.id)).map(k=>k.id))};
+  $('#go').onclick=()=>{if(sel.size<2){$('#err').textContent='Choisis au moins 2 joueurs!';return}duelPlay(DK.filter(k=>sel.has(k.id)).map(k=>k.id))};
   bub.textContent='Who wants a challenge?'}
-function duelPlay(ids){const P=ids.map(id=>({k:S.kids.find(x=>x.id===id),pts:0})),R=5,total=P.length*R,pool=THEMES.slice(0,8);let turn=0;
+function duelPlay(ids){ids=ids.filter(id=>playable(S.kids.find(x=>x.id===id)));if(ids.length<2)return duel();const P=ids.map(id=>({k:S.kids.find(x=>x.id===id),pts:0})),R=5,total=P.length*R,pool=THEMES.slice(0,8);let turn=0;
   const play=async()=>{if(turn>=total)return duelEnd(P,ids);view='duel';reset();const my=seq,p=P[turn%P.length],age=p.k.age,ch=age<=4?2:age<=5?3:4,T=age<=4?0:age<=5?15:age<=7?12:9;
     theme=rand(pool);const it=rand(theme.items),opts=shuffle([it,...shuffle(theme.items.filter(x=>x!==it)).slice(0,ch-1)]);let done=false;
     panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">Tour ${Math.floor(turn/P.length)+1} / ${R}</span></div>
@@ -1361,7 +1362,7 @@ function duelPlay(ids){const P=ids.map(id=>({k:S.kids.find(x=>x.id===id),pts:0})
     await say(p.k.name+'! '+fill(theme.find,it));if(my!==seq||done||!T)return;
     const t0=performance.now(),tk=()=>{if(my!==seq||done)return;const q=Math.min(1,(performance.now()-t0)/(T*1000));$('#tb').style.width=(100-q*100)+'%';if(q>=1)end(false,null);else requestAnimationFrame(tk)};requestAnimationFrame(tk)};
   play()}
-function duelEnd(P,ids){view='end';reset();const my=seq,max=Math.max(...P.map(p=>p.pts)),W=P.filter(p=>p.pts===max);
+function duelEnd(P,ids){P=P.filter(p=>playable(p.k));view='end';reset();const my=seq,max=Math.max(...P.map(p=>p.pts)),W=P.filter(p=>p.pts===max);
   P.forEach(p=>{p.k.stars+=1+(p.pts===max?2:0);p.k.coins=(p.k.coins||0)+(p.pts===max?10:5);if(p.pts===max)bump(p.k,'duelWin')});persist();hdr();
   panel.innerHTML=`<div class="end"><div class="trophy" style="font-size:110px;line-height:1">🏆</div><h2>${W.length>1?'Égalité! '+W.map(w=>esc(w.k.name)).join(' et ')+' gagnent!':esc(W[0].k.name)+' gagne!'}</h2>
   <div class="board">${P.slice().sort((a,b)=>b.pts-a.pts).map(p=>`<div class="pl now"><span>${p.k.av}</span><b>${esc(p.k.name)}</b><em>${p.pts}</em></div>`).join('')}</div>
@@ -1501,7 +1502,7 @@ function pic(it){
   if(it.t==='num')return `<span class="num">${it.p}</span><span class="dots">${'<i></i>'.repeat(+it.p)}</span>`;
   if(it.t==='letter')return `<span class="ltr">${it.en.toUpperCase()}</span><span class="lex">${it.p}</span>`;
   return `<span class="emo">${it.p}</span>`}
-function hdr(){const k=kid();{const nm=!!(k&&k.noMic);if(nm)micOK=false;else if(hdr.nm)micOK=!!SR;hdr.nm=nm}['kidChip','starPill','coinPill','streakPill','albumBtn'].forEach(id=>$('#'+id).hidden=!k);
+function hdr(){const k=kid();{const h=document.getElementById('hcoins');if(h&&k)h.textContent=k.coins||0}{const nm=!!(k&&k.noMic);if(nm)micOK=false;else if(hdr.nm)micOK=!!SR;hdr.nm=nm}['kidChip','starPill','coinPill','streakPill','albumBtn'].forEach(id=>$('#'+id).hidden=!k);
   if(k){$('#kidChip').innerHTML=`<span>${k.av}</span>${esc(k.name)}`;$('#stars').textContent=starsAvail(k);$('#coins').textContent=k.coins||0;$('#streak').textContent=k.days||1}
   xpHdr();const d=diff();document.documentElement.dataset.age=k?(d.tiny?'tiny':d.hard?'big':'mid'):'';applyWear();applyPet()}
 function learned(it){const k=kid();if(!k)return;const first=!k.words[it.en];k.words[it.en]=(k.words[it.en]||0)+1;todayLog(k).ok++;k.coins=(k.coins||0)+1;
@@ -1610,7 +1611,7 @@ function openWChest(wi,b){const k=kid();if(!k)return;k.chests=k.chests||[];
 function modes(){view='modes';reset();hdr();const k=kid(),w=WORLDS[worldOf(theme.id)];bgm(w.mus);
   const list=MODES.filter(m=>modeOK(m.id)),got=list.reduce((s,m)=>s+(k.best[theme.id+'.'+m.id]||0),0);
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Map<small class="frs">Carte</small></button></div>
-  <div class="wban${w.dark?' dark':''}" style="--c1:${w.c1};--c2:${w.c2}">${scene(w.id)}<div><small>${w.fr}</small><h2>${theme.icon} ${theme.fr} <span>· ${theme.en}</span></h2><span class="meter big"><i style="width:${Math.round(got/(list.length*3)*100)}%"></i></span><small>${got} / ${list.length*3} étoiles dans ce thème</small></div><span class="npcb" aria-hidden="true">${w.npc}</span></div>
+  <div class="wban${w.dark?' dark':''}" style="--c1:${w.c1};--c2:${w.c2}">${scene(w.id)}<div><small>${w.fr}</small><h2>${theme.icon} ${theme.fr} <span>· ${theme.en}</span></h2><span class="meter big"><i style="width:${Math.round(got/(list.length*3)*100)}%"></i></span><small>${got} / ${list.length*3} étoiles pour compléter tous les jeux de ce thème</small></div><span class="npcb" aria-hidden="true">${w.npc}</span></div>
   <div class="gcards">${list.map(m=>{const b=k.best[theme.id+'.'+m.id]||0;return gcard({c:m.c,ic:MIC[m.id],t:m.nm,d:m.fr,attr:`data-m="${m.id}"`,
     extra:starsRow(b)+`<span class="meter"><i style="width:${Math.round(b/3*100)}%"></i></span>`+(m.id==='race'?`<span class="rec">Record : ${(k.race||{})[theme.id]||0}</span>`:'')})}).join('')}</div>`;
   $('#bk').onclick=themes;bub.textContent=theme.en+'!';
@@ -1678,13 +1679,13 @@ async function phrases(){if(idx>=round.length)return finish();
   bindBack();const next=()=>{idx++;phrases()};$('#skip').onclick=()=>{errors++;hush();next()};
   const sayIt=()=>{hush();say(it.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
   $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
-  const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
+  const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   const paint=hit=>$$('#phr span').forEach((e,i)=>{const t=phrWords(words[i])[0];const j=phrWords(it.s).indexOf(t);e.className=hit?(hit[i]?'ok':'no'):''});
   const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6);
     hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
     const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
-    if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
+    if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
     if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
     const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
     if(r.pc>=need)return win(r.pc);
@@ -1721,7 +1722,7 @@ async function memory(){view='game';reset();const my=seq,d=diff();pairsN=d.pairs
   await intro(my)}
 
 /* ---------- pièces, badges, trophées ---------- */
-function coinAdd(n){const k=kid();if(!k)return;k.coins=(k.coins||0)+n;persist();const c=$('#coins');if(c){c.textContent=k.coins;const p=$('#coinPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
+function coinAdd(n){const k=kid();if(!k)return;k.coins=(k.coins||0)+n;persist();{const h=document.getElementById('hcoins');if(h)h.textContent=k.coins}const c=$('#coins');if(c){c.textContent=k.coins;const p=$('#coinPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
 function coinFly(n,from){const k=kid();if(!k)return;const p=$('#coinPill');if(!p||p.hidden||S.calm){coinAdd(n);return}
   const tr=p.getBoundingClientRect(),f=(from&&from.isConnected?from:panel).getBoundingClientRect(),cnt=Math.min(n,12);
   for(let i=0;i<cnt;i++){const c=document.createElement('span');c.className='flycoin';c.innerHTML=COIN;c.style.left=f.left+f.width/2+(Math.random()*60-30)+'px';c.style.top=f.top+f.height/2+(Math.random()*40-20)+'px';document.body.appendChild(c);
@@ -1755,17 +1756,17 @@ function announce(r){(r.badges||[]).forEach((b,i)=>setTimeout(()=>{toast(`<span 
 function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{const nr=ROOMS.find(r=>r.need>before&&r.need<=k.stars);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>Nouvelle pièce dans ta maison!</small><b>${nr.fr}</b></div>`),2500)}catch(e){}
   if(Math.floor(k.stars/8)>Math.floor(before/8))newSt=giveSticker(k);
   const newly=S.unlockAll?-1:THEMES.findIndex((t,i)=>i>=4&&before<need(i)&&k.stars>=need(i));
-  const trophies=checkTrophies(k),badges=checkBadges(k);persist();hdr();return{newSt,newly,trophies,badges}}
+  const trophies=checkTrophies(k),badges=checkBadges(k);persist();hdr();return{n,newSt,newly,trophies,badges}}
 function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .xpbar i');if(b)b.style.width=b.dataset.to+'%';xpPrev=null},450);const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
   panel.innerHTML=`<div class="end"><div class="rays" aria-hidden="true"></div><div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
   <h2>${({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]?({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]+`<small class="frs">${title}</small>`:title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
-  ${xpEndHTML()}<div class="loot">${coins?`<span class="lootc" id="lootc">${COIN}<b>+${coins}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${st}</b></span></div>
+  ${xpEndHTML()}<div class="loot">${coins||o.paid?`<span class="lootc" id="lootc">${COIN}<b>+${coins||o.paid}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${r&&r.n!=null?r.n:st}</b></span></div>
   ${nw.length?`<div class="neww"><small>New words in your album<small class="frs">Nouveaux mots dans ton album</small></small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
   ${o.prog!=null?`<div class="eprog"><small>${o.progLabel}</small><span class="meter big"><i style="width:${o.prog}%;background:var(--green)"></i></span></div>`:''}
   ${r.newSt?`<div class="newst"><span>${stk(r.newSt)}</span>New sticker in your album!<small class="frs">Nouvel autocollant dans ton album!</small></div>`:''}
   ${r.newly>=0?`<p class="unlock">🔓 Nouveau monde ouvert : ${THEMES[r.newly].icon} ${THEMES[r.newly].fr}!</p>`:''}
   <div class="row">${btns.map(b=>`<button class="btn ${b[2]}" id="e_${b[0]}">${b[1]}</button>`).join('')}</div></div>`;
-  btns.forEach(b=>$('#e_'+b[0]).onclick=b[3]);
+  {const t0=Date.now();btns.forEach(b=>$('#e_'+b[0]).onclick=e=>{if(Date.now()-t0<700)return;b[3](e)})}
   bobo.classList.add('dance');setTimeout(()=>{if(view==='end')bobo.classList.remove('dance')},3200);SFX.win();confetti(st*25);
   if(coins)setTimeout(()=>{if(my===seq)coinFly(coins,$('#lootc'))},700);
   announce(r);
@@ -1783,7 +1784,7 @@ function finish(force,extra=''){view='end';reset();const k=kid();
   const nxt=MODES.filter(m=>modeOK(m.id)&&m.id!==mode).find(m=>(k.best[theme.id+'.'+m.id]||0)<3);
   endScreen(st,st===3&&(force||mode==='memory'||errors===0)?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} stars for ${nm}${extra}`,r,
     [...(nxt?[['nx','▶ Next: '+nxt.nm+`<small class="frs">Continuer : ${nxt.fr}</small>`,'green',()=>launch(nxt.c,MIC[nxt.id],nxt.fr,()=>start(nxt.id))]]:[]),['re','🔁 Play again<small class="frs">Rejouer</small>','',()=>start(mode)],['om','More games<small class="frs">Autres jeux</small>','ghost',modes],['ot','🗺️ Map<small class="frs">La carte</small>','blue',map]],
-    {coins:st*3,words:newWords,enc,prog:Math.min(100,Math.round(ws/wmax*100)),progLabel:`Trophy « ${w.fr} » : ${Math.min(ws,wmax)} / ${wmax} ⭐`})}
+    {coins:st*3,words:newWords,enc,prog:Math.min(100,Math.round(ws/wmax*100)),progLabel:`Trophée du monde « ${w.fr} » : ${Math.min(ws,wmax)} / ${wmax} ⭐ (9 ⭐ par thème suffisent)`})}
 async function openChest(){const k=kid(),b=$('#chest');if(!k||k.chest===dayKey()||!b)return;k.chest=dayKey();persist();
   b.disabled=true;b.classList.add('opening');b.querySelector('span').innerHTML=CHEST(0);SFX.tick();await wait(900);if(!b.isConnected)return;
   const n=2+Math.floor(Math.random()*3),r=award(n);let st=r.newSt;if(!st&&Math.random()<.3){st=giveSticker(k);persist()}
@@ -1867,9 +1868,9 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     ${report(k)}
     <div class="pgrid"><div><p class="lab">Progression par catégorie</p><table class="ptab"><thead><tr><th>Thème</th><th>Mots</th><th>Étoiles</th><th><span class="sr">Barre</span></th></tr></thead><tbody>${cats}</tbody></table></div>
     <div><p class="lab">Dernières activités</p><ul class="hist">${hist}</ul>
-    <p class="lab">🎤 Micro : <button class="mini${k.noMic?' no':''}" data-nomic="${esc(k.id)}">${k.noMic?'❌ Désactivé pour '+esc(k.name)+' (cliquer pour réactiver)':'✅ Actif (cliquer si le micro ne marche pas pour '+esc(k.name)+')'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Un niveau s'ouvre seulement quand l'enfant a <b>100 %</b> à tous les examens du niveau d'avant (${LVTAB.filter(t=>t[0]>1).map(([n])=>`niv. ${n} : ${lvGot(k,n)}/${lvReq(n).length}`).join(' · ')}). Tu peux quand même débloquer un niveau toi-même.</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
+    <p class="lab">🎤 Micro : <button class="mini${k.noMic?' no':''}" data-nomic="${esc(k.id)}">${k.noMic?'❌ Désactivé pour '+esc(k.name)+' (cliquer pour réactiver)':'✅ Actif (cliquer si le micro ne marche pas pour '+esc(k.name)+')'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p><p class="lab">📖 Lecture : <button class="mini" data-nr="${esc(k.id)}">${k.nr||k.age<=5?'🔊 '+esc(k.name)+' ne lit pas encore : Bobo lit les boutons':'📖 '+esc(k.name)+' sait lire (cliquer s’il a besoin qu’on lise les boutons)'}</button></p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Un niveau s'ouvre seulement quand l'enfant a <b>100 %</b> à tous les examens du niveau d'avant (${LVTAB.filter(t=>t[0]>1).map(([n])=>`niv. ${n} : ${lvGot(k,n)}/${lvReq(n).length}`).join(' · ')}). Tu peux quand même débloquer un niveau toi-même.</p><p class="lab">Difficulté : comme un enfant de <b>${effAge(k)} ans</b>${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2><p style="margin:-.4em 0 .6em;font-size:12px;opacity:.55">Version ${APPV} · ${COMMERCIAL?'édition commerciale':'édition famille'}</p>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2><p style="margin:-.4em 0 .6em;font-size:12px;opacity:.55">Version ${APPV} · ${COMMERCIAL?'édition commerciale':'édition famille — gratuite, tout est inclus, aucun achat'}</p>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
   <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button></div>
   <p class="lab">Durée des sessions</p><div class="set"><div class="opts">${[0,15,20,30,45].map(v=>`<button class="opt${(S.limit||0)===v?' sel':''}" data-lim="${v}">${v?v+' min':'Aucune limite'}</button>`).join('')}</div><small class="lead" style="font-size:15px">Après ce temps, Bobo propose gentiment une pause. Il ne coupe jamais une partie en cours.</small></div>
@@ -1881,7 +1882,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   <p class="lab">Affichage et progression</p><div class="set">
     <label><input type="checkbox" id="cm"${S.calm?' checked':''}> Réduire les animations</label>
     <label><input type="checkbox" id="ua"${S.unlockAll?' checked':''}> Ouvrir tous les mondes tout de suite</label>
-    <label><input type="checkbox" id="rd"${S.noRead?'':' checked'}> Bobo lit les boutons à voix haute pour les 5 ans et moins</label><label><input type="checkbox" id="me"${S.micEasy?' checked':''}> 🎤 Micro indulgent (accepte une prononciation approximative — conseillé si le micro capte mal)</label></div>
+    <label><input type="checkbox" id="rd"${S.noRead?'':' checked'}> Bobo lit les boutons à voix haute (5 ans et moins, et les enfants marqués « ne lit pas encore »)</label><label><input type="checkbox" id="me"${S.micEasy?' checked':''}> 🎤 Micro indulgent (accepte une prononciation approximative — conseillé si le micro capte mal)</label></div>
   <details class="card tech" style="text-align:left"${COMMERCIAL&&!DEVMODE?' hidden':''}><summary><b>🔧 Réglages techniques (avancé)</b> <small style="opacity:.7">— pour les tests et les modèles 3D maison</small></summary><div class="row" style="justify-content:flex-start;margin:.5em 0 0"><button class="mini" id="tst">🧪 ${S.kids.some(k=>k.test)?'Jouer avec le profil test':'Créer un profil test (tout débloqué)'}</button></div><p style="margin:.2em 0;font-size:14px;opacity:.75">Le profil test a tout débloqué. Il reste sur cet appareil : il n'est pas synchronisé et n'apparaît ni dans le choix des joueurs ni dans le défi en famille.</p><p class="lab">Bobo en 3D (ton propre modèle)</p><div class="set"><small class="lead" style="font-size:15px">Fais ton Bobo en 3D sur Meshy ou Tripo, télécharge-le en <b>.glb</b>, puis choisis le fichier ici. Il remplace le Bobo de base dans le monde 3D, avec ses animations s’il en a.</small>
     <label>Fichier .glb <input type="file" id="glb" accept=".glb,model/gltf-binary"></label><div class="row" style="justify-content:flex-start;margin:0"><button class="mini warn" id="glbx">Revenir au Bobo de base</button></div><p class="heard" id="glbm" style="text-align:left"></p></div>
   <div${COMMERCIAL?' hidden':''}><p class="lab">Voix ElevenLabs (optionnel)</p>
@@ -1900,6 +1901,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   $('#add').onclick=()=>kidForm(null,()=>parent());$('#tst').onclick=()=>{let t=S.kids.find(k=>k.test);if(!t){t=newKid('Test','8','🧪');t.age=8;t.test=1;t.coins=99999;t.stars=999;t.sst=999;t.lvl2=1;t.irr=0;t.upd=Date.now();S.kids.push(t)}S.cur=t.id;persist();document.documentElement.classList.remove('parentmode');hdr();hub()};
   $$('[data-e]').forEach(b=>b.onclick=()=>kidForm(S.kids.find(k=>k.id===b.dataset.e),()=>parent()));
   $$('[data-d]').forEach(b=>b.onclick=()=>{if(b.dataset.c){S.del=S.del||{};S.del[b.dataset.d]=Date.now();S.kids=S.kids.filter(k=>k.id!==b.dataset.d);if(S.cur===b.dataset.d)S.cur=null;persist();hdr();parent(true)}else{b.dataset.c=1;b.textContent='Sûr? Clique encore'}});
+  $$('[data-nr]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.nr);if(k){k.nr=k.nr?0:1;openKid=k.id;persist();parent(true)}});
   $$('[data-nomic]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.nomic);if(k){k.noMic=k.noMic?0:1;openKid=k.id;persist();parent(true)}});
   $$('[data-lu]').forEach(b=>b.onclick=()=>{const[id,n]=b.dataset.lu.split('|'),k=S.kids.find(x=>x.id===id);if(k){if(+n===2)k.vil=1;if(+n===5)k.lvl2=1;k.lvu=k.lvu||{};k.lvu[n]=1;openKid=k.id;persist();parent(true)}});
   $$('[data-l2]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.l2);if(k){k.lvl2=1;openKid=k.id;persist();parent(true)}});$$('[data-lv]').forEach(b=>b.onclick=()=>{const k=S.kids.find(x=>x.id===b.dataset.k);if(k){const v=b.dataset.lv,c=k.lvl||0;k.lvl=v==='+'?Math.min(lvlMax(k),c+.5):v==='-'?Math.max(-1,c-.5):0;openKid=k.id;persist();parent(true)}});
@@ -2686,7 +2688,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.13';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.13b';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3066,7 +3068,7 @@ function w3panel(tab){const k=W3.k;let ov=$('#w3quiz');if(ov)ov.remove();W3.quiz
   let body='';if(tab==='help')body=`<h3>❓ Comment jouer</h3><div class="mlist">${[['⌨️','Clavier','Flèches ou W A S D : marcher · Espace : sauter · E : entrer dans un portail ou creuser un trésor · Souris : tourner la caméra'],['🎮','Manette','Joystick : marcher · ✕ : sauter · ○ : jouer · Joystick droit : caméra'],['🖱️','Souris','Clique sur le gazon ou un portail pour y aller · Glisse pour tourner · Roulette pour le zoom'],['👆','Écran','Flèches et bouton de saut en bas de l’écran']].map(r=>`<div class="mrow"><span>${r[0]}</span><b>${r[1]}</b><small>${r[2]}</small></div>`).join('')}</div>`;else if(tab==='col')body=collectHTML(k);else if(tab==='mis'){const M=missions(k);body=`<h3>🎯 Missions du jour</h3><div class="mlist">${M.list.map(m=>{const d=MIS.find(x=>x.id===m.id)||{fr:m.id,goal:1};const pc=Math.min(100,Math.round(Math.min(m.p,d.goal)/d.goal*100));
       return `<div class="mrow${m.done?' done':''}"><span>${m.done?'✅':'⬜'}</span><b>${esc(d.fr)}</b><span class="meter"><i style="width:${pc}%"></i></span><small>${Math.min(m.p,d.goal)} / ${d.goal}</small></div>`}).join('')}</div>
       <p class="lead" style="font-size:16px">Réussis les 3 missions pour ouvrir le coffre du jour à l'accueil!</p>`}
-  else{const wk=Date.now()-7*864e5,rows=S.kids.filter(x=>!x.test).map(x=>({x,w:(x.hist||[]).filter(h=>h.d>wk).reduce((a,h)=>a+h.st,0)})).sort((a,b)=>b.w-a.w);
+  else{const wk=Date.now()-7*864e5,rows=S.kids.filter(playable).map(x=>({x,w:(x.hist||[]).filter(h=>h.d>wk).reduce((a,h)=>a+h.st,0)})).sort((a,b)=>b.w-a.w);
     body=`<h3>🏆 La famille cette semaine</h3><div class="mlist">${rows.map((r,i)=>`<div class="mrow"><span>${['🥇','🥈','🥉'][i]||'⭐'}</span><b>${r.x.av} ${esc(r.x.name)}</b><small>${titleOf(xpLv(r.x))[2]} Niv. ${xpLv(r.x)} · ${r.w} ⭐ cette semaine · ${r.x.stars} ⭐ en tout · ${Object.keys(r.x.boss||{}).length} boss battus</small></div>`).join('')}</div>`}
   $('#w3wrap').insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox">${body}<div class="qbar"><button class="btn green" id="qx">OK</button></div></div></div>`);
   $('#qx').onclick=w3quizClose;setTimeout(()=>$('#qx')&&$('#qx').focus(),60)}
@@ -3089,10 +3091,11 @@ function xpEndHTML(){const k=kid();if(!k)return'';const L=xpLv(k),t=titleOf(L),P
   return `<div class="xpend"><span class="xpt">${t[2]} Level <b>${L}</b></span><span class="xpbar big"><i data-to="${xpPc(k)}" style="width:${from}%"></i></span><span class="xpg">${P?'+'+P.v+' XP':''}</span></div>`}
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
 let rdLast=null,rdT=0;
-function readAloud(e){if(!isPetit()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
+function rdOn(){return isPetit()||!!(kid()&&kid().nr)}
+function readAloud(e){if(!rdOn()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
   if(el.id==='mic')return;const frEl=[...el.querySelectorAll('.frs,.gtx small')];let frT='';if(frEl.length&&!el.getAttribute('aria-label')){const cl=el.cloneNode(true);cl.querySelectorAll('.frs,.gtx small').forEach(x=>x.remove());frT=frEl.map(x=>x.innerText).join(' ').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').trim();var enT=cl.innerText}let t=(frT?enT:(el.getAttribute('aria-label')||el.innerText||'')).replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();if(frT){const my2=seq;Promise.resolve(say(t)).then(()=>{if(seq===my2&&rdLast===el)fr(frT)})}else fr(t)}catch(_){}return true}
 let rdTouch=0,rdHold=null;
-document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!isPetit()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
+document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!rdOn()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
 let rdEat=0;document.addEventListener('click',e=>{if(Date.now()-rdEat<2500){rdEat=0;e.preventDefault();e.stopPropagation()}},true);
 ['pointerup','pointercancel','pointermove'].forEach(n=>document.addEventListener(n,e=>{if(e.pointerType==='mouse')return;if(n!=='pointermove'||Math.abs(e.movementX||0)+Math.abs(e.movementY||0)>6){clearTimeout(rdHold);rdTouch=Date.now()}},true));
 document.addEventListener('mouseover',e=>{if(Date.now()-rdTouch>900)readAloud(e)});document.addEventListener('focusin',e=>{if(Date.now()-rdTouch>900)readAloud(e)});
@@ -3622,13 +3625,13 @@ function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5
       sp()}
     else{/* dire la phrase au micro */const words=v.s.split(' '),need=(tiny?.45:.55)-(S.micEasy?.2:0);
       panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🎤 Say it!<small class="frs">Dis la phrase</small></h3><div class="emo">${v.e}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>${frh}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
-      const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
+      const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
       const sp=()=>{hush();say(v.s)};$('#again').onclick=()=>{if(!busy)sp()};$('#skip').onclick=()=>{errs++;hush();nextQ(0)};
       const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});
       const win=async()=>{busy=true;ev('vsay');ev('say2');SFX.good();act('clap',1200);confetti();coinAdd(2);ev('ok');await say(rand(GOOD));if(my===seq){busy=false;nextQ(1)}};
       $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win();hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
         const heard=await listen(9000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
-        if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
+        if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
         if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win()}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");busy=false;return}
         const r=phrScore(heard,v.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win();
         tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;if(tries>=3){await say('Good try! '+v.s);if(my===seq){busy=false;nextQ(0)}return}
@@ -3973,12 +3976,12 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
     $('#bk').onclick=spBack;const next=()=>{i++;show()};$('#skip').onclick=()=>{errs++;hush();next()};
     const sayIt=()=>{hush();say(q.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
     $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
-    const setMic=on=>{const b=$('#mic');if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
+    const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
     const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});
     const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say2');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
     $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6);hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
       const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
-      if(heard===null){micOK=false;setMic(false);$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
+      if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
       if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
       const r=phrScore(heard,q.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win(r.pc);
       tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;
