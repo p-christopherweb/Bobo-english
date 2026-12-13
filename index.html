@@ -653,7 +653,7 @@ html.spacemode .world{background:radial-gradient(ellipse at 30% 15%,#4b3bb0 0,#1
 @keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
 .pwl{text-align:left;font-size:18px;line-height:1.7;margin:.4em 0 .8em;padding-left:1.2em}.pwplans{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:10px 0}
 .pwplan{border:3px solid #ffd43b;border-radius:18px;background:#fffbe6;padding:14px;cursor:pointer;font-family:inherit;color:var(--ink);text-align:left;display:flex;flex-direction:column;gap:4px}.pwplan b{font-size:28px}.pwplan small{font-size:13px;opacity:.8}
-@media (max-width:600px) and (orientation:portrait){header{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px;justify-content:center}}@media (pointer:coarse){.hbtn{min-height:44px;min-width:44px}}@media (pointer:coarse){.set input[type=checkbox]{width:30px;height:30px;vertical-align:middle}.set input[type=range]{height:36px}}</style>
+@media (max-width:600px) and (orientation:portrait){header{flex-wrap:wrap!important;overflow:visible!important;row-gap:6px;justify-content:center}}@media (pointer:coarse){.hbtn{min-height:44px;min-width:44px}}@media (pointer:coarse){.set input[type=checkbox]{width:30px;height:30px;vertical-align:middle}.set input[type=range]{height:36px}}.contb{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;margin:8px 0 14px;padding:12px 18px;border:0;border-radius:22px;background:linear-gradient(180deg,#51cf66,#2f9e44);color:#fff;text-align:left;box-shadow:0 6px 0 #237a35;cursor:pointer;font:inherit}.contb .ci{font-size:38px;line-height:1}.contb b{display:block;font-size:24px}.contb b small{display:block;font-size:14px;font-weight:600;opacity:.9}.contb .cl{display:block;font-size:16px;margin-top:4px;opacity:.95}.contb:active{transform:translateY(3px);box-shadow:0 3px 0 #237a35}</style>
 </head>
 <body>
 <div class="world" aria-hidden="true"><div class="stars"></div><div class="sun"></div>
@@ -878,7 +878,8 @@ const starsRow=n=>`<span class="st">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span
 const dots=()=>`<div class="prog">${round.map((_,i)=>`<i class="${i<idx?'done':i===idx?'now':''}"></i>`).join('')}</div>`;
 const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Games<small class="frs">Jeux</small></button>${extra}</div>`;
 const bindBack=()=>{$('#bk').onclick=()=>modes()};
-function reset(){++seq;rdScr=Date.now();rdMoved=false;rdLast=null;try{listen.stop&&listen.stop()}catch(_){}clearTimeout(frIdle);lastFr=null;try{if(view!=='house'){const kk=kid();if(kk&&kk.inShip)shipExit(kk)}if(view!=='space'&&view!=='game'&&view!=='end'){SPACEMODE=false;document.documentElement.classList.remove('spacemode')}}catch(_){}hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
+let songStop=null;
+function reset(){++seq;try{songStop&&songStop()}catch(_){}songStop=null;rdScr=Date.now();rdMoved=false;rdLast=null;try{listen.stop&&listen.stop()}catch(_){}clearTimeout(frIdle);lastFr=null;try{if(view!=='house'){const kk=kid();if(kk&&kk.inShip)shipExit(kk)}if(view!=='space'&&view!=='game'&&view!=='end'){SPACEMODE=false;document.documentElement.classList.remove('spacemode')}}catch(_){}hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
 async function praise(it,next,how){const my=seq;busy=true;SFX.good();learned(it,how);if(how==='ok'){const k=kid();if(k){k.said=k.said||{};k.said[it.en]=(k.said[it.en]||0)+1;persist()}}act('clap',1300);confetti();await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
 
 /* ---------- écrans ---------- */
@@ -1142,9 +1143,9 @@ function irrPlay(){const k=kid();SPACEMODE=true;const si=Math.min(k.irr||0,IRR.l
 
 function examHub(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button></div><h2>📝 Mes examens</h2>
-  <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
+  <p class="lead">Termine tous les jeux d’un monde pour passer son examen. Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!<br><b>✅ Pour passer au niveau suivant : ${passPct()} % à tous les examens. 💯 À 100 % : médaille de maîtrise!</b></p>
   <div class="exlist">${WORLDS.map((w,wi)=>{const e=examOf(k,wi),ready=worldReady(k,wi);let st,btn='';
-    if(e&&e.st==='pass'){st=(e.score||0)>=100||ex100(k,wi)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 % et passer au niveau suivant!`;btn=ex100(k,wi)?`<button class="mini" data-x="${wi}">Refaire</button>`:`<button class="btn green" data-x="${wi}">Refaire</button>`}
+    if(e&&e.st==='pass'){st=(e.score||0)>=100||ex100(k,wi)?'💯 Maîtrise : 100 %!':((e.score||0)>=passPct()?`✅ ${e.score} % : réussi! Refais-le pour la médaille 💯 de maîtrise.`:`✅ ${e.score} % : il faut ${passPct()} % pour le niveau suivant. Refais-le!`);btn=ex100(k,wi)?`<button class="mini" data-x="${wi}">Refaire</button>`:`<button class="btn green" data-x="${wi}">Refaire</button>`}
     else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${wi}">Refaire</button>`}
     else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${wi}">Commencer</button>`}
@@ -1211,7 +1212,7 @@ function examParentBind(){const find=id=>{for(const k of S.kids)for(const e of (
   $$('[data-fin]').forEach(b=>b.onclick=()=>{const[kid0,id]=b.dataset.fin.split('|'),[k,e]=find(id);if(!e)return;
     e.items.forEach(q=>{if(q.ok==null&&q.type==='write'&&q.guess)q.ok=true});const miss=e.items.filter(q=>q.ok==null&&q.type!=='listen-skip');
     if(miss.length){$('#exs-'+e.id).textContent=`Il reste ${miss.length} réponse${miss.length>1?'s':''} à corriger (✔ ou ✘).`;return}
-    const counted=e.items.filter(q=>q.type!=='listen-skip'),good=counted.filter(q=>q.ok).length;e.score=Math.round(good/Math.max(1,counted.length)*100);e.st=e.score>=70?'pass':'fail';
+    const counted=e.items.filter(q=>q.type!=='listen-skip'),good=counted.filter(q=>q.ok).length;e.score=Math.round(good/Math.max(1,counted.length)*100);{const kk=S.kids.find(x=>x.id===e.kid)||k;if(kk&&!e.missDone){kk.miss=kk.miss||{};counted.filter(q=>!q.ok&&q.en&&q.en.split(' ').length<=2).forEach(q=>{kk.miss[q.en]=(kk.miss[q.en]||0)+1});e.missDone=1}}e.st=e.score>=70?'pass':'fail';
     e.ct=Date.now();k.examNews=k.examNews||[];k.examNews.push({eid:e.id+(e.rg?'r'+e.rg:''),wi:e.wi,score:e.score,pass:e.st==='pass'});persist();SFX.good();parent(true);setTimeout(()=>{try{syPushNow()}catch(_){}},300)})}
 /* récompenses d'examen : données sur l'appareil de l'enfant quand il voit sa note (évite les conflits de synchro) */
 function examReward(k,R){k.newsSeen=k.newsSeen||[];if(R.eid){if(k.newsSeen.includes(R.eid))return false;k.newsSeen.push(R.eid);if(k.newsSeen.length>200)k.newsSeen=k.newsSeen.slice(-200)}else return true;
@@ -1622,6 +1623,7 @@ function modes(){if(!freeOK('world',worldOf(theme.id)))return premiumLock(()=>ma
 let gEval=0,gSelf=0;
 function start(m){mode=m;idx=0;errors=0;newWords=[];gEval=0;gSelf=0;const d=diff();
   round=m==='phrases'?phrPool(d):shuffle(m==='spell'?spellPool():m==='build'?sentPool():theme.items).slice(0,m==='build'?5:d.n);
+  if(recFocus&&m==='find'){const f=theme.items.find(x=>x.en===recFocus);if(f){round=[f,...round.filter(x=>x.en!==f.en)].slice(0,round.length)}}recFocus=null;
   ({learn,find,yesno,bubbles,memory,spell,race,build,phrases})[m]()}
 
 /* ---------- démo animée « comment jouer » ---------- */
@@ -1822,19 +1824,26 @@ function missions(k){const d=dayKey(),L2=!!(k.lv===5&&lvl2Open(k)),LVv=!L2&&!!LV
 function ev(name,n=1){const k=kid();if(!k)return;try{xpAdd(name,n)}catch(e){}missions(k);const dk=dayKey();[k.mis,k.mis2,k.misV2,k.misV3,k.misV4,k.misV6].filter(x=>x&&x.d===dk).flatMap(x=>x.list).forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.ev===name&&!m.done){m.p+=n;if(m.p>=def.goal){m.done=1;toast(`<span class="medal">🎯</span><div><small>Mission complete!</small><b>${def.en||def.fr}</b></div>`);SFX.good()}}});persist()}
 
 /* ---------- accueil de l'enfant ---------- */
+function recNext(k,LV){if(LV!==1){const t=LVTAB.find(x=>x[0]===LV);return{lab:(t?t[2]:'Niveau '+LV),en:'Level '+LV,go:LV===5?()=>space():()=>vilMenu(LV)}}
+  const hard=Object.entries(k.miss||{}).filter(e=>e[1]>0).sort((a,b)=>b[1]-a[1]);
+  for(const [w] of hard){const i=THEMES.findIndex((t,j)=>unl(j)&&t.items.some(x=>x.en===w));if(i>=0){const th=THEMES[i];return{lab:'Réviser « '+(FRW[w]||w)+' » · '+th.fr,en:'Review: '+w,ti:i,m:'find',w}}}
+  for(let i=0;i<THEMES.length;i++){if(!unl(i))continue;const th=THEMES[i],m=MODES.find(x=>modeOK(x.id)&&(k.best[th.id+'.'+x.id]||0)<3);if(m)return{lab:th.icon+' '+th.fr+' · '+m.fr,en:th.en,ti:i,m:m.id}}
+  return{lab:'Mes examens',en:'My tests',go:()=>examHub()}}
+let recFocus=null;
+function recGo(k,r){if(r.go)return r.go();recFocus=r.w||null;theme=THEMES[r.ti];const m=MODES.find(x=>x.id===r.m);if(!m)return map();const go=()=>launch(m.c,MIC[m.id],m.nm||m.fr,()=>start(m.id));(k.demo||{})[m.id]?go():demo(m.id,go)}
 function hub(){view='hub';reset();hdr();bgm('home');const k=kid();if(!k)return profiles();const d=diff();missions(k);SPRET='';W3SPACE=false;W3VIL=false;
   const L2=lvl2Open(k),LV=LVTAB.some(t=>t[0]===k.lv)&&lvOpen(k,k.lv)?k.lv:1,LD=LVDEF[LV];W3VIL=0;document.documentElement.classList.toggle('spacemode',LV===5);
   let A=LD?[['vadv','map',LD.adv[0],LD.adv[1],LD.c],['vhouses','house',LD.menu[0],LD.menu[1],'#f08c00'],['house','house','My house','Ma maison','#e8590c'],['songs','music','Songs','Chansons','#ff5d73'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['vexam','star','Level '+LV+' tests','Examens du niveau '+LV,'#12b886']]:LV===5?[['sadv','map','Moon adventure',"L'aventure sur la lune",'#5f3dc4'],['planets','star','Planets','Les planètes','#3b5bdb'],['ship','house','My spaceship','Mon vaisseau spatial','#e03131'],['stories2','book','Space stories',"Histoires de l'espace",'#8a6cff'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam2','star','Space tests','Examens de l\'espace','#12b886']]:[['map','map',"Adventure","L'aventure",'#22b3c6'],['house','house','My house','Ma maison','#f08c00'],['songs','music','Songs','Chansons','#ff5d73'],['simon','simon','Bobo says','Bobo dit…','#4cc55c'],['stories','book','Stories','Histoires','#8a6cff'],['duel','trophy','Family challenge','Défi en famille','#ff9f43'],['shop','shirt','Shop','Boutique','#2457d6'],['album','album','Album','Album','#e0559a'],['exam','star','My tests','Mes examens','#12b886']];
   if(d.tiny&&LV===1)A=A.filter(a=>['map','house','songs','simon','album','exam'].includes(a[0]));
   const MM=missions(k),M=MM.list;
-  panel.innerHTML=`<div class="lvtabs" role="tablist">${LVTAB.map(([n,ic,nm])=>{const op=lvOpen(k,n);return `<button class="lvt${LV===n?' on':''}${op?'':' lk'}" data-lv="${n}" role="tab"><span class="lvn">${op?ic:'🔒'} ${n}</span><small>${op?esc(nm):`💯 ${lvGot(k,n)}/${lvReq(n).length}`}</small></button>`}).join('')}</div><h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>
+  panel.innerHTML=`<div class="lvtabs" role="tablist">${LVTAB.map(([n,ic,nm])=>{const op=lvOpen(k,n);return `<button class="lvt${LV===n?' on':''}${op?'':' lk'}" data-lv="${n}" role="tab"><span class="lvn">${op?ic:'🔒'} ${n}</span><small>${op?esc(nm):`✅ ${lvGot(k,n)}/${lvReq(n).length}`}</small></button>`}).join('')}</div><h1>Hi ${esc(k.name)}!<small class="frs">Salut ${esc(k.name)}!</small></h1>${(()=>{const r=recNext(k,LV);hub.rec=r;return `<button class="contb" id="cont"><span class="ci">▶️</span><span><b>Continue, ${esc(k.name)}!<small class="frs">Continuer, ${esc(k.name)}!</small></b><small class="cl">${esc(r.lab)}</small></span></button>`})()}
   ${k.chest!==dayKey()?`<button class="chest" id="chest"><span>${ic('gift',52)}</span><b>Your daily gift! Click!<small class="frs">Ton cadeau du jour t'attend!</small></b></button>`:''}
   <div class="mis"><div class="mhead">${ic('target',34)}<b>Daily missions<small class="frs">Missions du jour</small></b><small>Only if you want! · Facultatives</small></div>
   ${M.map((m,i)=>{const def=MIS.find(x=>x.id===m.id);if(!def)return '';const p=Math.min(m.p,def.goal);return `<div class="mrow${m.claimed?' claimed':''}"><span class="mtx">${def.en||def.fr}<small class="frs">${def.fr}</small></span><span class="meter"><i style="width:${p/def.goal*100}%"></i></span><span class="mp">${p}/${def.goal}</span>${m.claimed?'<span class="mok">✔</span>':p>=def.goal?`<button class="mini go" data-m="${i}">${COIN}+15</button>`:'<span></span>'}</div>`}).join('')}</div>
   <div class="gcards">${A.map(a=>gcard({c:a[4],ic:a[1],t:a[2],d:a[3],attr:`data-a="${a[0]}"`})).join('')}</div>`;
   const go={map,songs,simon,stories,duel,shop:()=>shop(),album:()=>album(),house:()=>house(),exam:()=>examHub(),space:()=>space(),sadv:()=>spaceAdv(),stories2:()=>stories(2),exam2:()=>examHub2(),planets:()=>space(),vadv:()=>vilAdv(LV),vhouses:()=>vilMenu(LV),vexam:()=>examHubV(LV),ship:()=>{shipMap();SPRET='hub';const b=$('#bk');if(b)b.innerHTML='← Home<small class="frs">Accueil</small>'}};
   $$('.lvt').forEach(b=>b.onclick=()=>{const v=+b.dataset.lv;if(!freeOK('level',v)){SFX.bad();return premiumLock(hub)}if(!lvOpen(k,v)){SFX.bad();if(v===5)return space();const m=lvLockMsg(k,v);hush();ef(m[0],m[1]);toast(`<span class="medal">🔒</span><div><small>Niveau ${v}</small><b>${m[1]}</b></div>`);return}if(v===LV)return;k.lv=v;persist();SFX.flip();hub();hush();const t=LVTAB.find(x=>x[0]===v);ef('Level '+v+'!','Niveau '+v+' : '+t[2].toLowerCase()+'!')});
-  $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});
+  $$('.gcard[data-a]').forEach(b=>b.onclick=()=>{SFX.flip();go[b.dataset.a]()});{const cb=$('#cont');if(cb)cb.onclick=()=>{SFX.flip();recGo(k,hub.rec)}}
   $$('.mrow .go').forEach(b=>b.onclick=()=>{const m=M[+b.dataset.m];if(m.claimed)return;m.claimed=1;bump(k,'missions');persist();coinFly(15,b);SFX.chest();act('clap',1200);hush();say('Mission complete! Well done!');announce({badges:checkBadges(k)});persist();setTimeout(()=>{if(view==='hub'){noEnter=true;hub()}},1500)});
   bub.textContent='What do you want to play?';if($('#chest')){$('#chest').onclick=openChest;bub.textContent='A present for you!'}act('greet',1500);
   examNews(k);if(MM.told!==dayKey()){MM.told=dayKey();persist();setTimeout(()=>{if(view==='hub'&&!bobo.classList.contains('talk'))ef('Here are your missions for today. Only if you want!','Voici tes missions du jour. Seulement si tu en as envie!')},1200)}}
@@ -1878,7 +1887,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2><p style="margin:-.4em 0 .6em;font-size:12px;opacity:.55">Version ${APPV} · ${COMMERCIAL?'édition commerciale':'édition famille — gratuite, tout est inclus, aucun achat'}</p>
   ${COMMERCIAL?`<div class="card" style="text-align:left"><h3>⭐ Abonnement</h3><p style="margin:.3em 0">${isPremium()?'Premium actif'+(ENT.src==='cache'?' (vérifié récemment)':''):'Version gratuite'}</p><div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="pw-open">${isPremium()?'Gérer / restaurer':'Voir Premium'}</button></div></div>`:''}${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
   <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button></div>
-  <p class="lab">Seuil pour ouvrir le niveau suivant</p><div class="set"><div class="opts">${[80,90,100].map(v=>`<button class="opt${passPct()===v?' sel':''}" data-pass="${v}">${v} %${v===100?' (réglage d’origine)':''}</button>`).join('')}</div><small class="lead" style="font-size:15px">Un seuil plus bas évite qu’un enfant reste bloqué pour une seule question. Les mots ratés restent dans « À réviser ensuite » pour les parents. Les niveaux déjà ouverts restent ouverts ; la médaille 💯 demande toujours 100 %.</small></div>
+  <p class="lab">Seuil pour ouvrir le niveau suivant</p><div class="set"><div class="opts">${[80,90,100].map(v=>`<button class="opt${passPct()===v?' sel':''}" data-pass="${v}">${v} %${v===80?' (recommandé)':''}</button>`).join('')}</div><small class="lead" style="font-size:15px">Un seuil plus bas évite qu’un enfant reste bloqué pour une seule question. Les mots ratés restent dans « À réviser ensuite » pour les parents. Les niveaux déjà ouverts restent ouverts. 100 % reste l’objectif de maîtrise : il donne la médaille 💯.</small></div>
   <p class="lab">Durée des sessions</p><div class="set"><div class="opts">${[0,15,20,30,45].map(v=>`<button class="opt${(S.limit||0)===v?' sel':''}" data-lim="${v}">${v?v+' min':'Aucune limite'}</button>`).join('')}</div><small class="lead" style="font-size:15px">Après ce temps, Bobo propose gentiment une pause. Il ne coupe jamais une partie en cours.</small></div>
   <p class="lab">Son</p><div class="set">${[['music','Musique'],['sfx','Effets sonores'],['voice','Voix de Bobo']].map(([id,l])=>`<label>${l} <input type="range" min="0" max="1" step=".05" value="${S.vol[id]}" data-vol="${id}"> <span>${Math.round(S.vol[id]*100)} %</span></label>`).join('')}
     <label>Voix anglaise <select id="ve">${opt('en',S.vEn)}</select><button class="mini" id="te">▶ Tester</button></label>
@@ -2508,7 +2517,7 @@ function playTune(lines,bpm,onSyl,onEnd,my){const a=ac();if(!a){onEnd();return()
   const end=t+.3;let alive=true,cur=-1;
   const tick=()=>{if(!alive)return;if(my!==seq){stop();return}const now=a.currentTime;let i=cur;while(i+1<evs.length&&evs[i+1].t<=now)i++;if(i!==cur){cur=i;onSyl(evs[i])}
     if(now>=end){alive=false;out.disconnect();onEnd();return}requestAnimationFrame(tick)};requestAnimationFrame(tick);
-  const stop=()=>{if(!alive)return;alive=false;try{out.gain.setValueAtTime(0,a.currentTime);out.disconnect()}catch(e){}};return stop}
+  const stop=()=>{if(!alive)return;alive=false;try{out.gain.setValueAtTime(0,a.currentTime);out.disconnect()}catch(e){}try{if(a.state==='suspended')a.resume()}catch(e){}};stop.pause=()=>{if(alive)try{a.suspend()}catch(e){}};stop.resume=()=>{if(alive)try{a.resume()}catch(e){}};return stop}
 
 const MP3S={tw:{file:'twinkle.mp3',from:5.9,end:94.2,beat:.7501,segs:s=>[[0,s.lines,8.82],[0,s.lines,8.82+48*.7501],[s.lines.length,s.coda,8.82+96*.7501]]},
  om:{file:'oldmacdonald.mp3',from:3,end:134,fade:1,beat:.3255,segs:s=>[0,1,2,3,4].map(v=>[v*8,s.lines.slice(v*8,v*8+8),7.98+v*26.085])},
@@ -2519,7 +2528,7 @@ const MP3S={tw:{file:'twinkle.mp3',from:5.9,end:94.2,beat:.7501,segs:s=>[[0,s.li
 const MP3BLOB={};function mp3Prefetch(){Object.values(MP3S).forEach(c=>{if(MP3BLOB[c.file]||location.protocol==='file:')return;MP3BLOB[c.file]='…';fetch(c.file).then(r=>r.ok?r.blob():null).then(b=>{if(b)MP3BLOB[c.file]=URL.createObjectURL(b);else delete MP3BLOB[c.file]}).catch(()=>{delete MP3BLOB[c.file]})})}
 function playMp3(s,slow,onSyl,onEnd,my,fail){const cfg=MP3S[s.mp3],u=MP3BLOB[cfg.file],a=new Audio(u&&u!=='…'?u:cfg.file);a.volume=.95;a.playbackRate=slow?.8:1;let alive=true,cur=-1,started=false,ending=false;
   const evs=[];let run=0;cfg.segs(s).forEach(([base,ls,t0])=>{let t=t0;ls.forEach((l,li)=>parseLine(l.m).forEach((x,si)=>{evs.push({t,li:run+li,si,d:x.d*cfg.beat/(slow?.8:1)});t+=x.d*cfg.beat}));run+=ls.length});
-  const stop=()=>{alive=false;try{a.pause()}catch(e){}};
+  const stop=()=>{alive=false;try{a.pause()}catch(e){}};let paused=false;stop.pause=()=>{if(!alive||paused)return;paused=true;try{a.pause()}catch(e){}};stop.resume=()=>{if(!alive||!paused)return;paused=false;a.play().catch(()=>{})};
   a.onerror=()=>{if(alive&&!started){alive=false;fail()}};
   a.oncanplay=async()=>{if(!alive||started)return;started=true;a.currentTime=cfg.from;
     if(cfg.wait){const c=$('#kcount');for(const n of ['3','2','1']){if(!alive||my!==seq)return;if(c)c.textContent='🎵 '+n+'…';SFX.tick();await wait(700)}}
@@ -2539,7 +2548,7 @@ function songs(){try{mp3Prefetch()}catch(e){}view='songs';reset();hdr();bgm('hom
 function playSong(si,slow,synth){view='song';reset();document.documentElement.classList.add('songmode');bgm(null);const my=seq,s=SONGS[si],useMp3=s.mp3&&!synth,shown=useMp3?MP3S[s.mp3].segs(s).flatMap(x=>x[1]):s.lines,lines=shown.map(l=>parseLine(l.m));
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Chansons</button></div><h2>${s.i} ${esc(s.t)}</h2><p class="lead" style="font-size:15px">${esc(s.src)}</p>
   <div class="kara" id="kara"><div class="kpic" id="kpic">${s.lines[0].e}</div><div class="klines scroll-k"><div class="ktrack" id="ktrack">${lines.map((l,i)=>`<p class="kl${i===0?' cur':' fut'}${i===1?' nxt':''}" data-i="${i}"><span class="kw">${kwords(l)}</span><small>${esc(shown[i].f||'')}</small></p>`).join('')}<span class="kball" id="kball" hidden></span></div></div><div class="kcount" id="kcount">🎵 Prêt? 1, 2, 3, 4…</div></div>
-  <div class="row"><button class="btn ghost" id="kag">🔁 Rechanter</button><button class="btn blue" id="ksl">${slow?'🐇 Vitesse normale':'🐢 Plus lent'}</button><button class="btn" id="kwd">🗣️ Bobo dit les paroles</button></div>`;
+  <div class="row"><button class="btn green" id="kpz">⏸️ Pause<small class="frs">Pause</small></button><button class="btn ghost" id="kag">🔁 Rechanter</button><button class="btn blue" id="ksl">${slow?'🐇 Vitesse normale':'🐢 Plus lent'}</button><button class="btn" id="kwd">🗣️ Bobo dit les paroles</button></div>`;
   let stop=()=>{};$('#bk').onclick=()=>{stop();songs()};$('#kag').onclick=()=>{stop();playSong(si,slow,synth)};$('#ksl').onclick=()=>{stop();playSong(si,!slow,synth)};$('#kwd').onclick=()=>{stop();readLyrics(si)};
   bobo.classList.add('dance');let lastLi=-1;requestAnimationFrame(()=>kscroll(0));
   const onSyl=ev=>{if(my!==seq)return;const c=$('#kcount');if(c)c.hidden=true;
@@ -2549,7 +2558,8 @@ function playSong(si,slow,synth){view='song';reset();document.documentElement.cl
     bobo.classList.add('talk');clearTimeout(playSong.t);playSong.t=setTimeout(()=>bobo.classList.remove('talk'),Math.max(120,ev.d*1000*.75))};
   const onEnd=()=>{if(my!==seq)return;bobo.classList.remove('dance','talk');bump(kid(),'song');ev('song');coinFly(6,panel);const r=award(2);
     endScreen(2,'Bravo, super chanteur!','+2 étoiles',r,[['ag','🔁 Rechanter','',()=>playSong(si,slow,synth)],['ls','Autres chansons','ghost',songs],['hb','Accueil','blue',hub]])};
-  stop=useMp3?playMp3(s,slow,onSyl,onEnd,my,()=>{if(my===seq)playSong(si,slow,true)}):playTune(lines,s.bpm*(slow?.75:1),onSyl,onEnd,my);
+  stop=useMp3?playMp3(s,slow,onSyl,onEnd,my,()=>{if(my===seq)playSong(si,slow,true)}):playTune(lines,s.bpm*(slow?.75:1),onSyl,onEnd,my);songStop=stop;
+  {let pz=false;const pb=$('#kpz');if(pb){if(!stop.pause)pb.hidden=true;pb.onclick=()=>{if(!stop.pause)return;pz=!pz;if(pz){stop.pause();hush();bobo.classList.remove('dance','talk');pb.innerHTML='▶️ Reprendre<small class="frs">Continuer</small>'}else{stop.resume();bobo.classList.add('dance');pb.innerHTML='⏸️ Pause<small class="frs">Pause</small>'}}}}
   if(useMp3&&!MP3S[s.mp3].wait){const c=$('#kcount');if(c)c.textContent='🎵 Intro… Prêt? Chante quand les mots s’allument!'}}
 async function readLyrics(si){view='song';reset();document.documentElement.classList.add('songmode');const my=seq,s=SONGS[si];
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← ${esc(s.t)}</button></div><h2>🗣️ Les paroles</h2><p class="lead">Bobo lit chaque ligne. Répète après lui!</p><div class="kara"><div class="kpic" id="kpic">${s.lines[0].e}</div><div class="klines rd">${s.lines.map((l,i)=>`<p class="kl show" data-i="${i}"><span class="kw">${esc(parseLine(l.m).map(x=>x.sy.endsWith('-')?x.sy.slice(0,-1):x.sy+' ').join(''))}</span><small>${esc(l.f)}</small></p>`).join('')}</div></div>`;
@@ -2571,11 +2581,12 @@ async function playMy(id){view='song';reset();bgm(null);const my=seq,s=(S.mysong
   const lines=(s.lyrics||'').split('\n').map(x=>x.trim()).filter(Boolean);
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Chansons</button></div><h2>🎧 ${esc(s.title)}</h2>
   <div class="kara"><div class="kpic">🎤</div>${lines.length?`<div class="klines mine">${lines.map(l=>`<p class="kl show"><span class="kw">${esc(l)}</span></p>`).join('')}</div>`:'<p class="lead">Chante et danse avec Bobo!</p>'}</div>
-  <div class="row"><button class="btn ghost" id="kag">🔁 Play again<small class="frs">Rejouer</small></button><button class="btn" id="kdel">🗑️ Retirer cette chanson</button></div>`;
+  <div class="row"><button class="btn green" id="kpz">⏸️ Pause<small class="frs">Pause</small></button><button class="btn ghost" id="kag">🔁 Play again<small class="frs">Rejouer</small></button><button class="btn" id="kdel">🗑️ Retirer cette chanson</button></div>`;
   if(!blob){$('.kara').innerHTML='<p class="lead">Le fichier est introuvable. Ajoute-le de nouveau.</p>';}
   const a=blob?new Audio(URL.createObjectURL(blob)):null;if(a)a.volume=Math.max(.3,S.vol?S.vol.voice:1);
   $('#bk').onclick=()=>{a&&a.pause();songs()};$('#kag').onclick=()=>{if(a){a.currentTime=0;a.play().catch(()=>{})}};
   $('#kdel').onclick=()=>{const b=$('#kdel');if(!b.dataset.c){b.dataset.c=1;b.textContent='Sûr? Clique encore';return}a&&a.pause();S.mysongs=S.mysongs.filter(x=>x.id!==id);persist();songs()};
+  if(a){songStop=()=>{try{a.pause()}catch(e){}};$('#kpz').onclick=()=>{const pb=$('#kpz');if(a.paused){a.play().catch(()=>{});bobo.classList.add('dance');pb.innerHTML='⏸️ Pause<small class="frs">Pause</small>'}else{a.pause();hush();bobo.classList.remove('dance','talk');pb.innerHTML='▶️ Reprendre<small class="frs">Continuer</small>'}}}else{const pb=$('#kpz');if(pb)pb.hidden=true}
   if(!a)return;bobo.classList.add('dance');let iv=setInterval(()=>{if(my!==seq||a.paused){bobo.classList.remove('talk');if(my!==seq){a.pause();clearInterval(iv)}return}bobo.classList.toggle('talk')},220);
   a.onended=()=>{clearInterval(iv);if(my!==seq)return;bobo.classList.remove('dance','talk');bump(kid(),'song');ev('song');coinFly(6,panel);const r=award(2);endScreen(2,'Bravo, super chanteur!','+2 étoiles',r,[['ag','🔁 Play again<small class="frs">Rejouer</small>','',()=>playMy(id)],['ls','Autres chansons','ghost',songs],['hb','Accueil','blue',hub]])};
   a.play().catch(()=>{})}
@@ -2695,7 +2706,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.13e';const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.13f';const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3099,7 +3110,7 @@ function xpEndHTML(){const k=kid();if(!k)return'';const L=xpLv(k),t=titleOf(L),P
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
 let rdLast=null,rdT=0,rdScr=0,rdMoved=false;let rdMX=-1,rdMY=-1;document.addEventListener('mousemove',e=>{if(rdMX>=0&&Math.abs(e.clientX-rdMX)+Math.abs(e.clientY-rdMY)>3)rdMoved=true;rdMX=e.clientX;rdMY=e.clientY},true);
 function rdOn(){return isPetit()||!!(kid()&&kid().nr)}
-function readAloud(e){if(!rdOn()||S.noRead)return;if(!e.hold&&e.type==='mouseover'&&(Date.now()-rdScr<1500||!rdMoved))return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
+function readAloud(e){if(!rdOn()||S.noRead||view==='song')return;if(!e.hold&&e.type==='mouseover'&&(Date.now()-rdScr<1500||!rdMoved))return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
   if(el.id==='mic')return;const frEl=[...el.querySelectorAll('.frs,.gtx small')];let frT='';if(frEl.length&&!el.getAttribute('aria-label')){const cl=el.cloneNode(true);cl.querySelectorAll('.frs,.gtx small').forEach(x=>x.remove());frT=frEl.map(x=>x.innerText).join(' ').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').trim();var enT=cl.innerText}let t=(frT?enT:(el.getAttribute('aria-label')||el.innerText||'')).replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;const qz=f=>{say.quiet=1;try{return f()}finally{say.quiet=0}};try{hush();if(frT){const my2=seq;Promise.resolve(qz(()=>say(t))).then(()=>{if(seq===my2&&rdLast===el)qz(()=>fr(frT))})}else qz(()=>fr(t))}catch(_){}return true}
 let rdTouch=0,rdHold=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!rdOn()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
@@ -3587,7 +3598,7 @@ const LVTAB=[[1,'🏝️','L\'île'],[2,'🏘️','Le village'],[3,'🌊','La ri
 function plr(n,a,b){n=+n||0;return n+' '+(Math.abs(n)<2?a:b)}
 const ex100=(k,wi)=>(k.exams||[]).some(e=>e.wi===wi&&e.st==='pass'&&(e.score||0)>=100);
 const lvReq=L=>L===2?WORLDS.map((w,i)=>i):L===3?VHOUSES.map(h=>'V:'+h.id):L===4?RHOUSES.map(h=>'V:'+h.id):L===5?CHOUSES.map(h=>'V:'+h.id):L===6?PLANETS.filter(p=>p.id!=='say').map(p=>'L2:'+p.id):[];
-const passPct=()=>S.pass||100;const exPass=(k,wi)=>(k.exams||[]).some(e=>e.wi===wi&&e.st==='pass'&&(e.score||0)>=passPct());
+const passPct=()=>S.pass||80;const exPass=(k,wi)=>(k.exams||[]).some(e=>e.wi===wi&&e.st==='pass'&&(e.score||0)>=passPct());
 const lvGot=(k,L)=>lvReq(L).filter(wi=>exPass(k,wi)).length;
 function lvOpen(k,L){if(L===1)return true;if(!k)return false;if(S.unlockAll||k.test||(k.lvu||{})[L]||(L===2&&k.vil)||(L===5&&k.lvl2))return true;const R=lvReq(L);return R.length>0&&lvGot(k,L)===R.length}
 function lvLockMsg(k,L){const n=lvReq(L).length,g=lvGot(k,L),pv=LVTAB.find(t=>t[0]===L-1);return[`You need ${passPct()}% on every test of level ${L-1}! ${g} of ${n}.`,`Il faut ${passPct()} % à tous les examens du niveau ${L-1} (${pv?pv[2].toLowerCase():''}) : ${g} sur ${n}.`]}
@@ -3656,9 +3667,9 @@ function vilFinish(id,errs,total){const k=kid(),H=stOf(id),LV=LVDEF[H.L],doneB=l
 const vExReady=(k,id)=>S.unlockAll||k.test||((k.vbest||{})[id]||0)>0;
 function examHubV(L=2){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;const LV=LVDEF[L];
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><button class="mini" id="ex1">🏝️ Examens du niveau 1</button></div><h2>📝 ${LV.i} Level ${L} tests<small class="frs">Examens du niveau ${L} · ${esc(LV.sh)}</small></h2>
-  <p class="lead">Joue au moins une fois dans une maison pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
+  <p class="lead">Joue au moins une fois dans une maison pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise!<br><b>✅ Pour passer au niveau suivant : ${passPct()} % à tous les examens. 💯 À 100 % : médaille de maîtrise!</b></p>
   <div class="exlist">${LV.st.map(h=>{const e=examOf(k,'V:'+h.id),ready=vExReady(k,h.id);let st,btn='';
-    if(e&&e.st==='pass'){st=ex100(k,'V:'+h.id)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 %!`;btn=`<button class="${ex100(k,'V:'+h.id)?'mini':'btn green'}" data-x="${h.id}">Refaire</button>`}else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
+    if(e&&e.st==='pass'){st=ex100(k,'V:'+h.id)?'💯 Maîtrise : 100 %!':((e.score||0)>=passPct()?`✅ ${e.score} % : réussi! Refais-le pour la médaille 💯 de maîtrise.`:`✅ ${e.score} % : il faut ${passPct()} % pour le niveau suivant. Refais-le!`);btn=`<button class="${ex100(k,'V:'+h.id)?'mini':'btn green'}" data-x="${h.id}">Refaire</button>`}else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${h.id}">Refaire</button>`}else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${h.id}">Commencer</button>`}else st='🔒 Joue d’abord dans cette maison';
     return `<div class="exrow${ready?'':' lock'}" style="--c1:${h.c}"><span class="exi">${h.i}</span><div><b>${esc(h.en)}</b><small>${esc(h.fr)} · ${st}</small></div>${btn}</div>`}).join('')}</div>`;
   $('#bk').onclick=hub;$('#ex1').onclick=()=>examHub();$$('[data-x]').forEach(b=>b.onclick=()=>examRunV(b.dataset.x));
@@ -4005,9 +4016,9 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
 const l2ExReady=(k,id)=>S.unlockAll||k.test||(id==='irr'?(k.irr||0)>=1||((k.sbest||{}).irr||0)>0:((k.sbest||{})[id]||0)>0);
 function examHub2(){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();document.documentElement.classList.add('spacemode');
   panel.innerHTML=`<div class="top"><button class="back" id="bk">← Home<small class="frs">Accueil</small></button><button class="mini" id="ex1">🏝️ Examens du niveau 1</button></div><h2>📝 Space tests<small class="frs">Examens du niveau 2</small></h2>
-  <p class="lead">Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!<br><b>💯 Pour passer au niveau suivant : 100 % à tous les examens.</b></p>
+  <p class="lead">Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!<br><b>✅ Pour passer au niveau suivant : ${passPct()} % à tous les examens. 💯 À 100 % : médaille de maîtrise!</b></p>
   <div class="exlist">${PLANETS.map(p=>{const e=examOf(k,'L2:'+p.id),ready=l2ExReady(k,p.id);let st,btn='';
-    if(e&&e.st==='pass'){st=ex100(k,'L2:'+p.id)?'🏆 Parfait : 100 %':`✅ ${e.score} % : refais-le pour avoir 100 %!`;btn=`<button class="${ex100(k,'L2:'+p.id)?'mini':'btn green'}" data-x="${p.id}">Refaire</button>`}
+    if(e&&e.st==='pass'){st=ex100(k,'L2:'+p.id)?'💯 Maîtrise : 100 %!':((e.score||0)>=passPct()?`✅ ${e.score} % : réussi! Refais-le pour la médaille 💯 de maîtrise.`:`✅ ${e.score} % : il faut ${passPct()} % pour le niveau suivant. Refais-le!`);btn=`<button class="${ex100(k,'L2:'+p.id)?'mini':'btn green'}" data-x="${p.id}">Refaire</button>`}
     else if(e&&e.st==='pending'){st='⏳ En attente de correction'}
     else if(e&&e.st==='fail'){st=`🔁 ${e.score} % : tu peux le refaire!`;btn=`<button class="btn green" data-x="${p.id}">Refaire</button>`}
     else if(ready){st='✨ Prêt!';btn=`<button class="btn green" data-x="${p.id}">Commencer</button>`}else st='🔒 Joue d’abord à cette planète';

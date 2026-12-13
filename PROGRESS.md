@@ -117,6 +117,13 @@ Version `2026.12.13e`. Méthode : balayage automatique d'abord (joueur aléatoir
 
 **Limite de l'environnement** : la 3D « simple » (sans three.js) dessine environ 1 350 objets par image. Dans le navigateur sans carte graphique du serveur, chaque image prend plusieurs secondes. Sur un vrai téléphone, c'est la carte graphique qui fait ce travail, mais **la fluidité sur un Android d'entrée de gamme reste à mesurer**.
 
+## 13 décembre 2026 (f) — Décisions de Chris appliquées, mise en ligne
+Version `2026.12.13f` (= 2026.12.13e + les 4 décisions).
+1. **Progression** : il faut **80 %** à tous les examens d'un niveau pour ouvrir le suivant (réglable dans l'espace parents : 80 / 90 / 100 %). **100 % = maîtrise**, avec la médaille « 💯 Maîtrise : 100 %! » sur chaque examen. Les onglets verrouillés affichent « ✅ x/12 » (examens réussis). Les réponses jugées fausses dans un examen vont dans les révisions (`k.miss`), une seule fois par correction. Les « Je l'ai dit! » sans micro ne sont jamais des réponses évaluées : dans les examens, ces questions étaient déjà exclues (`listen-skip`) ; dans les jeux, elles sont comptées comme pratique (13c).
+2. **« Continuer, [prénom]! »** : gros bouton vert en haut de l'accueil, propre au joueur actif. Ordre de la recommandation : (a) mot à réviser → « Trouve-le! » dans son thème, avec ce mot en premier ; (b) premier jeu pas encore à 3 ⭐ dans le premier thème ouvert ; (c) les examens. Aux niveaux 2 à 6 : le menu du niveau. Les autres activités ne changent pas.
+3. **Chansons** : ⏸️ Pause / ▶️ Reprendre (MP3 : lecture figée puis reprise au même endroit ; mélodie synthétisée : contexte audio suspendu ; chansons ajoutées par le parent : idem). Quitter l'écran arrête la chanson tout de suite (`songStop` dans `reset()`). Pendant une chanson, la lecture des boutons pour non-lecteurs est désactivée : la voix de Bobo ne passe pas par-dessus.
+4. **Mise en ligne** : voir le commit de main (bobo-v66) et la vérification du site publié.
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).
