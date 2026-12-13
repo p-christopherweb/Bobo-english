@@ -101,6 +101,22 @@ Version `2026.12.13d`.
 - **Vérifié sur la 2026.12.13d** : 42 / 40 dans les 9 scénarios (Accueil, pratique, rechargement immédiat, parents, changement de joueur, Rejouer, dernier bouton, sans sortie, animation réduite), en mémoire et après rechargement. Étoiles 5 → 8. L'autre profil reste à 100 (aucun versement au mauvais enfant). Double-clic sur la dernière réponse : aucun double versement.
 - Déjà immédiats, donc non modifiés : défi en famille (`duelEnd`), étoiles, XP, missions et badges (`award`).
 
+## 13 décembre 2026 (e) — Passe complète
+Version `2026.12.13e`. Méthode : balayage automatique d'abord (joueur aléatoire, 5 largeurs d'écran, données de contenu), puis corrections regroupées, puis tous les tests rejoués.
+
+**Défauts trouvés et corrigés**
+- **Coffre du jour perdu** (fiabilité) : les étoiles, les 10 pièces et l'autocollant étaient donnés **après** l'animation de 0,9 s, et seulement si le coffre était encore à l'écran. Le coffre était pourtant déjà marqué « ouvert aujourd'hui ». Quitter pendant l'ouverture faisait donc tout perdre. Reproduit sur la 13d (20 → 20 étoiles) ; corrigé (20 → 23-24 étoiles et +10 pièces, enregistrés avant l'animation).
+- **Achat de la maison** : un double-clic ne peut plus débiter deux fois (la vente se fait seulement si l'aperçu de cet objet est encore actif). Pas de double débit observé avant, mais la protection manquait.
+- **Pluriels** : 20 textes passent par `plr()` : « 1 erreur », « 1 pièce », « 1 étoile »…
+- **Réécouter** : ajouté à la Course (redit le mot demandé) et au Memory (redit la consigne). Toutes les autres activités l'avaient déjà.
+- **Bilan parents** réorganisé : 🕒 activité · ✅ réussites évaluées · 🗣️ pratique non évaluée · ❌ difficultés · 🔁 à réviser ensuite (les mots déjà revus avec succès ne sont plus listés).
+- **Seuil de passage configurable** (Espace parents) : 80 / 90 / **100 % (réglage d'origine, inchangé par défaut)**. Les niveaux déjà ouverts restent ouverts, et la médaille 💯 demande toujours 100 %.
+- **Espace parents sur tablette ou téléphone** : cases à cocher et curseurs agrandis.
+
+**Vérifié sans défaut** : contenu (17 thèmes de mots : aucun doublon, aucune image partagée, aucune traduction vide ; 69 phrases du village : le mot-clé est toujours dans la phrase, et aucun distracteur n'est la bonne réponse) ; mission (double-clic = +15 une seule fois) ; Skip compté comme erreur, jamais comme réussite ; export / import.
+
+**Limite de l'environnement** : la 3D « simple » (sans three.js) dessine environ 1 350 objets par image. Dans le navigateur sans carte graphique du serveur, chaque image prend plusieurs secondes. Sur un vrai téléphone, c'est la carte graphique qui fait ce travail, mais **la fluidité sur un Android d'entrée de gamme reste à mesurer**.
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).

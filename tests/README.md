@@ -19,6 +19,11 @@ Prérequis : `pip install playwright && playwright install chromium`
 
 | `test_c01.py` | Bonus de fin : sortie 120-140 ms après le bilan (Accueil, parents, changement de joueur, rechargement, boutons de fin), animation réduite, et contrôle sans sortie. Vérifie les pièces **en mémoire et après rechargement** et que l'autre profil n'est pas crédité. Lancer avec `all` ou une liste d'indices (`0,1,3`). |
 
+| `test_rewards.py` | Coffre du jour (double-clic, puis départ après 0,15 s), achat de la maison (double-clic sur Acheter), mission (double-clic sur Récupérer), export → modification → import, import d'un fichier invalide |
+| `test_pass.py` | Seuil de passage (100 % par défaut, 90 % choisi par le parent → niveau 2 ouvert), bilan parents (pluriels, « À réviser ensuite »), bouton Réécouter dans Course et Memory |
+| `test_widths.py <largeur>` | 18 écrans à 360 / 390 / 412 / 768 / 1280 px : débordements, cibles < 40 px, présence de Réécouter |
+| `monkey.py <niveaux> <minutes> <graine> <largeur> <test\|new>` | Joueur aléatoire : clics, double-clics, retours, rechargements et changements de joueur sur tous les écrans accessibles ; liste les erreurs JavaScript avec l'écran en cause |
+
 Note sur les tests : ne pas ré-injecter les données de départ à chaque chargement avec `add_init_script` + `sessionStorage`. Chromium peut ne pas avoir encore enregistré `sessionStorage` au rechargement, ce qui réinjecte l'état initial et ressemble à une perte de progrès. `test_c01.py` écrit les données une seule fois.
 
 Lancer : `python3 tests/test_tadv.py` (et ainsi de suite). Chaque script affiche ses résultats et la liste des erreurs JavaScript, qui doit être vide.
