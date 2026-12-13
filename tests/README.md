@@ -9,5 +9,9 @@ Prérequis : `pip install playwright && playwright install chromium`
 | `test_tmast.py` | « Find it » avec une erreur corrigée : 3 étoiles gardées, mais titre « Bravo », pas « Parfait » ; « Je l'ai dit » = « Good practice », pas un faux « Excellent » |
 | `test_tfree.py` | Édition commerciale : seul le monde 1 est gratuit ; l'édition famille est inchangée |
 
+| `test_n01.py` | Défi en famille : le profil technique (créé en premier) ne reçoit ni tour ni score ; un vrai enfant nommé « Test » joue normalement |
+| `test_n2.py` | Bilan d'histoire = gain réel (+2 ⭐ · +6 pièces, double-clic final compris) ; libellés d'objectifs ; bulle cohérente quand le micro est refusé ; solde de la maison = en-tête ; bouton « ne lit pas encore » |
+| `test_390.py` | Émulation 390 px (Chromium, tactile) : aucun débordement horizontal, en-tête complet visible, cibles d'en-tête ≥ 44 px, sur 17 écrans |
+
 Lancer : `python3 tests/test_tadv.py` (et ainsi de suite). Chaque script affiche ses résultats et la liste des erreurs JavaScript, qui doit être vide.
 Limite : three.js vient d'un CDN. Sans internet, la 3D elle-même n'est pas testée, seulement le comportement de repli.

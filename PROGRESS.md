@@ -54,6 +54,21 @@
 
 **Décision de Chris en attente** : l'audit recommande 80 % au lieu de 100 % pour passer de niveau. Je n'ai rien changé, c'est ta règle.
 
+## 13 décembre 2026 (b) — Corrections du 2e audit (note 6,5/10)
+Version `2026.12.13b`. Chaque problème a été reproduit sur l'ancienne version avant d'être corrigé (tests Playwright avant/après).
+- **N01 (P1) Défi en famille** : confirmé. La sélection par défaut prenait les 4 premiers profils, y compris le profil technique, alors que sa carte était cachée. Une seule règle maintenant, `playable(k)` (marqueur `k.test`, jamais le nom), appliquée au choix des joueurs, à la sélection par défaut, au lancement (re-filtré, utile pour d'anciennes sélections), aux résultats et récompenses, et au palmarès. Test : avant, `🧪Test, 🐻Test, 🐼Milo` ; après, `🐻Test, 🐼Milo` (un vrai enfant nommé « Test » joue toujours).
+- **N05 (P2) Bulle « I am listening… » après un refus du micro** : confirmé (micro refusé simulé). La bulle, le bouton et l'aide changent ensemble : « No microphone? Say it out loud, then tap “I said it!” ».
+- **N02 (P2) Solde de la maison** : confirmé (avant 59/57, après 59/59). L'affichage de la maison suit maintenant la même source (`k.coins`). Aucun gain recrédité.
+- **N03 (P2) Bilan d'histoire** : confirmé (texte +2, pastille +3, 3 grandes étoiles). La pastille affiche maintenant la récompense réellement appliquée (`award` renvoie `n`), les pièces sont montrées sans être recréditées, et l'écran indique « +2 étoiles · +6 pièces » avec 2 étoiles. Bonus : un double-clic sur « The end » relançait l'histoire (le 2e clic tombait sur « Relire ») ; les boutons de fin ignorent maintenant les clics des premières 0,7 s.
+- **N04 (P2) 18 vs 24** : deux objectifs voulus. Le trophée du monde vaut 9 ⭐ par thème ; la complétion d'un thème, c'est 3 ⭐ × chaque jeu. Libellés : « Trophée du monde « X » : 9 / 18 ⭐ (9 ⭐ par thème suffisent) » et « … étoiles pour compléter tous les jeux de ce thème ».
+- **B08 Non-lecteurs** : nouveau bouton par enfant dans l'espace parents, « 📖 sait lire / 🔊 ne lit pas encore ». Bobo lit les boutons pour tout enfant marqué, quel que soit son âge, sans changer la difficulté.
+- **Mobile (émulation 390 px)** : l'en-tête débordait (Album, Accueil et ⚙️ cachés hors écran, accessibles seulement par un glissement invisible). Il passe maintenant sur 2 lignes en portrait étroit, avec des boutons ≥ 44 px sur écran tactile. 17 écrans vérifiés : aucun débordement (les bandes d'onglets niveaux et pièces défilent volontairement).
+- **Édition famille** expliquée : « édition famille — gratuite, tout est inclus, aucun achat ».
+- **Export réel** testé avec une fausse clé (`SECRET123`) : absente du fichier exporté, présente seulement si la case est cochée (famille).
+
+**Ce qui reste à vérifier, et que je ne peux pas faire ici** : le vrai cellulaire Android (tactile, clavier, rotation), la vraie 3D et sa performance, de vraies voix d'enfants au micro, le son réel. L'émulation 390 px n'est pas un test sur téléphone réel.
+**Décisions de Chris toujours en attente** : 100 % → 80 % ; mode « Continuer » / reprise d'une partie interrompue (non fait).
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).
