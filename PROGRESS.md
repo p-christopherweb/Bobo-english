@@ -124,6 +124,23 @@ Version `2026.12.13f` (= 2026.12.13e + les 4 décisions).
 3. **Chansons** : ⏸️ Pause / ▶️ Reprendre (MP3 : lecture figée puis reprise au même endroit ; mélodie synthétisée : contexte audio suspendu ; chansons ajoutées par le parent : idem). Quitter l'écran arrête la chanson tout de suite (`songStop` dans `reset()`). Pendant une chanson, la lecture des boutons pour non-lecteurs est désactivée : la voix de Bobo ne passe pas par-dessus.
 4. **Mise en ligne** : main `c8b8c3e`, cache `bobo-v66`. Vérifié sur le site publié dans le navigateur intégré du PC de Chris : la page servie et la page en cours affichent `2026.12.13f` ; avec un profil temporaire (retiré ensuite, les données d'origine remises), « Continuer » → « Réviser « chien » » → *Find the Dog!*, niveau 2 ouvert à 80 %, chanson Pause → Reprendre → arrêt à l'Accueil. La seule erreur de console était l'enregistrement du service worker, refusé par ce navigateur intégré (sw.js est pourtant servi correctement : 200, application/javascript).
 
+## 14 décembre 2026 — Stabilisation après l'audit 13f (8/10)
+Version `2026.12.14`.
+
+| Anomalie | Type | Modification | Test exécuté | Preuve |
+|---|---|---|---|---|
+| **Accueil vide (13f)** si les 6 premiers jeux d'un thème ont 3 ⭐ | **Bug confirmé, introduit par moi en 13f** (trouvé pendant cette passe, pas par l'audit) | `recNext` appelait `modeOK('spell')` alors que le thème global était `null` → TypeError. Le thème est maintenant fixé pendant le calcul, et un repli garantit que l'accueil s'affiche toujours | `test_hubscan.py` : 44 profils | 13f : 4 échecs sur 44 (`Cannot read properties of null (reading 'items')`) ; 2026.12.14 : 44/44 |
+| F01 Course « Parfait » malgré une erreur | Bug confirmé | La course ne comptait pas ses erreurs (`errors`) et le titre utilisait `force`. Maintenant, Parfait = 3 ⭐ **et** 0 erreur pour tous les jeux ; le badge « 3 parties parfaites » suit la même règle ; le bilan de la course affiche le nombre d'erreurs | `test_stabilisation.py race low` | 0 erreur, 129 bonnes → Parfait (compté 1) ; 1 erreur, 129 bonnes → **Bravo**, 3 ⭐ (compté 0) ; 6 bonnes → Bravo, 2 ⭐ |
+| F02 Trophée accordé avec Actions 6/24 | Bug confirmé | `worldStars` = somme de min(étoiles du thème, 9) ; détail par thème dans le bilan et l'album ; l'album synchronise les trophées mérités ; les anciens trophées sont conservés | `test_stabilisation.py trophy` | Actions 0/3/6/9 → 9/12/15/18 sur 18, trophée seulement à 9/9 ; ancien trophée gardé ; trophée gagné en jouant quand Actions passe de 6 à 9 |
+| F03 Consigne d'examen trompeuse | Bug confirmé (texte) | Règle réelle affichée : « Joue au moins un jeu dans chaque thème d'un monde ». Un examen verrouillé indique « Il manque : un jeu de « Actions » », avec un bouton ▶ vers ce thème | `test_stabilisation.py exam` | Animaux seul → « 🔒 Il manque… » et le bouton ouvre Actions ; +1 jeu Actions → « ✨ Prêt! » |
+| Continuer reste sur « Bird » | Bug confirmé (cause trouvée dans le code) | Une bonne réponse évaluée retire 1 au compteur du mot (avant : seule la 3D le faisait). Rotation : le dernier mot recommandé passe après les autres. Sortie de la révision : compteur à 0 | `test_stabilisation.py cont` | bird:1, cow:1 → Réviser oiseau → Réviser vache → Écoute et répète (compteurs à 0) |
+| Couleurs sans nom accessible | Amélioration | `role="img" aria-label` sur les pastilles | `test_stabilisation.py a11y` | white / green / orange / purple ; focus clavier sur le bouton |
+| Actions ambiguës | Amélioration | play 🧸→⛹️, eat 🍽️→😋, sing 🎤→🎶 (emojis seulement, aucun service payant). Encore à illustrer : read 📖, drink 🥤, write ✍️ (objets ou main) | contrôle du contenu | — |
+
+Régressions rejouées : bonus de fin (9 sorties), défi en famille, histoires, maison, pratique/micro (R01-R04), Memory, coffre/mission/achat, export/import, seuil 80/90, Continuer, Pause des chansons, examen → révision, aventures 2-6 (WebGL normal, mode simple, sans WebGL). Aucune erreur JS.
+
+**Hypothèse non vérifiée** : la cohérence complète des compteurs (XP, monde, étoiles, trophée, examen) pour un enfant non lecteur demande une observation avec un vrai enfant.
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).

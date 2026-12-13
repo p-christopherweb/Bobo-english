@@ -27,6 +27,9 @@ Prérequis : `pip install playwright && playwright install chromium`
 | `test_decisions.py` | Décisions de Chris (13 déc.) : 80 % ouvre le niveau suivant (70 % non), textes 💯 maîtrise ; « Continuer » (nouveau profil, autre joueur, mot à réviser en premier, niveau 2) ; chanson Pause / Reprendre (temps figé), pas de voix de Bobo pendant la chanson, arrêt à l'Accueil. Pour les MP3, mettre les fichiers .mp3 à côté de index.html. |
 | `test_exam_review.py` | Une réponse jugée fausse par le parent dans un examen → mot ajouté aux révisions → proposé par « Continuer » |
 
+| `test_stabilisation.py [trophy exam cont a11y race low]` | Audit du 14 déc. : trophée = 9 ⭐ dans chaque thème (Actions 0/3/6/9, ancien trophée conservé, trophée gagné en jouant), consigne et « Il manque » des examens, sortie de révision de Continuer + rotation, nom accessible des couleurs, course (0 erreur → Parfait, 1 erreur → Bravo, score faible → 2 ⭐) |
+| `test_hubscan.py` | 44 profils variés (âges, étoiles, jeux faits, mots ratés, examens, niveaux, non-lecteur, sans micro, profil test) : l'accueil s'affiche et « Continuer » s'ouvre sans erreur. Reproduit le bug de la 13f (4 profils sur 44) |
+
 Note sur les tests : ne pas ré-injecter les données de départ à chaque chargement avec `add_init_script` + `sessionStorage`. Chromium peut ne pas avoir encore enregistré `sessionStorage` au rechargement, ce qui réinjecte l'état initial et ressemble à une perte de progrès. `test_c01.py` écrit les données une seule fois.
 
 Lancer : `python3 tests/test_tadv.py` (et ainsi de suite). Chaque script affiche ses résultats et la liste des erreurs JavaScript, qui doit être vide.
