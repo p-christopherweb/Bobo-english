@@ -69,6 +69,30 @@ Version `2026.12.13b`. Chaque problème a été reproduit sur l'ancienne version
 **Ce qui reste à vérifier, et que je ne peux pas faire ici** : le vrai cellulaire Android (tactile, clavier, rotation), la vraie 3D et sa performance, de vraies voix d'enfants au micro, le son réel. L'émulation 390 px n'est pas un test sur téléphone réel.
 **Décisions de Chris toujours en attente** : 100 % → 80 % ; mode « Continuer » / reprise d'une partie interrompue (non fait).
 
+## 13 décembre 2026 (c) — Corrections du 3e audit (note 7/10)
+Version `2026.12.13c`. Chaque défaut a été reproduit sur la 2026.12.13b, puis vérifié sur la nouvelle version.
+
+| Point | Statut | Cause trouvée → correction |
+|---|---|---|
+| R01 Mission micro sans micro | ✅ corrigé | Le jeu « Say the sentence » (et les phrases du village et de l'espace) envoyait `ev('say')` même pour « Je l'ai dit », alors que Listen & repeat ne le faisait pas. Les missions étaient tirées une fois par jour, avant la désactivation du micro. → Modèle explicite : `prac` = toute pratique orale ; `say` = micro réellement utilisé ; « dits correctement » = mot reconnu seulement ; `ok` = réponse évaluée juste. Sans micro, les missions micro ne sont plus tirées, et une mission déjà tirée devient « Entraîne-toi à dire 5 mots à voix haute » (même progrès, aucun gain perdu). Test : 4 « Je l'ai dit » + 1 Skip → pratique 4/5, micro 0 ; mot raté simulé → 0 ; mot reconnu simulé → 1. |
+| R02 « Parfait » sans évaluation | ✅ corrigé | `finish()` ne savait pas qu'aucune réponse n'avait été évaluée. → Compteurs `gEval` / `gSelf` par partie. Seulement de la pratique : « Belle pratique! / Nice practice! » (3 ⭐ et XP d'effort gardés). Parfait = aucune erreur **et** tout évalué ; le badge « 3 parties parfaites » suit la même règle. Memory : Parfait = aucune paire ratée ; avec des essais ratés → « Bravo! » (3 ⭐ gardées, aucune pénalité). |
+| Parents « bonnes réponses » | ✅ clarifié | La pratique déclarée est maintenant comptée à part : « X bonnes réponses · Y pratiques à voix haute non évaluées », avec une note : avant le 13 déc., elles étaient incluses. Aucune réécriture de l'historique. |
+| R03 L'aide non-lecteur écrase la consigne | ✅ corrigé (visuel) | `readAloud` passait par `say()`, qui réécrit la bulle, et se déclenchait sur le bouton qui apparaît sous un pointeur immobile. → La lecture d'aide ne touche plus la bulle (`say.quiet`). Après un changement d'écran, il faut un vrai mouvement de souris (et 1,5 s) avant qu'un survol lise un bouton. L'appui long tactile et le focus clavier ne changent pas. Le son lui-même n'a pas été écouté. |
+| R04 Avatar de l'en-tête | ✅ corrigé | `kidForm` enregistrait sans rafraîchir l'en-tête. → `hdr()` après l'enregistrement. L'autre profil n'est pas modifié. |
+
+Régressions vérifiées (🤖) : B01 (niveaux 2-6, 3 configurations), B03/N01, N02, N03 (double-clic), N04, N05, B05, B08, export sans clé, édition commerciale (paywall), émulation 390 px. Aucune erreur JavaScript.
+Matrice complète, avec les cas non testés : `TEST_MATRIX.md`.
+
+**Procédure de retest manuel (5 min)** :
+1. Parents → profil d'un enfant → Micro désactivé. À l'accueil, la mission dit « Entraîne-toi à dire 5 mots à voix haute ».
+2. Say the sentence avec 4 « Je l'ai dit » + 1 Skip : mission de pratique 4/5, parents « 0 dit correctement au micro ».
+3. Listen & repeat avec seulement « Je l'ai dit » : titre « Belle pratique! ».
+4. Memory avec une paire ratée : « Bravo! ».
+5. « Ne lit pas encore » + Oui ou non, en laissant la souris sur Non : la bulle garde « Is it a … ? ».
+6. Changer l'avatar de l'enfant actif : l'en-tête change tout de suite.
+
+**Décisions produit encore ouvertes** : règle des 100 % (configurable ? 80 % ?), bouton « Continuer » et activité recommandée au premier plan, pause/reprise des chansons, harmonisation graphique.
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).

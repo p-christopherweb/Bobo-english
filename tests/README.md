@@ -13,5 +13,9 @@ Prérequis : `pip install playwright && playwright install chromium`
 | `test_n2.py` | Bilan d'histoire = gain réel (+2 ⭐ · +6 pièces, double-clic final compris) ; libellés d'objectifs ; bulle cohérente quand le micro est refusé ; solde de la maison = en-tête ; bouton « ne lit pas encore » |
 | `test_390.py` | Émulation 390 px (Chromium, tactile) : aucun débordement horizontal, en-tête complet visible, cibles d'en-tête ≥ 44 px, sur 17 écrans |
 
+| `test_r.py` | 3e audit : R01 (mission micro → mission de pratique sans micro ; 4 « Je l'ai dit » + 1 Skip ≠ micro ; mot reconnu / raté simulés), R02 (« Belle pratique! »), R03 (la consigne reste dans la bulle pendant les transitions), R04 (en-tête mis à jour) |
+| `test_mem.py` | Memory : 2 paires ratées → « Bravo! » (3 ⭐) ; 0 ratée → « Parfait! » |
+| `test_hov.py` | Non-lecteur : un survol volontaire lit « Yes / Oui » sans remplacer la question |
+
 Lancer : `python3 tests/test_tadv.py` (et ainsi de suite). Chaque script affiche ses résultats et la liste des erreurs JavaScript, qui doit être vide.
 Limite : three.js vient d'un CDN. Sans internet, la 3D elle-même n'est pas testée, seulement le comportement de repli.

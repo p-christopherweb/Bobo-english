@@ -801,7 +801,7 @@ function pick(lang){if(!voices.length)loadV();const l=lang.toLowerCase(),b=l.sli
 const SLOG=[];const slog=m=>{const t=new Date();SLOG.push(t.toTimeString().slice(3,8)+'.'+String(t.getMilliseconds()).padStart(3,'0').slice(0,1)+' '+m);if(SLOG.length>60)SLOG.shift()};
 let elFail=false,elRetry=0,elLast='',curA=null;
 const useEL=()=>!COMMERCIAL&&S.el&&S.el.key&&S.el.ve&&(!elFail||Date.now()>elRetry);
-function say(text,lang='en-US',show){bub.textContent=show||text;
+function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;
   if(AUD.map){const r=audSay(text,lang,seq);if(r)return r}
   if(useEL()){const my=seq;return elSay(text,lang,my).then(r=>{elFail=false;return r}).catch(e=>{const st=e&&e.st,d=(e&&e.d)||'',quota=/quota|credit|limit/i.test(d)||st===402,bad=st===401&&!quota;elFail=true;elRetry=Date.now()+(quota||bad?10*60000:st?60000:20000);
     elLast=(quota?'Crédits ElevenLabs épuisés':bad?'Clé ElevenLabs refusée':st?'Erreur ElevenLabs '+st:'Pas d’internet pour ElevenLabs')+(d?' ('+d+')':'');slog('❌ '+elLast+' → voix de Windows pour l’instant');
@@ -878,8 +878,8 @@ const starsRow=n=>`<span class="st">${[1,2,3].map(i=>STAR(i<=n)).join('')}</span
 const dots=()=>`<div class="prog">${round.map((_,i)=>`<i class="${i<idx?'done':i===idx?'now':''}"></i>`).join('')}</div>`;
 const top=(extra='')=>`<div class="top"><button class="back" id="bk">← Games<small class="frs">Jeux</small></button>${extra}</div>`;
 const bindBack=()=>{$('#bk').onclick=()=>modes()};
-function reset(){++seq;try{listen.stop&&listen.stop()}catch(_){}clearTimeout(frIdle);lastFr=null;try{if(view!=='house'){const kk=kid();if(kk&&kk.inShip)shipExit(kk)}if(view!=='space'&&view!=='game'&&view!=='end'){SPACEMODE=false;document.documentElement.classList.remove('spacemode')}}catch(_){}hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
-async function praise(it,next,how){const my=seq;busy=true;SFX.good();learned(it);if(how==='ok'){const k=kid();if(k){k.said=k.said||{};k.said[it.en]=(k.said[it.en]||0)+1;persist()}}act('clap',1300);confetti();await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
+function reset(){++seq;rdScr=Date.now();rdMoved=false;rdLast=null;try{listen.stop&&listen.stop()}catch(_){}clearTimeout(frIdle);lastFr=null;try{if(view!=='house'){const kk=kid();if(kk&&kk.inShip)shipExit(kk)}if(view!=='space'&&view!=='game'&&view!=='end'){SPACEMODE=false;document.documentElement.classList.remove('spacemode')}}catch(_){}hush();busy=false;bobo.classList.remove('dance');document.documentElement.classList.toggle('gamemode',view==='game');panel.dataset.g=view==='game'?mode:'';if(view!=='parent'&&view!=='form')document.documentElement.classList.remove('parentmode');if(view!=='house')document.documentElement.classList.remove('homemode');if(view!=='song')document.documentElement.classList.remove('songmode');if(view!=='world3d')document.documentElement.classList.remove('w3mode')}
+async function praise(it,next,how){const my=seq;busy=true;SFX.good();learned(it,how);if(how==='ok'){const k=kid();if(k){k.said=k.said||{};k.said[it.en]=(k.said[it.en]||0)+1;persist()}}act('clap',1300);confetti();await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(GOOD));if(my!==seq)return;setTimeout(()=>{if(my===seq){busy=false;next()}},300)}
 
 /* ---------- écrans ---------- */
 function profiles(){view='profiles';reset();bgm('home');S.cur=null;persist();hdr();
@@ -1111,7 +1111,7 @@ function space(){if(!freeOK('level',5))return premiumLock(hub);const k=kid();if(
 function spaceFinish(id,errs,total){const k=kid(),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.sbest=k.sbest||{};k.sbest[id]=Math.max(k.sbest[id]||0,st);const before=k.sst||0;k.sst=before+st;
   ev('game:space');ev('planet:'+id);ev('sst',st);ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.35)r.newSt=giveSticker(k,true);persist();
   const nr=SHIP_ROOMS.find(x=>x.need>before&&x.need<=k.sst);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>New room in your spaceship!</small><b>${nr.fr}</b></div>`),2600);
-  view='end';reset();endScreen(st,st===3&&errs===0?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>spGo(id)],['sp',SPRET==='adv'?`🌙 Moon<small class="frs">Retour à la lune</small>`:`🚀 Space<small class="frs">L'espace</small>`,'blue',spBack]],{coins:st*3,enc:''})}
+  view='end';reset();endScreen(st,gEval===0&&gSelf>0?'Belle pratique!':st===3&&errs===0&&!gSelf?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>spGo(id)],['sp',SPRET==='adv'?`🌙 Moon<small class="frs">Retour à la lune</small>`:`🚀 Space<small class="frs">L'espace</small>`,'blue',spBack]],{coins:st*3,enc:''})}
 function spacePlay(id){const k=kid(),P=PLANETS.find(p=>p.id===id),Q=spaceQs(id,k);let i=0,errs=0;SPACEMODE=true;
   const show=()=>{if(i>=Q.length)return spaceFinish(id,errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i];let tries=0,lock=false;
     const sent=q.s.replace('___','<span class="blank">___</span>');
@@ -1378,7 +1378,7 @@ function report(k){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.no
   const mx=Math.max(300,...days.map(x=>x.l.s)),mins=Math.round(days.reduce((a,x)=>a+x.l.s,0)/60),ok=days.reduce((a,x)=>a+x.l.ok,0),ko=days.reduce((a,x)=>a+x.l.ko,0);
   const hard=Object.entries(k.miss||{}).sort((a,b)=>b[1]-a[1]).slice(0,5);
   return `<div class="rep"><div class="bars" title="Minutes jouées par jour">${days.map(x=>`<div class="bar"><i style="height:${Math.round(x.l.s/mx*100)}%"></i><span>${'DLMMJVS'[x.d.getDay()]}</span></div>`).join('')}</div>
-  <div class="rtx"><b>7 derniers jours :</b> ${mins} min de jeu · ${ok} bonnes réponses · ${ko} erreurs<br><b>Mots à pratiquer :</b> ${hard.length?hard.map(([w])=>`${esc(w)} (${esc(FRW[w]||'')})`).join(', '):'aucun pour l’instant 👍'}</div></div>`}
+  <div class="rtx"><b>7 derniers jours :</b> ${mins} min de jeu · ${ok} bonnes réponses · ${days.reduce((a,x)=>a+(x.l.pr||0),0)} pratiques à voix haute non évaluées (« Je l’ai dit! », voix non reconnue) · ${ko} erreurs<br><small style="opacity:.7">Avant le 13 déc. 2026, les « Je l’ai dit! » étaient comptés dans les bonnes réponses.</small><br><b>Mots à pratiquer :</b> ${hard.length?hard.map(([w])=>`${esc(w)} (${esc(FRW[w]||'')})`).join(', '):'aucun pour l’instant 👍'}</div></div>`}
 
 /* ---------- ElevenLabs ---------- */
 let idb=null;
@@ -1508,8 +1508,8 @@ function pic(it){
 function hdr(){const k=kid();{const h=document.getElementById('hcoins');if(h&&k)h.textContent=k.coins||0}{const nm=!!(k&&k.noMic);if(nm)micOK=false;else if(hdr.nm)micOK=!!SR;hdr.nm=nm}['kidChip','starPill','coinPill','streakPill','albumBtn'].forEach(id=>$('#'+id).hidden=!k);
   if(k){$('#kidChip').innerHTML=`<span>${k.av}</span>${esc(k.name)}`;$('#stars').textContent=starsAvail(k);$('#coins').textContent=k.coins||0;$('#streak').textContent=k.days||1}
   xpHdr();const d=diff();document.documentElement.dataset.age=k?(d.tiny?'tiny':d.hard?'big':'mid'):'';applyWear();applyPet()}
-function learned(it){const k=kid();if(!k)return;const first=!k.words[it.en];k.words[it.en]=(k.words[it.en]||0)+1;todayLog(k).ok++;k.coins=(k.coins||0)+1;
-  if(first){newWords.push(it);ev('new')}ev('ok');if(theme)ev('ok:'+theme.id);persist();const c=$('#coins');if(c)c.textContent=k.coins}
+function learned(it,how){const k=kid();if(!k)return;const pr=how==='self'||how==='voice';const first=!k.words[it.en];k.words[it.en]=(k.words[it.en]||0)+1;const L=todayLog(k);if(pr){L.pr=(L.pr||0)+1;gSelf++}else{L.ok++;gEval++}k.coins=(k.coins||0)+1;
+  if(first){newWords.push(it);ev('new')}if(pr||how==='ok')ev('prac');if(!pr){ev('ok');if(theme)ev('ok:'+theme.id)}persist();const c=$('#coins');if(c)c.textContent=k.coins}
 function launch(c,icn,title,cb){SFX.flip();if(S.calm||matchMedia('(prefers-reduced-motion: reduce)').matches)return cb();
   const o=document.createElement('div');o.className='launch';o.style.setProperty('--c',c);o.innerHTML=`<div>${icn&&icn[0]==='<'?icn:ic(icn,140)}<b>${esc(title)}</b></div>`;
   document.body.appendChild(o);setTimeout(cb,420);setTimeout(()=>o.remove(),1050)}
@@ -1526,7 +1526,7 @@ function kidForm(k,back){view='form';reset();let av=k?k.av:AVS[S.kids.length%AVS
   $$('#ages .opt').forEach(b=>b.onclick=()=>{age=+b.dataset.a;$$('#ages .opt').forEach(x=>x.classList.toggle('sel',x===b))});
   $$('#avs .opt').forEach(b=>b.onclick=()=>{av=b.dataset.v;$$('#avs .opt').forEach(x=>x.classList.toggle('sel',x===b))});
   $('#sv').onclick=()=>{const name=$('#nm').value.trim();if(!name){$('#err').textContent='Écris un prénom!';$('#nm').focus();return}
-    if(k)Object.assign(k,{name,age,av});else S.kids.push(newKid(name,age,av));persist();back()};
+    if(k)Object.assign(k,{name,age,av});else S.kids.push(newKid(name,age,av));persist();hdr();back()};
   if(!k)setTimeout(()=>$('#nm')?.focus(),50)}
 function pickKid(id){S.cur=id;const k=kid();const today=new Date().toDateString();
   if(k.last!==today){k.days=(k.days||0)+1;k.last=today}sessStart=Date.now();persist();hub();say('Hello '+k.name+'!')}
@@ -1619,7 +1619,8 @@ function modes(){if(!freeOK('world',worldOf(theme.id)))return premiumLock(()=>ma
     extra:starsRow(b)+`<span class="meter"><i style="width:${Math.round(b/3*100)}%"></i></span>`+(m.id==='race'?`<span class="rec">Record : ${(k.race||{})[theme.id]||0}</span>`:'')})}).join('')}</div>`;
   $('#bk').onclick=themes;bub.textContent=theme.en+'!';
   $$('.gcard[data-m]').forEach(b=>b.onclick=()=>{const m=MODES.find(x=>x.id===b.dataset.m),go=()=>launch(m.c,MIC[m.id],m.nm,()=>start(m.id));(k.demo||{})[m.id]?go():demo(m.id,go)})}
-function start(m){mode=m;idx=0;errors=0;newWords=[];const d=diff();
+let gEval=0,gSelf=0;
+function start(m){mode=m;idx=0;errors=0;newWords=[];gEval=0;gSelf=0;const d=diff();
   round=m==='phrases'?phrPool(d):shuffle(m==='spell'?spellPool():m==='build'?sentPool():theme.items).slice(0,m==='build'?5:d.n);
   ({learn,find,yesno,bubbles,memory,spell,race,build,phrases})[m]()}
 
@@ -1684,12 +1685,12 @@ async function phrases(){if(idx>=round.length)return finish();
   $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
   const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   const paint=hit=>$$('#phr span').forEach((e,i)=>{const t=phrWords(words[i])[0];const j=phrWords(it.s).indexOf(t);e.className=hit?(hit[i]?'ok':'no'):''});
-  const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
-  $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6);
+  const win=async(pc,how)=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);const L=todayLog(kid());ev('prac');if(how==='self'){L.pr=(L.pr||0)+1;gSelf++}else if(how==='voice'){L.pr=(L.pr||0)+1;gSelf++;ev('say')}else{L.ok++;gEval++;ev('ok');ev('say')}persist();await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
+  $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6,'self');
     hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
     const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
     if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-    if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
+    if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6,'voice')}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
     const r=phrScore(heard,it.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;
     if(r.pc>=need)return win(r.pc);
     tries++;errors++;SFX.bad();anim('sad');busy=true;
@@ -1760,9 +1761,9 @@ function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{con
   if(Math.floor(k.stars/8)>Math.floor(before/8))newSt=giveSticker(k);
   const newly=S.unlockAll?-1:THEMES.findIndex((t,i)=>i>=4&&before<need(i)&&k.stars>=need(i));
   const trophies=checkTrophies(k),badges=checkBadges(k);persist();hdr();return{n,newSt,newly,trophies,badges}}
-function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .xpbar i');if(b)b.style.width=b.dataset.to+'%';xpPrev=null},450);const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
+function endScreen(st,title,sub,r,btns,o={}){gEval=0;gSelf=0;setTimeout(()=>{const b=$('.xpend .xpbar i');if(b)b.style.width=b.dataset.to+'%';xpPrev=null},450);const my=seq,nw=o.words||[],coins=o.coins||0,enc=o.enc||'';
   panel.innerHTML=`<div class="end"><div class="rays" aria-hidden="true"></div><div class="bigstars">${[1,2,3].map(i=>`<span class="${i<=st?'on':''}" style="animation-delay:${i*.25}s">★</span>`).join('')}</div>
-  <h2>${({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]?({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!'})[title]+`<small class="frs">${title}</small>`:title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
+  <h2>${({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!','Belle pratique!':'Nice practice!'})[title]?({'Parfait!':'Perfect!','Bravo!':'Great job!','Bien essayé!':'Good try!','Belle pratique!':'Nice practice!'})[title]+`<small class="frs">${title}</small>`:title}</h2><p class="lead">${sub}</p>${enc?`<p class="enc">${enc}</p>`:''}
   ${xpEndHTML()}<div class="loot">${coins||o.paid?`<span class="lootc" id="lootc">${COIN}<b>+${coins||o.paid}</b></span>`:''}<span class="lootc">${STAR(1)}<b>+${r&&r.n!=null?r.n:st}</b></span></div>
   ${nw.length?`<div class="neww"><small>New words in your album<small class="frs">Nouveaux mots dans ton album</small></small><div>${nw.slice(0,6).map((w,i)=>`<span class="wcard sm" style="animation-delay:${.5+i*.15}s"><span class="pic">${pic(w)}</span><b>${esc(cap(w.en))}</b></span>`).join('')}</div></div>`:''}
   ${o.prog!=null?`<div class="eprog"><small>${o.progLabel}</small><span class="meter big"><i style="width:${o.prog}%;background:var(--green)"></i></span></div>`:''}
@@ -1773,19 +1774,19 @@ function endScreen(st,title,sub,r,btns,o={}){setTimeout(()=>{const b=$('.xpend .
   bobo.classList.add('dance');setTimeout(()=>{if(view==='end')bobo.classList.remove('dance')},3200);SFX.win();confetti(st*25);
   if(coins)setTimeout(()=>{if(my===seq)coinFly(coins,$('#lootc'))},700);
   announce(r);
-  (async()=>{await say(title==='Parfait!'?'Perfect! You are a superstar!':st>=2?'Great job! You did it!':'Good try! You are learning!');if(my!==seq)return;
+  (async()=>{await say(title==='Belle pratique!'?'Nice practice! Keep talking in English!':title==='Parfait!'?'Perfect! You are a superstar!':st>=2?'Great job! You did it!':'Good try! You are learning!');if(my!==seq)return;
     if(enc){await say(enc.replace(/<[^>]+>/g,''));if(my!==seq)return}
     if(r.newSt)await ef('Wow! A new sticker!','Wow! Un nouvel autocollant!');else if(r.newly>=0)await ef('You opened a new world!','Tu as ouvert un nouveau monde!')})()}
 function finish(force,extra=''){view='end';reset();const k=kid();
   const lim=mode==='memory'?[pairsN,pairsN*2]:mode==='bubbles'?[2,5]:[1,3];
   const st=force||(errors<=lim[0]?3:errors<=lim[1]?2:1);
-  const key=theme.id+'.'+mode;k.best[key]=Math.max(k.best[key]||0,st);k.games=(k.games||0)+1;if(st===3)k.perfect=(k.perfect||0)+1;
+  const key=theme.id+'.'+mode;k.best[key]=Math.max(k.best[key]||0,st);k.games=(k.games||0)+1;const onlyPr=gEval===0&&gSelf>0,noFault=!onlyPr&&gSelf===0&&errors===0;if(st===3&&(force||noFault))k.perfect=(k.perfect||0)+1;
   (k.hist=k.hist||[]).unshift({d:Date.now(),t:theme.id,m:mode,st});if(k.hist.length>30)k.hist.length=30;
   ev('game:'+theme.id);ev('mode:'+mode);ev('stars',st);
   const r=award(st),w=WORLDS[worldOf(theme.id)],ws=worldStars(k,w),wmax=9*w.th.length,nm=esc(k.name);
   const enc=st===3?`Wow ${nm}, you are an English superstar!`:st===2?`Super work, ${nm}! A little more for 3 stars!`:`Every try makes you stronger, ${nm}! Try again?`;
   const nxt=MODES.filter(m=>modeOK(m.id)&&m.id!==mode).find(m=>(k.best[theme.id+'.'+m.id]||0)<3);
-  endScreen(st,st===3&&(force||mode==='memory'||errors===0)?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} stars for ${nm}${extra}`,r,
+  endScreen(st,onlyPr?'Belle pratique!':st===3&&(force||noFault)?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} stars for ${nm}${extra}`,r,
     [...(nxt?[['nx','▶ Next: '+nxt.nm+`<small class="frs">Continuer : ${nxt.fr}</small>`,'green',()=>launch(nxt.c,MIC[nxt.id],nxt.fr,()=>start(nxt.id))]]:[]),['re','🔁 Play again<small class="frs">Rejouer</small>','',()=>start(mode)],['om','More games<small class="frs">Autres jeux</small>','ghost',modes],['ot','🗺️ Map<small class="frs">La carte</small>','blue',map]],
     {coins:st*3,words:newWords,enc,prog:Math.min(100,Math.round(ws/wmax*100)),progLabel:`Trophée du monde « ${w.fr} » : ${Math.min(ws,wmax)} / ${wmax} ⭐ (9 ⭐ par thème suffisent)`})}
 async function openChest(){const k=kid(),b=$('#chest');if(!k||k.chest===dayKey()||!b)return;k.chest=dayKey();persist();
@@ -1799,21 +1800,21 @@ const MIS=[
  {id:'new5',en:'Learn 5 new words',fr:'Apprends 5 nouveaux mots',goal:5,ev:'new'},{id:'ok10',en:'Give 10 good answers',fr:'Donne 10 bonnes réponses',goal:10,ev:'ok'},
  {id:'ani3',en:'Find 3 animals',fr:'Reconnais 3 animaux',goal:3,ev:'ok:animals'},{id:'num3',en:'Find 3 numbers',fr:'Reconnais 3 chiffres',goal:3,ev:'ok:numbers'},
  {id:'col',en:'Play with colors',fr:'Révise les couleurs',goal:1,ev:'game:colors'},{id:'mem',en:'Finish a memory game',fr:'Termine un jeu de mémoire',goal:1,ev:'mode:memory'},
- {id:'say5',en:'Say 5 words to the mic',fr:'Prononce 5 mots au micro',goal:5,ev:'say',min:4,mic:1},{id:'song',en:'Sing a song',fr:'Chante une chanson',goal:1,ev:'song'},
+ {id:'say5',en:'Say 5 words to the mic',fr:'Prononce 5 mots au micro',goal:5,ev:'say',min:4,mic:1,alt:'prac5'},{id:'prac5',en:'Practice 5 words out loud',fr:'Entraîne-toi à dire 5 mots à voix haute',goal:5,ev:'prac',min:4,nomic:1},{id:'song',en:'Sing a song',fr:'Chante une chanson',goal:1,ev:'song'},
  {id:'story',en:'Read a story',fr:'Lis une histoire',goal:1,ev:'story',min:5},{id:'st3',en:'Win 3 stars',fr:'Gagne 3 étoiles',goal:3,ev:'stars'},
  {id:'simon',en:'Play Bobo says',fr:'Joue à Bobo dit',goal:1,ev:'simon'},
  {id:'stomp5',en:'Stomp 5 bad guys on the island',fr:'Écrase 5 méchants sur l’île',goal:5,ev:'stomp',isl:1},{id:'sound3',en:'Hear 3 animal sounds',fr:'Écoute le bruit de 3 animaux',goal:3,ev:'sound',isl:1},{id:'quest3',en:'Help 3 island guards',fr:'Réponds à 3 gardiens de l’île',goal:3,ev:'quest',isl:1},{id:'coin10',en:'Pick up 10 coins on the island',fr:'Ramasse 10 pièces sur l’île',goal:10,ev:'coin3d',isl:1},{id:'boss1',en:'Beat a boss',fr:'Bats un boss',goal:1,ev:'boss',isl:1,min:6},{id:'spell2',en:'Spell 2 words',fr:'Épelle 2 mots',goal:2,ev:'spell',min:7},{id:'race',en:'Do a 60-second race',fr:'Fais une course de 60 secondes',goal:1,ev:'mode:race',min:5},
  {id:'crys2',en:'Mine 2 magic crystals on the moon',fr:'Mine 2 cristaux magiques sur la lune',goal:2,ev:'crystal',l2:1,moon:1},{id:'pl2',en:'Finish 2 planet games',fr:'Termine 2 jeux de planètes',goal:2,ev:'game:space',l2:1},
  {id:'irr1',en:'Learn irregular verbs',fr:'Joue aux verbes irréguliers',goal:1,ev:'planet:irr',l2:1},{id:'time1',en:'Visit the Time Planet',fr:'Va sur la planète du temps',goal:1,ev:'planet:time',l2:1},
- {id:'talk3',en:'Say 3 sentences to the mic',fr:'Dis 3 phrases au micro',goal:3,ev:'say2',l2:1,mic:1},{id:'sst3',en:'Win 3 space stars',fr:'Gagne 3 étoiles de l\'espace',goal:3,ev:'sst',l2:1},
+ {id:'talk3',en:'Say 3 sentences to the mic',fr:'Dis 3 phrases au micro',goal:3,ev:'say2',l2:1,mic:1,alt:'prac3s'},{id:'prac3s',en:'Practice 3 sentences out loud',fr:'Entraîne-toi à dire 3 phrases à voix haute',goal:3,ev:'prac',l2:1,nomic:1},{id:'sst3',en:'Win 3 space stars',fr:'Gagne 3 étoiles de l\'espace',goal:3,ev:'sst',l2:1},
  {id:'npc2',en:'Say hi to 2 friends on the moon',fr:'Dis bonjour à 2 amis sur la lune',goal:2,ev:'npc',l2:1,moon:1},{id:'ok12s',en:'Give 12 good answers',fr:'Donne 12 bonnes réponses',goal:12,ev:'ok',l2:1},
  {id:'story2',en:'Read a space story',fr:'Lis une histoire de l\'espace',goal:1,ev:'story2',l2:1},
  {id:'vh2',en:'Play in 2 houses',fr:'Joue dans 2 maisons',goal:2,ev:'game:vil',v:1},{id:'vbuild4',en:'Build 4 sentences',fr:'Construis 4 phrases',goal:4,ev:'vbuild',v:1},
- {id:'vsay3',en:'Say 3 sentences to the mic',fr:'Dis 3 phrases au micro',goal:3,ev:'vsay',v:1,mic:1},{id:'vgift2',en:'Open 2 gifts in the adventure',fr:'Ouvre 2 cadeaux dans l\'aventure',goal:2,ev:'gift',v:1,vil3d:1},
+ {id:'vsay3',en:'Say 3 sentences to the mic',fr:'Dis 3 phrases au micro',goal:3,ev:'vsay',v:1,mic:1,alt:'vprac3'},{id:'vprac3',en:'Practice 3 sentences out loud',fr:'Entraîne-toi à dire 3 phrases à voix haute',goal:3,ev:'prac',v:1,nomic:1},{id:'vgift2',en:'Open 2 gifts in the adventure',fr:'Ouvre 2 cadeaux dans l\'aventure',goal:2,ev:'gift',v:1,vil3d:1},
  {id:'vnpc3',en:'Say hi to 3 animals in the adventure',fr:'Dis bonjour à 3 animaux dans l\'aventure',goal:3,ev:'npc',v:1,vil3d:1},{id:'vok12',en:'Give 12 good answers',fr:'Donne 12 bonnes réponses',goal:12,ev:'ok',v:1},
  {id:'vhello',en:'Visit Hello Square',fr:'Va sur la place du bonjour',goal:1,ev:'vhouse:hello',v:1,vl:2},{id:'vlike',en:'Visit the Yummy Kitchen',fr:'Va dans la cuisine « I like »',goal:1,ev:'vhouse:like',v:1,vl:2},{id:'vprep',en:'Play at the Hide & Seek Bridge',fr:'Joue au pont cache-cache',goal:1,ev:'vhouse:prep',v:1,vl:3},{id:'vsverb',en:'Play at the Sports Center',fr:'Joue au centre sportif',goal:1,ev:'vhouse:sverb',v:1,vl:4},{id:'vtale',en:'Visit the Storyteller',fr:'Va chez le conteur',goal:1,ev:'vhouse:tale',v:1,vl:6}];
 function hashS(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return h>>>0}
-function missions(k){const d=dayKey(),L2=!!(k.lv===5&&lvl2Open(k)),LVv=!L2&&!!LVDEF[k.lv]&&lvOpen(k,k.lv),key=L2?'mis2':LVv?'misV'+k.lv:'mis';if(k[key]&&k[key].d===d)return k[key];const age=diff().age,pool=MIS.filter(m=>(!m.min||age>=m.min)&&(!m.mic||micOK)&&(L2?!!m.l2:LVv?!!m.v&&(!m.vl||m.vl===k.lv):!m.l2&&!m.v));let h=hashS(d+k.id);const pick=[];
+function missions(k){const d=dayKey(),L2=!!(k.lv===5&&lvl2Open(k)),LVv=!L2&&!!LVDEF[k.lv]&&lvOpen(k,k.lv),key=L2?'mis2':LVv?'misV'+k.lv:'mis';const hasMic=!!SR&&!k.noMic&&micOK;if(k[key]&&k[key].d===d){if(!hasMic)k[key].list.forEach(m=>{const def=MIS.find(x=>x.id===m.id);if(def&&def.mic&&def.alt){m.id=def.alt;if(m.p>=MIS.find(x=>x.id===def.alt).goal&&!m.done)m.done=1}});return k[key]}const age=diff().age,pool=MIS.filter(m=>(!m.min||age>=m.min)&&(!m.mic||hasMic)&&(!m.nomic||!hasMic)&&(L2?!!m.l2:LVv?!!m.v&&(!m.vl||m.vl===k.lv):!m.l2&&!m.v));let h=hashS(d+k.id);const pick=[];
   while(pick.length<3&&pool.length){pick.push(pool.splice(h%pool.length,1)[0]);h=(Math.imul(h,48271)>>>0)||7}
   const fk=L2?'moon':LVv?'vil3d':'isl';if(!pick.some(m=>m[fk])){const isl=pool.filter(m=>m[fk]&&m.id!=='boss1');if(isl.length)pick[pick.length-1]=isl[h%isl.length]}
   k[key]={d,list:pick.map(m=>({id:m.id,p:0})),told:''};persist();return k[key]}
@@ -2692,7 +2693,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.13b';const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.13c';const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3094,10 +3095,10 @@ function lvlHTML(k){const L=xpLv(k),t=titleOf(L);return `${t[2]} <b>Lv. ${L}</b>
 function xpEndHTML(){const k=kid();if(!k)return'';const L=xpLv(k),t=titleOf(L),P=xpPrev;const from=P?(P.lv<L?0:P.pc):xpPc(k);
   return `<div class="xpend"><span class="xpt">${t[2]} Level <b>${L}</b></span><span class="xpbar big"><i data-to="${xpPc(k)}" style="width:${from}%"></i></span><span class="xpg">${P?'+'+P.v+' XP':''}</span></div>`}
 /* --- lecture à voix haute pour ceux qui ne lisent pas encore --- */
-let rdLast=null,rdT=0;
+let rdLast=null,rdT=0,rdScr=0,rdMoved=false;let rdMX=-1,rdMY=-1;document.addEventListener('mousemove',e=>{if(rdMX>=0&&Math.abs(e.clientX-rdMX)+Math.abs(e.clientY-rdMY)>3)rdMoved=true;rdMX=e.clientX;rdMY=e.clientY},true);
 function rdOn(){return isPetit()||!!(kid()&&kid().nr)}
-function readAloud(e){if(!rdOn()||S.noRead)return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
-  if(el.id==='mic')return;const frEl=[...el.querySelectorAll('.frs,.gtx small')];let frT='';if(frEl.length&&!el.getAttribute('aria-label')){const cl=el.cloneNode(true);cl.querySelectorAll('.frs,.gtx small').forEach(x=>x.remove());frT=frEl.map(x=>x.innerText).join(' ').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').trim();var enT=cl.innerText}let t=(frT?enT:(el.getAttribute('aria-label')||el.innerText||'')).replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;try{hush();if(frT){const my2=seq;Promise.resolve(say(t)).then(()=>{if(seq===my2&&rdLast===el)fr(frT)})}else fr(t)}catch(_){}return true}
+function readAloud(e){if(!rdOn()||S.noRead)return;if(!e.hold&&e.type==='mouseover'&&(Date.now()-rdScr<1500||!rdMoved))return;const el=e.target.closest&&e.target.closest('button,.tileb,.gcard,.kidb,.mode,a[href]');if(!el||el===rdLast||el.closest('#w3quiz .qch'))return;const now=Date.now();if(now-rdT<450)return;
+  if(el.id==='mic')return;const frEl=[...el.querySelectorAll('.frs,.gtx small')];let frT='';if(frEl.length&&!el.getAttribute('aria-label')){const cl=el.cloneNode(true);cl.querySelectorAll('.frs,.gtx small').forEach(x=>x.remove());frT=frEl.map(x=>x.innerText).join(' ').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').trim();var enT=cl.innerText}let t=(frT?enT:(el.getAttribute('aria-label')||el.innerText||'')).replace(/\((E|Entrée|Espace|Échap)\b[^)]*\)/g,'').replace(/ \d\/4/,'').replace(/[\u{1F000}-\u{1FFFF}☀-➿️←→▶◀▲▼✕○⤒★☆·]/gu,' ').replace(/\s+/g,' ').trim();if(!t||t.length>70||/^[\d\s\/]+$/.test(t))return;rdLast=el;rdT=now;const qz=f=>{say.quiet=1;try{return f()}finally{say.quiet=0}};try{hush();if(frT){const my2=seq;Promise.resolve(qz(()=>say(t))).then(()=>{if(seq===my2&&rdLast===el)qz(()=>fr(frT))})}else qz(()=>fr(t))}catch(_){}return true}
 let rdTouch=0,rdHold=null;
 document.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse')return;rdTouch=Date.now();clearTimeout(rdHold);const tg=e.target;if(!rdOn()||S.noRead||tg.closest('#w3joy,#w3j,canvas'))return;rdHold=setTimeout(()=>{rdLast=null;rdT=0;rdTouch=0;if(readAloud({target:tg,hold:1}))rdEat=Date.now()},550)},true);
 let rdEat=0;document.addEventListener('click',e=>{if(Date.now()-rdEat<2500){rdEat=0;e.preventDefault();e.stopPropagation()}},true);
@@ -3632,11 +3633,11 @@ function vilPlay(id){if(!freeOK('house',id))return premiumLock(()=>vilMenu(stOf(
       const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
       const sp=()=>{hush();say(v.s)};$('#again').onclick=()=>{if(!busy)sp()};$('#skip').onclick=()=>{errs++;hush();nextQ(0)};
       const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});
-      const win=async()=>{busy=true;ev('vsay');ev('say2');SFX.good();act('clap',1200);confetti();coinAdd(2);ev('ok');await say(rand(GOOD));if(my===seq){busy=false;nextQ(1)}};
-      $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win();hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
+      const win=async how=>{busy=true;ev('prac');if(how==='self'){gSelf++}else if(how==='voice'){gSelf++;ev('vsay');ev('say2')}else{gEval++;ev('vsay');ev('say2');ev('ok')}SFX.good();act('clap',1200);confetti();coinAdd(2);await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(GOOD));if(my===seq){busy=false;nextQ(1)}};
+      $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win('self');hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
         const heard=await listen(9000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
         if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-        if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win()}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");busy=false;return}
+        if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win('voice')}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");busy=false;return}
         const r=phrScore(heard,v.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win();
         tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;if(tries>=3){await say('Good try! '+v.s);if(my===seq){busy=false;nextQ(0)}return}
         await ef('Almost! Listen and say it again.','Presque! Écoute et redis-le.');if(my!==seq)return;await say(v.s);busy=false};
@@ -3646,7 +3647,7 @@ function vilPlay(id){if(!freeOK('house',id))return premiumLock(()=>vilMenu(stOf(
 function vilFinish(id,errs,total){const k=kid(),H=stOf(id),LV=LVDEF[H.L],doneB=lvDone(k,H.L),st=errs<=Math.max(1,total/6)?3:errs<=total/2?2:1;k.vbest=k.vbest||{};const was=k.vbest[id]||0;k.vbest[id]=Math.max(was,st);
   ev('game:vil');ev('vhouse:'+id);ev('stars',st);const r=award(st);if(!r.newSt&&Math.random()<.3)r.newSt=giveSticker(k,true);persist();
   const hi=LV.st.findIndex(h=>h.id===id),nx=LV.st[hi+1];if(!was&&nx)setTimeout(()=>toast(`<span class="medal gold">${nx.i}</span><div><small>New house open!</small><b>${esc(nx.fr)}</b></div>`),2600);
-  view='end';reset();endScreen(st,st===3&&errs===0?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`${H.i} ${esc(H.en)}`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>vilPlay(id)],['vb',SPRET==='vadv'?`${LV.i} Back<small class="frs">Retour à l'aventure</small>`:`${LV.i} Houses<small class="frs">Les maisons</small>`,'blue',()=>SPRET==='vadv'?vilAdv(H.L):vilMenu(H.L)]],{coins:st*3,enc:''})}
+  view='end';reset();endScreen(st,gEval===0&&gSelf>0?'Belle pratique!':st===3&&errs===0&&!gSelf?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`${H.i} ${esc(H.en)}`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>vilPlay(id)],['vb',SPRET==='vadv'?`${LV.i} Back<small class="frs">Retour à l'aventure</small>`:`${LV.i} Houses<small class="frs">Les maisons</small>`,'blue',()=>SPRET==='vadv'?vilAdv(H.L):vilMenu(H.L)]],{coins:st*3,enc:''})}
 /* --- examens du village (un par maison) --- */
 const vExReady=(k,id)=>S.unlockAll||k.test||((k.vbest||{})[id]||0)>0;
 function examHubV(L=2){view='examhub';reset();hdr();const k=kid();if(!k)return profiles();L=LVDEF[L]?L:2;const LV=LVDEF[L];
@@ -3982,11 +3983,11 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
     $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
     const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
     const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});
-    const win=async pc=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('ok');ev('say2');await say(rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
-    $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6);hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
+    const win=async(pc,how)=>{busy=true;SFX.good();act('clap',1300);confetti();coinAdd(pc>=.99?2:1);ev('prac');if(how==='self'){gSelf++}else if(how==='voice'){gSelf++;ev('say2')}else{gEval++;ev('ok');ev('say2')}await say(how==='self'?rand(['Good practice!','Nice! Keep practicing!']):how==='voice'?rand(['Good try! I heard you!','Nice try!']):rand(pc>=.99?['Perfect!','Wow, perfect sentence!','Amazing!']:GOOD));if(my===seq){busy=false;next()}};
+    $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return win(.6,'self');hush();busy=true;setMic(true);bub.textContent='I am listening…';paint(null);await wait(250);
       const heard=await listen(12000,{phrase:1});if(my!==seq)return;setMic(false);busy=false;
       if(heard===null){micOK=false;setMic(false);bub.textContent='No microphone? Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
-      if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6)}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
+      if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win(.6,'voice')}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis la phrase un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and say the whole sentence!","Je n'ai rien entendu. Approche-toi et dis toute la phrase!");busy=false;return}
       const r=phrScore(heard,q.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win(r.pc);
       tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;
       if(tries>=3){await say('Good try! '+q.s);if(my===seq){busy=false;next()}return}
