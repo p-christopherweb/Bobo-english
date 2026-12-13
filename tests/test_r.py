@@ -7,7 +7,8 @@ def P(p,st,fake=False):
   b=p.chromium.launch();pg=b.new_page(viewport={'width':1100,'height':850});errs=[];pg.on('pageerror',lambda e:errs.append(str(e)[:150]))
   pg.route('**/fonts.*/**',lambda r:r.abort())
   if fake:pg.add_init_script(FAKE_SR)
-  pg.add_init_script("window.SAID=[];speechSynthesis.speak=u=>{SAID.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();u.onend&&u.onend()},10)};if(!sessionStorage.x){sessionStorage.x=1;localStorage.setItem('bobo-english-v2',%s)}"%json.dumps(json.dumps(st)))
+  pg.add_init_script("window.SAID=[];speechSynthesis.speak=u=>{SAID.push(u.text);setTimeout(()=>{u.onstart&&u.onstart();u.onend&&u.onend()},10)}")
+  pg.goto(base);pg.evaluate("s=>{localStorage.clear();localStorage.setItem('bobo-english-v2',s)}",json.dumps(st));pg.wait_for_timeout(300)
   pg.goto(base);pg.wait_for_timeout(900);return b,pg,errs
 K=lambda pg:json.loads(pg.evaluate("localStorage['bobo-english-v2']"))['kids'][0]
 def mis(pg):

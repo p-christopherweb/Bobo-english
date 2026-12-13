@@ -93,6 +93,14 @@ Matrice complète, avec les cas non testés : `TEST_MATRIX.md`.
 
 **Décisions produit encore ouvertes** : règle des 100 % (configurable ? 80 % ?), bouton « Continuer » et activité recommandée au premier plan, pause/reprise des chansons, harmonisation graphique.
 
+## 13 décembre 2026 (d) — Correctif C01 : bonus de fin perdu en quittant vite
+Version `2026.12.13d`.
+- **Cause confirmée dans le code** : `endScreen()` versait les pièces bonus avec `setTimeout(…700 ms)` **et** `if(my===seq)`. Toute navigation pendant ces 700 ms (Accueil, parents, changement de joueur, rechargement) changeait `seq` ou fermait la page, et le bonus n'était jamais versé. En plus, `coinFly()` créditait les pièces seulement **à la fin de l'animation** (≈ 0,7 à 1,5 s) en utilisant `kid()` à ce moment-là : un rechargement les perdait, et un changement de joueur pendant le vol les aurait données au mauvais enfant. Ça touchait aussi les histoires, chansons, Bobo says, coffres, missions et défis de la maison.
+- **Correction** : le gain est enregistré tout de suite (`coinAdd` → `persist`) pour le profil propriétaire. L'animation (`coinFx`) ne fait que montrer un gain déjà enregistré. Aucun délai allongé, aucune sortie bloquée, aucune compensation rétroactive.
+- **Reproduit sur la 2026.12.13c** (sortie à environ 130 ms) : Find it 27 → 33 au lieu de 42 ; Say the sentence 27 → 31 au lieu de 40. Contrôle sans sortie : 42.
+- **Vérifié sur la 2026.12.13d** : 42 / 40 dans les 9 scénarios (Accueil, pratique, rechargement immédiat, parents, changement de joueur, Rejouer, dernier bouton, sans sortie, animation réduite), en mémoire et après rechargement. Étoiles 5 → 8. L'autre profil reste à 100 (aucun versement au mauvais enfant). Double-clic sur la dernière réponse : aucun double versement.
+- Déjà immédiats, donc non modifiés : défi en famille (`duelEnd`), étoiles, XP, missions et badges (`award`).
+
 **Prochaines étapes**
 1. Chris choisit le type de compte Play Console.
 2. ⬜ Suppression des données et consentement parental (P0-E).

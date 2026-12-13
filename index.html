@@ -1727,12 +1727,12 @@ async function memory(){view='game';reset();const my=seq,d=diff();pairsN=d.pairs
 
 /* ---------- pièces, badges, trophées ---------- */
 function coinAdd(n){const k=kid();if(!k)return;k.coins=(k.coins||0)+n;persist();{const h=document.getElementById('hcoins');if(h)h.textContent=k.coins}const c=$('#coins');if(c){c.textContent=k.coins;const p=$('#coinPill');p.classList.remove('bump');void p.offsetWidth;p.classList.add('bump')}}
-function coinFly(n,from){const k=kid();if(!k)return;const p=$('#coinPill');if(!p||p.hidden||S.calm){coinAdd(n);return}
+function coinFly(n,from){const k=kid();if(!k)return;coinAdd(n);coinFx(n,from)}
+function coinFx(n,from){const p=$('#coinPill');if(!p||p.hidden||S.calm)return;
   const tr=p.getBoundingClientRect(),f=(from&&from.isConnected?from:panel).getBoundingClientRect(),cnt=Math.min(n,12);
   for(let i=0;i<cnt;i++){const c=document.createElement('span');c.className='flycoin';c.innerHTML=COIN;c.style.left=f.left+f.width/2+(Math.random()*60-30)+'px';c.style.top=f.top+f.height/2+(Math.random()*40-20)+'px';document.body.appendChild(c);
     setTimeout(()=>{c.style.left=tr.left+tr.width/2-12+'px';c.style.top=tr.top+tr.height/2-12+'px';c.style.transform='scale(.6)';c.style.opacity='.5'},40+i*70);
-    setTimeout(()=>{c.remove();SFX.coin()},720+i*70)}
-  setTimeout(()=>coinAdd(n),720+cnt*70)}
+    setTimeout(()=>{c.remove();SFX.coin()},720+i*70)}}
 function worldStars(k,w){return w.th.reduce((s,id)=>s+MODES.reduce((a,m)=>a+(k.best[id+'.'+m.id]||0),0),0)}
 function checkTrophies(k){k.trophies=k.trophies||[];const out=[];WORLDS.forEach(w=>{if(!k.trophies.includes(w.id)&&worldStars(k,w)>=9*w.th.length){k.trophies.push(w.id);out.push(w)}});return out}
 const BADGES=[
@@ -1772,7 +1772,7 @@ function endScreen(st,title,sub,r,btns,o={}){gEval=0;gSelf=0;setTimeout(()=>{con
   <div class="row">${btns.map(b=>`<button class="btn ${b[2]}" id="e_${b[0]}">${b[1]}</button>`).join('')}</div></div>`;
   {const t0=Date.now();btns.forEach(b=>$('#e_'+b[0]).onclick=e=>{if(Date.now()-t0<700)return;b[3](e)})}
   bobo.classList.add('dance');setTimeout(()=>{if(view==='end')bobo.classList.remove('dance')},3200);SFX.win();confetti(st*25);
-  if(coins)setTimeout(()=>{if(my===seq)coinFly(coins,$('#lootc'))},700);
+  if(coins){coinAdd(coins);setTimeout(()=>{if(my===seq)coinFx(coins,$('#lootc'))},700)}
   announce(r);
   (async()=>{await say(title==='Belle pratique!'?'Nice practice! Keep talking in English!':title==='Parfait!'?'Perfect! You are a superstar!':st>=2?'Great job! You did it!':'Good try! You are learning!');if(my!==seq)return;
     if(enc){await say(enc.replace(/<[^>]+>/g,''));if(my!==seq)return}
@@ -2693,7 +2693,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.13c';const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.13d';const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);

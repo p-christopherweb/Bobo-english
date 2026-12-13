@@ -17,5 +17,9 @@ Prérequis : `pip install playwright && playwright install chromium`
 | `test_mem.py` | Memory : 2 paires ratées → « Bravo! » (3 ⭐) ; 0 ratée → « Parfait! » |
 | `test_hov.py` | Non-lecteur : un survol volontaire lit « Yes / Oui » sans remplacer la question |
 
+| `test_c01.py` | Bonus de fin : sortie 120-140 ms après le bilan (Accueil, parents, changement de joueur, rechargement, boutons de fin), animation réduite, et contrôle sans sortie. Vérifie les pièces **en mémoire et après rechargement** et que l'autre profil n'est pas crédité. Lancer avec `all` ou une liste d'indices (`0,1,3`). |
+
+Note sur les tests : ne pas ré-injecter les données de départ à chaque chargement avec `add_init_script` + `sessionStorage`. Chromium peut ne pas avoir encore enregistré `sessionStorage` au rechargement, ce qui réinjecte l'état initial et ressemble à une perte de progrès. `test_c01.py` écrit les données une seule fois.
+
 Lancer : `python3 tests/test_tadv.py` (et ainsi de suite). Chaque script affiche ses résultats et la liste des erreurs JavaScript, qui doit être vide.
 Limite : three.js vient d'un CDN. Sans internet, la 3D elle-même n'est pas testée, seulement le comportement de repli.
