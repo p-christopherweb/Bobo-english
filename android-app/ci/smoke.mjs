@@ -17,7 +17,13 @@ async function connect() {
     if (pid) { const m = sh(`adb shell "cat /proc/net/unix | grep webview_devtools_remote_${pid} || true"`).match(/@?(webview_devtools_remote_\d+)/); if (m) sock = m[1]; }
     if (!sock) await sleep(1000);
   }
-  if (!sock) throw new Error('socket DevTools du WebView introuvable');
+  if (!sock) {
+    shot('sans-devtools');
+    log('Diagnostic pidof', sh(`adb shell pidof ${PKG} || true`));
+    log('Diagnostic sockets', sh(`adb shell "cat /proc/net/unix 2>&1 | grep -a -i devtools || echo aucun"`));
+    log('Diagnostic activité', sh(`adb shell "dumpsys activity activities | grep -E 'ResumedActivity' | head -3"`));
+    throw new Error('socket DevTools du WebView introuvable');
+  }
   sh('adb forward --remove-all || true'); sh(`adb forward tcp:9222 localabstract:${sock}`);
   let targets = [];
   for (let i = 0; i < 30; i++) { try { targets = await (await fetch('http://127.0.0.1:9222/json')).json(); if (targets.find(t => t.type === 'page')) break; } catch (e) {} await sleep(1000); }
@@ -30,12 +36,12 @@ async function connect() {
     if (m.method === 'Runtime.consoleAPICalled' && m.params.type === 'error') errors.push(m.params.args.map(a => a.value ?? a.description).join(' ')); };
   const send = (method, params = {}) => new Promise(r => { const i = ++id; pend.set(i, r); ws.send(JSON.stringify({ id: i, method, params })); });
   await send('Runtime.enable');
-  const ev = async (expr, timeout = 15000) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, timeout });
+  const ev = async (expr, timeout = 15000) => { const r = await Promise.race([new Promise(res => setTimeout(() => res({ result: { result: { value: 'DÉLAI DÉPASSÉ' } } }), timeout + 5000)), send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, timeout })]);
     if (r.result && r.result.exceptionDetails) return 'EXCEPTION ' + (r.result.exceptionDetails.exception || {}).description; return r.result && r.result.result ? r.result.result.value : r; };
   for (let i = 0; i < 40; i++) { if (await ev("!!window.BOBO_APP&&document.readyState==='complete'")) break; await sleep(500); }
   return { ev, errors, close: () => ws.close() };
 }
-const launch = async () => { sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await sleep(2500); return connect(); };
+const launch = async () => { sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await sleep(6000); return connect(); };
 const mk = (i, n, o = {}) => ({ id: i, name: n, age: 6, av: '🦄', stars: 5, stickers: [], best: {}, words: {}, badges: [], trophies: [], chests: [], cnt: {}, demo: {}, hist: [], lvl: 0, coins: 30, streak: 0, days: 1, last: '', owned: [], wear: {}, lv: 1, lvm: 1, chest: '2099-01-01', ...o });
 const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorAll('button,.btn,.gcard,a')].filter(e=>{const r=e.getBoundingClientRect();return e.offsetParent&&r.width>0&&(r.right>w+1||r.left<-1)}).map(e=>(e.id||e.className||e.tagName)+':'+(e.innerText||'').slice(0,18).replace(/\\n/g,' '));return {vw:w,scrollW:document.documentElement.scrollWidth,coupes:bad.slice(0,8)}})()`;
 
