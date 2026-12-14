@@ -40,6 +40,8 @@ def perms(s):
     s = re.sub(r'\s*<uses-permission android:name="android.permission.INTERNET"\s*/>', '', s)
     extra = ('\n    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />'
              '\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
+             # nécessaire pour que la vue web obtienne le micro (enregistrement des examens) ; permission normale, sans demande
+             '\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />'
              '\n    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />'
              '\n    <queries>'
              '\n        <intent><action android:name="android.speech.RecognitionService" /></intent>'
