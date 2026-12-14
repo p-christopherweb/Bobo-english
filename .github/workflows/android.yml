@@ -32,6 +32,8 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
       - name: Installer les dépendances
         run: npm install --no-audit --no-fund --legacy-peer-deps && npm ls --depth=0 || true
       - name: SDK Android 36
