@@ -51,10 +51,24 @@ def main():
     if 'T3URL+' in s:
         sys.exit('prepare_www: un autre chargement de three.js par CDN reste à remplacer')
     # 4) version Android : pas de compte, pas de synchro, pas d'ElevenLabs
-    s = rep(s, 'const FB_CFG={', 'const FB_CFG=window.BOBO_PLAY?null:{')
+    # la synchro ne démarre jamais (aucune connexion possible) et le réseau multijoueur reste coupé
+    s = rep(s, '\nsyInit();\n', '\nif(!window.BOBO_PLAY)syInit();\n')
+    s = rep(s, 'const netOK=()=>!!(RTDB_URL&&SY.user);', 'const netOK=()=>!window.BOBO_PLAY&&!!(RTDB_URL&&SY.user);')
     s = rep(s, 'const useEL=()=>S.el&&', 'const useEL=()=>!window.BOBO_PLAY&&S.el&&')
     # le petit indicateur de volume ouvrirait le micro en même temps que la reconnaissance d'Android : désactivé dans l'app
     s = rep(s, 'function micVol(on){', 'function micVol(on){if(window.BOBO_PLAY&&window.Capacitor)return;')
+    # accès en lecture pour le pont natif (écran courant) et pour les tests sur émulateur
+    s = rep(s, "\nif(/[?&]dbg\\b/.test(location.search))window.BD=",
+            "\nif(window.BOBO_PLAY)window.BOBO_APP={get view(){return view},get S(){return S},persist,APPV,loadThree,loadGLTF,recAudio,useEL,stopListen:()=>{try{listen.stop&&listen.stop()}catch(e){}}};"
+            "\nif(/[?&]dbg\\b/.test(location.search))window.BD=")
+    # messages du micro adaptés à Android (la version web parle du navigateur et de Windows)
+    a = s.index("<br>'+({NotAllowedError:'Le micro est <b>bloqué</b>.")
+    b = s.index("(Confidentialité → Microphone).')", a) + len("(Confidentialité → Microphone).')")
+    s = s[:a] + ("<br>'+(window.BOBO_PLAY?({NotAllowedError:'Le micro est <b>refusé</b>. Paramètres d’Android → Applications → Bobo English → Autorisations → Micro → <b>Autoriser</b>.',"
+                 "NotFoundError:'Aucun micro trouvé sur cet appareil.',NotReadableError:'Le micro est occupé : ferme les autres applis qui l’utilisent (appel, enregistreur), puis réessaie.'}[n]"
+                 "||'Vérifie l’autorisation du micro : Paramètres d’Android → Applications → Bobo English → Autorisations.'):") + s[a+len("<br>'+"):b] + ")" + s[b:]
+    s = rep(s, r'''Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro.''',
+            r'''Le micro n'est pas disponible"+(window.BOBO_PLAY?" : un parent peut l'autoriser dans Paramètres d'Android → Applications → Bobo English → Autorisations.":" : ouvre Bobo avec son raccourci et accepte le micro.")+"''')
     # 5) masquer ce qui n'existe pas dans l'app (synchro, duel en ligne, réglages techniques)
     css = ('<style>html.play #syc,html.play #onl,html.play details.tech{display:none!important}'
            'html.play body{-webkit-user-select:none;user-select:none}</style>')

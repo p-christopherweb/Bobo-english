@@ -71,20 +71,20 @@
   function vis(el){return el&&el.offsetParent!==null&&!el.hidden}
   if(App){
     App.addListener('backButton',function(){
-      var v=(typeof view!=='undefined')?view:'';
+      var v=(window.BOBO_APP&&BOBO_APP.view)||'';
       if(v==='pause')return; /* écran de pause (durée limite) : le Retour ne le contourne pas */
       var bk=document.getElementById('bk');
       if(vis(bk)){bk.click();return}
       var w3=document.getElementById('w3home');if(vis(w3)){w3.click();return}
       var home=document.getElementById('homeBtn');
-      if(v&&v!=='hub'&&v!=='profiles'&&vis(home)){home.click();return}
+      if(v!=='hub'&&v!=='profiles'&&vis(home)){home.click();return}
       App.minimizeApp();
     });
     App.addListener('appStateChange',function(s){
       if(s&&s.isActive)return;
       try{var pb=document.getElementById('kpz');if(vis(pb)&&/Pause/.test(pb.textContent))pb.click()}catch(e){}
       try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
-      try{typeof listen!=='undefined'&&listen.stop&&listen.stop()}catch(e){}
+      try{window.BOBO_APP&&BOBO_APP.stopListen()}catch(e){}
     });
   }
 })();

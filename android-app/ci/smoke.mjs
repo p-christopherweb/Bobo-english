@@ -32,7 +32,7 @@ async function connect() {
   await send('Runtime.enable');
   const ev = async (expr, timeout = 15000) => { const r = await send('Runtime.evaluate', { expression: expr, awaitPromise: true, returnByValue: true, timeout });
     if (r.result && r.result.exceptionDetails) return 'EXCEPTION ' + (r.result.exceptionDetails.exception || {}).description; return r.result && r.result.result ? r.result.result.value : r; };
-  for (let i = 0; i < 40; i++) { if (await ev("typeof S!=='undefined'&&document.readyState==='complete'")) break; await sleep(500); }
+  for (let i = 0; i < 40; i++) { if (await ev("!!window.BOBO_APP&&document.readyState==='complete'")) break; await sleep(500); }
   return { ev, errors, close: () => ws.close() };
 }
 const launch = async () => { sh(`adb shell am start -W -n ${PKG}/.MainActivity`); await sleep(2500); return connect(); };
@@ -44,11 +44,11 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   log('Permissions déclarées', sh(`adb shell dumpsys package ${PKG} | grep -E "android.permission|targetSdk" | sort -u | tr -s " " | head -20`).split('\n').map(s => s.trim()));
   log('Hors ligne', 'l\'app ne déclare pas INTERNET : chaque test ci-dessous se fait sans réseau pour l\'app');
   let A = await launch(); shot('premier-lancement');
-  log('Version / app native / classe play', await A.ev("[APPV,!!(window.Capacitor&&Capacitor.isNativePlatform()),document.documentElement.className]"));
-  log('Synchro, duel en ligne, ElevenLabs (doivent être absents)', await A.ev("({FB_CFG:FB_CFG===null,syc:(()=>{const e=document.getElementById('syc');return e?getComputedStyle(e).display:'absent'})(),onl:(()=>{const e=document.getElementById('onl');return e?getComputedStyle(e).display:'absent'})(),useEL:useEL()})"));
+  log('Version / app native / classe play', await A.ev("[BOBO_APP.APPV,!!(window.Capacitor&&Capacitor.isNativePlatform()),document.documentElement.className]"));
+  log('Synchro, duel en ligne, ElevenLabs (doivent être absents)', await A.ev("({syc:(()=>{const e=document.getElementById('syc');return e?getComputedStyle(e).display:'absent'})(),onl:(()=>{const e=document.getElementById('onl');return e?getComputedStyle(e).display:'absent'})(),useEL:BOBO_APP.useEL()})"));
   log('Police Baloo 2 chargée localement', await A.ev("document.fonts.ready.then(()=>document.fonts.check('700 20px \"Baloo 2\"'))"));
   log('WebGL', await A.ev("(()=>{const c=document.createElement('canvas');const g=c.getContext('webgl2')||c.getContext('webgl');return g?(g.getParameter(g.VERSION)+' · '+(g.getParameter(g.RENDERER))):'aucun'})()"));
-  log('three.js + GLTFLoader livrés (sans réseau)', await A.ev("Promise.all([loadThree(),loadGLTF()]).then(([t,g])=>'three r'+t.REVISION+' · GLTFLoader '+(typeof g)).catch(e=>'ÉCHEC '+e)", 30000));
+  log('three.js + GLTFLoader livrés (sans réseau)', await A.ev("Promise.all([BOBO_APP.loadThree(),BOBO_APP.loadGLTF()]).then(([t,g])=>'three r'+t.REVISION+' · GLTFLoader '+(typeof g)).catch(e=>'ÉCHEC '+e)", 30000));
   log('Voix Android (TTS) : voix disponibles', await A.ev("new Promise(r=>setTimeout(()=>r(speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).length+' en anglais / '+speechSynthesis.getVoices().length+' au total'),3000))"));
   log('Voix Android (TTS) : « Hello! » prononcé', await A.ev("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hello! I am Bobo.');u.lang='en-US';const ev=[];u.onstart=()=>ev.push('start');u.onend=()=>{ev.push('end');r(ev.join('→'))};u.onerror=e=>{ev.push('error:'+e.error);r(ev.join('→'))};speechSynthesis.speak(u);setTimeout(()=>r(ev.join('→')+' (délai 10 s)'),10000)})", 15000));
   // micro : refusé d'abord, puis autorisé
@@ -60,22 +60,22 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   log('Reconnaissance vocale, micro refusé', await pRefus);
   sh(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
   log('Reconnaissance vocale, micro autorisé (émulateur sans voix réelle)', await A.ev(srTest, 15000));
-  log('Enregistrement d\'examen (getUserMedia + MediaRecorder), micro autorisé', await A.ev("recAudio(1500).then(b=>b?('blob '+b.size+' octets, '+b.type+', volume max '+Math.round(b.peak*100)+' %'):'aucun son').catch(e=>'ÉCHEC '+e)", 15000));
+  log('Enregistrement d\'examen (getUserMedia + MediaRecorder), micro autorisé', await A.ev("BOBO_APP.recAudio(1500).then(b=>b?('blob '+b.size+' octets, '+b.type+', volume max '+Math.round(b.peak*100)+' %'):'aucun son').catch(e=>'ÉCHEC '+e)", 15000));
 
   // profil, jeux, bouton Retour
   await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé'), mk('b', 'Milo', { av: '🐼' })], cur: 'a' }))}),location.reload(),1)`);
   A.close(); await sleep(3000); A = await connect(); await sleep(1500);
-  log('Accueil après création des profils', await A.ev("[view,document.querySelector('#cont')&&document.querySelector('#cont').innerText.replace(/\\n/g,' | ')]")); shot('accueil');
+  log('Accueil après création des profils', await A.ev("[BOBO_APP.view,document.querySelector('#cont')&&document.querySelector('#cont').innerText.replace(/\\n/g,' | ')]")); shot('accueil');
   log('Débordement à l\'accueil (taille par défaut)', await A.ev(overflow));
   await A.ev("document.querySelector('#cont').click(),1"); await sleep(1800);
   await A.ev("(()=>{const g=[...document.querySelectorAll('.btn.green')].find(x=>x.offsetParent&&/Got it/.test(x.innerText));g&&g.click();return 1})()"); await sleep(1500);
-  log('Jeu ouvert par Continuer', await A.ev("view")); shot('jeu');
+  log('Jeu ouvert par Continuer', await A.ev("BOBO_APP.view")); shot('jeu');
   sh('adb shell input keyevent 4'); await sleep(1200);
-  log('Retour Android depuis le jeu →', await A.ev("view"));
+  log('Retour Android depuis le jeu →', await A.ev("BOBO_APP.view"));
   sh('adb shell input keyevent 4'); await sleep(1200);
   log('Retour Android depuis l\'accueil → app en arrière-plan', sh(`adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1`));
   sh(`adb shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
-  log('Retour dans l\'app : écran', await A.ev("view"));
+  log('Retour dans l\'app : écran', await A.ev("BOBO_APP.view"));
 
   // chanson : pause en arrière-plan
   await A.ev("(()=>{const c=document.querySelector('.gcard[data-a=\"songs\"]');c&&c.click();return 1})()"); await sleep(900);
@@ -98,16 +98,16 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
     const st = await A.ev("({w3:document.documentElement.classList.contains('w3mode'),canvas:!!document.querySelector('canvas'),msg:((document.querySelector('.gfxo')||{}).innerText||'').slice(0,60)})");
     lv.push({ niveau: L, carte: card, ...st }); shot('monde3d-niveau' + L);
     sh('adb shell input keyevent 4'); await sleep(1500);
-    const back = await A.ev('view'); lv[lv.length - 1].apresRetour = back;
+    const back = await A.ev('BOBO_APP.view'); lv[lv.length - 1].apresRetour = back;
     if (back !== 'hub') { await A.ev("document.querySelector('#homeBtn')&&document.querySelector('#homeBtn').click(),1"); await sleep(800); }
   }
   log('Mondes avancés (aventures 3D)', lv);
 
   // persistance : fermeture forcée, redémarrage
-  await A.ev("(S.kids[0].coins=777,persist(),1)");
+  await A.ev("(BOBO_APP.S.kids[0].coins=777,BOBO_APP.persist(),1)");
   A.close(); sh(`adb shell am force-stop ${PKG}`); await sleep(1500);
   A = await launch();
-  log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[S.kids[0].coins,S.kids[0].name,view]"));
+  log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[BOBO_APP.S.kids[0].coins,BOBO_APP.S.kids[0].name,BOBO_APP.view]"));
 
   // tailles d'écran
   const sizes = [['390 px (téléphone étroit)', '1080x2340', 443], ['412 px (grand téléphone)', '1080x2400', 420], ['800 px (tablette)', '1600x2560', 320]];

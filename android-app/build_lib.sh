@@ -3,10 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf lib && mkdir -p lib/baloo
-echo "export * from 'three';" > /tmp/three-entry.mjs
-echo "export { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';" > /tmp/gltf-entry.mjs
-npx esbuild /tmp/three-entry.mjs --bundle --format=esm --minify --outfile=lib/three.mjs --resolve-extensions=.mjs,.js --nodePaths=node_modules
-npx esbuild /tmp/gltf-entry.mjs --bundle --format=esm --minify --external:three --outfile=lib/gltf.mjs --nodePaths=node_modules
+echo "export * from 'three';" > lib-three-entry.mjs
+echo "export { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';" > lib-gltf-entry.mjs
+npx esbuild lib-three-entry.mjs --bundle --format=esm --minify --outfile=lib/three.mjs
+npx esbuild lib-gltf-entry.mjs --bundle --format=esm --minify --external:three --outfile=lib/gltf.mjs
 # le GLTFLoader doit utiliser exactement le même three.js que le jeu
 sed -i -E 's#from ?"three"#from"./three.mjs"#g' lib/gltf.mjs
 grep -q '"./three.mjs"' lib/gltf.mjs
@@ -25,4 +25,5 @@ for b in blocks:
 open(p,'w').write('\n'.join(keep)+'\n')
 print('Baloo : %d @font-face'%len(keep))
 P
+rm -f lib-three-entry.mjs lib-gltf-entry.mjs
 ls -la lib lib/baloo
