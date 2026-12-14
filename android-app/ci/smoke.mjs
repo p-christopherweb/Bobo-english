@@ -69,7 +69,7 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   log('Enregistrement d\'examen (getUserMedia + MediaRecorder), micro autorisé', await A.ev("BOBO_APP.recAudio(1500).then(b=>b?('blob '+b.size+' octets, '+b.type+', volume max '+Math.round(b.peak*100)+' %'):'aucun son').catch(e=>'ÉCHEC '+e)", 15000));
 
   // profil, jeux, bouton Retour
-  await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé'), mk('b', 'Milo', { av: '🐼' })], cur: 'a' }))}),location.reload(),1)`);
+  await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé'), mk('b', 'Milo', { av: '🐼' })], cur: 'a', view3d: false }))}),location.reload(),1)`);
   A.close(); await sleep(3000); A = await connect(); await sleep(1500);
   log('Accueil après création des profils', await A.ev("[BOBO_APP.view,document.querySelector('#cont')&&document.querySelector('#cont').innerText.replace(/\\n/g,' | ')]")); shot('accueil');
   log('Débordement à l\'accueil (taille par défaut)', await A.ev(overflow));
@@ -93,8 +93,14 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   log('Au retour : la chanson attend Reprendre', await A.ev("(document.querySelector('#kpz')||{}).innerText||'(pas de bouton)'"));
   await A.ev("document.querySelector('#homeBtn')&&document.querySelector('#homeBtn').click(),1"); await sleep(800);
 
+  // persistance : fermeture forcée, redémarrage
+  await A.ev("(BOBO_APP.S.kids[0].coins=777,BOBO_APP.persist(),1)");
+  A.close(); sh(`adb shell am force-stop ${PKG}`); await sleep(1500);
+  A = await launch();
+  log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[BOBO_APP.S.kids[0].coins,BOBO_APP.S.kids[0].name,BOBO_APP.view]"));
+
   // monde 3D (niveau 2)
-  await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé', { lv: 2, stars: 400 })], cur: 'a', unlockAll: true }))}),location.reload(),1)`);
+  await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé', { lv: 2, stars: 400 })], cur: 'a', unlockAll: true, view3d: false }))}),location.reload(),1)`);
   A.close(); await sleep(3000); A = await connect(); await sleep(1500);
   const lv = [];
   for (const L of [2, 3, 4, 5, 6]) {
@@ -108,12 +114,6 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
     if (back !== 'hub') { await A.ev("document.querySelector('#homeBtn')&&document.querySelector('#homeBtn').click(),1"); await sleep(800); }
   }
   log('Mondes avancés (aventures 3D)', lv);
-
-  // persistance : fermeture forcée, redémarrage
-  await A.ev("(BOBO_APP.S.kids[0].coins=777,BOBO_APP.persist(),1)");
-  A.close(); sh(`adb shell am force-stop ${PKG}`); await sleep(1500);
-  A = await launch();
-  log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[BOBO_APP.S.kids[0].coins,BOBO_APP.S.kids[0].name,BOBO_APP.view]"));
 
   // tailles d'écran
   const sizes = [['390 px (téléphone étroit)', '1080x2340', 443], ['412 px (grand téléphone)', '1080x2400', 420], ['800 px (tablette)', '1600x2560', 320]];
