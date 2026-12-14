@@ -1,0 +1,107 @@
+name: Android (Bobo English)
+
+# Construit l'app Android à partir de index.html : APK de test (debug) + AAB non signé pour Google Play.
+# Aucune clé ni aucun secret ici : la signature de distribution se fait hors du dépôt.
+on:
+  workflow_dispatch:
+    inputs:
+      emulator:
+        description: "Lancer aussi le test sur émulateur"
+        type: boolean
+        default: true
+  push:
+    branches: [android]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: android-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+      - name: Installer les dépendances
+        run: npm install --no-audit --no-fund --legacy-peer-deps && npm ls --depth=0 || true
+      - name: SDK Android 36
+        run: sdkmanager "platforms;android-36" "build-tools;36.0.0" "platform-tools" > /dev/null
+      - name: three.js, GLTFLoader et police en local
+        run: ./build_lib.sh
+      - name: Construire le dossier web de l'app
+        run: python3 prepare_www.py lib
+      - name: Projet Android
+        run: |
+          npx cap add android
+          npx cap sync android
+          python3 patch_android.py "$(node -p "require('./package.json').version")" "${{ github.run_number }}"
+          grep -nE "compileSdk|targetSdk|minSdk" android/variables.gradle
+          cat android/app/src/main/AndroidManifest.xml
+      - name: Compiler APK (test) et AAB (Google Play, non signé)
+        working-directory: android-app/android
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug bundleRelease
+      - name: Vérifier le contenu
+        run: |
+          AAPT=$(ls $ANDROID_HOME/build-tools/*/aapt2 | tail -1)
+          $AAPT dump badging android/app/build/outputs/apk/debug/app-debug.apk | grep -E "package:|sdkVersion|targetSdkVersion|uses-permission|application-label:" | tee android/badging.txt
+          ls -la android/app/build/outputs/apk/debug/ android/app/build/outputs/bundle/release/
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk out/BoboEnglish-test-debug.apk
+          cp android/app/build/outputs/bundle/release/app-release.aab out/BoboEnglish-unsigned.aab
+          cp android/badging.txt out/
+          (cd www && find . -type f | sort > ../out/www-files.txt && du -sh . >> ../out/www-files.txt)
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bobo-android
+          path: android-app/out/
+          retention-days: 30
+
+  emulator:
+    needs: build
+    if: ${{ github.event_name == 'push' || inputs.emulator }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        with:
+          name: bobo-android
+          path: out
+      - name: Activer KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Test sur émulateur
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -camera-back none
+          script: |
+            adb install -r out/BoboEnglish-test-debug.apk
+            cd android-app && node ci/smoke.mjs ; adb logcat -d -s Capacitor Capacitor/Console chromium AndroidRuntime > ci-out/logcat.txt ; true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bobo-emulateur
+          path: android-app/ci-out/
+          retention-days: 30
