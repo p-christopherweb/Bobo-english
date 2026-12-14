@@ -2,13 +2,14 @@
   "name": "bobo-english-android",
   "private": true,
   "version": "2026.12.14",
-  "description": "Bobo English — app Android (Capacitor) construite à partir de index.html",
+  "description": "Bobo English \u2014 app Android (Capacitor) construite \u00e0 partir de index.html",
   "dependencies": {
     "@capacitor/android": "^8.0.0",
     "@capacitor/app": "^8.0.0",
     "@capacitor/core": "^8.0.0",
     "@capacitor-community/speech-recognition": "*",
-    "@capacitor-community/text-to-speech": "*"
+    "@capacitor-community/text-to-speech": "*",
+    "@capacitor/preferences": "^8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "^8.0.0",

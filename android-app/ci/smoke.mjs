@@ -76,12 +76,13 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   await A.ev("document.querySelector('#cont').click(),1"); await sleep(1800);
   await A.ev("(()=>{const g=[...document.querySelectorAll('.btn.green')].find(x=>x.offsetParent&&/Got it/.test(x.innerText));g&&g.click();return 1})()"); await sleep(1500);
   log('Jeu ouvert par Continuer', await A.ev("BOBO_APP.view")); shot('jeu');
-  sh('adb shell input keyevent 4'); await sleep(1200);
-  log('Retour Android depuis le jeu →', await A.ev("BOBO_APP.view"));
-  sh('adb shell input keyevent 4'); await sleep(1200);
-  log('Retour Android depuis l\'accueil → app en arrière-plan', sh(`adb shell dumpsys activity activities | grep -E "topResumedActivity|mResumedActivity" | head -1`));
-  sh(`adb shell am start -n ${PKG}/.MainActivity`); await sleep(2000);
-  log('Retour dans l\'app : écran', await A.ev("BOBO_APP.view"));
+  const chain = [await A.ev('BOBO_APP.view')];
+  for (let i = 0; i < 5; i++) { sh('adb shell input keyevent 4'); await sleep(1500); const v = await A.ev('BOBO_APP.view'); chain.push(v); if (v === 'hub') break; }
+  log('Retour Android, écran par écran', chain.join(' → '));
+  sh('adb shell input keyevent 4'); await sleep(2000);
+  log('Retour Android depuis l\'accueil → fenêtre au premier plan', sh(`adb shell "dumpsys window | grep -E 'mCurrentFocus' | head -1"`));
+  sh(`adb shell am start -n ${PKG}/.MainActivity`); await sleep(2500);
+  log('Retour dans l\'app : écran (progression gardée)', await A.ev("[BOBO_APP.view,BOBO_APP.S.kids.length]"));
 
   // chanson : pause en arrière-plan
   await A.ev("(()=>{const c=document.querySelector('.gcard[data-a=\"songs\"]');c&&c.click();return 1})()"); await sleep(900);

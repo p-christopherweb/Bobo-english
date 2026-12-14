@@ -66,6 +66,29 @@
     window.SpeechRecognition=R;window.webkitSpeechRecognition=R;
   }
 
+
+  /* ---------- sauvegarde doublée dans le stockage natif d'Android ----------
+     La vue web écrit localStorage sur le disque avec un léger délai. Si Android ferme l'app juste après une partie,
+     la dernière progression pourrait se perdre. Chaque sauvegarde du jeu est donc aussi copiée dans les préférences
+     natives (Capacitor Preferences) ; au démarrage, la copie la plus récente est remise en place. */
+  var PREF=P.Preferences,KEY='bobo-english-v2',TK='bobo-native-t';
+  if(PREF){
+    try{
+      var LS=window.localStorage,oSet=Storage.prototype.setItem,oRem=Storage.prototype.removeItem;
+      Storage.prototype.setItem=function(k,v){oSet.call(this,k,v);
+        if(this===LS&&k===KEY){var t=Date.now();try{oSet.call(LS,TK,String(t))}catch(e){}
+          try{PREF.set({key:'bobo-save',value:JSON.stringify({t:t,v:String(v)})}).catch(function(){})}catch(e){}}};
+      Storage.prototype.removeItem=function(k){oRem.call(this,k);if(this===LS&&k===KEY){try{PREF.remove({key:'bobo-save'})}catch(e){}}};
+      PREF.get({key:'bobo-save'}).then(function(r){
+        if(!r||!r.value)return;var o=JSON.parse(r.value),lt=+(LS.getItem(TK)||0);
+        if(o&&o.t>lt&&typeof o.v==='string'&&o.v!==LS.getItem(KEY)){
+          oSet.call(LS,KEY,o.v);oSet.call(LS,TK,String(o.t));
+          if(!sessionStorage.getItem('bobo-restored')){sessionStorage.setItem('bobo-restored','1');location.reload()}
+        }
+      }).catch(function(){});
+    }catch(e){}
+  }
+
   /* ---------- bouton Retour d'Android et mise en arrière-plan ---------- */
   var App=P.App;
   function vis(el){return el&&el.offsetParent!==null&&!el.hidden}
