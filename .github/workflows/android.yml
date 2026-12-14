@@ -13,7 +13,7 @@ on:
     branches: [android]
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -64,6 +64,14 @@ jobs:
           cp android/app/build/outputs/bundle/release/app-release.aab out/BoboEnglish-unsigned.aab
           cp android/badging.txt out/
           (cd www && find . -type f | sort > ../out/www-files.txt && du -sh . >> ../out/www-files.txt)
+      - name: Déposer les fichiers sur la branche android-builds (artefacts de test, sans clé)
+        run: |
+          set -e
+          D=$(mktemp -d); cp -r out "$D/build"
+          cd "$D" && git init -q && git checkout -q -b android-builds
+          git config user.name "bobo-ci" && git config user.email "bobo-ci@users.noreply.github.com"
+          git add -A && git commit -qm "Build ${{ github.run_number }} (${{ github.sha }})"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" android-builds
       - uses: actions/upload-artifact@v4
         with:
           name: bobo-android
@@ -107,3 +115,11 @@ jobs:
           name: bobo-emulateur
           path: android-app/ci-out/
           retention-days: 30
+      - name: Déposer les résultats de l'émulateur sur android-builds
+        if: always()
+        run: |
+          D=$(mktemp -d)
+          git clone -q --depth 1 -b android-builds "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$D"
+          rm -rf "$D/emulateur" && cp -r android-app/ci-out "$D/emulateur" || mkdir -p "$D/emulateur"
+          cd "$D" && git config user.name "bobo-ci" && git config user.email "bobo-ci@users.noreply.github.com"
+          git add -A && git commit -qm "Émulateur, build ${{ github.run_number }}" && git push -q origin android-builds || true
