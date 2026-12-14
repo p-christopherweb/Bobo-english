@@ -1,0 +1,200 @@
+600	Hablar con el personaje	Falar com o personagem	تحدّث مع الشخصية	和角色说话	คุยกับตัวละคร
+601	🔒 Faltan {} ⭐	🔒 Faltam {} ⭐	🔒 بقي {} ⭐	🔒 还差 {} ⭐	🔒 อีก {} ⭐
+602	¡Faltan {} para abrir este mundo!	Faltam {} para abrir este mundo!	بقي {} لفتح هذا العالم!	还差 {} 就能打开这个世界！	อีก {} เพื่อเปิดโลกนี้!
+603	¡Faltan {}{} para abrir {}!	Faltam {}{} para abrir {}!	بقي {}{} لفتح {}!	还差 {}{} 就能打开{}！	อีก {}{} เพื่อเปิด {}!
+604	¡Faltan {} del espacio para abrir {}!	Faltam {} do espaço para abrir {}!	بقي {} من الفضاء لفتح {}!	还差 {} 太空星就能打开{}！	อีก {} จากอวกาศเพื่อเปิด {}!
+605	¡Faltan {} para ir más lejos!	Faltam {} para ir mais longe!	بقي {} لتذهب أبعد!	还差 {} 就能走得更远！	อีก {} เพื่อไปต่อ!
+606	Faltan {} ⭐ para abrir	Faltam {} ⭐ para abrir	بقي {} ⭐ للفتح	还差 {} ⭐ 才能打开	อีก {} ⭐ เพื่อเปิด
+607	¡Faltan {} para abrir este portal!	Faltam {} para abrir este portal!	بقي {} لفتح هذه البوابة!	还差 {} 就能打开这个传送门！	อีก {} เพื่อเปิดประตูมิตินี้!
+608	Cofre del tesoro	Baú do tesouro	صندوق الكنز	宝箱	หีบสมบัติ
+609	Flechas para caminar · Enter para jugar	Setas para andar · Enter para jogar	الأسهم للمشي · Enter للعب	方向键走路 · 回车键开始	ลูกศรเพื่อเดิน · Enter เพื่อเล่น
+610	¡Abre el próximo mundo para abrir este cofre!	Abra o próximo mundo para abrir este baú!	افتح العالم التالي لتفتح هذا الصندوق!	打开下一个世界才能打开这个宝箱！	เปิดโลกถัดไปเพื่อเปิดหีบนี้!
+611	¡Cofre del tesoro!	Baú do tesouro!	صندوق الكنز!	宝箱！	หีบสมบัติ!
+612	+20 monedas{}	+20 moedas{}	+20 قطعة نقدية{}	+20 枚金币{}	+20 เหรียญ{}
+613	-	-	-	-	-
+614	¡Entendí!	Entendi!	فهمت!	我明白了！	เข้าใจแล้ว!
+615	El micrófono no está disponible. Mientras tanto, toca « ¡Ya lo dije! »	O microfone não está disponível. Enquanto isso, toque em « Eu falei! »	الميكروفون غير متاح. في الأثناء، اضغط « قلتها! »	麦克风不可用。在此之前，请点“我说了！”	ไมค์ใช้ไม่ได้ ระหว่างนี้แตะ « พูดแล้ว! »
+616	¡Te escuché, pero di la frase un poco más despacio!	Eu ouvi, mas diga a frase um pouco mais devagar!	سمعتك، لكن قل الجملة ببطء أكثر!	我听到了，但请把句子说得慢一点！	ได้ยินแล้ว แต่พูดประโยคช้าลงอีกนิดนะ!
+617	No escuché nada. ¡Acércate y di toda la frase!	Não ouvi nada. Chegue perto e diga a frase inteira!	لم أسمع شيئًا. اقترب وقل الجملة كلها!	我什么都没听到。靠近一点，把整句话说出来！	ไม่ได้ยินอะไรเลย เข้ามาใกล้ ๆ แล้วพูดทั้งประโยคนะ!
+618	¡Casi! Escucha bien las palabras en rojo.	Quase! Escute bem as palavras em vermelho.	تقريبًا! استمع جيدًا للكلمات باللون الأحمر.	差一点！仔细听红色的词。	เกือบแล้ว! ฟังคำสีแดงดี ๆ นะ
+619	Escucha otra vez y repite toda la frase.	Escute de novo e repita a frase inteira.	استمع مرة أخرى وكرر الجملة كلها.	再听一次，把整句话跟着说一遍。	ฟังอีกครั้งแล้วพูดตามทั้งประโยค
+620	¡Encuentra los pares! Voltea dos cartas.	Encontre os pares! Vire duas cartas.	ابحث عن الأزواج! اقلب بطاقتين.	找出配对！翻开两张卡片。	หาคู่ให้เจอ! เปิดการ์ดสองใบ
+621	Termina tu primera partida	Termine sua primeira partida	أنهِ أول جولة لك	完成第一局游戏	เล่นเกมแรกให้จบ
+622	Haz 3 partidas perfectas	Faça 3 partidas perfeitas	العب 3 جولات مثالية	完成 3 局满分游戏	เล่นแบบไม่พลาด 3 เกม
+623	Relámpago	Relâmpago	البرق	闪电	สายฟ้า
+624	10 respuestas correctas en la carrera	10 respostas certas na corrida	10 إجابات صحيحة في السباق	赛跑中答对 10 题	ตอบถูก 10 ข้อในการแข่ง
+625	Lee las 3 historias	Leia as 3 histórias	اقرأ القصص الثلاث	读完 3 个故事	อ่านนิทานครบ 3 เรื่อง
+626	Juega 3 veces a Bobo dice	Jogue 3 vezes Bobo mandou	العب بوبو يقول 3 مرات	玩 3 次 Bobo 说	เล่นโบโบบอก 3 ครั้ง
+627	Gana un reto en familia	Ganhe um desafio em família	اربح تحدي العائلة	赢一次家庭挑战	ชนะชาเลนจ์ครอบครัว 1 ครั้ง
+628	¡Gana {} para desbloquear este objeto!	Ganhe {} para desbloquear este objeto!	اربح {} لفتح هذا الشيء!	赢得{}来解锁这个物品！	ได้ {} เพื่อปลดล็อกของชิ้นนี้!
+629	Fiel	Fiel	وفيّ	忠实玩家	ขาประจำ
+630	Juega 5 días diferentes	Jogue em 5 dias diferentes	العب في 5 أيام مختلفة	在 5 个不同的日子玩	เล่น 5 วันที่ต่างกัน
+631	Compra 3 prendas	Compre 3 roupas	اشترِ 3 قطع ملابس	买 3 件衣服	ซื้อเสื้อผ้า 3 ชิ้น
+632	Decorador	Decorador	مصمم الديكور	装饰师	นักตกแต่ง
+633	Pon 5 objetos en tu casa	Coloque 5 objetos na sua casa	ضع 5 أشياء في بيتك	在你的家里放 5 件东西	วางของ 5 ชิ้นในบ้านของหนู
+634	Completa 5 misiones	Complete 5 missões	أنجز 5 مهام	完成 5 个任务	ทำภารกิจสำเร็จ 5 ภารกิจ
+635	¡Trofeo ganado!	Troféu conquistado!	ربحت كأسًا!	获得奖杯！	ได้ถ้วยรางวัลแล้ว!
+636	¡Un cuarto nuevo en tu casa!	Um cômodo novo na sua casa!	غرفة جديدة في بيتك!	你的家里多了一个新房间！	มีห้องใหม่ในบ้านของหนู!
+637	Palabras nuevas en tu álbum	Palavras novas no seu álbum	كلمات جديدة في ألبومك	你的相册里有新单词	มีคำใหม่ในอัลบั้มของหนู
+638	¡Una calcomanía nueva en tu álbum!	Uma figurinha nova no seu álbum!	ملصق جديد في ألبومك!	你的相册里有新贴纸！	มีสติกเกอร์ใหม่ในอัลบั้ม!
+639	¡Guau! ¡Una calcomanía nueva!	Uau! Uma figurinha nova!	رائع! ملصق جديد!	哇！一张新贴纸！	ว้าว! สติกเกอร์ใหม่!
+640	Un {} {} por aquí, un {} {} por allá	Um {} {} aqui, um {} {} ali	{} {} هنا، {} {} هناك	这边{}{}，那边{}{}	ตรงนี้ {} {} ตรงนั้น {} {}
+641	¡Una calcomanía nueva!	Uma figurinha nova!	ملصق جديد!	一张新贴纸！	สติกเกอร์ใหม่!
+642	¡Abriste un mundo nuevo!	Você abriu um mundo novo!	فتحت عالمًا جديدًا!	你打开了一个新世界！	หนูเปิดโลกใหม่แล้ว!
+643	¡Guau, {}! ¡Un tesoro raro lleno de estrellas! ¡Bravo!	Uau, {}! Um tesouro raro cheio de estrelas! Parabéns!	رائع يا {}! كنز نادر مليء بالنجوم! أحسنت!	哇，{}！一个装满星星的稀有宝藏！真棒！	ว้าว {}! สมบัติหายากเต็มไปด้วยดาว! เก่งมาก!
+644	El mapa	O mapa	الخريطة	地图	แผนที่
+645	Trofeo del mundo « {} »: {} / {} ⭐ — se necesitan 9 ⭐ en cada tema ({})	Troféu do mundo « {} »: {} / {} ⭐ — precisa de 9 ⭐ em cada tema ({})	كأس عالم « {} »: {} / {} ⭐ — يلزم 9 ⭐ في كل موضوع ({})	“{}”世界奖杯：{} / {} ⭐ —— 每个主题都要 9 ⭐（{}）	ถ้วยรางวัลโลก « {} »: {} / {} ⭐ — ต้องได้ 9 ⭐ ทุกหัวข้อ ({})
+646	Aprende 5 palabras nuevas	Aprenda 5 palavras novas	تعلّم 5 كلمات جديدة	学 5 个新单词	เรียนคำใหม่ 5 คำ
+647	Da 10 respuestas correctas	Dê 10 respostas certas	أعطِ 10 إجابات صحيحة	答对 10 题	ตอบถูก 10 ข้อ
+648	Reconoce 3 animales	Reconheça 3 animais	تعرّف على 3 حيوانات	认出 3 种动物	บอกชื่อสัตว์ 3 ตัว
+649	Reconoce 3 números	Reconheça 3 números	تعرّف على 3 أرقام	认出 3 个数字	บอกตัวเลข 3 ตัว
+650	Repasa los colores	Revise as cores	راجع الألوان	复习颜色	ทบทวนสี
+651	Termina un juego de memoria	Termine um jogo da memória	أنهِ لعبة ذاكرة	完成一局记忆游戏	เล่นเกมจับคู่ให้จบ
+652	Pronuncia 5 palabras al micrófono	Pronuncie 5 palavras no microfone	انطق 5 كلمات في الميكروفون	对着麦克风说 5 个词	พูดใส่ไมค์ 5 คำ
+653	Practica decir 5 palabras en voz alta	Pratique dizer 5 palavras em voz alta	تدرّب على قول 5 كلمات بصوت عالٍ	练习大声说出 5 个词	ฝึกพูด 5 คำออกเสียงดัง
+654	Canta una canción	Cante uma música	غنِّ أغنية	唱一首歌	ร้องเพลง 1 เพลง
+655	Lee una historia	Leia uma história	اقرأ قصة	读一个故事	อ่านนิทาน 1 เรื่อง
+656	Gana 3 estrellas	Ganhe 3 estrelas	اربح 3 نجوم	赢得 3 颗星	ได้ดาว 3 ดวง
+657	Juega a Bobo dice	Jogue Bobo mandou	العب بوبو يقول	玩 Bobo 说	เล่นโบโบบอก
+658	Aplasta 5 malvados en la isla	Esmague 5 vilões na ilha	اسحق 5 أشرار في الجزيرة	在岛上打败 5 个坏蛋	ปราบเหล่าวายร้าย 5 ตัวบนเกาะ
+659	Escucha el sonido de 3 animales	Ouça o som de 3 animais	استمع إلى أصوات 3 حيوانات	听 3 种动物的叫声	ฟังเสียงสัตว์ 3 ตัว
+660	Responde a 3 guardianes de la isla	Responda a 3 guardiões da ilha	أجب 3 حراس في الجزيرة	回答 3 位岛屿守卫的问题	ตอบคำถามผู้พิทักษ์เกาะ 3 คน
+661	Junta 10 monedas en la isla	Junte 10 moedas na ilha	اجمع 10 قطع نقدية في الجزيرة	在岛上收集 10 枚金币	เก็บเหรียญ 10 เหรียญบนเกาะ
+662	Vence a un jefe	Derrote um chefão	اهزم زعيمًا	打败一个大怪物	เอาชนะบอส 1 ตัว
+663	Deletrea 2 palabras	Soletre 2 palavras	تهجَّ كلمتين	拼写 2 个单词	สะกด 2 คำ
+664	Haz una carrera de 60 segundos	Faça uma corrida de 60 segundos	العب سباق 60 ثانية	玩一次 60 秒赛跑	เล่นแข่ง 60 วินาที
+665	Extrae 2 cristales mágicos en la luna	Minere 2 cristais mágicos na lua	استخرج بلّورتين سحريتين على القمر	在月球上挖 2 颗魔法水晶	ขุดคริสตัลวิเศษ 2 ก้อนบนดวงจันทร์
+666	Termina 2 juegos de planetas	Termine 2 jogos de planetas	أنهِ لعبتين من الكواكب	完成 2 个星球游戏	เล่นเกมดาวเคราะห์ให้จบ 2 เกม
+667	Juega a los verbos irregulares	Jogue os verbos irregulares	العب بالأفعال الشاذة	玩不规则动词	เล่นคำกริยาผิดรูป
+668	Ve al planeta del tiempo	Vá ao planeta do tempo	اذهب إلى كوكب الزمن	去时态星球	ไปดาวแห่งกาล
+669	Di 3 frases al micrófono	Diga 3 frases no microfone	قل 3 جمل في الميكروفون	对着麦克风说 3 句话	พูดใส่ไมค์ 3 ประโยค
+670	Practica decir 3 frases en voz alta	Pratique dizer 3 frases em voz alta	تدرّب على قول 3 جمل بصوت عالٍ	练习大声说出 3 句话	ฝึกพูด 3 ประโยคออกเสียงดัง
+671	Saluda a 2 amigos en la luna	Dê oi para 2 amigos na lua	سلّم على صديقين على القمر	在月球上和 2 个朋友打招呼	ทักทายเพื่อน 2 คนบนดวงจันทร์
+672	Da 12 respuestas correctas	Dê 12 respostas certas	أعطِ 12 إجابة صحيحة	答对 12 题	ตอบถูก 12 ข้อ
+673	Juega en 2 casas	Jogue em 2 casas	العب في بيتين	在 2 座房子里玩	เล่นใน 2 บ้าน
+674	Arma 4 frases	Monte 4 frases	ركّب 4 جمل	组成 4 个句子	เรียง 4 ประโยค
+675	Ve a la plaza del hola	Vá à praça do olá	اذهب إلى ساحة التحية	去打招呼广场	ไปลานสวัสดี
+676	Ve a la cocina « I like »	Vá à cozinha « I like »	اذهب إلى مطبخ « I like »	去 “I like” 厨房	ไปห้องครัว « I like »
+677	Juega en el puente de las escondidas	Jogue na ponte do esconde-esconde	العب في جسر الغميضة	去捉迷藏桥玩	เล่นที่สะพานซ่อนหา
+678	Juega en el centro deportivo	Jogue no centro esportivo	العب في المركز الرياضي	去体育中心玩	เล่นที่ศูนย์กีฬา
+679	Ve a casa del cuentacuentos	Vá à casa do contador de histórias	اذهب إلى بيت الحكواتي	去讲故事的人家里	ไปบ้านนักเล่านิทาน
+680	Repasar «	Revisar «	مراجعة «	复习「	ทบทวน «
+681	Mi casa	Minha casa	بيتي	我的家	บ้านของฉัน
+682	Exámenes del nivel	Provas do nível	اختبارات المستوى	本级考试	การสอบระดับ
+683	Exámenes del nivel {} · {}	Provas do nível {} · {}	اختبارات المستوى {} · {}	第{}级考试 · {}	การสอบระดับ {} · {}
+684	La aventura en la luna	A aventura na lua	المغامرة على القمر	月球冒险	การผจญภัยบนดวงจันทร์
+685	Los planetas	Os planetas	الكواكب	星球	ดาวเคราะห์
+686	¡Tu regalo del día te espera!	Seu presente do dia está esperando!	هديتك اليومية بانتظارك!	今天的礼物在等你！	ของขวัญประจำวันรอหนูอยู่!
+687	Misiones del día	Missões do dia	مهام اليوم	今日任务	ภารกิจประจำวัน
+688	Aquí están tus misiones del día. ¡Solo si tienes ganas!	Aqui estão suas missões do dia. Só se você quiser!	إليك مهام اليوم. فقط إن رغبت!	这是你今天的任务。想做才做！	นี่คือภารกิจประจำวัน ทำเฉพาะถ้าอยากทำนะ!
+689	Trofeos	Troféus	الكؤوس	奖杯	ถ้วยรางวัล
+690	Mapa por descubrir	Mapa para descobrir	خريطة للاكتشاف	待探索的地图	แผนที่ที่รอค้นพบ
+691	🪐 Solar system · Sistema solar	🪐 Solar system · Sistema solar	🪐 Solar system · المجموعة الشمسية	🪐 Solar system · 太阳系	🪐 Solar system · ระบบสุริยะ
+692	¡Es hora de tomar un descanso!	É hora de fazer uma pausa!	حان وقت الاستراحة!	该休息一下啦！	ได้เวลาพักแล้ว!
+693	Bravo por tu buen trabajo. Bobo va a tomar una siestita. ¡Nos vemos más tarde!	Parabéns pelo seu ótimo trabalho. O Bobo vai tirar uma sonequinha. Até mais tarde!	أحسنت على عملك الجميل. بوبو سيأخذ قيلولة صغيرة. نراك لاحقًا!	你做得真好。Bobo 要睡个小午觉。待会儿见！	เก่งมากที่ทำได้ดี โบโบจะงีบสักพัก แล้วเจอกันนะ!
+694	¡Es hora de tomar un descanso! Bravo por tu buen trabajo. ¡Hasta luego!	É hora de fazer uma pausa! Parabéns pelo seu ótimo trabalho. Até mais!	حان وقت الاستراحة! أحسنت على عملك الجميل. إلى اللقاء!	该休息一下啦！你做得真好。待会儿见！	ได้เวลาพักแล้ว! เก่งมากที่ทำได้ดี แล้วเจอกันนะ!
+695	Automático (la más natural)	Automático (a mais natural)	تلقائي (الأكثر طبيعية)	自动（最自然的）	อัตโนมัติ (เป็นธรรมชาติที่สุด)
+696	Ninguna partida por ahora.	Nenhuma partida por enquanto.	لا توجد جولات حتى الآن.	暂时还没有游戏记录。	ยังไม่มีการเล่น
+697	Progreso por categoría	Progresso por categoria	التقدم حسب الفئة	各类别进度	ความก้าวหน้าตามหมวด
+698	Tema	Tema	الموضوع	主题	หัวข้อ
+699	Últimas actividades	Últimas atividades	آخر الأنشطة	最近活动	กิจกรรมล่าสุด
+700	Desactivado: los juegos muestran « ¡Ya lo dije! » y los exámenes ya no tienen preguntas con micrófono.	Desativado: os jogos mostram « Eu falei! » e as provas não têm mais perguntas com microfone.	معطّل: تعرض الألعاب « قلتها! » ولم تعد في الاختبارات أسئلة بالميكروفون.	已关闭：游戏显示“我说了！”，考试不再有麦克风题。	ปิดอยู่: เกมจะแสดง « พูดแล้ว! » และการสอบจะไม่มีข้อที่ใช้ไมค์
+701	Un nivel se abre cuando el niño tiene al menos	Um nível abre quando a criança tem pelo menos	يُفتح المستوى عندما يحصل الطفل على الأقل على	孩子至少要达到	ระดับจะเปิดเมื่อเด็กได้อย่างน้อย
+702	en todos los exámenes del nivel anterior ({}). Igual puedes desbloquear un nivel tú mismo.	em todas as provas do nível anterior ({}). Mesmo assim, você pode desbloquear um nível.	في كل اختبارات المستوى السابق ({}). ويمكنك فتح مستوى بنفسك أيضًا.	（上一级所有考试：{}）才会打开下一级。你也可以自己解锁一个级别。	ในทุกการสอบของระดับก่อนหน้า ({}) คุณยังปลดล็อกระดับเองได้
+703	Dificultad: como un niño de	Dificuldade: como uma criança de	الصعوبة: مثل طفل عمره	难度：相当于孩子年龄	ความยาก: เหมือนเด็กอายุ
+704	Sube sola un nivel cada vez que {} saca 90 % o más en un examen.	Sobe sozinha um nível cada vez que {} tira 90 % ou mais numa prova.	ترتفع درجة تلقائيًا كلما حصل {} على 90 % أو أكثر في اختبار.	{} 每次考试得到 90 % 以上，难度会自动升一级。	จะเพิ่มขึ้นเองหนึ่งขั้นทุกครั้งที่ {} ได้ 90 % ขึ้นไปในการสอบ
+705	➖ Más fácil	➖ Mais fácil	➖ أسهل	➖ 更简单	➖ ง่ายขึ้น
+706	Según la edad	Conforme a idade	حسب العمر	按年龄	ตามอายุ
+707	➕ Más difícil	➕ Mais difícil	➕ أصعب	➕ 更难	➕ ยากขึ้น
+708	← Salir de la zona de padres	← Sair da área dos pais	← الخروج من منطقة الوالدين	← 离开家长区	← ออกจากพื้นที่ผู้ปกครอง
+709	＋ Agregar un niño	＋ Adicionar uma criança	＋ إضافة طفل	＋ 添加孩子	＋ เพิ่มเด็ก
+710	Umbral para abrir el siguiente nivel	Mínimo para abrir o próximo nível	الحد اللازم لفتح المستوى التالي	打开下一级的及格线	เกณฑ์เปิดระดับถัดไป
+711	Un umbral más bajo evita que un niño se quede atorado por una sola pregunta. Las palabras falladas quedan en « Para repasar después » para los padres. Los niveles ya abiertos siguen abiertos. El 100 % sigue siendo la meta de maestría: da la medalla 💯.	Um mínimo mais baixo evita que a criança fique travada por uma só pergunta. As palavras erradas ficam em « Para revisar depois » para os pais. Os níveis já abertos continuam abertos. 100 % continua sendo a meta de maestria: dá a medalha 💯.	الحد الأدنى الأقل يمنع بقاء الطفل عالقًا بسبب سؤال واحد. تبقى الكلمات الخاطئة في « للمراجعة لاحقًا » للوالدين. المستويات المفتوحة تبقى مفتوحة. يبقى 100 % هدف الإتقان: يمنح ميدالية 💯.	及格线低一点，孩子就不会因为一道题卡住。答错的词会留在“接下来要复习”里给家长看。已经打开的级别会一直开着。100 % 仍是精通目标：能得到 💯 奖牌。	เกณฑ์ที่ต่ำลงช่วยให้เด็กไม่ติดอยู่เพราะคำถามข้อเดียว คำที่ตอบผิดจะอยู่ใน « ทบทวนต่อไป » ให้ผู้ปกครองดู ระดับที่เปิดแล้วจะเปิดต่อไป 100 % ยังเป็นเป้าหมายความเชี่ยวชาญ: ได้เหรียญ 💯
+712	Duración de las sesiones	Duração das sessões	مدة الجلسات	每次游戏时长	ระยะเวลาเล่นต่อครั้ง
+713	Después de este tiempo, Bobo propone amablemente un descanso. Nunca corta una partida en curso.	Depois desse tempo, o Bobo sugere gentilmente uma pausa. Ele nunca interrompe uma partida em andamento.	بعد هذا الوقت، يقترح بوبو بلطف استراحة. لا يقطع أبدًا جولة جارية.	到了这个时间，Bobo 会温柔地提议休息。他从不打断正在进行的游戏。	หลังจากเวลานี้ โบโบจะชวนพักอย่างนุ่มนวล และจะไม่ตัดเกมที่กำลังเล่นอยู่
+714	Voz en español	Voz em português	الصوت العربي	中文语音	เสียงภาษาไทย
+715	Velocidad de la voz	Velocidade da voz	سرعة الصوت	语速	ความเร็วของเสียง
+716	Consejo: las voces « Natural » u « Online » son las más humanas (necesitan internet).	Dica: as vozes « Natural » ou « Online » são as mais humanas (precisam de internet).	نصيحة: أصوات « Natural » أو « Online » هي الأقرب إلى صوت الإنسان (تحتاج إلى الإنترنت).	提示：带“Natural”或“Online”的语音最像真人（需要联网）。	เคล็ดลับ: เสียง « Natural » หรือ « Online » เหมือนคนจริงที่สุด (ต้องใช้อินเทอร์เน็ต)
+717	Pantalla y progreso	Tela e progresso	العرض والتقدم	显示和进度	การแสดงผลและความก้าวหน้า
+718	Reducir las animaciones	Reduzir as animações	تقليل الحركات	减少动画	ลดภาพเคลื่อนไหว
+719	Abrir todos los mundos de una vez	Abrir todos os mundos de uma vez	فتح كل العوالم فورًا	马上打开所有世界	เปิดทุกโลกทันที
+720	Bobo lee los botones en voz alta (5 años o menos, y los niños marcados « aún no lee »)	O Bobo lê os botões em voz alta (5 anos ou menos, e as crianças marcadas « ainda não lê »)	بوبو يقرأ الأزرار بصوت عالٍ (5 سنوات وأقل، والأطفال الموسومون « لا يقرأ بعد »)	Bobo 会大声读按钮（5 岁及以下，以及标记为“还不识字”的孩子）	โบโบอ่านปุ่มออกเสียง (5 ขวบลงไป และเด็กที่ทำเครื่องหมาย « ยังอ่านไม่ได้ »)
+721	🎤 Micrófono flexible (acepta una pronunciación aproximada — recomendado si el micrófono capta mal)	🎤 Microfone tolerante (aceita uma pronúncia aproximada — recomendado se o microfone capta mal)	🎤 ميكروفون متساهل (يقبل نطقًا تقريبيًا — يُنصح به إذا كان الميكروفون ضعيف الالتقاط)	🎤 宽松麦克风（接受大致正确的发音——麦克风收音不好时推荐）	🎤 ไมค์แบบผ่อนปรน (รับการออกเสียงที่ใกล้เคียง — แนะนำถ้าไมค์รับเสียงไม่ดี)
+722	🔧 Ajustes técnicos (avanzado)	🔧 Ajustes técnicos (avançado)	🔧 إعدادات تقنية (متقدم)	🔧 技术设置（高级）	🔧 การตั้งค่าทางเทคนิค (ขั้นสูง)
+723	— para pruebas y modelos 3D caseros	— para testes e modelos 3D caseiros	— للاختبارات ونماذج ثلاثية الأبعاد منزلية	—— 用于测试和自制 3D 模型	— สำหรับทดสอบและโมเดล 3D ทำเอง
+724	El perfil de prueba tiene todo desbloqueado. Se queda en este dispositivo: no se sincroniza y no aparece ni en la elección de jugadores ni en el reto en familia.	O perfil de teste tem tudo desbloqueado. Ele fica neste aparelho: não é sincronizado e não aparece na escolha de jogadores nem no desafio em família.	الملف التجريبي مفتوح بالكامل. يبقى على هذا الجهاز: لا تتم مزامنته ولا يظهر في اختيار اللاعبين ولا في تحدي العائلة.	测试档案已全部解锁。它只保留在这台设备上：不会同步，也不会出现在选择玩家或家庭挑战中。	โปรไฟล์ทดสอบปลดล็อกทุกอย่างแล้ว อยู่ในเครื่องนี้เท่านั้น: ไม่ซิงค์ และไม่แสดงในการเลือกผู้เล่นหรือชาเลนจ์ครอบครัว
+725	Bobo en 3D (tu propio modelo)	Bobo em 3D (seu próprio modelo)	بوبو ثلاثي الأبعاد (نموذجك الخاص)	3D Bobo（你自己的模型）	โบโบ 3D (โมเดลของคุณเอง)
+726	Haz tu Bobo en 3D en Meshy o Tripo, descárgalo en	Faça seu Bobo em 3D no Meshy ou Tripo, baixe em	اصنع بوبو ثلاثي الأبعاد على Meshy أو Tripo، ونزّله بصيغة	在 Meshy 或 Tripo 上做你的 3D Bobo，下载为	สร้างโบโบ 3D บน Meshy หรือ Tripo แล้วดาวน์โหลดเป็น
+727	, luego elige el archivo aquí. Reemplaza al Bobo básico en el mundo 3D, con sus animaciones si las tiene.	, depois escolha o arquivo aqui. Ele substitui o Bobo básico no mundo 3D, com as animações, se tiver.	، ثم اختر الملف هنا. سيحل محل بوبو الأساسي في العالم ثلاثي الأبعاد، مع حركاته إن وُجدت.	，然后在这里选择文件。它会替换 3D 世界里的基础 Bobo，如果有动画也会带上。	แล้วเลือกไฟล์ที่นี่ มันจะแทนโบโบพื้นฐานในโลก 3D พร้อมภาพเคลื่อนไหวถ้ามี
+728	Volver al Bobo básico	Voltar ao Bobo básico	العودة إلى بوبو الأساسي	恢复基础 Bobo	กลับไปใช้โบโบพื้นฐาน
+729	Con tu clave de ElevenLabs, Bobo habla con una voz humana real. Cada frase se crea una sola vez y se guarda en este PC (gasta muy pocos créditos). La clave se queda solo en este PC.	Com sua chave do ElevenLabs, o Bobo fala com uma voz humana de verdade. Cada frase é criada uma só vez e guardada neste PC (gasta pouquíssimos créditos). A chave fica só neste PC.	بمفتاح ElevenLabs الخاص بك، يتكلم بوبو بصوت بشري حقيقي. تُنشأ كل جملة مرة واحدة ثم تُحفظ على هذا الحاسوب (تستهلك أرصدة قليلة جدًا). يبقى المفتاح على هذا الحاسوب فقط.	用你的 ElevenLabs 密钥，Bobo 会用真实的人声说话。每句话只生成一次，然后保存在这台电脑上（很省额度）。密钥只保存在这台电脑上。	ด้วยคีย์ ElevenLabs ของคุณ โบโบจะพูดด้วยเสียงคนจริง แต่ละประโยคสร้างครั้งเดียวแล้วเก็บไว้ในพีซีเครื่องนี้ (ใช้เครดิตน้อยมาก) คีย์อยู่ในพีซีเครื่องนี้เท่านั้น
+730	Clave API	Chave de API	مفتاح API	API 密钥	คีย์ API
+731	Copia el Voice ID desde ElevenLabs	Copie o Voice ID do ElevenLabs	انسخ Voice ID من ElevenLabs	从 ElevenLabs 复制 Voice ID	คัดลอก Voice ID จาก ElevenLabs
+732	Voice ID (idioma de inicio, opcional)	Voice ID (idioma de partida, opcional)	Voice ID (لغة البداية، اختياري)	Voice ID（起始语言，可选）	Voice ID (ภาษาเริ่มต้น ไม่บังคับ)
+733	Vacío = misma voz	Vazio = mesma voz	فارغ = نفس الصوت	留空 = 同一个声音	ว่าง = เสียงเดียวกัน
+734	💾 Guardar y probar	💾 Salvar e testar	💾 حفظ واختبار	💾 保存并测试	💾 บันทึกและทดสอบ
+735	Volver a las voces del dispositivo	Voltar às vozes do aparelho	العودة إلى أصوات الجهاز	恢复设备语音	กลับไปใช้เสียงของเครื่อง
+736	🎙️ Prueba del micrófono	🎙️ Teste do microfone	🎙️ اختبار الميكروفون	🎙️ 麦克风测试	🎙️ ทดสอบไมค์
+737	Toca « Probar » y luego di	Toque em « Testar » e depois diga	اضغط « اختبار » ثم قل	点“测试”，然后说	แตะ « ทดสอบ » แล้วพูดว่า
+738	-	-	-	-	-
+739	🔧 Registro del sonido	🔧 Registro do som	🔧 سجل الصوت	🔧 声音日志	🔧 บันทึกเสียง
+740	Si la voz de Bobo se corta: juega hasta que se corte, vuelve aquí y toma una captura de este registro.	Se a voz do Bobo cortar: jogue até cortar, volte aqui e tire um print deste registro.	إذا انقطع صوت بوبو: العب حتى ينقطع، ثم عد إلى هنا والتقط صورة لهذا السجل.	如果 Bobo 的声音断了：玩到它断掉，回到这里截一张这个日志的图。	ถ้าเสียงโบโบขาด: เล่นจนเสียงขาด แล้วกลับมาที่นี่และแคปหน้าจอบันทึกนี้
+741	💾 Respaldo / transferencia a otro dispositivo	💾 Backup / transferência para outro aparelho	💾 نسخة احتياطية / نقل إلى جهاز آخر	💾 备份 / 转移到另一台设备	💾 สำรองข้อมูล / ย้ายไปอีกเครื่อง
+742	Exporta los perfiles, el progreso, la casa y los ajustes en un archivo. Abre este archivo en tu celular (u otro PC) con « Importar » para recuperarlo todo. La clave de ElevenLabs no	Exporte os perfis, o progresso, a casa e os ajustes num arquivo. Abra esse arquivo no seu celular (ou outro PC) com « Importar » para recuperar tudo. A chave do ElevenLabs não	صدّر الملفات والتقدم والبيت والإعدادات في ملف. افتح هذا الملف على هاتفك (أو حاسوب آخر) عبر « استيراد » لاستعادة كل شيء. مفتاح ElevenLabs لا	把档案、进度、家和设置导出成一个文件。在手机（或另一台电脑）上用“导入”打开这个文件，就能全部找回。ElevenLabs 密钥不会	ส่งออกโปรไฟล์ ความก้าวหน้า บ้าน และการตั้งค่าเป็นไฟล์ เปิดไฟล์นี้บนมือถือ (หรือพีซีอีกเครื่อง) ด้วย « นำเข้า » เพื่อเอาทุกอย่างกลับมา คีย์ ElevenLabs ไม่
+743	✔ Archivo descargado. Mándalo a tu celular y usa « Importar ».	✔ Arquivo baixado. Envie para o seu celular e use « Importar ».	✔ تم تنزيل الملف. أرسله إلى هاتفك واستخدم « استيراد ».	✔ 文件已下载。把它发到手机上，然后点“导入”。	✔ ดาวน์โหลดไฟล์แล้ว ส่งไปที่มือถือแล้วกด « นำเข้า »
+744	Reemplazar todo lo que hay en este dispositivo por el respaldo (	Substituir tudo o que está neste aparelho pelo backup (	استبدال كل ما على هذا الجهاز بالنسخة الاحتياطية (	用备份替换这台设备上的全部内容（	แทนที่ทุกอย่างในเครื่องนี้ด้วยข้อมูลสำรอง (
+745	✔ ¡Importado! Reiniciando…	✔ Importado! Reiniciando…	✔ تم الاستيراد! إعادة التشغيل…	✔ 已导入！正在重启…	✔ นำเข้าแล้ว! กำลังเริ่มใหม่…
+746	❌ Este archivo no es un respaldo de Bobo.	❌ Este arquivo não é um backup do Bobo.	❌ هذا الملف ليس نسخة احتياطية لبوبو.	❌ 这个文件不是 Bobo 的备份。	❌ ไฟล์นี้ไม่ใช่ข้อมูลสำรองของโบโบ
+747	✅ Modelo instalado ({} MB)	✅ Modelo instalado ({} MB)	✅ تم تثبيت النموذج ({} ميغابايت)	✅ 模型已安装（{} MB）	✅ ติดตั้งโมเดลแล้ว ({} MB)
+748	✅ Modelo instalado ({} MB). ¡Ve a la Aventura para verlo!	✅ Modelo instalado ({} MB). Vá na Aventura para ver!	✅ تم تثبيت النموذج ({} ميغابايت). اذهب إلى المغامرة لتراه!	✅ 模型已安装（{} MB）。去冒险里看看吧！	✅ ติดตั้งโมเดลแล้ว ({} MB) ไปดูในการผจญภัยได้เลย!
+749	Ningún modelo propio por ahora.	Nenhum modelo próprio por enquanto.	لا يوجد نموذج خاص حتى الآن.	暂时没有自己的模型。	ยังไม่มีโมเดลของตัวเอง
+750	❌ Este archivo no funciona. Se necesita un archivo .glb.	❌ Este arquivo não funciona. Precisa de um arquivo .glb.	❌ هذا الملف لا يعمل. يلزم ملف ‎.glb.	❌ 这个文件不能用。需要 .glb 文件。	❌ ไฟล์นี้ใช้ไม่ได้ ต้องเป็นไฟล์ .glb
+751	¿Seguro? Toca otra vez	Certeza? Toque de novo	متأكد؟ اضغط مرة أخرى	确定吗？再点一次	แน่ใจไหม? แตะอีกครั้ง
+752	¡Hola! Soy Bobo. ¿Aprendemos inglés juntos?	Oi! Eu sou o Bobo. Vamos aprender inglês juntos?	مرحبًا! أنا بوبو. هل نتعلم الإنجليزية معًا؟	你好！我是 Bobo。我们一起学英语吧？	สวัสดี! ฉันชื่อโบโบ มาเรียนภาษาอังกฤษด้วยกันไหม?
+753	Escribe la clave y el Voice ID.	Digite a chave e o Voice ID.	أدخل المفتاح وVoice ID.	输入密钥和 Voice ID。	ใส่คีย์และ Voice ID
+754	✔ ¡Funciona! Bobo ahora usa tu voz de ElevenLabs.	✔ Funciona! O Bobo agora usa sua voz do ElevenLabs.	✔ إنه يعمل! بوبو يستخدم الآن صوت ElevenLabs الخاص بك.	✔ 成功了！Bobo 现在用你的 ElevenLabs 语音。	✔ ใช้ได้แล้ว! ตอนนี้โบโบใช้เสียง ElevenLabs ของคุณ
+755	❌ Tus créditos de ElevenLabs se agotaron (	❌ Seus créditos do ElevenLabs acabaram (	❌ نفدت أرصدة ElevenLabs الخاصة بك (	❌ 你的 ElevenLabs 额度用完了（	❌ เครดิต ElevenLabs ของคุณหมดแล้ว (
+756	). Recarga tu plan en elevenlabs.io o espera al próximo mes. Mientras tanto, Bobo usa la voz del dispositivo.	). Recarregue seu plano em elevenlabs.io ou espere o próximo mês. Enquanto isso, o Bobo usa a voz do aparelho.	). أعد شحن خطتك على elevenlabs.io أو انتظر الشهر القادم. في الأثناء، يستخدم بوبو صوت الجهاز.	）。去 elevenlabs.io 充值，或者等下个月。在此期间，Bobo 用设备语音。	) เติมแพ็กเกจที่ elevenlabs.io หรือรอเดือนหน้า ระหว่างนี้โบโบใช้เสียงของเครื่อง
+757	❌ No funciona (	❌ Não funciona (	❌ لا يعمل (	❌ 不行（	❌ ใช้ไม่ได้ (
+758	). Revisa la clave y el Voice ID.	). Verifique a chave e o Voice ID.	). تحقق من المفتاح وVoice ID.	）。请检查密钥和 Voice ID。	) ตรวจคีย์และ Voice ID
+759	Asientos	Assentos	المقاعد	座椅	ที่นั่ง
+760	Luces	Luzes	الأضواء	灯光	ไฟ
+761	Decoración de pared	Decoração de parede	زينة الجدار	墙面装饰	ของแต่งผนัง
+762	Paredes y pisos	Paredes e pisos	الجدران والأرضيات	墙和地板	ผนังและพื้น
+763	Cama de madera	Cama de madeira	سرير خشبي	木床	เตียงไม้
+764	Cama nube	Cama nuvem	سرير السحابة	云朵床	เตียงก้อนเมฆ
+765	Sofá	Sofá	كنبة	沙发	โซฟา
+766	Silla	Cadeira	كرسي	椅子	เก้าอี้
+767	Puf	Pufe	كرسي بوف	懒人沙发	เบาะนั่ง
+768	Mesita	Mesinha	طاولة صغيرة	小桌子	โต๊ะเล็ก
+769	Escritorio	Escrivaninha	مكتب	书桌	โต๊ะทำงาน
+770	Librero	Estante de livros	مكتبة كتب	书架	ชั้นหนังสือ
+771	Cómoda	Cômoda	خزانة أدراج	五斗柜	ตู้ลิ้นชัก
+772	Baúl de juguetes	Baú de brinquedos	صندوق الألعاب	玩具箱	กล่องของเล่น
+773	Lámpara	Luminária	مصباح	台灯	โคมไฟ
+774	Lámpara hongo	Luminária cogumelo	مصباح الفطر	蘑菇灯	โคมไฟเห็ด
+775	Planta grande	Planta grande	نبتة كبيرة	大盆栽	ต้นไม้ใหญ่
+776	Cactus	Cacto	صبار	仙人掌	กระบองเพชร
+777	Peluche	Pelúcia	دمية محشوة	毛绒玩具	ตุ๊กตา
+778	Pelota	Bola	كرة	球	ลูกบอล
+779	Cohete de juguete	Foguete de brinquedo	صاروخ لعبة	玩具火箭	จรวดของเล่น
+780	Tapete redondo	Tapete redondo	سجادة مستديرة	圆地毯	พรมกลม
+781	Tapete grande	Tapete grande	سجادة كبيرة	大地毯	พรมผืนใหญ่
+782	Acuario	Aquário	حوض سمك	鱼缸	ตู้ปลา
+783	Televisión	Televisão	تلفاز	电视	โทรทัศน์
+784	Canasta para mascota	Caminha para pet	سلة للحيوان الأليف	宠物窝	ตะกร้าสัตว์เลี้ยง
+785	Póster de cohete	Pôster de foguete	ملصق صاروخ	火箭海报	โปสเตอร์จรวด
+786	Reloj	Relógio	ساعة حائط	挂钟	นาฬิกา
+787	Foto de Bobo	Foto do Bobo	صورة بوبو	Bobo 的照片	รูปโบโบ
+788	Repisa de trofeos	Prateleira de troféus	رف الكؤوس	奖杯架	ชั้นวางถ้วยรางวัล
+789	Guirnalda de luces	Varal de luzes	سلسلة أضواء	彩灯串	ไฟประดับ
+790	Papel tapiz crema	Papel de parede creme	ورق جدران كريمي	奶油色墙纸	วอลเปเปอร์สีครีม
+791	Papel tapiz de estrellas	Papel de parede de estrelas	ورق جدران بالنجوم	星星墙纸	วอลเปเปอร์ลายดาว
+792	Papel tapiz de lunares	Papel de parede de bolinhas	ورق جدران منقط	波点墙纸	วอลเปเปอร์ลายจุด
+793	Papel tapiz menta	Papel de parede menta	ورق جدران نعناعي	薄荷色墙纸	วอลเปเปอร์สีมินต์
+794	Papel tapiz lavanda	Papel de parede lavanda	ورق جدران خزامي	薰衣草色墙纸	วอลเปเปอร์สีลาเวนเดอร์
+795	Papel tapiz cielo estrellado	Papel de parede céu estrelado	ورق جدران سماء مرصعة بالنجوم	星空墙纸	วอลเปเปอร์ท้องฟ้าเต็มไปด้วยดาว
+796	Cápsula para dormir	Cápsula de dormir	كبسولة النوم	睡眠舱	แคปซูลนอน
+797	Asiento de piloto	Assento de piloto	مقعد الطيار	驾驶座	ที่นั่งนักบิน
+798	Tablero de control	Painel de controle	لوحة القيادة	仪表盘	แผงควบคุม
+799	Mapa de las estrellas	Mapa das estrelas	خريطة النجوم	星图	แผนที่ดวงดาว

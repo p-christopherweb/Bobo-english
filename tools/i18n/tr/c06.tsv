@@ -1,0 +1,196 @@
+1210	¡Cada respuesta correcta abre el regalo un poco más!	Cada resposta certa abre o presente um pouco mais!	كل إجابة صحيحة تفتح الهدية أكثر قليلًا!	每答对一题，礼物就多打开一点！	ตอบถูกแต่ละข้อ ของขวัญจะเปิดออกอีกนิด!
+1211	¡Cada respuesta correcta rompe un pedazo del cristal!	Cada resposta certa quebra um pedaço do cristal!	كل إجابة صحيحة تكسر قطعة من البلورة!	每答对一题，水晶就碎掉一块！	ตอบถูกแต่ละข้อ คริสตัลจะแตกออกอีกชิ้น!
+1212	¡Yupi! Regalos por encontrar hoy: {0}	Oba! Presentes para encontrar hoje: {0}	يا سلام! هدايا باقية لتجدها اليوم: {0}	耶！今天还要找 {0} 个礼物！	เย้! วันนี้ยังมีของขวัญให้หาอีก {0} ชิ้น!
+1213	¡Guau! ¡Una estrella del espacio! Cristales por encontrar hoy: {0}	Uau! Uma estrela do espaço! Cristais para encontrar hoje: {0}	رائع! نجمة من الفضاء! بلورات باقية لتجدها اليوم: {0}	哇！一颗太空星！今天还要找 {0} 颗水晶！	ว้าว! ดาวจากอวกาศ! วันนี้ยังมีคริสตัลให้หาอีก {0} ก้อน!
+1214	¡Control conectado! Cruz para elegir, círculo para volver, triángulo para volver a oír la palabra.	Controle conectado! X para escolher, círculo para voltar, triângulo para ouvir a palavra de novo.	تم توصيل ذراع التحكم! الإكس للاختيار، والدائرة للرجوع، والمثلث لإعادة سماع الكلمة.	手柄已连接！叉键选择，圆圈键返回，三角键再听一遍单词。	เชื่อมจอยแล้ว! ปุ่มกากบาทเพื่อเลือก ปุ่มวงกลมเพื่อย้อนกลับ ปุ่มสามเหลี่ยมเพื่อฟังคำอีกครั้ง
+1215	☁️ progreso recibido de otro dispositivo	☁️ progresso recebido de outro aparelho	☁️ تم استلام التقدم من جهاز آخر	☁️ 已收到另一台设备的进度	☁️ ได้รับความก้าวหน้าจากอีกเครื่อง
+1216	Este correo ya tiene una cuenta: toca « Iniciar sesión ».	Este e-mail já tem conta: toque em « Entrar ».	هذا البريد لديه حساب بالفعل: اضغط « تسجيل الدخول ».	这个邮箱已经有账号了：请点“登录”。	อีเมลนี้มีบัญชีแล้ว: แตะ « เข้าสู่ระบบ »
+1217	Ninguna cuenta con este correo.	Nenhuma conta com este e-mail.	لا يوجد حساب بهذا البريد.	没有用这个邮箱注册的账号。	ไม่มีบัญชีที่ใช้อีเมลนี้
+1218	Contraseña muy corta (mín. 6 caracteres).	Senha muito curta (mín. 6 caracteres).	كلمة المرور قصيرة جدًا (6 أحرف على الأقل).	密码太短（至少 6 个字符）。	รหัสผ่านสั้นเกินไป (อย่างน้อย 6 ตัวอักษร)
+1219	Escribe una contraseña.	Digite uma senha.	أدخل كلمة مرور.	请输入密码。	ใส่รหัสผ่าน
+1220	Demasiados intentos, espera unos minutos.	Tentativas demais, espere alguns minutos.	محاولات كثيرة، انتظر بضع دقائق.	尝试次数太多，请等几分钟。	ลองหลายครั้งเกินไป รอสักครู่
+1221	El servidor no responde (20 s).	O servidor não responde (20 s).	الخادم لا يستجيب (20 ث).	服务器没有响应（20 秒）。	เซิร์ฟเวอร์ไม่ตอบสนอง (20 วิ)
+1222	Sin internet o servidor bloqueado.	Sem internet ou servidor bloqueado.	لا يوجد إنترنت أو الخادم محظور.	没有网络或服务器被屏蔽。	ไม่มีอินเทอร์เน็ตหรือเซิร์ฟเวอร์ถูกบล็อก
+1223	Sesión vencida, vuelve a iniciar sesión.	Sessão expirada, entre de novo.	انتهت الجلسة، سجّل الدخول مجددًا.	登录已过期，请重新登录。	เซสชันหมดอายุ เข้าสู่ระบบใหม่
+1224	Acceso denegado por las reglas de Firestore (revisa las reglas publicadas).	Acesso negado pelas regras do Firestore (verifique as regras publicadas).	رُفض الوصول بسبب قواعد Firestore (تحقق من القواعد المنشورة).	Firestore 规则拒绝访问（请检查已发布的规则）。	การเข้าถึงถูกปฏิเสธโดยกฎ Firestore (ตรวจกฎที่เผยแพร่)
+1225	☁️ audio rechazado (	☁️ áudio recusado (	☁️ رُفض الصوت (	☁️ 音频被拒绝（	☁️ เสียงถูกปฏิเสธ (
+1226	☁️ grabaciones de examen enviadas	☁️ gravações de prova enviadas	☁️ تم إرسال تسجيلات الاختبار	☁️ 考试录音已上传	☁️ ส่งเสียงบันทึกการสอบแล้ว
+1227	Disponible pronto.	Disponível em breve.	متاح قريبًا.	即将推出。	เร็ว ๆ นี้
+1228	✅ Conectado:	✅ Conectado:	✅ متصل:	✅ 已连接：	✅ เชื่อมต่อแล้ว:
+1229	Los perfiles y el progreso de los niños se sincronizan solos en todos los dispositivos conectados a esta cuenta. (La clave de ElevenLabs y los ajustes se quedan en cada dispositivo.)	Os perfis e o progresso das crianças são sincronizados sozinhos em todos os aparelhos conectados a esta conta. (A chave do ElevenLabs e os ajustes ficam em cada aparelho.)	تتم مزامنة ملفات الأطفال وتقدمهم تلقائيًا على كل الأجهزة المتصلة بهذا الحساب. (يبقى مفتاح ElevenLabs والإعدادات على كل جهاز.)	孩子们的档案和进度会自动同步到登录这个账号的所有设备上。（ElevenLabs 密钥和设置保留在各自的设备上。）	โปรไฟล์และความก้าวหน้าของเด็กจะซิงค์เองในทุกเครื่องที่เชื่อมกับบัญชีนี้ (คีย์ ElevenLabs และการตั้งค่าอยู่ในแต่ละเครื่อง)
+1230	Cerrar sesión	Sair	تسجيل الخروج	退出登录	ออกจากระบบ
+1231	¿Cerrar sesión? El progreso se queda en este dispositivo.	Sair? O progresso fica neste aparelho.	تسجيل الخروج؟ يبقى التقدم على هذا الجهاز.	要退出登录吗？进度会保留在这台设备上。	ออกจากระบบไหม? ความก้าวหน้ายังอยู่ในเครื่องนี้
+1232	Inicia sesión con la misma cuenta en el PC y el celular: los niños siguen su partida de un dispositivo al otro.	Entre com a mesma conta no PC e no celular: as crianças continuam a partida de um aparelho para o outro.	سجّل الدخول بالحساب نفسه على الحاسوب والهاتف: يكمل الأطفال لعبتهم من جهاز إلى آخر.	在电脑和手机上登录同一个账号：孩子们可以在两台设备之间接着玩。	เข้าสู่ระบบด้วยบัญชีเดียวกันบนพีซีและมือถือ: เด็ก ๆ จะเล่นต่อจากอีกเครื่องได้
+1233	Contraseña (mín. 6 caracteres)	Senha (mín. 6 caracteres)	كلمة المرور (6 أحرف على الأقل)	密码（至少 6 个字符）	รหัสผ่าน (อย่างน้อย 6 ตัวอักษร)
+1234	Crear la cuenta	Criar a conta	إنشاء الحساب	创建账号	สร้างบัญชี
+1235	Olvidé la contraseña	Esqueci a senha	نسيت كلمة المرور	忘记密码	ลืมรหัสผ่าน
+1236	Correo de restablecimiento enviado.	E-mail de redefinição enviado.	تم إرسال بريد إعادة التعيين.	重置邮件已发送。	ส่งอีเมลรีเซ็ตแล้ว
+1237	Es un perro.	É um cachorro.	هذا كلب.	这是一只狗。	นี่คือหมา
+1238	Es mi abuelo.	É o meu vovô.	هذا جدي.	这是我爷爷。	นี่คือคุณตาของฉัน
+1239	Es mi abuela.	É a minha vovó.	هذه جدتي.	这是我奶奶。	นี่คือคุณยายของฉัน
+1240	Es un gato.	É um gato.	هذه قطة.	这是一只猫。	นี่คือแมว
+1241	Es mi maestra.	É a minha professora.	هذه معلمتي.	这是我的老师。	นี่คือคุณครูของฉัน
+1242	Me gusta la pizza.	Eu gosto de pizza.	أحب البيتزا.	我喜欢披萨。	ฉันชอบพิซซ่า
+1243	Escribo mi nombre.	Eu escrevo meu nome.	أكتب اسمي.	我写我的名字。	ฉันเขียนชื่อของฉัน
+1244	El entrenador grita fuerte.	O treinador grita alto.	المدرب يصرخ بصوت عالٍ.	教练大声喊。	โค้ชตะโกนเสียงดัง
+1245	Ayer comí pizza.	Ontem eu comi pizza.	أمس أكلت البيتزا.	昨天我吃了披萨。	เมื่อวานฉันกินพิซซ่า
+1246	Vi un perro grande.	Eu vi um cachorro grande.	رأيت كلبًا كبيرًا.	我看到一只大狗。	ฉันเห็นหมาตัวใหญ่
+1247	Tuve una fiesta.	Eu tive uma festa.	أقمت حفلة.	我开了一个派对。	ฉันมีงานปาร์ตี้
+1248	Tomé una foto.	Eu tirei uma foto.	التقطت صورة.	我拍了一张照片。	ฉันถ่ายรูป
+1249	Mamá me dio un abrazo.	A mamãe me deu um abraço.	ماما عانقتني.	妈妈抱了我一下。	แม่กอดฉัน
+1250	Tomé jugo.	Eu bebi suco.	شربت العصير.	我喝了果汁。	ฉันดื่มน้ำผลไม้
+1251	Escribí una carta.	Eu escrevi uma carta.	كتبت رسالة.	我写了一封信。	ฉันเขียนจดหมาย
+1252	Papá me leyó un cuento.	O papai leu uma história para mim.	بابا قرأ لي قصة.	爸爸给我读了一个故事。	พ่ออ่านนิทานให้ฉันฟัง
+1253	El pájaro se fue volando.	O pássaro saiu voando.	طار العصفور بعيدًا.	小鸟飞走了。	นกบินไปแล้ว
+1254	Recibí un regalo.	Eu ganhei um presente.	تلقيت هدية.	我收到了一份礼物。	ฉันได้รับของขวัญ
+1255	Anduve en bicicleta.	Eu andei de bicicleta.	ركبت الدراجة.	我骑了自行车。	ฉันขี่จักรยาน
+1256	Encontré mi juguete.	Eu encontrei meu brinquedo.	وجدت لعبتي.	我找到了我的玩具。	ฉันเจอของเล่นของฉัน
+1257	Rompí mi juguete.	Eu quebrei meu brinquedo.	كسرت لعبتي.	我把玩具弄坏了。	ฉันทำของเล่นพัง
+1258	Pensé en ti.	Eu pensei em você.	فكرت فيك.	我想你了。	ฉันคิดถึงเธอ
+1259	La abuela me contó una historia.	A vovó me contou uma história.	جدتي حكت لي قصة.	奶奶给我讲了一个故事。	คุณยายเล่านิทานให้ฉันฟัง
+1260	Me puse mi abrigo rojo.	Eu vesti meu casaco vermelho.	لبست معطفي الأحمر.	我穿了我的红外套。	ฉันใส่เสื้อโค้ทสีแดง
+1261	Oí un ruido raro.	Eu ouvi um barulho estranho.	سمعت صوتًا غريبًا.	我听到一个奇怪的声音。	ฉันได้ยินเสียงแปลก ๆ
+1262	Perdí mi gorro.	Eu perdi meu gorro.	أضعت قبعتي.	我把帽子弄丢了。	ฉันทำหมวกหาย
+1263	Le mandé una carta a Santa Claus.	Eu mandei uma carta para o Papai Noel.	أرسلت رسالة إلى بابا نويل.	我给圣诞老人寄了一封信。	ฉันส่งจดหมายถึงซานตาคลอส
+1264	Mamá me enseñó a nadar.	A mamãe me ensinou a nadar.	ماما علمتني السباحة.	妈妈教我游泳。	แม่สอนฉันว่ายน้ำ
+1265	Traje mi almuerzo.	Eu trouxe meu almoço.	أحضرت غدائي.	我带了午饭。	ฉันเอาอาหารกลางวันมา
+1266	Soplé las velitas.	Eu soprei as velinhas.	أطفأت الشموع.	我吹了蜡烛。	ฉันเป่าเทียน
+1267	El gato se escondió debajo de la cama.	O gato se escondeu embaixo da cama.	اختبأت القطة تحت السرير.	猫躲到了床底下。	แมวแอบอยู่ใต้เตียง
+1268	¡Bienvenido al espacio! ¡Elige un planeta!	Bem-vindo ao espaço! Escolha um planeta!	مرحبًا بك في الفضاء! اختر كوكبًا!	欢迎来到太空！选一个星球！	ยินดีต้อนรับสู่อวกาศ! เลือกดาวเคราะห์!
+1269	¡Elige el verbo de acción correcto!	Escolha o verbo de ação certo!	اختر فعل الحركة الصحيح!	选出正确的动作动词！	เลือกคำกริยาที่ถูกต้อง!
+1270	¡Cinco verbos nuevos! Escucha: hoy y ayer.	Cinco verbos novos! Escute: hoje e ontem.	خمسة أفعال جديدة! استمع: اليوم وأمس.	五个新动词！听：今天和昨天。	คำกริยาใหม่ห้าคำ! ฟังนะ: วันนี้และเมื่อวาน
+1271	¡Ahora relaciona! ¿Cómo es en pasado?	Agora ligue! Como fica no passado?	الآن طابق! ما هو في الماضي؟	现在来配对！过去式是什么？	ตอนนี้จับคู่! รูปอดีตคืออะไร?
+1272	¡No te escucho! Vuelve a intentarlo más fuerte, cerca del micrófono.	Não estou ouvindo! Tente de novo mais alto, perto do microfone.	لا أسمعك! حاول مرة أخرى بصوت أعلى قرب الميكروفون.	我听不到你！靠近麦克风，大声再试一次。	ไม่ได้ยินเลย! ลองใหม่ดัง ๆ ใกล้ไมค์นะ
+1273	{} en total	{} no total	{} في المجموع	共 {}	ทั้งหมด {}
+1274	{} ⭐ cada uno · tienes	{} ⭐ cada · você tem	{} ⭐ لكل واحد · لديك	每个 {} ⭐ · 你有	ชิ้นละ {} ⭐ · หนูมี
+1275	{0} respuesta{1} correcta{2} · {3}{4}	{0} resposta{1} certa{2} · {3}{4}	{0} إجابة صحيحة · {3}{4}	答对 {0} 题 · {3}{4}	ตอบถูก {0} ข้อ · {3}{4}
+1276	Ponerse el casco primero	Colocar o capacete primeiro	البس الخوذة أولًا	先戴上头盔	ใส่หมวกนิรภัยก่อน
+1277	El extraterrestre se escondió detrás de una roca. ¡Bobo lo encontró! Se rieron felices.	O extraterrestre se escondeu atrás de uma pedra. O Bobo achou! Eles riram alegremente.	اختبأ الكائن الفضائي خلف صخرة. وجده بوبو! وضحكا بفرح.	外星人躲在一块石头后面。Bobo 找到了他！他们开心地笑了。	มนุษย์ต่างดาวแอบอยู่หลังก้อนหิน โบโบหาเจอ! พวกเขาหัวเราะอย่างสนุก
+1278	{0} respuesta{1} correcta{2} (opciones revisadas por el juego, palabras reconocidas por el micrófono)	{0} resposta{1} certa{2} (escolhas verificadas pelo jogo, palavras reconhecidas pelo microfone)	{0} إجابة صحيحة (اختيارات تحقق منها اللعب، وكلمات تعرّف عليها الميكروفون)	答对 {0} 题（游戏检查的选择题，麦克风识别出的词）	ตอบถูก {0} ข้อ (ตัวเลือกที่เกมตรวจ และคำที่ไมค์จำได้)
+1279	{} « ¡Ya lo dije! » o voz no reconocida	{} « Eu falei! » ou voz não reconhecida	{} « قلتها! » أو صوت غير معروف	{} 次“我说了！”或未识别的语音	{} ครั้ง « พูดแล้ว! » หรือเสียงที่จำไม่ได้
+1280	{} / {} para completar todos los juegos de este tema	{} / {} para completar todos os jogos deste tema	{} / {} لإكمال كل ألعاب هذا الموضوع	{} / {}：完成本主题所有游戏	{} / {} เพื่อเล่นครบทุกเกมในหัวข้อนี้
+1281	Gana 3 estrellas del espacio	Ganhe 3 estrelas do espaço	اربح 3 نجوم من الفضاء	赢得 3 颗太空星	ได้ดาวอวกาศ 3 ดวง
+1282	Lee una historia del espacio	Leia uma história do espaço	اقرأ قصة من الفضاء	读一个太空故事	อ่านนิทานอวกาศ 1 เรื่อง
+1283	Abre 2 regalos en la aventura	Abra 2 presentes na aventura	افتح هديتين في المغامرة	在冒险中打开 2 个礼物	เปิดของขวัญ 2 ชิ้นในการผจญภัย
+1284	Saluda a 3 animales en la aventura	Dê oi para 3 animais na aventura	سلّم على 3 حيوانات في المغامرة	在冒险中和 3 只动物打招呼	ทักทายสัตว์ 3 ตัวในการผจญภัย
+1285	{} / {} tarjetas aquí · {} en total · Toca una tarjeta para escucharla	{} / {} cartas aqui · {} no total · Toque numa carta para ouvir	{} / {} بطاقات هنا · {} في المجموع · اضغط على بطاقة لتستمع إليها	这里 {} / {} 张卡片 · 共 {} 张 · 点卡片听一听	{} / {} การ์ดที่นี่ · ทั้งหมด {} · แตะการ์ดเพื่อฟัง
+1286	{} / {} calcomanías · Siguiente en {} ⭐	{} / {} figurinhas · Próxima em {} ⭐	{} / {} ملصقات · التالي بعد {} ⭐	{} / {} 张贴纸 · 再得 {} ⭐ 解锁下一张	{} / {} สติกเกอร์ · ชิ้นถัดไปอีก {} ⭐
+1287	{} {} · Desbloquear	{} {} · Desbloquear	{} {} · فتح	{} {} · 解锁	{} {} · ปลดล็อก
+1288	{0} ⭐ · {1} · {2} palabras vistas · {3} dichas bien al micrófono · {4} día{5} jugado{6} · {7}	{0} ⭐ · {1} · {2} palavras vistas · {3} ditas certo no microfone · {4} dia{5} jogado{6} · {7}	{0} ⭐ · {1} · {2} كلمة رآها · {3} قالها صحيحة في الميكروفون · {4} يوم لعب · {7}	{0} ⭐ · {1} · 见过 {2} 个词 · 麦克风说对 {3} 个 · 玩了 {4} 天 · {7}	{0} ⭐ · {1} · เจอคำ {2} คำ · พูดถูกผ่านไมค์ {3} คำ · เล่นมา {4} วัน · {7}
+1289	{} Niv. {} · {} ⭐ esta semana · {} ⭐ en total · {} jefes vencidos	{} Nív. {} · {} ⭐ nesta semana · {} ⭐ no total · {} chefões derrotados	{} مستوى {} · {} ⭐ هذا الأسبوع · {} ⭐ في المجموع · {} زعماء مهزومون	{} 等级 {} · 本周 {} ⭐ · 共 {} ⭐ · 打败 {} 个大怪物	{} ระดับ {} · {} ⭐ สัปดาห์นี้ · {} ⭐ ทั้งหมด · ชนะบอส {} ตัว
+1290	¡está en la isla!	está na ilha!	في الجزيرة!	在岛上！	อยู่บนเกาะ!
+1291	¡Me caes bien!	Gosto de você!	أنا أحبك!	我挺喜欢你的！	ฉันชอบเธอนะ!
+1292	¡{} quiere jugar contigo!	{} quer brincar com você!	{} يريد أن يلعب معك!	{}想和你玩！	{} อยากเล่นกับหนู!
+1293	{} was faster! · ¡{} fue más rápido!	{} was faster! · {} foi mais rápido!	{} was faster! · {} كان أسرع!	{} was faster! · {}更快！	{} was faster! · {} เร็วกว่า!
+1294	Me llamo Bobo.	Meu nome é Bobo.	اسمي بوبو.	我叫 Bobo。	ฉันชื่อโบโบ
+1295	¿Cómo te llamas?	Qual é o seu nome?	ما اسمك؟	你叫什么名字？	หนูชื่ออะไร?
+1296	Es rojo.	É vermelho.	إنه أحمر.	它是红色的。	มันเป็นสีแดง
+1297	Es amarillo.	É amarelo.	إنه أصفر.	它是黄色的。	มันเป็นสีเหลือง
+1298	Es verde.	É verde.	إنه أخضر.	它是绿色的。	มันเป็นสีเขียว
+1299	Es azul.	É azul.	إنه أزرق.	它是蓝色的。	มันเป็นสีน้ำเงิน
+1300	Es naranja.	É laranja.	إنه برتقالي.	它是橙色的。	มันเป็นสีส้ม
+1301	Es morado.	É roxo.	إنه بنفسجي.	它是紫色的。	มันเป็นสีม่วง
+1302	Es una pelota.	É uma bola.	هذه كرة.	这是一个球。	นี่คือลูกบอล
+1303	Es un carro.	É um carro.	هذه سيارة.	这是一辆汽车。	นี่คือรถยนต์
+1304	Es grande.	É grande.	إنه كبير.	它很大。	มันใหญ่
+1305	Es pequeño.	É pequeno.	إنه صغير.	它很小。	มันเล็ก
+1306	Me gustan las manzanas.	Eu gosto de maçã.	أحب التفاح.	我喜欢苹果。	ฉันชอบแอปเปิล
+1307	Me gusta el helado.	Eu gosto de sorvete.	أحب البوظة.	我喜欢冰淇淋。	ฉันชอบไอศกรีม
+1308	Me gustan las galletas.	Eu gosto de biscoito.	أحب البسكويت.	我喜欢饼干。	ฉันชอบคุกกี้
+1309	Me gustan los perros.	Eu gosto de cachorros.	أحب الكلاب.	我喜欢狗。	ฉันชอบหมา
+1310	Me gustan los gatos.	Eu gosto de gatos.	أحب القطط.	我喜欢猫。	ฉันชอบแมว
+1311	No me gusta el brócoli.	Eu não gosto de brócolis.	لا أحب البروكلي.	我不喜欢西兰花。	ฉันไม่ชอบบรอกโคลี
+1312	No me gustan las arañas.	Eu não gosto de aranhas.	لا أحب العناكب.	我不喜欢蜘蛛。	ฉันไม่ชอบแมงมุม
+1313	No me gusta la lluvia.	Eu não gosto de chuva.	لا أحب المطر.	我不喜欢下雨。	ฉันไม่ชอบฝน
+1314	Tengo un perro.	Eu tenho um cachorro.	عندي كلب.	我有一只狗。	ฉันมีหมา
+1315	Tengo un gato.	Eu tenho um gato.	عندي قطة.	我有一只猫。	ฉันมีแมว
+1316	Tengo un pez.	Eu tenho um peixe.	عندي سمكة.	我有一条鱼。	ฉันมีปลา
+1317	Tengo una bicicleta.	Eu tenho uma bicicleta.	عندي دراجة.	我有一辆自行车。	ฉันมีจักรยาน
+1318	Tengo una pelota.	Eu tenho uma bola.	عندي كرة.	我有一个球。	ฉันมีลูกบอล
+1319	Tengo una hermana.	Eu tenho uma irmã.	عندي أخت.	我有一个姐妹。	ฉันมีพี่สาวหรือน้องสาว
+1320	Tengo un hermano.	Eu tenho um irmão.	عندي أخ.	我有一个兄弟。	ฉันมีพี่ชายหรือน้องชาย
+1321	Tengo un sombrero rojo.	Eu tenho um chapéu vermelho.	عندي قبعة حمراء.	我有一顶红帽子。	ฉันมีหมวกสีแดง
+1322	Tengo dos gatos.	Eu tenho dois gatos.	عندي قطتان.	我有两只猫。	ฉันมีแมวสองตัว
+1323	Tengo tres pelotas.	Eu tenho três bolas.	عندي ثلاث كرات.	我有三个球。	ฉันมีลูกบอลสามลูก
+1324	Tengo un pájaro.	Eu tenho um pássaro.	عندي عصفور.	我有一只鸟。	ฉันมีนก
+1325	Tengo hambre.	Estou com fome.	أنا جائع.	我饿了。	ฉันหิว
+1326	Tengo miedo.	Estou com medo.	أنا خائف.	我害怕。	ฉันกลัว
+1327	Tengo seis años.	Eu tenho seis anos.	عمري ست سنوات.	我六岁。	ฉันอายุหกขวบ
+1328	Tengo siete años.	Eu tenho sete anos.	عمري سبع سنوات.	我七岁。	ฉันอายุเจ็ดขวบ
+1329	Tengo ocho años.	Eu tenho oito anos.	عمري ثماني سنوات.	我八岁。	ฉันอายุแปดขวบ
+1330	Tengo frío.	Estou com frio.	أشعر بالبرد.	我冷。	ฉันหนาว
+1331	¿Me das agua, por favor?	Posso tomar água, por favor?	هل يمكنني الحصول على ماء، من فضلك؟	请给我一些水好吗？	ขอน้ำหน่อยได้ไหม ได้โปรด?
+1332	¿Me das leche, por favor?	Posso tomar leite, por favor?	هل يمكنني الحصول على حليب، من فضلك؟	请给我一些牛奶好吗？	ขอนมหน่อยได้ไหม ได้โปรด?
+1333	¿Me das jugo, por favor?	Posso tomar suco, por favor?	هل يمكنني الحصول على عصير، من فضلك؟	请给我一些果汁好吗？	ขอน้ำผลไม้หน่อยได้ไหม ได้โปรด?
+1334	¿Me das una galleta, por favor?	Posso pegar um biscoito, por favor?	هل يمكنني الحصول على بسكويتة، من فضلك؟	请给我一块饼干好吗？	ขอคุกกี้ชิ้นหนึ่งได้ไหม ได้โปรด?
+1335	¿Me das una manzana, por favor?	Posso pegar uma maçã, por favor?	هل يمكنني الحصول على تفاحة، من فضلك؟	请给我一个苹果好吗？	ขอแอปเปิลลูกหนึ่งได้ไหม ได้โปรด?
+1336	Ayúdame, por favor.	Me ajuda, por favor.	ساعدني من فضلك.	请帮帮我。	ช่วยฉันหน่อย ได้โปรด
+1337	¡Sí, por favor!	Sim, por favor!	نعم، من فضلك!	好的，谢谢！	ได้เลย ขอบคุณ!
+1338	El estanque para contar	A lagoa de contar	بركة العدّ	数数池塘	บ่อนับเลข
+1339	La escuela de la mañana	A escola da manhã	مدرسة الصباح	早晨学校	โรงเรียนตอนเช้า
+1340	El molino de ayer	O moinho de ontem	طاحونة الأمس	昨天的风车	กังหันลมแห่งเมื่อวาน
+1341	La posada « Did you…? »	A pousada « Did you…? »	نُزُل « Did you…? »	“Did you…?”客栈	โรงเตี๊ยม « Did you…? »
+1342	Es un perro grande.	É um cachorro grande.	هذا كلب كبير.	这是一只大狗。	นี่คือหมาตัวใหญ่
+1343	Es un gato pequeño.	É um gato pequeno.	هذه قطة صغيرة.	这是一只小猫。	นี่คือแมวตัวเล็ก
+1344	El elefante es grande.	O elefante é grande.	الفيل كبير.	大象很大。	ช้างตัวใหญ่
+1345	El agua está fría.	A água está fria.	الماء بارد.	水很凉。	น้ำเย็น
+1346	Es un perro contento.	É um cachorro feliz.	هذا كلب سعيد.	这是一只开心的狗。	นี่คือหมาที่มีความสุข
+1347	Es un pato amarillo.	É um pato amarelo.	هذه بطة صفراء.	这是一只黄色的鸭子。	นี่คือเป็ดสีเหลือง
+1348	Es una rana verde.	É um sapo verde.	هذا ضفدع أخضر.	这是一只绿色的青蛙。	นี่คือกบสีเขียว
+1349	Tengo un sombrero rosa.	Eu tenho um chapéu rosa.	عندي قبعة وردية.	我有一顶粉色的帽子。	ฉันมีหมวกสีชมพู
+1350	Es una pelota roja grande.	É uma bola vermelha grande.	هذه كرة حمراء كبيرة.	这是一个红色的大球。	นี่คือลูกบอลสีแดงลูกใหญ่
+1351	Es un gato negro.	É um gato preto.	هذه قطة سوداء.	这是一只黑猫。	นี่คือแมวสีดำ
+1352	Me gusta el pez naranja.	Eu gosto do peixe laranja.	أحب السمكة البرتقالية.	我喜欢橙色的鱼。	ฉันชอบปลาสีส้ม
+1353	Un pájaro está en el árbol.	Um pássaro está na árvore.	هناك عصفور في الشجرة.	一只鸟在树上。	มีนกอยู่ในต้นไม้
+1354	El pájaro está sobre el árbol.	O pássaro está em cima da árvore.	العصفور فوق الشجرة.	鸟在树上面。	นกอยู่บนต้นไม้
+1355	El pez está en el agua.	O peixe está na água.	السمكة في الماء.	鱼在水里。	ปลาอยู่ในน้ำ
+1356	El perro está detrás del árbol.	O cachorro está atrás da árvore.	الكلب خلف الشجرة.	狗在树后面。	หมาอยู่หลังต้นไม้
+1357	¿Qué es?	O que é isso?	ما هذا؟	这是什么？	นี่คืออะไร?
+1358	¿De qué color es?	De que cor é?	ما لونه؟	这是什么颜色？	มันสีอะไร?
+1359	Es mi hermana.	É a minha irmã.	هذه أختي.	这是我的姐妹。	นี่คือพี่สาวหรือน้องสาวของฉัน
+1360	Es mi hermano.	É o meu irmão.	هذا أخي.	这是我的兄弟。	นี่คือพี่ชายหรือน้องชายของฉัน
+1361	Es un autobús.	É um ônibus.	هذه حافلة.	这是一辆公交车。	นี่คือรถเมล์
+1362	Hoy hace calor.	Está calor hoje.	الجو حار اليوم.	今天很热。	วันนี้อากาศร้อน
+1363	Voy a la escuela.	Eu vou para a escola.	أذهب إلى المدرسة.	我去上学。	ฉันไปโรงเรียน
+1364	Sé contar hasta diez.	Eu sei contar até dez.	أعرف العدّ حتى عشرة.	我会数到十。	ฉันนับถึงสิบได้
+1365	No lo alcanza.	Ele não alcança.	لا يستطيع الوصول إليه.	他够不着。	เขาเอื้อมไม่ถึง
+1366	Ayer jugué con mi perro.	Ontem eu brinquei com meu cachorro.	أمس لعبت مع كلبي.	昨天我和我的狗玩了。	เมื่อวานฉันเล่นกับหมาของฉัน
+1367	Salté al agua.	Eu pulei na água.	قفزت في الماء.	我跳进了水里。	ฉันกระโดดลงน้ำ
+1368	El rey caminó hasta el castillo.	O rei caminhou até o castelo.	مشى الملك حتى القلعة.	国王走到了城堡。	พระราชาเดินไปถึงปราสาท
+1369	Ayudé a mi mamá.	Eu ajudei minha mãe.	ساعدت أمي.	我帮了妈妈。	ฉันช่วยแม่
+1370	Pinté un dragón.	Eu pintei um dragão.	رسمت تنينًا.	我画了一条龙。	ฉันระบายสีมังกร
+1371	¡Vi un dragón!	Eu vi um dragão!	رأيت تنينًا!	我看到了一条龙！	ฉันเห็นมังกร!
+1372	Pasé un día muy bonito.	Eu tive um dia lindo.	قضيت يومًا جميلًا.	我度过了美好的一天。	ฉันมีวันที่ดีมาก
+1373	No lo vi.	Eu não vi.	لم أره.	我没看到它。	ฉันไม่เห็นมัน
+1374	¿Te gustó la historia?	Você gostou da história?	هل أعجبتك القصة؟	你喜欢这个故事吗？	ชอบนิทานไหม?
+1375	¿Fue ella a la escuela?	Ela foi para a escola?	هل ذهبت إلى المدرسة؟	她去上学了吗？	เธอไปโรงเรียนไหม?
+1376	A él no le gusta la lluvia.	Ele não gosta de chuva.	هو لا يحب المطر.	他不喜欢下雨。	เขาไม่ชอบฝน
+1377	No me gusta la cebolla.	Eu não gosto de cebola.	لا أحب البصل.	我不喜欢洋葱。	ฉันไม่ชอบหัวหอม
+1378	Me gustan los gatos y los perros.	Eu gosto de gatos e cachorros.	أحب القطط والكلاب.	我喜欢猫和狗。	ฉันชอบแมวและหมา
+1379	Me gusta la leche, pero no el té.	Eu gosto de leite, mas não de chá.	أحب الحليب، لكن ليس الشاي.	我喜欢牛奶，但不喜欢茶。	ฉันชอบนม แต่ไม่ชอบชา
+1380	Tenía hambre, así que comí.	Eu estava com fome, então comi.	كنت جائعًا، لذلك أكلت.	我饿了，所以吃了东西。	ฉันหิว เลยกินข้าว
+1381	Estoy contento porque es mi fiesta.	Estou feliz porque é meu aniversário.	أنا سعيد لأنه عيد ميلادي.	我很开心，因为今天是我的生日。	ฉันมีความสุขเพราะวันนี้เป็นวันเกิดของฉัน
+1382	¡Guau! ¡Hola! ¡Me gustan los huesos!	Au au! Oi! Eu gosto de ossos!	هاو! مرحبًا! أحب العظام!	汪！你好！我喜欢骨头！	โฮ่ง! สวัสดี! ฉันชอบกระดูก!
+1383	¡Hola! ¡Tengo una zanahoria!	Oi! Eu tenho uma cenoura!	مرحبًا! عندي جزرة!	你好！我有一根胡萝卜！	สวัสดี! ฉันมีแครอท!
+1384	¡Tengo dientes grandes!	Eu tenho dentes grandes!	عندي أسنان كبيرة!	我有大牙齿！	ฉันมีฟันใหญ่!
+1385	¡Blub! ¡Estoy en el agua!	Blub! Estou na água!	بلب! أنا في الماء!	咕噜！我在水里！	บลุบ! ฉันอยู่ในน้ำ!
+1386	¿Dónde está mi nido? ¡Está en el árbol!	Onde está meu ninho? Está na árvore!	أين عشي؟ إنه في الشجرة!	我的窝在哪里？在树上！	รังของฉันอยู่ไหน? อยู่บนต้นไม้!
+1387	¡Brr! ¡El agua está fría!	Brr! A água está fria!	بررر! الماء بارد!	呜！水好凉！	บรื๋อ! น้ำเย็นจัง!
+1388	¡Voy a la escuela en autobús!	Eu vou para a escola de ônibus!	أذهب إلى المدرسة بالحافلة!	我坐公交车去上学！	ฉันไปโรงเรียนด้วยรถเมล์!
+1389	¡Ayer corrí en el bosque!	Ontem eu corri na floresta!	أمس ركضت في الغابة!	昨天我在森林里跑步！	เมื่อวานฉันวิ่งในป่า!
+1390	¡Tenía miedo, pero fui valiente!	Eu estava com medo, mas fui corajoso!	كنت خائفًا، لكنني كنت شجاعًا!	我很害怕，但我很勇敢！	ฉันกลัว แต่ฉันก็กล้าหาญ!
+1391	¡El rey me dio una corona!	O rei me deu uma coroa!	أعطاني الملك تاجًا!	国王给了我一顶王冠！	พระราชามอบมงกุฎให้ฉัน!
+1392	¡Primero gana una estrella en la casa anterior!	Primeiro ganhe uma estrela na casa anterior!	اربح أولًا نجمة في البيت السابق!	先在前一座房子里赢一颗星！	ได้ดาวหนึ่งดวงในบ้านก่อนหน้าก่อนนะ!
+1393	Elige un examen del espacio. ¡Papá o mamá lo va a corregir!	Escolha uma prova do espaço. O papai ou a mamãe vai corrigir!	اختر اختبارًا من الفضاء. بابا أو ماما سيصححه!	选一个太空考试。爸爸或妈妈会来批改！	เลือกการสอบอวกาศ พ่อหรือแม่จะตรวจให้!
+1394	Decorado del espacio no cargado (¿internet?)	Cenário do espaço não carregado (internet?)	لم يتم تحميل ديكور الفضاء (الإنترنت؟)	太空场景没有加载（网络？）	ฉากอวกาศโหลดไม่ได้ (อินเทอร์เน็ต?)
+1395	¡Un regalo! ¡Presiona E para abrirlo!	Um presente! Aperte E para abrir!	هدية! اضغط E لفتحها!	一个礼物！按 E 打开！	ของขวัญ! กด E เพื่อเปิด!
+1396	¡Encontraste todos los regalos de hoy! ¡Increíble!	Você encontrou todos os presentes de hoje! Incrível!	وجدت كل هدايا اليوم! مذهل!	今天的礼物你全找到了！太厉害了！	หนูเจอของขวัญครบทุกชิ้นของวันนี้แล้ว! สุดยอด!
+1397	¡Encontraste todos los cristales de hoy! ¡Increíble!	Você encontrou todos os cristais de hoje! Incrível!	وجدت كل بلورات اليوم! مذهل!	今天的水晶你全找到了！太厉害了！	หนูเจอคริสตัลครบทุกก้อนของวันนี้แล้ว! สุดยอด!
+1398	El caracol avanza despacio.	O caracol anda devagar.	الحلزون يتقدم ببطء.	蜗牛慢慢地爬。	หอยทากค่อย ๆ คลาน
+1399	El pájaro canta bonito.	O pássaro canta lindamente.	العصفور يغني بجمال.	小鸟唱得很好听。	นกร้องเพลงไพเราะ
+1400	La abeja vuela rápido.	A abelha voa rápido.	النحلة تطير بسرعة.	蜜蜂飞得很快。	ผึ้งบินเร็ว
+1401	El oso camina despacio.	O urso anda devagar.	الدب يمشي ببطء.	熊慢慢地走。	หมีเดินช้า ๆ
+1402	El observatorio	O observatório	المرصد	天文台	หอดูดาว
+1403	Me gusta nadar.	Eu gosto de nadar.	أحب السباحة.	我喜欢游泳。	ฉันชอบว่ายน้ำ
+1404	Me gusta jugar.	Eu gosto de brincar.	أحب اللعب.	我喜欢玩。	ฉันชอบเล่น
+1405	Hay muchos árboles.	Tem muitas árvores.	هناك أشجار كثيرة.	有很多树。	มีต้นไม้เยอะแยะ
