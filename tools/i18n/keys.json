@@ -1,0 +1,7090 @@
+[
+{
+"k": "content",
+"src": "gl"
+},
+{
+"k": "Bobo English",
+"src": "h"
+},
+{
+"k": "Bobo",
+"src": "h"
+},
+{
+"k": "B",
+"src": "h"
+},
+{
+"k": "English",
+"src": "h"
+},
+{
+"k": "bas",
+"src": "gl"
+},
+{
+"k": "+{} et 10 pièces!{}",
+"src": "t"
+},
+{
+"k": "+{} pièce{}",
+"src": "t"
+},
+{
+"k": "+{} étoile{}",
+"src": "t"
+},
+{
+"k": "un",
+"src": "gl"
+},
+{
+"k": "du",
+"src": "s"
+},
+{
+"k": "dix",
+"src": "gl"
+},
+{
+"k": "Non",
+"src": "t"
+},
+{
+"k": "ami",
+"src": "gl"
+},
+{
+"k": "casquette",
+"src": "gl"
+},
+{
+"k": "bleu",
+"src": "gl"
+},
+{
+"k": "jaune",
+"src": "gl"
+},
+{
+"k": "soleil",
+"src": "gl"
+},
+{
+"k": "non",
+"src": "gl"
+},
+{
+"k": "main",
+"src": "gl"
+},
+{
+"k": "but",
+"src": "gl"
+},
+{
+"k": "vent",
+"src": "gl"
+},
+{
+"k": "lit",
+"src": "gl"
+},
+{
+"k": "dent",
+"src": "gl"
+},
+{
+"k": "Maison",
+"src": "fr"
+},
+{
+"k": "pas",
+"src": "t"
+},
+{
+"k": "vert",
+"src": "gl"
+},
+{
+"k": "ski",
+"src": "gl"
+},
+{
+"k": "Niveau",
+"src": "fr"
+},
+{
+"k": "Niv. 0",
+"src": "h"
+},
+{
+"k": "Étoiles",
+"src": "t"
+},
+{
+"k": "Pièces",
+"src": "a"
+},
+{
+"k": "Jours joués",
+"src": "a"
+},
+{
+"k": "Album",
+"src": "h"
+},
+{
+"k": "Hi! I'm Bobo!",
+"src": "h"
+},
+{
+"k": "Animaux",
+"src": "fr"
+},
+{
+"k": "chat",
+"src": "gl"
+},
+{
+"k": "chien",
+"src": "gl"
+},
+{
+"k": "oiseau",
+"src": "gl"
+},
+{
+"k": "poisson",
+"src": "gl"
+},
+{
+"k": "cheval",
+"src": "gl"
+},
+{
+"k": "vache",
+"src": "gl"
+},
+{
+"k": "cochon",
+"src": "gl"
+},
+{
+"k": "lion",
+"src": "gl"
+},
+{
+"k": "grenouille",
+"src": "gl"
+},
+{
+"k": "oui",
+"src": "gl"
+},
+{
+"k": "lapin",
+"src": "gl"
+},
+{
+"k": "Couleurs",
+"src": "fr"
+},
+{
+"k": "rouge",
+"src": "gl"
+},
+{
+"k": "orange",
+"src": "gl"
+},
+{
+"k": "mauve",
+"src": "gl"
+},
+{
+"k": "rose",
+"src": "gl"
+},
+{
+"k": "noir",
+"src": "gl"
+},
+{
+"k": "blanc",
+"src": "gl"
+},
+{
+"k": "brun",
+"src": "gl"
+},
+{
+"k": "Chiffres",
+"src": "fr"
+},
+{
+"k": "deux",
+"src": "gl"
+},
+{
+"k": "trois",
+"src": "gl"
+},
+{
+"k": "quatre",
+"src": "gl"
+},
+{
+"k": "cinq",
+"src": "gl"
+},
+{
+"k": "six",
+"src": "gl"
+},
+{
+"k": "sept",
+"src": "gl"
+},
+{
+"k": "huit",
+"src": "gl"
+},
+{
+"k": "neuf",
+"src": "gl"
+},
+{
+"k": "Nourriture",
+"src": "fr"
+},
+{
+"k": "apple;🍎;pomme|banana;🍌;banane|grapes;🍇;raisins;;-|strawberry;🍓;fraise|watermelon;🍉;melon d'eau|carrot;🥕;carotte|bread;🍞;pain;;-|milk;🥛;lait;;-|cheese;🧀;fromage;;-|egg;🥚;œuf",
+"src": "t"
+},
+{
+"k": "pomme",
+"src": "gl"
+},
+{
+"k": "banane",
+"src": "gl"
+},
+{
+"k": "raisins",
+"src": "gl"
+},
+{
+"k": "fraise",
+"src": "gl"
+},
+{
+"k": "melon d'eau",
+"src": "gl"
+},
+{
+"k": "carotte",
+"src": "gl"
+},
+{
+"k": "pain",
+"src": "gl"
+},
+{
+"k": "lait",
+"src": "gl"
+},
+{
+"k": "fromage",
+"src": "gl"
+},
+{
+"k": "œuf",
+"src": "gl"
+},
+{
+"k": "Le corps",
+"src": "s"
+},
+{
+"k": "eye;👁️;œil;i|ear;👂;oreille|nose;👃;nez;knows|mouth;👄;bouche|hand;✋;main|foot;🦶;pied|leg;🦵;jambe|arm;💪;bras|tooth;🦷;dent|hair;💇;cheveux;;-",
+"src": "t"
+},
+{
+"k": "œil",
+"src": "gl"
+},
+{
+"k": "oreille",
+"src": "gl"
+},
+{
+"k": "nez",
+"src": "gl"
+},
+{
+"k": "bouche",
+"src": "gl"
+},
+{
+"k": "pied",
+"src": "gl"
+},
+{
+"k": "jambe",
+"src": "gl"
+},
+{
+"k": "bras",
+"src": "gl"
+},
+{
+"k": "cheveux",
+"src": "gl"
+},
+{
+"k": "Vêtements",
+"src": "s"
+},
+{
+"k": "chandail",
+"src": "gl"
+},
+{
+"k": "pantalon",
+"src": "gl"
+},
+{
+"k": "robe",
+"src": "gl"
+},
+{
+"k": "souliers",
+"src": "gl"
+},
+{
+"k": "manteau",
+"src": "gl"
+},
+{
+"k": "gants",
+"src": "gl"
+},
+{
+"k": "foulard",
+"src": "gl"
+},
+{
+"k": "lunettes",
+"src": "gl"
+},
+{
+"k": "lune",
+"src": "gl"
+},
+{
+"k": "Sports",
+"src": "fr"
+},
+{
+"k": "hockey;🏒;hockey;;-|soccer;⚽;soccer;;-|basketball;🏀;basketball;;-|baseball;⚾;baseball;;-|football;🏈;football;;-|tennis;🎾;tennis;;-|ski;⛷️;ski;;-|skate;⛸️;patin|goal;🥅;but|trophy;🏆;trophée",
+"src": "t"
+},
+{
+"k": "hockey",
+"src": "gl"
+},
+{
+"k": "soccer",
+"src": "gl"
+},
+{
+"k": "basketball",
+"src": "gl"
+},
+{
+"k": "baseball",
+"src": "gl"
+},
+{
+"k": "football",
+"src": "gl"
+},
+{
+"k": "tennis",
+"src": "gl"
+},
+{
+"k": "patin",
+"src": "gl"
+},
+{
+"k": "trophée",
+"src": "gl"
+},
+{
+"k": "Famille",
+"src": "fr"
+},
+{
+"k": "mom;👩;maman;mum,mam,mum|dad;👨;papa|baby;👶;bébé|sister;👧;sœur|brother;👦;frère|grandma;👵;grand-maman|grandpa;👴;grand-papa|friend;🧑‍🤝‍🧑;ami|family;👪;famille",
+"src": "t"
+},
+{
+"k": "maman",
+"src": "gl"
+},
+{
+"k": "papa",
+"src": "gl"
+},
+{
+"k": "bébé",
+"src": "gl"
+},
+{
+"k": "sœur",
+"src": "gl"
+},
+{
+"k": "frère",
+"src": "gl"
+},
+{
+"k": "grand-maman",
+"src": "gl"
+},
+{
+"k": "grand-papa",
+"src": "gl"
+},
+{
+"k": "famille",
+"src": "gl"
+},
+{
+"k": "École",
+"src": "s"
+},
+{
+"k": "book;📕;livre|pencil;✏️;crayon|school;🏫;école|bag;🎒;sac|scissors;✂️;ciseaux;;-|ruler;📏;règle|computer;💻;ordinateur|clock;⏰;horloge|teacher;🧑‍🏫;professeur|paintbrush;🖌️;pinceau",
+"src": "t"
+},
+{
+"k": "livre",
+"src": "gl"
+},
+{
+"k": "crayon",
+"src": "gl"
+},
+{
+"k": "école",
+"src": "gl"
+},
+{
+"k": "sac",
+"src": "gl"
+},
+{
+"k": "ciseaux",
+"src": "gl"
+},
+{
+"k": "règle",
+"src": "gl"
+},
+{
+"k": "ordinateur",
+"src": "gl"
+},
+{
+"k": "horloge",
+"src": "gl"
+},
+{
+"k": "professeur",
+"src": "gl"
+},
+{
+"k": "pinceau",
+"src": "gl"
+},
+{
+"k": "house;🏠;maison|bed;🛏️;lit|door;🚪;porte|bath;🛁;bain|key;🔑;clé|TV;📺;télé;tv,t v,tea v|phone;📱;téléphone|couch;🛋️;divan|light;💡;lumière|toilet;🚽;toilette",
+"src": "t"
+},
+{
+"k": "maison",
+"src": "gl"
+},
+{
+"k": "porte",
+"src": "gl"
+},
+{
+"k": "bain",
+"src": "gl"
+},
+{
+"k": "clé",
+"src": "gl"
+},
+{
+"k": "télé",
+"src": "gl"
+},
+{
+"k": "téléphone",
+"src": "gl"
+},
+{
+"k": "divan",
+"src": "gl"
+},
+{
+"k": "lumière",
+"src": "gl"
+},
+{
+"k": "toilette",
+"src": "gl"
+},
+{
+"k": "Météo et nature",
+"src": "s"
+},
+{
+"k": "sun;☀️;soleil;son;the|rain;🌧️;pluie;;-|snow;❄️;neige;;-|cloud;☁️;nuage|wind;💨;vent;;the|tree;🌳;arbre|flower;🌸;fleur|moon;🌙;lune;;the|star;⭐;étoile|rainbow;🌈;arc-en-ciel",
+"src": "t"
+},
+{
+"k": "pluie",
+"src": "gl"
+},
+{
+"k": "neige",
+"src": "gl"
+},
+{
+"k": "nuage",
+"src": "gl"
+},
+{
+"k": "arbre",
+"src": "gl"
+},
+{
+"k": "fleur",
+"src": "gl"
+},
+{
+"k": "étoile",
+"src": "gl"
+},
+{
+"k": "arc-en-ciel",
+"src": "gl"
+},
+{
+"k": "Émotions",
+"src": "s"
+},
+{
+"k": "happy;😄;content|sad;😢;triste|angry;😠;fâché|scared;😨;peur|tired;😴;fatigué|surprised;😮;surpris|sick;🤒;malade|silly;🤪;comique|excited;🤩;excité",
+"src": "t"
+},
+{
+"k": "triste",
+"src": "gl"
+},
+{
+"k": "fâché",
+"src": "gl"
+},
+{
+"k": "peur",
+"src": "gl"
+},
+{
+"k": "fatigué",
+"src": "gl"
+},
+{
+"k": "surpris",
+"src": "gl"
+},
+{
+"k": "malade",
+"src": "gl"
+},
+{
+"k": "comique",
+"src": "gl"
+},
+{
+"k": "excité",
+"src": "gl"
+},
+{
+"k": "Actions",
+"src": "fr"
+},
+{
+"k": "run;🏃;courir|swim;🏊;nager|eat;😋;manger|sleep;😴;dormir|read;📖;lire|sing;🎶;chanter|dance;💃;danser|play;⛹️;jouer|drink;🥤;boire|write;✍️;écrire",
+"src": "t"
+},
+{
+"k": "courir",
+"src": "gl"
+},
+{
+"k": "nager",
+"src": "gl"
+},
+{
+"k": "manger",
+"src": "gl"
+},
+{
+"k": "dormir",
+"src": "gl"
+},
+{
+"k": "lire",
+"src": "gl"
+},
+{
+"k": "chanter",
+"src": "gl"
+},
+{
+"k": "danser",
+"src": "gl"
+},
+{
+"k": "jouer",
+"src": "gl"
+},
+{
+"k": "boire",
+"src": "gl"
+},
+{
+"k": "écrire",
+"src": "gl"
+},
+{
+"k": "Petites phrases",
+"src": "fr"
+},
+{
+"k": "hello;👋;bonjour|thank you;🙏;merci|please;🤲;s'il te plaît|good morning;🌞;bon matin|good night;🌙;bonne nuit|I love you;❤️;je t'aime|how are you;🙂;comment ça va?|I am happy;😄;je suis content|yes;👍;oui|no;👎;non",
+"src": "t"
+},
+{
+"k": "bonjour",
+"src": "gl"
+},
+{
+"k": "merci",
+"src": "gl"
+},
+{
+"k": "s'il te plaît",
+"src": "gl"
+},
+{
+"k": "bon matin",
+"src": "gl"
+},
+{
+"k": "bonne nuit",
+"src": "gl"
+},
+{
+"k": "je t'aime",
+"src": "gl"
+},
+{
+"k": "comment ça va?",
+"src": "gl"
+},
+{
+"k": "je suis content",
+"src": "gl"
+},
+{
+"k": "La ferme",
+"src": "s"
+},
+{
+"k": "duck;🦆;canard|hen;🐔;poule|sheep;🐑;mouton|goat;🐐;chèvre|turkey;🦃;dinde|tractor;🚜;tracteur|corn;🌽;maïs;;-|chick;🐥;poussin|rooster;🐓;coq|pumpkin;🎃;citrouille",
+"src": "t"
+},
+{
+"k": "canard",
+"src": "gl"
+},
+{
+"k": "poule",
+"src": "gl"
+},
+{
+"k": "mouton",
+"src": "gl"
+},
+{
+"k": "chèvre",
+"src": "gl"
+},
+{
+"k": "dinde",
+"src": "gl"
+},
+{
+"k": "tracteur",
+"src": "gl"
+},
+{
+"k": "maïs",
+"src": "gl"
+},
+{
+"k": "poussin",
+"src": "gl"
+},
+{
+"k": "coq",
+"src": "gl"
+},
+{
+"k": "citrouille",
+"src": "gl"
+},
+{
+"k": "La mer",
+"src": "s"
+},
+{
+"k": "baleine",
+"src": "gl"
+},
+{
+"k": "dauphin",
+"src": "gl"
+},
+{
+"k": "requin",
+"src": "gl"
+},
+{
+"k": "pieuvre",
+"src": "gl"
+},
+{
+"k": "crabe",
+"src": "gl"
+},
+{
+"k": "tortue",
+"src": "gl"
+},
+{
+"k": "coquillage",
+"src": "gl"
+},
+{
+"k": "bateau",
+"src": "gl"
+},
+{
+"k": "vague",
+"src": "gl"
+},
+{
+"k": "homard",
+"src": "gl"
+},
+{
+"k": "Les métiers",
+"src": "s"
+},
+{
+"k": "doctor;🧑‍⚕️;médecin|firefighter;🧑‍🚒;pompier;fire fighter|police officer;👮;policier;police,policeman|cook;🧑‍🍳;cuisinier;chef|farmer;🧑‍🌾;fermier|pilot;🧑‍✈️;pilote|artist;🧑‍🎨;artiste|astronaut;🧑‍🚀;astronaute|singer;🧑‍🎤;chanteur|mechanic;🧑‍🔧;mécanicien",
+"src": "t"
+},
+{
+"k": "médecin",
+"src": "gl"
+},
+{
+"k": "pompier",
+"src": "gl"
+},
+{
+"k": "policier",
+"src": "gl"
+},
+{
+"k": "cuisinier",
+"src": "gl"
+},
+{
+"k": "fermier",
+"src": "gl"
+},
+{
+"k": "pilote",
+"src": "gl"
+},
+{
+"k": "artiste",
+"src": "gl"
+},
+{
+"k": "astronaute",
+"src": "gl"
+},
+{
+"k": "chanteur",
+"src": "gl"
+},
+{
+"k": "mécanicien",
+"src": "gl"
+},
+{
+"k": "Écoute et répète",
+"src": "s"
+},
+{
+"k": "Bobo dit un mot, tu le répètes",
+"src": "s"
+},
+{
+"k": "Écoute bien, puis répète après moi!",
+"src": "s"
+},
+{
+"k": "Trouve-le!",
+"src": "s"
+},
+{
+"k": "Clique la bonne image",
+"src": "s"
+},
+{
+"k": "Écoute le mot et clique la bonne image!",
+"src": "s"
+},
+{
+"k": "Oui ou non?",
+"src": "s"
+},
+{
+"k": "Oui",
+"src": "t"
+},
+{
+"k": "Regarde l'image et réponds yes ou no!",
+"src": "s"
+},
+{
+"k": "Les bulles",
+"src": "s"
+},
+{
+"k": "Attrape la bonne bulle",
+"src": "s"
+},
+{
+"k": "Attrape seulement la bonne bulle!",
+"src": "s"
+},
+{
+"k": "Mémoire",
+"src": "s"
+},
+{
+"k": "Trouve les paires",
+"src": "s"
+},
+{
+"k": "Retourne les cartes et trouve les paires!",
+"src": "s"
+},
+{
+"k": "Course 60 secondes",
+"src": "fr"
+},
+{
+"k": "Le plus de bonnes réponses!",
+"src": "s"
+},
+{
+"k": "Trouve le plus de bonnes images en 60 secondes!",
+"src": "s"
+},
+{
+"k": "Épelle",
+"src": "s"
+},
+{
+"k": "Place les lettres (pour les grands)",
+"src": "s"
+},
+{
+"k": "Place les lettres dans le bon ordre!",
+"src": "s"
+},
+{
+"k": "Bibi le panda",
+"src": "s"
+},
+{
+"k": "Léo le lion",
+"src": "s"
+},
+{
+"k": "Tigo le tigre",
+"src": "s"
+},
+{
+"k": "Milo l’elfe champignon",
+"src": "s"
+},
+{
+"k": "Kiko le chevalier",
+"src": "s"
+},
+{
+"k": "Toto le footballeur",
+"src": "s"
+},
+{
+"k": "Momo le singe explorateur",
+"src": "s"
+},
+{
+"k": "Nino le ninja",
+"src": "s"
+},
+{
+"k": "Google français",
+"src": "s"
+},
+{
+"k": "Amélie",
+"src": "s"
+},
+{
+"k": "Crédits ElevenLabs épuisés",
+"src": "s"
+},
+{
+"k": "Clé ElevenLabs refusée",
+"src": "s"
+},
+{
+"k": "Pas d’internet pour ElevenLabs",
+"src": "s"
+},
+{
+"k": "→ voix de Windows pour l’instant",
+"src": "s"
+},
+{
+"k": "🗣️ demande: «",
+"src": "s"
+},
+{
+"k": "▶️ commence: «",
+"src": "s"
+},
+{
+"k": "✅ fini: «",
+"src": "s"
+},
+{
+"k": "✅ {} % : réussi! Refais-le pour la médaille 💯 de maîtrise.",
+"src": "t"
+},
+{
+"k": "✅ {} % : il faut {} % pour le niveau suivant. Refais-le!",
+"src": "t"
+},
+{
+"k": "⏱️ jamais commencé: «",
+"src": "s"
+},
+{
+"k": "Héros",
+"src": "s"
+},
+{
+"k": "Légende",
+"src": "s"
+},
+{
+"k": "Super Légende",
+"src": "s"
+},
+{
+"k": "Maître de l’anglais",
+"src": "s"
+},
+{
+"k": "Bobo Suprême",
+"src": "s"
+},
+{
+"k": "✂️ Bobo coupé (",
+"src": "s"
+},
+{
+"k": "✂️ voix ElevenLabs coupée (",
+"src": "s"
+},
+{
+"k": "🎤 micro fermé, entendu:",
+"src": "s"
+},
+{
+"k": "Qui joue aujourd'hui?",
+"src": "t"
+},
+{
+"k": "Chaque enfant a ses étoiles, son niveau et son album.",
+"src": "t"
+},
+{
+"k": "Ajouter un enfant",
+"src": "t"
+},
+{
+"k": "Encore",
+"src": "t"
+},
+{
+"k": "J'écoute…",
+"src": "t"
+},
+{
+"k": "À toi!",
+"src": "t"
+},
+{
+"k": "Je l'ai dit!",
+"src": "t"
+},
+{
+"k": "Bobo a entendu : « {} »",
+"src": "t"
+},
+{
+"k": "Bobo a entendu : « {} » — {} %",
+"src": "t"
+},
+{
+"k": "Le micro n'est pas disponible : ouvre Bobo avec son raccourci et accepte le micro. En attendant, clique « Je l'ai dit! »",
+"src": "s"
+},
+{
+"k": "Bobo t’a entendu! Bravo d’avoir essayé.",
+"src": "s"
+},
+{
+"k": "Bravo {}! Tu as eu {} pour cent à l'examen de {}! Tu gagnes {}{}!{}",
+"src": "t"
+},
+{
+"k": "Je t'ai entendu, mais redis-le un peu plus lentement!",
+"src": "s"
+},
+{
+"k": "Je n'ai rien entendu. Approche-toi et parle plus fort!",
+"src": "s"
+},
+{
+"k": "Presque! Écoute encore.",
+"src": "s"
+},
+{
+"k": "Pour entrer : combien font {} × {} ?",
+"src": "t"
+},
+{
+"k": "Ce n’est pas la bonne réponse.",
+"src": "s"
+},
+{
+"k": "Tuque",
+"src": "fr"
+},
+{
+"k": "Chapeau de fête",
+"src": "s"
+},
+{
+"k": "Chapeau de cowboy",
+"src": "fr"
+},
+{
+"k": "Couronne",
+"src": "fr"
+},
+{
+"k": "Chapeau de magicien",
+"src": "fr"
+},
+{
+"k": "Lunettes",
+"src": "fr"
+},
+{
+"k": "Lunettes soleil",
+"src": "fr"
+},
+{
+"k": "Nœud papillon",
+"src": "s"
+},
+{
+"k": "Foulard",
+"src": "fr"
+},
+{
+"k": "Médaille d'or",
+"src": "s"
+},
+{
+"k": "Chandail de hockey",
+"src": "fr"
+},
+{
+"k": "Cape de héros",
+"src": "s"
+},
+{
+"k": "Poussin compagnon",
+"src": "fr"
+},
+{
+"k": "Lapin compagnon",
+"src": "fr"
+},
+{
+"k": "Lapin",
+"src": "fr"
+},
+{
+"k": "Chat compagnon",
+"src": "fr"
+},
+{
+"k": "Chien compagnon",
+"src": "fr"
+},
+{
+"k": "Renard compagnon",
+"src": "fr"
+},
+{
+"k": "Pingouin compagnon",
+"src": "fr"
+},
+{
+"k": "Panda compagnon",
+"src": "fr"
+},
+{
+"k": "Panda",
+"src": "fr"
+},
+{
+"k": "Chapeau de diplômé",
+"src": "s"
+},
+{
+"k": "Vénus",
+"src": "s"
+},
+{
+"k": "Il est content.",
+"src": "s"
+},
+{
+"k": "Elle aime les chats.",
+"src": "s"
+},
+{
+"k": "Ils sont amis.",
+"src": "fr"
+},
+{
+"k": "un chien",
+"src": "s"
+},
+{
+"k": "Je suis Bobo!",
+"src": "s"
+},
+{
+"k": "Tu es mon ami.",
+"src": "s"
+},
+{
+"k": "Nous sommes une famille.",
+"src": "s"
+},
+{
+"k": "Il est petit.",
+"src": "s"
+},
+{
+"k": "Elles sont sœurs.",
+"src": "s"
+},
+{
+"k": "Il court vite.",
+"src": "s"
+},
+{
+"k": "Ce sont des frères.",
+"src": "s"
+},
+{
+"k": "Nous jouons ensemble.",
+"src": "s"
+},
+{
+"k": "Il est astronaute.",
+"src": "s"
+},
+{
+"k": "Je lis un livre.",
+"src": "s"
+},
+{
+"k": "Je mange une pomme.",
+"src": "s"
+},
+{
+"k": "Le poisson sait nager.",
+"src": "s"
+},
+{
+"k": "Les oiseaux volent.",
+"src": "s"
+},
+{
+"k": "Nous chantons une chanson.",
+"src": "s"
+},
+{
+"k": "Je bois du lait.",
+"src": "s"
+},
+{
+"k": "Les chiens courent vite.",
+"src": "s"
+},
+{
+"k": "Je dors dans mon lit.",
+"src": "s"
+},
+{
+"k": "Nous jouons au soccer.",
+"src": "s"
+},
+{
+"k": "Je brosse mes dents.",
+"src": "s"
+},
+{
+"k": "Les grenouilles sautent haut.",
+"src": "s"
+},
+{
+"k": "Elle lit un livre.",
+"src": "s"
+},
+{
+"k": "Il joue au soccer.",
+"src": "s"
+},
+{
+"k": "Nous dansons à la fête.",
+"src": "s"
+},
+{
+"k": "Les enfants jouent au parc.",
+"src": "s"
+},
+{
+"k": "Les enfants",
+"src": "t"
+},
+{
+"k": "Je sais grimper à un arbre.",
+"src": "s"
+},
+{
+"k": "Je range ma chambre.",
+"src": "s"
+},
+{
+"k": "Elle aime dessiner.",
+"src": "s"
+},
+{
+"k": "Papa sait faire cuire des œufs.",
+"src": "s"
+},
+{
+"k": "La tortue marche lentement.",
+"src": "s"
+},
+{
+"k": "Le guépard court vite.",
+"src": "s"
+},
+{
+"k": "Le lion rugit fort.",
+"src": "s"
+},
+{
+"k": "Le bébé dort tranquillement.",
+"src": "s"
+},
+{
+"k": "Elle sourit joyeusement.",
+"src": "s"
+},
+{
+"k": "Il pleure tristement.",
+"src": "s"
+},
+{
+"k": "Porte les œufs prudemment!",
+"src": "s"
+},
+{
+"k": "La souris marche sans bruit.",
+"src": "s"
+},
+{
+"k": "Il joue du tambour fort.",
+"src": "s"
+},
+{
+"k": "La fusée vole vite.",
+"src": "s"
+},
+{
+"k": "Le hibou parle doucement.",
+"src": "s"
+},
+{
+"k": "Le chiot joue joyeusement.",
+"src": "s"
+},
+{
+"k": "Écris ton nom soigneusement.",
+"src": "s"
+},
+{
+"k": "Hier, je suis allé au parc.",
+"src": "s"
+},
+{
+"k": "Elle a couru très vite.",
+"src": "s"
+},
+{
+"k": "Mon ami est venu chez moi.",
+"src": "s"
+},
+{
+"k": "Nous avons fait un gâteau.",
+"src": "s"
+},
+{
+"k": "Nous avons chanté une chanson.",
+"src": "s"
+},
+{
+"k": "Nous avons nagé dans le lac.",
+"src": "s"
+},
+{
+"k": "Le bébé a dormi toute la nuit.",
+"src": "s"
+},
+{
+"k": "Maman a acheté des pommes.",
+"src": "s"
+},
+{
+"k": "Je me suis assis sur la chaise.",
+"src": "s"
+},
+{
+"k": "Elle a dessiné un chat.",
+"src": "s"
+},
+{
+"k": "Il a lancé la balle.",
+"src": "s"
+},
+{
+"k": "La feuille est tombée.",
+"src": "s"
+},
+{
+"k": "Nous avons gagné la partie!",
+"src": "s"
+},
+{
+"k": "Il a attrapé la balle.",
+"src": "s"
+},
+{
+"k": "Je savais la réponse!",
+"src": "s"
+},
+{
+"k": "Nous avons construit un château de sable.",
+"src": "s"
+},
+{
+"k": "Je me sentais malade hier.",
+"src": "s"
+},
+{
+"k": "Elle a gardé le secret.",
+"src": "s"
+},
+{
+"k": "Papa est parti travailler.",
+"src": "s"
+},
+{
+"k": "Nous avons rencontré un nouvel ami.",
+"src": "s"
+},
+{
+"k": "La prof a parlé anglais.",
+"src": "s"
+},
+{
+"k": "Nous étions debout en ligne.",
+"src": "s"
+},
+{
+"k": "Le film a commencé.",
+"src": "s"
+},
+{
+"k": "Je me suis réveillé tôt.",
+"src": "s"
+},
+{
+"k": "Nous avons vendu de la limonade.",
+"src": "s"
+},
+{
+"k": "Le soleil a brillé toute la journée.",
+"src": "s"
+},
+{
+"k": "Planète des pronoms",
+"src": "s"
+},
+{
+"k": "Planète des verbes",
+"src": "s"
+},
+{
+"k": "Planète des adverbes",
+"src": "s"
+},
+{
+"k": "Lune des verbes irréguliers",
+"src": "s"
+},
+{
+"k": "La comète qui parle : dis des phrases",
+"src": "s"
+},
+{
+"k": "Planète du temps : présent, passé, futur",
+"src": "s"
+},
+{
+"k": "Réussis tous tes examens du niveau 1 pour aller dans l'espace :",
+"src": "t"
+},
+{
+"k": "Mes examens",
+"src": "t"
+},
+{
+"k": "Réussis tous tes examens pour aller dans l'espace!",
+"src": "s"
+},
+{
+"k": "Welcome to space! · Bienvenue dans l'espace!",
+"src": "t"
+},
+{
+"k": "Mon vaisseau spatial",
+"src": "t"
+},
+{
+"k": "Mon vaisseau",
+"src": "s"
+},
+{
+"k": "Bravo!",
+"src": "s"
+},
+{
+"k": "Bien essayé!",
+"src": "s"
+},
+{
+"k": "🔁 {} % : tu peux le refaire!",
+"src": "t"
+},
+{
+"k": "Retour à la lune",
+"src": "t"
+},
+{
+"k": "Comment il le fait? Choisis le bon adverbe!",
+"src": "s"
+},
+{
+"k": "Tous les jours, hier ou demain? Choisis le bon verbe!",
+"src": "s"
+},
+{
+"k": "Maintenant, utilise le verbe dans une phrase!",
+"src": "s"
+},
+{
+"k": "📝 Mes examens",
+"src": "t"
+},
+{
+"k": "Joue au moins un jeu dans chaque thème d’un monde pour ouvrir son examen (le trophée, lui, demande 9 ⭐ par thème). Papa ou maman le corrige. À 70 % et plus, tu gagnes une surprise!",
+"src": "t"
+},
+{
+"k": "✅ Pour passer au niveau suivant : {} % à tous les examens. 💯 À 100 % : médaille de maîtrise!",
+"src": "t"
+},
+{
+"k": "Choisis un examen. Papa ou maman va le corriger!",
+"src": "s"
+},
+{
+"k": "Arrêter",
+"src": "t"
+},
+{
+"k": "🔊 Écoute et choisis",
+"src": "t"
+},
+{
+"k": "🎤 Dis le mot en anglais",
+"src": "t"
+},
+{
+"k": "🎤 Appuie et parle",
+"src": "t"
+},
+{
+"k": "▶ Écouter",
+"src": "t"
+},
+{
+"k": "Dis le mot en anglais!",
+"src": "s"
+},
+{
+"k": "🔴 Je t’écoute…",
+"src": "s"
+},
+{
+"k": "Le micro ne marche pas. Cette question ne comptera pas.",
+"src": "s"
+},
+{
+"k": "🎤 Bobo n’entend rien : le micro ne capte pas. Cette question ne comptera pas.",
+"src": "s"
+},
+{
+"k": "🎤 Je n’entends rien! Rapproche-toi du micro et parle plus fort, puis réessaie.",
+"src": "s"
+},
+{
+"k": "Bravo! Écoute-toi ou passe à la suite.",
+"src": "s"
+},
+{
+"k": "✏️ Écris le mot en anglais",
+"src": "t"
+},
+{
+"k": "Écris ici…",
+"src": "a"
+},
+{
+"k": "Écris le mot en anglais!",
+"src": "s"
+},
+{
+"k": "Examen terminé!",
+"src": "t"
+},
+{
+"k": "Ton examen est envoyé à papa ou maman pour la correction. Si tu as 70 % ou plus, tu gagnes une surprise!",
+"src": "t"
+},
+{
+"k": "Ton examen est envoyé à papa ou maman pour la correction.",
+"src": "t"
+},
+{
+"k": "Ton examen est envoyé à papa ou maman pour la correction. À 70 % ou plus : surprise + 5 🌟!",
+"src": "t"
+},
+{
+"k": "Bravo! Ton examen est envoyé à papa ou maman. Tu auras ta note bientôt!",
+"src": "s"
+},
+{
+"k": "Bravo! Ton examen est envoyé à papa ou maman.",
+"src": "s"
+},
+{
+"k": "📝 Examens à corriger {}",
+"src": "t"
+},
+{
+"k": "Bonne réponse",
+"src": "t"
+},
+{
+"k": "Réponse de l’enfant",
+"src": "t"
+},
+{
+"k": "Le micro n’a pas marché : ne pas compter cette question",
+"src": "a"
+},
+{
+"k": "✔ Terminer la correction",
+"src": "t"
+},
+{
+"k": "Examens corrigés",
+"src": "t"
+},
+{
+"k": "❌ Impossible d’ouvrir le micro",
+"src": "s"
+},
+{
+"k": "Le micro est",
+"src": "s"
+},
+{
+"k": "bloqué",
+"src": "s"
+},
+{
+"k": ". 1) Clique sur 🔒 à gauche de l’adresse → Microphone →",
+"src": "s"
+},
+{
+"k": ", puis recharge. 2) Si c’est déjà autorisé : Windows → Paramètres → Confidentialité et sécurité → Microphone → active « Accès au microphone » ET « Autoriser les applications de bureau ».",
+"src": "s"
+},
+{
+"k": "Aucun micro trouvé. Sur un ASUS, appuie sur",
+"src": "s"
+},
+{
+"k": "(ou Fn + F9) pour réactiver le micro. Sinon : Windows → Paramètres → Système → Son → Entrée, choisis le micro du laptop.",
+"src": "s"
+},
+{
+"k": "Son",
+"src": "t"
+},
+{
+"k": "Le micro est occupé ou désactivé. Appuie sur",
+"src": "s"
+},
+{
+"k": "(ou Fn + F9) sur un ASUS, ferme les autres applis qui utilisent le micro (Teams, Zoom, Discord), puis réessaie.",
+"src": "s"
+},
+{
+"k": "Le navigateur refuse le micro sur cette page. Ouvre Bobo par le site : p-christopherweb.github.io/Bobo-english",
+"src": "s"
+},
+{
+"k": "Vérifie la touche F9 (micro coupé), puis l’autorisation du micro dans le navigateur (🔒) et dans Windows (Confidentialité → Microphone).",
+"src": "s"
+},
+{
+"k": "🔈 Volume TRÈS FAIBLE : dans Windows, va dans Paramètres → Système → Son → Entrée et monte le volume du micro à 90-100.",
+"src": "s"
+},
+{
+"k": "🔉 Volume un peu faible : rapproche-toi ou monte le volume du micro.",
+"src": "s"
+},
+{
+"k": "🔊 Volume très fort, peut saturer : baisse un peu le micro.",
+"src": "s"
+},
+{
+"k": "✅ Volume du micro correct.",
+"src": "s"
+},
+{
+"k": "Bobo a compris : « {} » — {} % des mots",
+"src": "t"
+},
+{
+"k": "(format illisible ici)",
+"src": "s"
+},
+{
+"k": "(audio pas encore envoyé — ouvre Bobo sur l’appareil de l’examen)",
+"src": "s"
+},
+{
+"k": "(audio sur l’autre appareil — connecte la synchro)",
+"src": "s"
+},
+{
+"k": "Il reste {} réponse{} à corriger (✔ ou ✘).",
+"src": "t"
+},
+{
+"k": "Examen corrigé : {} %!",
+"src": "t"
+},
+{
+"k": "Examen corrigé : {} %",
+"src": "t"
+},
+{
+"k": "Tu as eu {} pour cent à l'examen de {}. C'est un bon début! Tu peux le refaire quand tu veux.",
+"src": "t"
+},
+{
+"k": "Les jeux deviennent plus difficiles",
+"src": "t"
+},
+{
+"k": "Tu peux le refaire pour gagner la surprise!",
+"src": "t"
+},
+{
+"k": "C'est {}! Trouve {}!",
+"src": "t"
+},
+{
+"k": "La boutique de Bobo",
+"src": "t"
+},
+{
+"k": "Bobo classique",
+"src": "fr"
+},
+{
+"k": "👕 Vêtements",
+"src": "t"
+},
+{
+"k": "avec tes pièces",
+"src": "t"
+},
+{
+"k": "Clique un objet que tu as déjà pour le mettre ou l'enlever.",
+"src": "t"
+},
+{
+"k": "Bobo est maintenant",
+"src": "s"
+},
+{
+"k": "! Va le voir dans l’aventure!",
+"src": "s"
+},
+{
+"k": "Wow! Tu as acheté le skin {}! Va voir Bobo dans l’aventure!",
+"src": "t"
+},
+{
+"k": "Il te manque {} étoile{}. Joue encore pour en gagner!",
+"src": "t"
+},
+{
+"k": "Il te manque {}!",
+"src": "t"
+},
+{
+"k": "Il te manque {}. Joue encore pour en gagner!",
+"src": "t"
+},
+{
+"k": "Il te manque {}",
+"src": "t"
+},
+{
+"k": "Il te manque des pièces!",
+"src": "s"
+},
+{
+"k": "Prêt?",
+"src": "t"
+},
+{
+"k": "Ton record ici : {}",
+"src": "t"
+},
+{
+"k": "Fais le mouvement seulement si Bobo dit « Bobo says »!",
+"src": "t"
+},
+{
+"k": "On joue à Bobo dit! Fais le mouvement seulement si je dis : Bobo says. Attention aux pièges!",
+"src": "s"
+},
+{
+"k": "👍 Bien joué!",
+"src": "s"
+},
+{
+"k": "🙈 Piège! Bobo n'a pas dit « Bobo says ». Si tu as bougé… oups!",
+"src": "s"
+},
+{
+"k": "Piège! Je n'ai pas dit Bobo says!",
+"src": "s"
+},
+{
+"k": "Bravo, tu as bien bougé!",
+"src": "s"
+},
+{
+"k": "+2 étoiles",
+"src": "s"
+},
+{
+"k": "Le gâteau perdu",
+"src": "s"
+},
+{
+"k": "Aujourd'hui, c'est la fête de Bobo. Mais où est le gâteau?",
+"src": "s"
+},
+{
+"k": "Regarder dans la cuisine",
+"src": "s"
+},
+{
+"k": "Regarder dans le jardin",
+"src": "s"
+},
+{
+"k": "Dans la cuisine, il y a un chat. Le chat boit du lait. Pas de gâteau ici!",
+"src": "s"
+},
+{
+"k": "Demander au chat",
+"src": "s"
+},
+{
+"k": "Aller au jardin",
+"src": "s"
+},
+{
+"k": "Bobo demande : Où est mon gâteau? Le chat dit : Miaou! Regarde dehors!",
+"src": "s"
+},
+{
+"k": "Dans le jardin, un petit oiseau chante. L’oiseau est sur une grosse boîte.",
+"src": "s"
+},
+{
+"k": "Ouvrir la boîte",
+"src": "s"
+},
+{
+"k": "Dire bonjour à l’oiseau",
+"src": "s"
+},
+{
+"k": "Bonjour, l’oiseau! L’oiseau dit : Bonjour Bobo! Bonne fête!",
+"src": "s"
+},
+{
+"k": "Surprise! Le gâteau est dans la boîte! Bonne fête, Bobo!",
+"src": "s"
+},
+{
+"k": "Bobo joue au hockey",
+"src": "s"
+},
+{
+"k": "C’est l’hiver. Il fait froid et il y a beaucoup de neige.",
+"src": "s"
+},
+{
+"k": "Mettre un manteau",
+"src": "s"
+},
+{
+"k": "Sortir tout de suite",
+"src": "s"
+},
+{
+"k": "Brrr! Bobo a froid! Il a besoin d’un manteau, d’une tuque et de gants.",
+"src": "s"
+},
+{
+"k": "Mettre des vêtements chauds",
+"src": "s"
+},
+{
+"k": "Maintenant, Bobo a chaud. Il prend ses patins et son bâton de hockey.",
+"src": "s"
+},
+{
+"k": "Aller à la patinoire",
+"src": "s"
+},
+{
+"k": "À la patinoire, ses amis jouent au hockey. Est-ce que Bobo peut jouer aussi?",
+"src": "s"
+},
+{
+"k": "Demander : Je peux jouer?",
+"src": "s"
+},
+{
+"k": "Patiner tout seul",
+"src": "s"
+},
+{
+"k": "Bobo patine en rond. C’est amusant, mais il veut jouer avec ses amis.",
+"src": "s"
+},
+{
+"k": "Oui! Bobo joue avec ses amis. Il lance… et il compte! But!",
+"src": "s"
+},
+{
+"k": "Célébrer!",
+"src": "s"
+},
+{
+"k": "Bobo est très content. Le hockey, c’est plus amusant avec des amis!",
+"src": "s"
+},
+{
+"k": "Bobo à la ferme",
+"src": "s"
+},
+{
+"k": "Bobo visite une ferme. Il entend un son : Meuh!",
+"src": "s"
+},
+{
+"k": "Trouver la vache",
+"src": "s"
+},
+{
+"k": "Trouver le cochon",
+"src": "s"
+},
+{
+"k": "C’est un cochon. Il dit : Groin, groin! Il est rose et très sale!",
+"src": "s"
+},
+{
+"k": "un cochon",
+"src": "s"
+},
+{
+"k": "Voici la vache! La vache donne du lait. Bobo dit : Merci, la vache!",
+"src": "s"
+},
+{
+"k": "Boire le lait",
+"src": "s"
+},
+{
+"k": "Chercher des œufs",
+"src": "s"
+},
+{
+"k": "Miam! Le lait est bon. Maintenant, Bobo a faim.",
+"src": "s"
+},
+{
+"k": "La poule a trois œufs. Un, deux, trois!",
+"src": "s"
+},
+{
+"k": "Faire le déjeuner",
+"src": "s"
+},
+{
+"k": "Bobo fait le déjeuner pour tous les animaux. Quelle belle journée!",
+"src": "s"
+},
+{
+"k": "Bobo va sur la lune",
+"src": "s"
+},
+{
+"k": "Hier, Bobo a construit une fusée. Aujourd'hui, il veut voler jusqu'à la lune!",
+"src": "s"
+},
+{
+"k": "Bobo met son gros casque blanc. Il est prêt. Il est très courageux!",
+"src": "s"
+},
+{
+"k": "Whoosh! La fusée est montée vite. Bobo a vu la Terre. Elle était bleue et verte.",
+"src": "s"
+},
+{
+"k": "Atterrir sur la lune",
+"src": "s"
+},
+{
+"k": "Sur la lune, Bobo a rencontré un petit extraterrestre. Il a dit : Salut! Veux-tu jouer?",
+"src": "s"
+},
+{
+"k": "Jouer à la cachette",
+"src": "s"
+},
+{
+"k": "Sauter très haut",
+"src": "s"
+},
+{
+"k": "Rentrer à la maison",
+"src": "s"
+},
+{
+"k": "Sur la lune, on peut sauter très haut! Bobo a sauté jusqu'aux étoiles.",
+"src": "s"
+},
+{
+"k": "Bobo est rentré à la maison. Il était fatigué mais très content. Bonne nuit, Bobo!",
+"src": "s"
+},
+{
+"k": "Le robot perdu",
+"src": "s"
+},
+{
+"k": "Dans le vaisseau, Bobo a trouvé un petit robot. Le robot était triste. Il avait perdu sa pile.",
+"src": "s"
+},
+{
+"k": "Chercher dans le labo",
+"src": "s"
+},
+{
+"k": "Chercher dans le poste de pilotage",
+"src": "s"
+},
+{
+"k": "Dans le labo, Bobo a regardé soigneusement. Il a vu une plante et une grosse bouteille. Pas de pile!",
+"src": "s"
+},
+{
+"k": "Aller au poste de pilotage",
+"src": "s"
+},
+{
+"k": "Dans le poste de pilotage, la pile était sous le siège! Bobo l'a prise.",
+"src": "s"
+},
+{
+"k": "La donner au robot",
+"src": "s"
+},
+{
+"k": "Bobo a donné la pile au robot. Bip bip! Le robot s'est réveillé!",
+"src": "s"
+},
+{
+"k": "Danser avec le robot",
+"src": "s"
+},
+{
+"k": "Le robot et Bobo ont dansé joyeusement. Maintenant, ce sont des meilleurs amis!",
+"src": "s"
+},
+{
+"k": "La comète magique",
+"src": "s"
+},
+{
+"k": "Hier soir, Bobo a regardé le ciel. Il a vu une grosse comète avec une longue queue.",
+"src": "s"
+},
+{
+"k": "Faire un vœu",
+"src": "s"
+},
+{
+"k": "Suivre la comète",
+"src": "s"
+},
+{
+"k": "Bobo a fermé les yeux et a fait un vœu : Je veux visiter toutes les planètes!",
+"src": "s"
+},
+{
+"k": "Bobo a piloté son vaisseau lentement derrière la comète. Ils sont allés jusqu'à Saturne!",
+"src": "s"
+},
+{
+"k": "Toucher les anneaux",
+"src": "s"
+},
+{
+"k": "Dire bonjour à Saturne",
+"src": "s"
+},
+{
+"k": "Les anneaux étaient faits de glace et de petites roches. Ils étaient froids et brillants!",
+"src": "s"
+},
+{
+"k": "Bonjour, Saturne! Tu es tellement grosse et belle!",
+"src": "s"
+},
+{
+"k": "Bobo est rentré et a dormi. Demain, il va visiter Jupiter!",
+"src": "s"
+},
+{
+"k": "Les histoires de Bobo",
+"src": "t"
+},
+{
+"k": "Écoute l'histoire et choisis ce que Bobo va faire!",
+"src": "t"
+},
+{
+"k": "🔤 En français",
+"src": "t"
+},
+{
+"k": "🔊 Réécouter",
+"src": "t"
+},
+{
+"k": "Fin de l’histoire!",
+"src": "s"
+},
+{
+"k": "+2 étoiles · +6 pièces",
+"src": "s"
+},
+{
+"k": "Défi en famille",
+"src": "t"
+},
+{
+"k": "Il faut au moins 2 joueurs. Ajoute un profil pour chaque enfant (bouton ⚙️ Zone parents ou l'écran « Qui joue? »).",
+"src": "t"
+},
+{
+"k": "Il faut {} % à tous les examens du niveau {} ({}) : {} sur {}.",
+"src": "t"
+},
+{
+"k": "Qui joue? Chacun son tour. Le plus de bonnes réponses gagne!",
+"src": "t"
+},
+{
+"k": "C'est parti!",
+"src": "t"
+},
+{
+"k": "Choisis au moins 2 joueurs!",
+"src": "s"
+},
+{
+"k": "Tout le monde gagne 1 ⭐, les gagnants +2 ⭐ de plus!",
+"src": "t"
+},
+{
+"k": "Minutes jouées par jour",
+"src": "a"
+},
+{
+"k": "Activité :",
+"src": "t"
+},
+{
+"k": "Réussites évaluées :",
+"src": "t"
+},
+{
+"k": "Pratique non évaluée :",
+"src": "t"
+},
+{
+"k": "Difficultés :",
+"src": "t"
+},
+{
+"k": "À réviser ensuite :",
+"src": "t"
+},
+{
+"k": "Avant le 13 déc. 2026, les « Je l’ai dit! » étaient comptés dans les bonnes réponses.",
+"src": "t"
+},
+{
+"k": "🗣️ EL: «",
+"src": "s"
+},
+{
+"k": "⏸️ EL mis en pause par le cell: «",
+"src": "s"
+},
+{
+"k": "❌ EL bloqué:",
+"src": "s"
+},
+{
+"k": "Répète la phrase",
+"src": "s"
+},
+{
+"k": "Bobo dit une phrase, tu la répètes",
+"src": "s"
+},
+{
+"k": "Écoute la phrase de Bobo, puis répète-la au complet!",
+"src": "s"
+},
+{
+"k": "Construis la phrase",
+"src": "s"
+},
+{
+"k": "Place les mots dans le bon ordre",
+"src": "s"
+},
+{
+"k": "Place les mots dans le bon ordre pour faire une phrase!",
+"src": "s"
+},
+{
+"k": "Modifier le profil",
+"src": "t"
+},
+{
+"k": "Son prénom",
+"src": "t"
+},
+{
+"k": "Prénom",
+"src": "a"
+},
+{
+"k": "Son âge",
+"src": "t"
+},
+{
+"k": "Son animal",
+"src": "t"
+},
+{
+"k": "✔ C'est parti!",
+"src": "t"
+},
+{
+"k": "Écris un prénom!",
+"src": "s"
+},
+{
+"k": "La jungle des animaux",
+"src": "s"
+},
+{
+"k": "Le royaume des couleurs",
+"src": "s"
+},
+{
+"k": "Le royaume",
+"src": "s"
+},
+{
+"k": "L'île des chiffres",
+"src": "s"
+},
+{
+"k": "L'île",
+"src": "s"
+},
+{
+"k": "La ferme de Bobo",
+"src": "s"
+},
+{
+"k": "Le restaurant gourmand",
+"src": "s"
+},
+{
+"k": "Le village de la famille",
+"src": "s"
+},
+{
+"k": "Le village",
+"src": "s"
+},
+{
+"k": "La montagne des vêtements",
+"src": "s"
+},
+{
+"k": "L'océan des découvertes",
+"src": "s"
+},
+{
+"k": "La forêt des émotions",
+"src": "s"
+},
+{
+"k": "La ville des métiers",
+"src": "s"
+},
+{
+"k": "La ville",
+"src": "s"
+},
+{
+"k": "La planète de l'alphabet",
+"src": "s"
+},
+{
+"k": "Le château des phrases",
+"src": "s"
+},
+{
+"k": "Le monde de Bobo",
+"src": "t"
+},
+{
+"k": "Parler au personnage",
+"src": "a"
+},
+{
+"k": "🔒 Encore {} ⭐",
+"src": "t"
+},
+{
+"k": "Encore {} pour ouvrir ce monde!",
+"src": "t"
+},
+{
+"k": "Encore {}{} pour ouvrir {}!",
+"src": "t"
+},
+{
+"k": "Encore {} de l'espace pour ouvrir {}!",
+"src": "t"
+},
+{
+"k": "Encore {} pour aller plus loin!",
+"src": "t"
+},
+{
+"k": "Encore {} ⭐ pour ouvrir",
+"src": "t"
+},
+{
+"k": "Encore {} pour ouvrir ce portail!",
+"src": "t"
+},
+{
+"k": "Coffre au trésor",
+"src": "a"
+},
+{
+"k": "Flèches pour marcher · Entrée pour jouer",
+"src": "t"
+},
+{
+"k": "Ouvre le prochain monde pour ouvrir ce coffre!",
+"src": "s"
+},
+{
+"k": "Coffre au trésor!",
+"src": "t"
+},
+{
+"k": "+20 pièces{}",
+"src": "t"
+},
+{
+"k": "« I like cats. »",
+"src": "t"
+},
+{
+"k": "J'ai compris!",
+"src": "t"
+},
+{
+"k": "Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »",
+"src": "s"
+},
+{
+"k": "Je t'ai entendu, mais redis la phrase un peu plus lentement!",
+"src": "s"
+},
+{
+"k": "Je n'ai rien entendu. Approche-toi et dis toute la phrase!",
+"src": "s"
+},
+{
+"k": "Presque! Écoute bien les mots en rouge.",
+"src": "s"
+},
+{
+"k": "Écoute encore et répète toute la phrase.",
+"src": "s"
+},
+{
+"k": "Trouve les paires! Retourne deux cartes.",
+"src": "s"
+},
+{
+"k": "Termine ta première partie",
+"src": "s"
+},
+{
+"k": "Fais 3 parties parfaites",
+"src": "s"
+},
+{
+"k": "Éclair",
+"src": "s"
+},
+{
+"k": "10 bonnes réponses à la course",
+"src": "s"
+},
+{
+"k": "Lis les 3 histoires",
+"src": "s"
+},
+{
+"k": "Joue 3 fois à Bobo dit",
+"src": "s"
+},
+{
+"k": "Gagne un défi en famille",
+"src": "s"
+},
+{
+"k": "Gagne {} pour débloquer cet objet!",
+"src": "t"
+},
+{
+"k": "Fidèle",
+"src": "s"
+},
+{
+"k": "Joue 5 jours différents",
+"src": "s"
+},
+{
+"k": "Achète 3 vêtements",
+"src": "s"
+},
+{
+"k": "Décorateur",
+"src": "s"
+},
+{
+"k": "Ajoute 5 objets dans ta maison",
+"src": "s"
+},
+{
+"k": "Réussis 5 missions",
+"src": "s"
+},
+{
+"k": "Trophée gagné!",
+"src": "t"
+},
+{
+"k": "Nouvelle pièce dans ta maison!",
+"src": "t"
+},
+{
+"k": "Nouveaux mots dans ton album",
+"src": "t"
+},
+{
+"k": "Nouvel autocollant dans ton album!",
+"src": "t"
+},
+{
+"k": "Wow! Un nouvel autocollant!",
+"src": "s"
+},
+{
+"k": "Un {} {} par ici, un {} {} par là",
+"src": "t"
+},
+{
+"k": "Un nouvel autocollant!",
+"src": "t"
+},
+{
+"k": "Tu as ouvert un nouveau monde!",
+"src": "s"
+},
+{
+"k": "Wow {}! Un trésor rare plein d'étoiles! Bravo!",
+"src": "t"
+},
+{
+"k": "La carte",
+"src": "s"
+},
+{
+"k": "Trophée du monde « {} » : {} / {} ⭐ — il faut 9 ⭐ dans chaque thème ({})",
+"src": "t"
+},
+{
+"k": "Apprends 5 nouveaux mots",
+"src": "fr"
+},
+{
+"k": "Donne 10 bonnes réponses",
+"src": "s"
+},
+{
+"k": "Reconnais 3 animaux",
+"src": "fr"
+},
+{
+"k": "Reconnais 3 chiffres",
+"src": "fr"
+},
+{
+"k": "Révise les couleurs",
+"src": "s"
+},
+{
+"k": "Termine un jeu de mémoire",
+"src": "s"
+},
+{
+"k": "Prononce 5 mots au micro",
+"src": "s"
+},
+{
+"k": "Entraîne-toi à dire 5 mots à voix haute",
+"src": "s"
+},
+{
+"k": "Chante une chanson",
+"src": "s"
+},
+{
+"k": "Lis une histoire",
+"src": "s"
+},
+{
+"k": "Gagne 3 étoiles",
+"src": "s"
+},
+{
+"k": "Joue à Bobo dit",
+"src": "s"
+},
+{
+"k": "Écrase 5 méchants sur l’île",
+"src": "s"
+},
+{
+"k": "Écoute le bruit de 3 animaux",
+"src": "s"
+},
+{
+"k": "Réponds à 3 gardiens de l’île",
+"src": "s"
+},
+{
+"k": "Ramasse 10 pièces sur l’île",
+"src": "s"
+},
+{
+"k": "Bats un boss",
+"src": "s"
+},
+{
+"k": "Épelle 2 mots",
+"src": "s"
+},
+{
+"k": "Fais une course de 60 secondes",
+"src": "s"
+},
+{
+"k": "Mine 2 cristaux magiques sur la lune",
+"src": "s"
+},
+{
+"k": "Termine 2 jeux de planètes",
+"src": "s"
+},
+{
+"k": "Joue aux verbes irréguliers",
+"src": "s"
+},
+{
+"k": "Va sur la planète du temps",
+"src": "s"
+},
+{
+"k": "Dis 3 phrases au micro",
+"src": "s"
+},
+{
+"k": "Entraîne-toi à dire 3 phrases à voix haute",
+"src": "s"
+},
+{
+"k": "Dis bonjour à 2 amis sur la lune",
+"src": "s"
+},
+{
+"k": "Donne 12 bonnes réponses",
+"src": "s"
+},
+{
+"k": "Joue dans 2 maisons",
+"src": "s"
+},
+{
+"k": "Construis 4 phrases",
+"src": "fr"
+},
+{
+"k": "Va sur la place du bonjour",
+"src": "s"
+},
+{
+"k": "Va dans la cuisine « I like »",
+"src": "s"
+},
+{
+"k": "Joue au pont cache-cache",
+"src": "s"
+},
+{
+"k": "Joue au centre sportif",
+"src": "s"
+},
+{
+"k": "Va chez le conteur",
+"src": "s"
+},
+{
+"k": "Réviser «",
+"src": "s"
+},
+{
+"k": "Ma maison",
+"src": "s"
+},
+{
+"k": "Examens du niveau",
+"src": "s"
+},
+{
+"k": "Examens du niveau {} · {}",
+"src": "t"
+},
+{
+"k": "L'aventure sur la lune",
+"src": "s"
+},
+{
+"k": "Les planètes",
+"src": "s"
+},
+{
+"k": "Ton cadeau du jour t'attend!",
+"src": "t"
+},
+{
+"k": "Missions du jour",
+"src": "t"
+},
+{
+"k": "Voici tes missions du jour. Seulement si tu en as envie!",
+"src": "s"
+},
+{
+"k": "Trophées",
+"src": "s"
+},
+{
+"k": "Carte à découvrir",
+"src": "a"
+},
+{
+"k": "🪐 Solar system · Système solaire",
+"src": "t"
+},
+{
+"k": "C'est l'heure de faire une pause!",
+"src": "t"
+},
+{
+"k": "Bravo pour ton beau travail. Bobo va faire une petite sieste. On se revoit plus tard!",
+"src": "t"
+},
+{
+"k": "C'est l'heure de faire une pause! Bravo pour ton beau travail. À plus tard!",
+"src": "s"
+},
+{
+"k": "Automatique (la plus naturelle)",
+"src": "t"
+},
+{
+"k": "Aucune partie pour l’instant.",
+"src": "s"
+},
+{
+"k": "Progression par catégorie",
+"src": "t"
+},
+{
+"k": "Thème",
+"src": "t"
+},
+{
+"k": "Dernières activités",
+"src": "t"
+},
+{
+"k": "Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.",
+"src": "t"
+},
+{
+"k": "Un niveau s'ouvre quand l'enfant a au moins",
+"src": "t"
+},
+{
+"k": "à tous les examens du niveau d'avant ({}). Tu peux quand même débloquer un niveau toi-même.",
+"src": "t"
+},
+{
+"k": "Difficulté : comme un enfant de",
+"src": "t"
+},
+{
+"k": "Monte toute seule d’un cran chaque fois que {} a 90 % ou plus à un examen.",
+"src": "t"
+},
+{
+"k": "➖ Plus facile",
+"src": "t"
+},
+{
+"k": "Selon l’âge",
+"src": "t"
+},
+{
+"k": "➕ Plus difficile",
+"src": "t"
+},
+{
+"k": "← Quitter l’espace parents",
+"src": "t"
+},
+{
+"k": "＋ Ajouter un enfant",
+"src": "t"
+},
+{
+"k": "Seuil pour ouvrir le niveau suivant",
+"src": "t"
+},
+{
+"k": "Un seuil plus bas évite qu’un enfant reste bloqué pour une seule question. Les mots ratés restent dans « À réviser ensuite » pour les parents. Les niveaux déjà ouverts restent ouverts. 100 % reste l’objectif de maîtrise : il donne la médaille 💯.",
+"src": "t"
+},
+{
+"k": "Durée des sessions",
+"src": "t"
+},
+{
+"k": "Après ce temps, Bobo propose gentiment une pause. Il ne coupe jamais une partie en cours.",
+"src": "t"
+},
+{
+"k": "Voix française",
+"src": "t"
+},
+{
+"k": "Vitesse de la voix",
+"src": "t"
+},
+{
+"k": "Astuce : les voix « Natural » ou « Online » sont les plus humaines (elles demandent Internet).",
+"src": "t"
+},
+{
+"k": "Affichage et progression",
+"src": "t"
+},
+{
+"k": "Réduire les animations",
+"src": "t"
+},
+{
+"k": "Ouvrir tous les mondes tout de suite",
+"src": "t"
+},
+{
+"k": "Bobo lit les boutons à voix haute (5 ans et moins, et les enfants marqués « ne lit pas encore »)",
+"src": "t"
+},
+{
+"k": "🎤 Micro indulgent (accepte une prononciation approximative — conseillé si le micro capte mal)",
+"src": "t"
+},
+{
+"k": "🔧 Réglages techniques (avancé)",
+"src": "t"
+},
+{
+"k": "— pour les tests et les modèles 3D maison",
+"src": "t"
+},
+{
+"k": "Le profil test a tout débloqué. Il reste sur cet appareil : il n'est pas synchronisé et n'apparaît ni dans le choix des joueurs ni dans le défi en famille.",
+"src": "t"
+},
+{
+"k": "Bobo en 3D (ton propre modèle)",
+"src": "t"
+},
+{
+"k": "Fais ton Bobo en 3D sur Meshy ou Tripo, télécharge-le en",
+"src": "t"
+},
+{
+"k": ", puis choisis le fichier ici. Il remplace le Bobo de base dans le monde 3D, avec ses animations s’il en a.",
+"src": "t"
+},
+{
+"k": "Revenir au Bobo de base",
+"src": "t"
+},
+{
+"k": "Avec ta clé ElevenLabs, Bobo parle avec une vraie voix humaine. Chaque phrase est créée une seule fois, puis gardée sur ce PC (ça use très peu de crédits). La clé reste seulement sur ce PC.",
+"src": "t"
+},
+{
+"k": "Clé API",
+"src": "t"
+},
+{
+"k": "Copie le Voice ID depuis ElevenLabs",
+"src": "a"
+},
+{
+"k": "Voice ID (français, optionnel)",
+"src": "t"
+},
+{
+"k": "Vide = même voix",
+"src": "a"
+},
+{
+"k": "💾 Enregistrer et tester",
+"src": "t"
+},
+{
+"k": "Revenir aux voix de Windows",
+"src": "t"
+},
+{
+"k": "🎙️ Test du micro",
+"src": "t"
+},
+{
+"k": "Clique « Tester », puis dis",
+"src": "t"
+},
+{
+"k": "« Hello Bobo, I like cats »",
+"src": "t"
+},
+{
+"k": "🔧 Journal du son",
+"src": "t"
+},
+{
+"k": "Si la voix de Bobo coupe : joue jusqu’à ce que ça coupe, reviens ici et fais une capture de ce journal.",
+"src": "t"
+},
+{
+"k": "💾 Sauvegarde / transfert vers un autre appareil",
+"src": "t"
+},
+{
+"k": "Exporte les profils, la progression, la maison et les réglages dans un fichier. Ouvre ce fichier sur ton cell (ou un autre PC) avec « Importer » pour tout retrouver. La clé ElevenLabs n’est",
+"src": "t"
+},
+{
+"k": "✔ Fichier téléchargé. Envoie-le sur ton cell et fais « Importer ».",
+"src": "s"
+},
+{
+"k": "Remplacer tout ce qui est sur cet appareil par la sauvegarde (",
+"src": "s"
+},
+{
+"k": "✔ Importé! Redémarrage…",
+"src": "s"
+},
+{
+"k": "❌ Ce fichier n’est pas une sauvegarde Bobo.",
+"src": "s"
+},
+{
+"k": "✅ Modèle installé ({} Mo)",
+"src": "t"
+},
+{
+"k": "✅ Modèle installé ({} Mo). Va dans l’Aventure pour le voir!",
+"src": "t"
+},
+{
+"k": "Aucun modèle perso pour l’instant.",
+"src": "s"
+},
+{
+"k": "❌ Ce fichier ne marche pas. Il faut un fichier .glb.",
+"src": "s"
+},
+{
+"k": "Sûr? Clique encore",
+"src": "s"
+},
+{
+"k": "Salut! Moi c’est Bobo. On apprend l’anglais ensemble?",
+"src": "s"
+},
+{
+"k": "Entre la clé et le Voice ID.",
+"src": "s"
+},
+{
+"k": "✔ Ça marche! Bobo utilise maintenant ta voix ElevenLabs.",
+"src": "s"
+},
+{
+"k": "❌ Tes crédits ElevenLabs sont épuisés (",
+"src": "s"
+},
+{
+"k": "). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de Windows.",
+"src": "s"
+},
+{
+"k": "❌ Ça ne marche pas (",
+"src": "s"
+},
+{
+"k": "). Vérifie la clé et le Voice ID.",
+"src": "s"
+},
+{
+"k": "Sièges",
+"src": "s"
+},
+{
+"k": "Lumières",
+"src": "s"
+},
+{
+"k": "Déco murale",
+"src": "s"
+},
+{
+"k": "Murs et sols",
+"src": "s"
+},
+{
+"k": "Lit en bois",
+"src": "fr"
+},
+{
+"k": "Lit nuage",
+"src": "fr"
+},
+{
+"k": "Canapé",
+"src": "s"
+},
+{
+"k": "Chaise",
+"src": "fr"
+},
+{
+"k": "Pouf",
+"src": "fr"
+},
+{
+"k": "Petite table",
+"src": "fr"
+},
+{
+"k": "Bureau",
+"src": "fr"
+},
+{
+"k": "Bibliothèque",
+"src": "s"
+},
+{
+"k": "Commode",
+"src": "fr"
+},
+{
+"k": "Coffre à jouets",
+"src": "s"
+},
+{
+"k": "Lampe",
+"src": "fr"
+},
+{
+"k": "Lampe champignon",
+"src": "fr"
+},
+{
+"k": "Grande plante",
+"src": "fr"
+},
+{
+"k": "Cactus",
+"src": "fr"
+},
+{
+"k": "Toutou",
+"src": "fr"
+},
+{
+"k": "Ballon",
+"src": "fr"
+},
+{
+"k": "Fusée jouet",
+"src": "s"
+},
+{
+"k": "Tapis rond",
+"src": "fr"
+},
+{
+"k": "Grand tapis",
+"src": "fr"
+},
+{
+"k": "Aquarium",
+"src": "fr"
+},
+{
+"k": "Télévision",
+"src": "s"
+},
+{
+"k": "Panier pour animal",
+"src": "s"
+},
+{
+"k": "Affiche fusée",
+"src": "s"
+},
+{
+"k": "Horloge",
+"src": "fr"
+},
+{
+"k": "Photo de Bobo",
+"src": "fr"
+},
+{
+"k": "Étagère à trophées",
+"src": "s"
+},
+{
+"k": "Guirlande lumineuse",
+"src": "fr"
+},
+{
+"k": "Papier peint crème",
+"src": "s"
+},
+{
+"k": "Papier peint étoiles",
+"src": "s"
+},
+{
+"k": "Papier peint à pois",
+"src": "s"
+},
+{
+"k": "Papier peint menthe",
+"src": "fr"
+},
+{
+"k": "Papier peint lavande",
+"src": "fr"
+},
+{
+"k": "Papier peint ciel étoilé",
+"src": "s"
+},
+{
+"k": "Capsule de sommeil",
+"src": "fr"
+},
+{
+"k": "Siège de pilote",
+"src": "s"
+},
+{
+"k": "Tableau de bord",
+"src": "fr"
+},
+{
+"k": "Carte des étoiles",
+"src": "s"
+},
+{
+"k": "Casier",
+"src": "fr"
+},
+{
+"k": "Petit robot",
+"src": "fr"
+},
+{
+"k": "Peluche extraterrestre",
+"src": "fr"
+},
+{
+"k": "Télescope",
+"src": "s"
+},
+{
+"k": "Plante sous cloche",
+"src": "fr"
+},
+{
+"k": "Lampe lune",
+"src": "fr"
+},
+{
+"k": "Tapis planète",
+"src": "s"
+},
+{
+"k": "Hublot",
+"src": "fr"
+},
+{
+"k": "Affiche des planètes",
+"src": "s"
+},
+{
+"k": "Écran radar",
+"src": "s"
+},
+{
+"k": "Panneaux de métal",
+"src": "s"
+},
+{
+"k": "Panneaux mauves",
+"src": "fr"
+},
+{
+"k": "Mur galaxie",
+"src": "fr"
+},
+{
+"k": "Plancher de métal",
+"src": "s"
+},
+{
+"k": "Grille bleue",
+"src": "fr"
+},
+{
+"k": "Plancher de bois",
+"src": "fr"
+},
+{
+"k": "Bois foncé",
+"src": "s"
+},
+{
+"k": "Tuiles menthe",
+"src": "fr"
+},
+{
+"k": "Tapis rose",
+"src": "fr"
+},
+{
+"k": "Chaton",
+"src": "fr"
+},
+{
+"k": "Chiot",
+"src": "fr"
+},
+{
+"k": "Hamster",
+"src": "fr"
+},
+{
+"k": "Tortue",
+"src": "fr"
+},
+{
+"k": "Frigo",
+"src": "fr"
+},
+{
+"k": "Cuisinière",
+"src": "s"
+},
+{
+"k": "Comptoir et évier",
+"src": "s"
+},
+{
+"k": "Bain moussant",
+"src": "fr"
+},
+{
+"k": "Toilette",
+"src": "fr"
+},
+{
+"k": "Lavabo",
+"src": "fr"
+},
+{
+"k": "Pommier",
+"src": "fr"
+},
+{
+"k": "Fleurs",
+"src": "fr"
+},
+{
+"k": "Piscine",
+"src": "fr"
+},
+{
+"k": "Balançoire",
+"src": "s"
+},
+{
+"k": "Carré de sable",
+"src": "s"
+},
+{
+"k": "Glissade",
+"src": "fr"
+},
+{
+"k": "Carreaux de cuisine",
+"src": "fr"
+},
+{
+"k": "Ciel bleu",
+"src": "fr"
+},
+{
+"k": "Gazon",
+"src": "fr"
+},
+{
+"k": "Ma chambre",
+"src": "s"
+},
+{
+"k": "Le salon",
+"src": "s"
+},
+{
+"k": "La cuisine",
+"src": "s"
+},
+{
+"k": "La salle de bain",
+"src": "s"
+},
+{
+"k": "La salle de jeux",
+"src": "s"
+},
+{
+"k": "Le jardin",
+"src": "s"
+},
+{
+"k": "La cabine",
+"src": "s"
+},
+{
+"k": "Le poste de pilotage",
+"src": "s"
+},
+{
+"k": "Le labo",
+"src": "s"
+},
+{
+"k": "La serre",
+"src": "s"
+},
+{
+"k": "La salle des moteurs",
+"src": "s"
+},
+{
+"k": "Nouvelle pièce débloquée!",
+"src": "t"
+},
+{
+"k": "Bravo! Tu as débloqué {}! Clique dessus pour la visiter.",
+"src": "t"
+},
+{
+"k": "Mon vaisseau spatial — touche une pièce",
+"src": "t"
+},
+{
+"k": "Touche une pièce pour y aller!",
+"src": "s"
+},
+{
+"k": "🎯 Défi",
+"src": "t"
+},
+{
+"k": "Moment de la journée",
+"src": "a"
+},
+{
+"k": "✋ Déplacer",
+"src": "t"
+},
+{
+"k": "Glisse les meubles pour les déplacer!",
+"src": "s"
+},
+{
+"k": "Let’s play!",
+"src": "s"
+},
+{
+"k": "Trouve : {}",
+"src": "t"
+},
+{
+"k": "Allume la lumière!",
+"src": "s"
+},
+{
+"k": "Où est le {}?",
+"src": "t"
+},
+{
+"k": "Ferme la fenêtre!",
+"src": "s"
+},
+{
+"k": "Ouvre la fenêtre!",
+"src": "s"
+},
+{
+"k": "Où est Bobo?",
+"src": "s"
+},
+{
+"k": "Assieds-toi!",
+"src": "s"
+},
+{
+"k": "Allume le tableau de bord!",
+"src": "s"
+},
+{
+"k": "Allume la télé!",
+"src": "s"
+},
+{
+"k": "Bravo! +2 pièces",
+"src": "t"
+},
+{
+"k": "Un autre défi ▶",
+"src": "t"
+},
+{
+"k": "Glisse pour déplacer",
+"src": "t"
+},
+{
+"k": "Pas assez de place pour tourner ici!",
+"src": "s"
+},
+{
+"k": "Bobo a besoin d’au moins un lit!",
+"src": "s"
+},
+{
+"k": "Il n’y a plus de place sur les murs. Range une décoration d’abord!",
+"src": "s"
+},
+{
+"k": "Il n’y a plus de place! Range un meuble d’abord.",
+"src": "s"
+},
+{
+"k": "Il n’y a plus de place sur les murs!",
+"src": "s"
+},
+{
+"k": "Le vieux MacDonald avait une ferme",
+"src": "s"
+},
+{
+"k": "Et dans sa ferme, il avait {}",
+"src": "t"
+},
+{
+"k": "Ici un {}, là un {}, partout des {}!",
+"src": "t"
+},
+{
+"k": "Chanson de Bobo, sur l’air de « Frère Jacques »",
+"src": "s"
+},
+{
+"k": "Comment ça va? Comment ça va?",
+"src": "s"
+},
+{
+"k": "Comment ça va?",
+"src": "s"
+},
+{
+"k": "Je suis très content, je suis très content",
+"src": "s"
+},
+{
+"k": "Merci mon ami! Merci mon ami!",
+"src": "s"
+},
+{
+"k": "Hel-/C lo/D Ma-/E ma,/C hel-/C lo/D Pa-/E pa,/C",
+"src": "s"
+},
+{
+"k": "Nous sommes très contents",
+"src": "s"
+},
+{
+"k": "Je t’aime! Je t’aime!",
+"src": "s"
+},
+{
+"k": "Chanson de Bobo, sur l’air de « London Bridge »",
+"src": "s"
+},
+{
+"k": "Rouge et jaune, vert et bleu",
+"src": "s"
+},
+{
+"k": "vert et bleu, vert et bleu",
+"src": "s"
+},
+{
+"k": "J’aime les couleurs!",
+"src": "s"
+},
+{
+"k": "Rose et mauve, noir et blanc",
+"src": "s"
+},
+{
+"k": "noir et blanc, noir et blanc",
+"src": "s"
+},
+{
+"k": "Chanson de Bobo, sur l’air de « Twinkle, Twinkle »",
+"src": "s"
+},
+{
+"k": "Cinq et six et sept de plus!",
+"src": "s"
+},
+{
+"k": "Cinq et six et sept de plus",
+"src": "s"
+},
+{
+"k": "On compte jusqu’à dix encore!",
+"src": "s"
+},
+{
+"k": "Un et deux et trois et quatre",
+"src": "s"
+},
+{
+"k": "Huit et neuf et puis dix",
+"src": "s"
+},
+{
+"k": "Comptons encore une fois!",
+"src": "s"
+},
+{
+"k": "Chanson de Bobo, sur l’air de « Mary Had a Little Lamb »",
+"src": "s"
+},
+{
+"k": "Touche ta tête et touche ton nez",
+"src": "s"
+},
+{
+"k": "touche ton nez, touche ton nez",
+"src": "s"
+},
+{
+"k": "Touche ta tête et touche ton nez, et",
+"src": "s"
+},
+{
+"k": "bouge tous tes orteils!",
+"src": "s"
+},
+{
+"k": "Tape des mains et tape des pieds",
+"src": "s"
+},
+{
+"k": "tape des pieds, tape des pieds",
+"src": "s"
+},
+{
+"k": "Tape des mains et tape des pieds, et",
+"src": "s"
+},
+{
+"k": "tourne-toi et souris!",
+"src": "s"
+},
+{
+"k": "Je me demande ce que tu es!",
+"src": "s"
+},
+{
+"k": "Brille, brille, petite étoile!",
+"src": "s"
+},
+{
+"k": "Brille, brille, petite étoile",
+"src": "s"
+},
+{
+"k": "Là-haut, au-dessus du monde",
+"src": "s"
+},
+{
+"k": "Comme un diamant dans le ciel",
+"src": "s"
+},
+{
+"k": "next/F time/F won’t/E you/E sing/D with/D me?/C/2",
+"src": "s"
+},
+{
+"k": "La prochaine fois, chante avec moi!",
+"src": "s"
+},
+{
+"k": "Chante l’alphabet avec moi!",
+"src": "s"
+},
+{
+"k": "W, X, Y et Z!",
+"src": "s"
+},
+{
+"k": "Maintenant je connais mon alphabet",
+"src": "s"
+},
+{
+"k": "une vache",
+"src": "s"
+},
+{
+"k": "un canard",
+"src": "s"
+},
+{
+"k": "un mouton",
+"src": "s"
+},
+{
+"k": "Rame, rame, rame ton bateau",
+"src": "s"
+},
+{
+"k": "doucement sur la rivière",
+"src": "s"
+},
+{
+"k": "la vie est comme un rêve!",
+"src": "s"
+},
+{
+"k": "Chante avec Bobo",
+"src": "t"
+},
+{
+"k": "Une vraie musique joue et les paroles s’allument. Chante en suivant la balle!",
+"src": "t"
+},
+{
+"k": "Ma chanson",
+"src": "t"
+},
+{
+"k": "Ajouter ma chanson",
+"src": "t"
+},
+{
+"k": "🎵 Prêt? 1, 2, 3, 4…",
+"src": "t"
+},
+{
+"k": "🗣️ Bobo dit les paroles",
+"src": "t"
+},
+{
+"k": "Bravo, super chanteur!",
+"src": "s"
+},
+{
+"k": "🎵 Intro… Prêt? Chante quand les mots s’allument!",
+"src": "s"
+},
+{
+"k": "🗣️ Les paroles",
+"src": "t"
+},
+{
+"k": "Bobo lit chaque ligne. Répète après lui!",
+"src": "t"
+},
+{
+"k": "Choisis un fichier audio (MP3) sur ton PC, par exemple une chanson pour enfants en anglais. Elle reste seulement sur ce PC.",
+"src": "t"
+},
+{
+"k": "Le fichier",
+"src": "t"
+},
+{
+"k": "Le titre",
+"src": "t"
+},
+{
+"k": "Les paroles (facultatif, une ligne par phrase)",
+"src": "t"
+},
+{
+"k": "Choisis un fichier audio.",
+"src": "s"
+},
+{
+"k": "Écris un titre.",
+"src": "s"
+},
+{
+"k": "Impossible d’enregistrer ce fichier ici.",
+"src": "s"
+},
+{
+"k": "🗑️ Retirer cette chanson",
+"src": "t"
+},
+{
+"k": "Le fichier est introuvable. Ajoute-le de nouveau.",
+"src": "s"
+},
+{
+"k": "La 3D n’a pas pu se charger.",
+"src": "s"
+},
+{
+"k": "Vérifie la connexion internet et réessaie. Les activités restent jouables.",
+"src": "s"
+},
+{
+"k": "Le mode simple est activé.",
+"src": "s"
+},
+{
+"k": "✨ Activer la 3D et jouer",
+"src": "s"
+},
+{
+"k": "Cet appareil ne peut pas afficher la 3D.",
+"src": "s"
+},
+{
+"k": "Les activités du niveau restent toutes jouables ici.",
+"src": "s"
+},
+{
+"k": "Plein écran",
+"src": "a"
+},
+{
+"k": "Tourne ton téléphone!",
+"src": "t"
+},
+{
+"k": "Le monde de Bobo est plus beau à l’horizontale.",
+"src": "t"
+},
+{
+"k": "Continuer comme ça",
+"src": "t"
+},
+{
+"k": "🖱️ Clique dans le jeu pour cacher la souris · Échap pour la ravoir",
+"src": "t"
+},
+{
+"k": "Bobo décolle vers la lune…",
+"src": "s"
+},
+{
+"k": "Bobo prépare l’île…",
+"src": "s"
+},
+{
+"k": "Bienvenue au niveau",
+"src": "s"
+},
+{
+"k": "! Va vers une maison pour jouer, et trouve les cadeaux!",
+"src": "s"
+},
+{
+"k": "Re-bienvenue sur la lune!",
+"src": "s"
+},
+{
+"k": "Bienvenue sur la lune! Va vers une porte de planète pour jouer, et trouve les cristaux magiques!",
+"src": "s"
+},
+{
+"k": "Utilise les flèches pour promener Bobo partout! Va sur un portail pour jouer.",
+"src": "s"
+},
+{
+"k": "Saute sur la tête des {} méchants pour ouvrir!",
+"src": "t"
+},
+{
+"k": "Saute sur la tête des méchants pour ouvrir ce monde!",
+"src": "s"
+},
+{
+"k": "🖱️ souris cachée impossible ici : rotation au survol",
+"src": "s"
+},
+{
+"k": "🔒 Saute sur les méchants!",
+"src": "s"
+},
+{
+"k": "Attention, un méchant! Saute sur sa tête pour l’écraser!",
+"src": "s"
+},
+{
+"k": "Bravo! La porte est ouverte!",
+"src": "s"
+},
+{
+"k": "Plus tard",
+"src": "t"
+},
+{
+"k": "Le boss de {}! Réponds à ses questions pour le battre!",
+"src": "t"
+},
+{
+"k": "Bravo! Tu as battu le boss!",
+"src": "s"
+},
+{
+"k": "+15 pièces{}",
+"src": "t"
+},
+{
+"k": "+ un autocollant",
+"src": "s"
+},
+{
+"k": "Joueur 2 est arrivé! Bienvenue le panda!",
+"src": "s"
+},
+{
+"k": "🎯 Missions du jour",
+"src": "t"
+},
+{
+"k": "Réussis les 3 missions pour ouvrir le coffre du jour à l'accueil!",
+"src": "t"
+},
+{
+"k": "🏆 La famille cette semaine",
+"src": "t"
+},
+{
+"k": "+10 pièces",
+"src": "t"
+},
+{
+"k": "Bravo! Tu passes au niveau {}!{}{}",
+"src": "t"
+},
+{
+"k": "Pièces doublées!",
+"src": "t"
+},
+{
+"k": "Chasse du jour réussie!",
+"src": "t"
+},
+{
+"k": "🎈 Chasse du jour : réussie!",
+"src": "s"
+},
+{
+"k": "Je vois le coffre!",
+"src": "s"
+},
+{
+"k": "Oh! Un tas de sable! Réponds à 4 questions pour creuser et trouver le trésor!",
+"src": "s"
+},
+{
+"k": "Encore une! Je sens quelque chose!",
+"src": "s"
+},
+{
+"k": "Le trésor t'attend! Il reste {} coup{} de pelle.",
+"src": "t"
+},
+{
+"k": "Reviens creuser quand tu veux!",
+"src": "s"
+},
+{
+"k": "Chaque bonne réponse donne un coup de pelle!",
+"src": "s"
+},
+{
+"k": "est sur la lune!",
+"src": "s"
+},
+{
+"k": "est au niveau",
+"src": "s"
+},
+{
+"k": "🌐 réseau lent : on passe en mode « vérifier souvent »",
+"src": "s"
+},
+{
+"k": "🌐 réseau :",
+"src": "s"
+},
+{
+"k": "mises à jour/s reçues,",
+"src": "s"
+},
+{
+"k": "Viens ici!",
+"src": "s"
+},
+{
+"k": "Pour jouer en ligne, papa ou maman doit connecter la synchro dans l’Espace parents (☁️ Synchro PC ↔ cell).",
+"src": "t"
+},
+{
+"k": "On attend un joueur. Ouvre « Duel en ligne » sur l’autre appareil!",
+"src": "t"
+},
+{
+"k": "Joue contre ton frère ou ta sœur sur un autre appareil!",
+"src": "t"
+},
+{
+"k": "Créer un duel",
+"src": "t"
+},
+{
+"k": "Time is up! · Temps écoulé!",
+"src": "s"
+},
+{
+"k": "TRÉSOR LÉGENDAIRE!!!",
+"src": "s"
+},
+{
+"k": "Trésor rare!",
+"src": "s"
+},
+{
+"k": "Gros trésor!",
+"src": "s"
+},
+{
+"k": "Des étoiles!",
+"src": "s"
+},
+{
+"k": "Des pièces!",
+"src": "s"
+},
+{
+"k": "OH WOW! {}! C'est le trésor légendaire! C'est super rare! Tu es incroyable!",
+"src": "t"
+},
+{
+"k": "Youpi! {}, tu as trouvé un trésor! {}{}{}!",
+"src": "t"
+},
+{
+"k": "📖 Ma collection",
+"src": "t"
+},
+{
+"k": "Animaux rencontrés :",
+"src": "t"
+},
+{
+"k": "— va les coller sur l'île!",
+"src": "t"
+},
+{
+"k": "Mots appris par thème",
+"src": "t"
+},
+{
+"k": "modèle Bobo",
+"src": "s"
+},
+{
+"k": "La place du bonjour",
+"src": "s"
+},
+{
+"k": "Dire bonjour, son nom et comment ça va",
+"src": "s"
+},
+{
+"k": "L'atelier « It is… »",
+"src": "s"
+},
+{
+"k": "La cuisine « I like… »",
+"src": "s"
+},
+{
+"k": "L'animalerie « I have… »",
+"src": "s"
+},
+{
+"k": "La maison « I am… »",
+"src": "s"
+},
+{
+"k": "Le bar laitier « please »",
+"src": "s"
+},
+{
+"k": "Bonjour!",
+"src": "fr"
+},
+{
+"k": "Au revoir!",
+"src": "s"
+},
+{
+"k": "Je vais bien, merci.",
+"src": "s"
+},
+{
+"k": "Enchanté!",
+"src": "s"
+},
+{
+"k": "Bon matin!",
+"src": "fr"
+},
+{
+"k": "Bonne nuit!",
+"src": "fr"
+},
+{
+"k": "Aimes-tu le gâteau?",
+"src": "s"
+},
+{
+"k": "As-tu un animal?",
+"src": "s"
+},
+{
+"k": "Je suis content.",
+"src": "s"
+},
+{
+"k": "Je suis triste.",
+"src": "s"
+},
+{
+"k": "Je suis fatigué.",
+"src": "s"
+},
+{
+"k": "Je suis fâché.",
+"src": "s"
+},
+{
+"k": "Je suis un garçon.",
+"src": "s"
+},
+{
+"k": "Je suis une fille.",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir de la crème glacée, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Merci!",
+"src": "fr"
+},
+{
+"k": "De rien!",
+"src": "fr"
+},
+{
+"k": "Tiens, voilà!",
+"src": "s"
+},
+{
+"k": "Pardon!",
+"src": "fr"
+},
+{
+"k": "Le quai « big / small »",
+"src": "s"
+},
+{
+"k": "Les bateaux de couleur",
+"src": "s"
+},
+{
+"k": "Le pont cache-cache",
+"src": "s"
+},
+{
+"k": "La cabane de pêche",
+"src": "s"
+},
+{
+"k": "Le phare des questions",
+"src": "s"
+},
+{
+"k": "La gare « he / she »",
+"src": "s"
+},
+{
+"k": "Am-Is-Are Café",
+"src": "s"
+},
+{
+"k": "Le café « am / is / are »",
+"src": "s"
+},
+{
+"k": "Le centre sportif « -s »",
+"src": "s"
+},
+{
+"k": "Le gym « I can… »",
+"src": "s"
+},
+{
+"k": "La tour des métiers",
+"src": "s"
+},
+{
+"k": "La tour du magicien",
+"src": "s"
+},
+{
+"k": "La boulangerie « Does she…? »",
+"src": "s"
+},
+{
+"k": "Le pont des petits mots",
+"src": "s"
+},
+{
+"k": "La maison du conteur",
+"src": "s"
+},
+{
+"k": "La souris est petite.",
+"src": "s"
+},
+{
+"k": "La girafe est grande.",
+"src": "s"
+},
+{
+"k": "La tortue est lente.",
+"src": "s"
+},
+{
+"k": "Le lapin est rapide.",
+"src": "s"
+},
+{
+"k": "La soupe est chaude.",
+"src": "s"
+},
+{
+"k": "Je vois un bateau rouge.",
+"src": "s"
+},
+{
+"k": "Je vois un poisson bleu.",
+"src": "s"
+},
+{
+"k": "Je vois un nuage blanc.",
+"src": "s"
+},
+{
+"k": "Je vois deux canards.",
+"src": "s"
+},
+{
+"k": "Je vois un canard.",
+"src": "s"
+},
+{
+"k": "Il y a trois poissons.",
+"src": "fr"
+},
+{
+"k": "Je vois quatre grenouilles.",
+"src": "s"
+},
+{
+"k": "Cinq bateaux sont sur la rivière.",
+"src": "s"
+},
+{
+"k": "Je mange deux pommes.",
+"src": "s"
+},
+{
+"k": "Je vois six étoiles.",
+"src": "s"
+},
+{
+"k": "Le chat est sous la table.",
+"src": "s"
+},
+{
+"k": "Le ballon est dans la boîte.",
+"src": "s"
+},
+{
+"k": "Le livre est sur le lit.",
+"src": "s"
+},
+{
+"k": "La grenouille est sous le pont.",
+"src": "s"
+},
+{
+"k": "Le canard est à côté du bateau.",
+"src": "s"
+},
+{
+"k": "Mon chapeau est sur ma tête.",
+"src": "s"
+},
+{
+"k": "Il y a un bateau.",
+"src": "s"
+},
+{
+"k": "Il y a deux bateaux.",
+"src": "fr"
+},
+{
+"k": "Il y a un poisson dans la rivière.",
+"src": "s"
+},
+{
+"k": "Il y a trois canards.",
+"src": "fr"
+},
+{
+"k": "Il y a une grenouille sur la roche.",
+"src": "s"
+},
+{
+"k": "Il y a un pont.",
+"src": "s"
+},
+{
+"k": "Il y a quatre poissons.",
+"src": "fr"
+},
+{
+"k": "Où est le canard?",
+"src": "s"
+},
+{
+"k": "Combien de poissons?",
+"src": "fr"
+},
+{
+"k": "Qui est-ce?",
+"src": "s"
+},
+{
+"k": "Est-ce un chat? Oui.",
+"src": "s"
+},
+{
+"k": "Est-ce un chien? Non.",
+"src": "s"
+},
+{
+"k": "Où est mon chapeau?",
+"src": "s"
+},
+{
+"k": "Quel âge as-tu?",
+"src": "s"
+},
+{
+"k": "Ce sont mes amis.",
+"src": "s"
+},
+{
+"k": "Elle conduit une auto.",
+"src": "s"
+},
+{
+"k": "Il lit un livre.",
+"src": "s"
+},
+{
+"k": "Ils jouent au parc.",
+"src": "s"
+},
+{
+"k": "Je suis un élève.",
+"src": "s"
+},
+{
+"k": "Elle est médecin.",
+"src": "s"
+},
+{
+"k": "Ils sont contents.",
+"src": "fr"
+},
+{
+"k": "Il est grand.",
+"src": "s"
+},
+{
+"k": "Nous avons faim.",
+"src": "s"
+},
+{
+"k": "Tu es drôle.",
+"src": "s"
+},
+{
+"k": "Je suis en ville.",
+"src": "s"
+},
+{
+"k": "Les autos sont rapides.",
+"src": "s"
+},
+{
+"k": "Je me réveille.",
+"src": "s"
+},
+{
+"k": "Je mange le déjeuner.",
+"src": "s"
+},
+{
+"k": "Je me brosse les dents.",
+"src": "s"
+},
+{
+"k": "Je me lave les mains.",
+"src": "s"
+},
+{
+"k": "Je joue avec mes amis.",
+"src": "s"
+},
+{
+"k": "Je fais mes devoirs.",
+"src": "s"
+},
+{
+"k": "Je prends un bain.",
+"src": "s"
+},
+{
+"k": "Je vais me coucher.",
+"src": "s"
+},
+{
+"k": "Elle joue au soccer.",
+"src": "s"
+},
+{
+"k": "Elle nage tous les jours.",
+"src": "s"
+},
+{
+"k": "Il mange une pomme.",
+"src": "s"
+},
+{
+"k": "Je joue au hockey.",
+"src": "s"
+},
+{
+"k": "Mon chien aime les ballons.",
+"src": "s"
+},
+{
+"k": "Nous jouons au basket.",
+"src": "s"
+},
+{
+"k": "Il saute haut.",
+"src": "s"
+},
+{
+"k": "Je sais nager.",
+"src": "s"
+},
+{
+"k": "Un poisson ne peut pas voler.",
+"src": "s"
+},
+{
+"k": "Un oiseau peut voler.",
+"src": "s"
+},
+{
+"k": "Je sais faire du vélo.",
+"src": "s"
+},
+{
+"k": "Sais-tu sauter? Oui.",
+"src": "s"
+},
+{
+"k": "Un chien ne peut pas parler.",
+"src": "s"
+},
+{
+"k": "Elle sait chanter.",
+"src": "s"
+},
+{
+"k": "Je veux être médecin.",
+"src": "s"
+},
+{
+"k": "Elle est enseignante.",
+"src": "s"
+},
+{
+"k": "Il est pompier.",
+"src": "s"
+},
+{
+"k": "Le pilote pilote un avion.",
+"src": "s"
+},
+{
+"k": "Le chef cuisine.",
+"src": "s"
+},
+{
+"k": "Le fermier a des vaches.",
+"src": "s"
+},
+{
+"k": "Le policier aide les gens.",
+"src": "s"
+},
+{
+"k": "Je veux être astronaute.",
+"src": "s"
+},
+{
+"k": "Il conduit un autobus.",
+"src": "s"
+},
+{
+"k": "Nous avons regardé un film.",
+"src": "s"
+},
+{
+"k": "Elle a préparé le souper.",
+"src": "s"
+},
+{
+"k": "Ils ont dansé à la fête.",
+"src": "s"
+},
+{
+"k": "Le bébé a pleuré.",
+"src": "s"
+},
+{
+"k": "Je suis allé au château.",
+"src": "s"
+},
+{
+"k": "Nous avons mangé du gâteau.",
+"src": "s"
+},
+{
+"k": "Le magicien a fait de la magie.",
+"src": "s"
+},
+{
+"k": "Elle a trouvé une clé.",
+"src": "s"
+},
+{
+"k": "Il a bu du lait.",
+"src": "s"
+},
+{
+"k": "Le chevalier a monté un cheval.",
+"src": "s"
+},
+{
+"k": "As-tu vu le dragon? Oui.",
+"src": "s"
+},
+{
+"k": "As-tu mangé? Non.",
+"src": "s"
+},
+{
+"k": "A-t-il gagné? Oui.",
+"src": "s"
+},
+{
+"k": "Ont-ils joué? Oui.",
+"src": "s"
+},
+{
+"k": "Nous ne sommes pas sortis.",
+"src": "s"
+},
+{
+"k": "Aime-t-elle le gâteau? Oui.",
+"src": "s"
+},
+{
+"k": "Aimes-tu le pain? Oui.",
+"src": "s"
+},
+{
+"k": "Joue-t-il au hockey?",
+"src": "s"
+},
+{
+"k": "Ont-ils un chat? Non.",
+"src": "s"
+},
+{
+"k": "Le boulanger fait-il du pain?",
+"src": "s"
+},
+{
+"k": "Où habite-t-elle?",
+"src": "s"
+},
+{
+"k": "Veux-tu du jus ou du lait?",
+"src": "s"
+},
+{
+"k": "Il fait froid, alors je porte un manteau.",
+"src": "s"
+},
+{
+"k": "Le dragon est gros mais gentil.",
+"src": "s"
+},
+{
+"k": "Je dors parce que je suis fatigué.",
+"src": "s"
+},
+{
+"k": "Il était une fois un roi.",
+"src": "s"
+},
+{
+"k": "La princesse a trouvé une clé magique.",
+"src": "s"
+},
+{
+"k": "Un dragon vivait dans la montagne.",
+"src": "s"
+},
+{
+"k": "Le chevalier était très courageux.",
+"src": "s"
+},
+{
+"k": "Ensuite, le dragon a souri.",
+"src": "fr"
+},
+{
+"k": "Ils sont devenus amis.",
+"src": "fr"
+},
+{
+"k": "Ils vécurent heureux pour toujours.",
+"src": "s"
+},
+{
+"k": "Fin!",
+"src": "fr"
+},
+{
+"k": "Le village des phrases magiques",
+"src": "s"
+},
+{
+"k": "L'aventure au village",
+"src": "s"
+},
+{
+"k": "Les phrases magiques",
+"src": "s"
+},
+{
+"k": "Miaou! Je suis content!",
+"src": "s"
+},
+{
+"k": "Groin! Est-ce que je peux avoir une pomme, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "La rivière des descriptions",
+"src": "s"
+},
+{
+"k": "La rivière",
+"src": "s"
+},
+{
+"k": "L'aventure de la rivière",
+"src": "s"
+},
+{
+"k": "Les descriptions",
+"src": "s"
+},
+{
+"k": "Bonjour! Je suis un petit crabe rouge!",
+"src": "s"
+},
+{
+"k": "Il y a beaucoup de poissons dans la rivière!",
+"src": "s"
+},
+{
+"k": "La ville des actions",
+"src": "s"
+},
+{
+"k": "Les actions",
+"src": "s"
+},
+{
+"k": "Il court vite! Moi aussi!",
+"src": "s"
+},
+{
+"k": "Elle dort toute la journée!",
+"src": "s"
+},
+{
+"k": "Je sais sauter haut!",
+"src": "s"
+},
+{
+"k": "Nous sommes amis!",
+"src": "s"
+},
+{
+"k": "Il mange des bananes tous les jours!",
+"src": "s"
+},
+{
+"k": "Le royaume des histoires",
+"src": "s"
+},
+{
+"k": "L'aventure au royaume",
+"src": "s"
+},
+{
+"k": "Les mots des histoires",
+"src": "s"
+},
+{
+"k": "Il était une fois un petit lion!",
+"src": "s"
+},
+{
+"k": "As-tu vu le dragon? Moi oui!",
+"src": "s"
+},
+{
+"k": "Ils vécurent heureux pour toujours!",
+"src": "s"
+},
+{
+"k": "Chaque maison t'apprend une petite phrase. Gagne au moins 1 ⭐ pour ouvrir la maison suivante!",
+"src": "t"
+},
+{
+"k": "Choisis une maison!",
+"src": "s"
+},
+{
+"k": "Écoute et trouve la bonne image",
+"src": "t"
+},
+{
+"k": "Écoute la phrase et trouve la bonne image!",
+"src": "s"
+},
+{
+"k": "Construis la phrase dans le bon ordre",
+"src": "t"
+},
+{
+"k": "Dis la phrase",
+"src": "t"
+},
+{
+"k": "Presque! Écoute et redis-le.",
+"src": "s"
+},
+{
+"k": "Retour à l'aventure",
+"src": "t"
+},
+{
+"k": "Les maisons",
+"src": "t"
+},
+{
+"k": "🏝️ Examens du niveau 1",
+"src": "t"
+},
+{
+"k": "Joue au moins une fois dans une maison pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise!",
+"src": "t"
+},
+{
+"k": "Choisis le bon mot",
+"src": "t"
+},
+{
+"k": "Dis la phrase en anglais",
+"src": "t"
+},
+{
+"k": "🎤 Bobo n’entend rien : cette question ne comptera pas.",
+"src": "s"
+},
+{
+"k": "🎤 Je n’entends rien! Rapproche-toi et parle plus fort.",
+"src": "s"
+},
+{
+"k": "Écris le mot qui manque",
+"src": "t"
+},
+{
+"k": "Écoute la phrase, puis répète-la au complet!",
+"src": "s"
+},
+{
+"k": "Examens du niveau 2",
+"src": "t"
+},
+{
+"k": "Joue au moins une fois à une planète pour passer son examen. Papa ou maman le corrige. À 70 % et plus : surprise + 5 🌟!",
+"src": "t"
+},
+{
+"k": "Écoute, puis dis la phrase!",
+"src": "s"
+},
+{
+"k": "Trouve les cristaux brillants!",
+"src": "s"
+},
+{
+"k": "Un cristal magique! Appuie sur E pour le miner!",
+"src": "s"
+},
+{
+"k": "Cette maison est barrée. Gagne une étoile dans la maison d'avant!",
+"src": "s"
+},
+{
+"k": "Le cristal t'attend! Encore {} bonne{} réponse{}.",
+"src": "t"
+},
+{
+"k": "Chaque bonne réponse ouvre le cadeau un peu plus!",
+"src": "s"
+},
+{
+"k": "Chaque bonne réponse casse un morceau du cristal!",
+"src": "s"
+},
+{
+"k": "Youpi! Encore {} cadeau{} à trouver aujourd'hui!",
+"src": "t"
+},
+{
+"k": "Wow! Une étoile de l'espace! Encore {} cristau{} à trouver aujourd'hui!",
+"src": "t"
+},
+{
+"k": "Manette connectée! Croix pour choisir, rond pour revenir, triangle pour réentendre le mot.",
+"src": "s"
+},
+{
+"k": "☁️ progression reçue d’un autre appareil",
+"src": "s"
+},
+{
+"k": "Ce courriel a déjà un compte : clique « Se connecter ».",
+"src": "s"
+},
+{
+"k": "Aucun compte avec ce courriel.",
+"src": "s"
+},
+{
+"k": "Mot de passe trop court (6 caractères min.).",
+"src": "s"
+},
+{
+"k": "Entre un mot de passe.",
+"src": "s"
+},
+{
+"k": "Trop d’essais, attends quelques minutes.",
+"src": "s"
+},
+{
+"k": "Le serveur ne répond pas (20 s).",
+"src": "s"
+},
+{
+"k": "Pas d’internet ou serveur bloqué.",
+"src": "s"
+},
+{
+"k": "Session expirée, reconnecte-toi.",
+"src": "s"
+},
+{
+"k": "Accès refusé par les règles Firestore (vérifie les règles publiées).",
+"src": "s"
+},
+{
+"k": "☁️ audio refusé (",
+"src": "s"
+},
+{
+"k": "☁️ enregistrements d’examen envoyés",
+"src": "s"
+},
+{
+"k": "Bientôt disponible.",
+"src": "s"
+},
+{
+"k": "✅ Connecté :",
+"src": "t"
+},
+{
+"k": "Les profils et la progression des enfants se synchronisent tout seuls sur tous les appareils connectés à ce compte. (La clé ElevenLabs et les réglages restent sur chaque appareil.)",
+"src": "t"
+},
+{
+"k": "Se déconnecter",
+"src": "t"
+},
+{
+"k": "Se déconnecter? La progression reste sur cet appareil.",
+"src": "s"
+},
+{
+"k": "Connecte-toi avec le même compte sur le PC et le cell : les enfants continuent leur partie d’un appareil à l’autre.",
+"src": "t"
+},
+{
+"k": "Mot de passe (6 caractères min.)",
+"src": "a"
+},
+{
+"k": "Créer le compte",
+"src": "t"
+},
+{
+"k": "Mot de passe oublié",
+"src": "t"
+},
+{
+"k": "Courriel de réinitialisation envoyé.",
+"src": "s"
+},
+{
+"k": "C'est un chien.",
+"src": "s"
+},
+{
+"k": "C'est mon grand-papa.",
+"src": "s"
+},
+{
+"k": "C'est ma grand-maman.",
+"src": "s"
+},
+{
+"k": "C'est un chat.",
+"src": "s"
+},
+{
+"k": "C'est ma prof.",
+"src": "s"
+},
+{
+"k": "J'aime la pizza.",
+"src": "s"
+},
+{
+"k": "J'écris mon nom.",
+"src": "s"
+},
+{
+"k": "L'entraîneur crie fort.",
+"src": "s"
+},
+{
+"k": "Hier, j'ai mangé de la pizza.",
+"src": "s"
+},
+{
+"k": "J'ai vu un gros chien.",
+"src": "s"
+},
+{
+"k": "J'ai eu une fête.",
+"src": "s"
+},
+{
+"k": "J'ai pris une photo.",
+"src": "s"
+},
+{
+"k": "Maman m'a fait un câlin.",
+"src": "s"
+},
+{
+"k": "J'ai bu du jus.",
+"src": "s"
+},
+{
+"k": "J'ai écrit une lettre.",
+"src": "s"
+},
+{
+"k": "Papa m'a lu une histoire.",
+"src": "s"
+},
+{
+"k": "L'oiseau s'est envolé.",
+"src": "s"
+},
+{
+"k": "J'ai reçu un cadeau.",
+"src": "s"
+},
+{
+"k": "J'ai fait du vélo.",
+"src": "s"
+},
+{
+"k": "J'ai trouvé mon jouet.",
+"src": "s"
+},
+{
+"k": "J'ai brisé mon jouet.",
+"src": "s"
+},
+{
+"k": "J'ai pensé à toi.",
+"src": "s"
+},
+{
+"k": "Grand-maman m'a raconté une histoire.",
+"src": "s"
+},
+{
+"k": "J'ai porté mon manteau rouge.",
+"src": "s"
+},
+{
+"k": "J'ai entendu un drôle de bruit.",
+"src": "s"
+},
+{
+"k": "J'ai perdu ma tuque.",
+"src": "s"
+},
+{
+"k": "J'ai envoyé une lettre au père Noël.",
+"src": "s"
+},
+{
+"k": "Maman m'a appris à nager.",
+"src": "s"
+},
+{
+"k": "J'ai apporté mon dîner.",
+"src": "s"
+},
+{
+"k": "J'ai soufflé les bougies.",
+"src": "s"
+},
+{
+"k": "Le chat s'est caché sous le lit.",
+"src": "s"
+},
+{
+"k": "Bienvenue dans l'espace! Choisis une planète!",
+"src": "s"
+},
+{
+"k": "Choisis le bon verbe d'action!",
+"src": "s"
+},
+{
+"k": "Cinq nouveaux verbes! Écoute : aujourd'hui et hier.",
+"src": "s"
+},
+{
+"k": "Maintenant, associe! C'est quoi au passé?",
+"src": "s"
+},
+{
+"k": "Je ne t'entends pas! Réessaie plus fort, près du micro.",
+"src": "s"
+},
+{
+"k": "{} au total",
+"src": "t"
+},
+{
+"k": "{} ⭐ chacun · tu as",
+"src": "t"
+},
+{
+"k": "{} bonne{} réponse{} · {}{}",
+"src": "t"
+},
+{
+"k": "Mettre le casque d'abord",
+"src": "s"
+},
+{
+"k": "L'extraterrestre s'est caché derrière une roche. Bobo l'a trouvé! Ils ont ri joyeusement.",
+"src": "s"
+},
+{
+"k": "{} bonne{} réponse{} (choix vérifiés par le jeu, mots reconnus au micro)",
+"src": "t"
+},
+{
+"k": "{} « Je l’ai dit! » ou voix non reconnue",
+"src": "t"
+},
+{
+"k": "{} / {} pour compléter tous les jeux de ce thème",
+"src": "t"
+},
+{
+"k": "Gagne 3 étoiles de l'espace",
+"src": "s"
+},
+{
+"k": "Lis une histoire de l'espace",
+"src": "s"
+},
+{
+"k": "Ouvre 2 cadeaux dans l'aventure",
+"src": "s"
+},
+{
+"k": "Dis bonjour à 3 animaux dans l'aventure",
+"src": "s"
+},
+{
+"k": "{} / {} cartes ici · {} au total · Clique une carte pour l’écouter",
+"src": "t"
+},
+{
+"k": "{} / {} autocollants · Prochain dans {} ⭐",
+"src": "t"
+},
+{
+"k": "{} {} · Débloquer",
+"src": "t"
+},
+{
+"k": "{} ⭐ · {} · {} mots rencontrés · {} dits correctement au micro · {} jour{} joué{} · {}",
+"src": "t"
+},
+{
+"k": "{} Niv. {} · {} ⭐ cette semaine · {} ⭐ en tout · {} boss battus",
+"src": "t"
+},
+{
+"k": "est sur l'île!",
+"src": "s"
+},
+{
+"k": "Je t'aime bien!",
+"src": "s"
+},
+{
+"k": "{} veut jouer avec toi!",
+"src": "t"
+},
+{
+"k": "{} was faster! · {} a été plus rapide!",
+"src": "t"
+},
+{
+"k": "Je m'appelle Bobo.",
+"src": "s"
+},
+{
+"k": "Comment tu t'appelles?",
+"src": "s"
+},
+{
+"k": "C'est rouge.",
+"src": "s"
+},
+{
+"k": "C'est jaune.",
+"src": "s"
+},
+{
+"k": "C'est vert.",
+"src": "s"
+},
+{
+"k": "C'est bleu.",
+"src": "s"
+},
+{
+"k": "C'est orange.",
+"src": "s"
+},
+{
+"k": "C'est mauve.",
+"src": "s"
+},
+{
+"k": "C'est un ballon.",
+"src": "s"
+},
+{
+"k": "C'est une auto.",
+"src": "s"
+},
+{
+"k": "C'est gros.",
+"src": "s"
+},
+{
+"k": "C'est petit.",
+"src": "s"
+},
+{
+"k": "J'aime les pommes.",
+"src": "s"
+},
+{
+"k": "J'aime la crème glacée.",
+"src": "s"
+},
+{
+"k": "J'aime les biscuits.",
+"src": "s"
+},
+{
+"k": "J'aime les chiens.",
+"src": "s"
+},
+{
+"k": "J'aime les chats.",
+"src": "s"
+},
+{
+"k": "Je n'aime pas le brocoli.",
+"src": "s"
+},
+{
+"k": "Je n'aime pas les araignées.",
+"src": "s"
+},
+{
+"k": "Je n'aime pas la pluie.",
+"src": "s"
+},
+{
+"k": "J'ai un chien.",
+"src": "s"
+},
+{
+"k": "J'ai un chat.",
+"src": "s"
+},
+{
+"k": "J'ai un poisson.",
+"src": "s"
+},
+{
+"k": "J'ai un vélo.",
+"src": "s"
+},
+{
+"k": "J'ai un ballon.",
+"src": "s"
+},
+{
+"k": "J'ai une sœur.",
+"src": "s"
+},
+{
+"k": "J'ai un frère.",
+"src": "s"
+},
+{
+"k": "J'ai un chapeau rouge.",
+"src": "s"
+},
+{
+"k": "J'ai deux chats.",
+"src": "s"
+},
+{
+"k": "J'ai trois ballons.",
+"src": "s"
+},
+{
+"k": "J'ai un oiseau.",
+"src": "s"
+},
+{
+"k": "J'ai faim.",
+"src": "s"
+},
+{
+"k": "J'ai peur.",
+"src": "s"
+},
+{
+"k": "J'ai six ans.",
+"src": "s"
+},
+{
+"k": "J'ai sept ans.",
+"src": "s"
+},
+{
+"k": "J'ai huit ans.",
+"src": "s"
+},
+{
+"k": "J'ai froid.",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir de l'eau, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir du lait, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir du jus, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir un biscuit, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Est-ce que je peux avoir une pomme, s'il te plaît?",
+"src": "s"
+},
+{
+"k": "Aide-moi, s'il te plaît.",
+"src": "s"
+},
+{
+"k": "Oui, s'il te plaît!",
+"src": "s"
+},
+{
+"k": "L'étang pour compter",
+"src": "s"
+},
+{
+"k": "L'école du matin",
+"src": "s"
+},
+{
+"k": "Le moulin d'hier",
+"src": "s"
+},
+{
+"k": "L'auberge « Did you…? »",
+"src": "s"
+},
+{
+"k": "C'est un gros chien.",
+"src": "s"
+},
+{
+"k": "C'est un petit chat.",
+"src": "s"
+},
+{
+"k": "L'éléphant est gros.",
+"src": "s"
+},
+{
+"k": "L'eau est froide.",
+"src": "s"
+},
+{
+"k": "C'est un chien content.",
+"src": "s"
+},
+{
+"k": "C'est un canard jaune.",
+"src": "s"
+},
+{
+"k": "C'est une grenouille verte.",
+"src": "s"
+},
+{
+"k": "J'ai un chapeau rose.",
+"src": "s"
+},
+{
+"k": "C'est un gros ballon rouge.",
+"src": "s"
+},
+{
+"k": "C'est un chat noir.",
+"src": "s"
+},
+{
+"k": "J'aime le poisson orange.",
+"src": "s"
+},
+{
+"k": "Un oiseau est dans l'arbre.",
+"src": "s"
+},
+{
+"k": "L'oiseau est sur l'arbre.",
+"src": "s"
+},
+{
+"k": "Le poisson est dans l'eau.",
+"src": "s"
+},
+{
+"k": "Le chien est derrière l'arbre.",
+"src": "s"
+},
+{
+"k": "Qu'est-ce que c'est?",
+"src": "s"
+},
+{
+"k": "De quelle couleur c'est?",
+"src": "s"
+},
+{
+"k": "C'est ma sœur.",
+"src": "s"
+},
+{
+"k": "C'est mon frère.",
+"src": "s"
+},
+{
+"k": "C'est un autobus.",
+"src": "s"
+},
+{
+"k": "Il fait chaud aujourd'hui.",
+"src": "s"
+},
+{
+"k": "Je vais à l'école.",
+"src": "s"
+},
+{
+"k": "Je sais compter jusqu'à dix.",
+"src": "s"
+},
+{
+"k": "Il ne peut pas l'atteindre.",
+"src": "s"
+},
+{
+"k": "Hier, j'ai joué avec mon chien.",
+"src": "s"
+},
+{
+"k": "J'ai sauté dans l'eau.",
+"src": "s"
+},
+{
+"k": "Le roi a marché jusqu'au château.",
+"src": "s"
+},
+{
+"k": "J'ai aidé ma maman.",
+"src": "s"
+},
+{
+"k": "J'ai peint un dragon.",
+"src": "s"
+},
+{
+"k": "J'ai vu un dragon!",
+"src": "s"
+},
+{
+"k": "J'ai passé une belle journée.",
+"src": "s"
+},
+{
+"k": "Je ne l'ai pas vu.",
+"src": "s"
+},
+{
+"k": "As-tu aimé l'histoire?",
+"src": "s"
+},
+{
+"k": "Est-elle allée à l'école?",
+"src": "s"
+},
+{
+"k": "Il n'aime pas la pluie.",
+"src": "s"
+},
+{
+"k": "Je n'aime pas les oignons.",
+"src": "s"
+},
+{
+"k": "J'aime les chats et les chiens.",
+"src": "s"
+},
+{
+"k": "J'aime le lait, mais pas le thé.",
+"src": "s"
+},
+{
+"k": "J'avais faim, alors j'ai mangé.",
+"src": "s"
+},
+{
+"k": "Je suis content parce que c'est ma fête.",
+"src": "s"
+},
+{
+"k": "Wouf! Bonjour! J'aime les os!",
+"src": "s"
+},
+{
+"k": "Bonjour! J'ai une carotte!",
+"src": "s"
+},
+{
+"k": "J'ai de grosses dents!",
+"src": "s"
+},
+{
+"k": "Blub! Je suis dans l'eau!",
+"src": "s"
+},
+{
+"k": "Où est mon nid? Il est dans l'arbre!",
+"src": "s"
+},
+{
+"k": "Brr! L'eau est froide!",
+"src": "s"
+},
+{
+"k": "Je vais à l'école en autobus!",
+"src": "s"
+},
+{
+"k": "Hier, j'ai couru dans la forêt!",
+"src": "s"
+},
+{
+"k": "J'avais peur, mais j'ai été courageux!",
+"src": "s"
+},
+{
+"k": "Le roi m'a donné une couronne!",
+"src": "s"
+},
+{
+"k": "Gagne d'abord une étoile dans la maison d'avant!",
+"src": "s"
+},
+{
+"k": "Choisis un examen de l'espace. Papa ou maman va le corriger!",
+"src": "s"
+},
+{
+"k": "Décor de l'espace pas chargé (internet?)",
+"src": "s"
+},
+{
+"k": "Un cadeau! Appuie sur E pour l'ouvrir!",
+"src": "s"
+},
+{
+"k": "Tu as trouvé tous les cadeaux aujourd'hui! Incroyable!",
+"src": "s"
+},
+{
+"k": "Tu as trouvé tous les cristaux aujourd'hui! Incroyable!",
+"src": "s"
+},
+{
+"k": "L'escargot avance lentement.",
+"src": "fr"
+},
+{
+"k": "L'oiseau chante joliment.",
+"src": "fr"
+},
+{
+"k": "L'abeille vole vite.",
+"src": "fr"
+},
+{
+"k": "L'ours marche lentement.",
+"src": "fr"
+},
+{
+"k": "L'observatoire",
+"src": "fr"
+},
+{
+"k": "J'aime nager.",
+"src": "fr"
+},
+{
+"k": "J'aime jouer.",
+"src": "fr"
+},
+{
+"k": "Il y a beaucoup d'arbres.",
+"src": "fr"
+},
+{
+"k": "L'alphabet",
+"src": "v3"
+},
+{
+"k": "Alphabet",
+"src": "v3"
+},
+{
+"k": "Super!",
+"src": "v3"
+},
+{
+"k": "Google US English",
+"src": "v3"
+},
+{
+"k": "Erreur ElevenLabs",
+"src": "v3"
+},
+{
+"k": "Voix ElevenLabs",
+"src": "v3"
+},
+{
+"k": "❌ erreur voix (",
+"src": "v3"
+},
+{
+"k": "super legend",
+"src": "v3"
+},
+{
+"k": "· volume max",
+"src": "v3"
+},
+{
+"k": "🎤 micro ouvert",
+"src": "v3"
+},
+{
+"k": "🎤 erreur:",
+"src": "v3"
+},
+{
+"k": "Jeux",
+"src": "v3"
+},
+{
+"k": "{} ans · {} ⭐",
+"src": "v3"
+},
+{
+"k": "Passer",
+"src": "v3"
+},
+{
+"k": "← Retour",
+"src": "v3"
+},
+{
+"k": "Zone parents",
+"src": "v3"
+},
+{
+"k": "Soleil",
+"src": "v3"
+},
+{
+"k": "Terre",
+"src": "v3"
+},
+{
+"k": "Lune",
+"src": "v3"
+},
+{
+"k": "Jupiter",
+"src": "v3"
+},
+{
+"k": "Saturne",
+"src": "v3"
+},
+{
+"k": "___ likes cats.",
+"src": "v3"
+},
+{
+"k": "___ like pizza.",
+"src": "v3"
+},
+{
+"k": "Bobo a dit bonjour.",
+"src": "v3"
+},
+{
+"k": "L'espace — niveau 5",
+"src": "v3"
+},
+{
+"k": "Belle pratique!",
+"src": "v3"
+},
+{
+"k": "L'espace",
+"src": "v3"
+},
+{
+"k": "Choisis le bon pronom : I, you, he, she, it, we ou they!",
+"src": "v3"
+},
+{
+"k": "Set {} · 5 nouveaux verbes",
+"src": "v3"
+},
+{
+"k": "Suivant",
+"src": "v3"
+},
+{
+"k": "Refaire",
+"src": "v3"
+},
+{
+"k": "{} Examen : {}",
+"src": "v3"
+},
+{
+"k": "🎙️ examen : volume max",
+"src": "v3"
+},
+{
+"k": "🎤 erreur micro :",
+"src": "v3"
+},
+{
+"k": "Autoriser",
+"src": "v3"
+},
+{
+"k": "Adresse :",
+"src": "v3"
+},
+{
+"k": "🎤 Parle maintenant…",
+"src": "v3"
+},
+{
+"k": "Hello Bobo, I like cats.",
+"src": "v3"
+},
+{
+"k": "[data-fin]",
+"src": "v3"
+},
+{
+"k": "Bobo dit…",
+"src": "v3"
+},
+{
+"k": "Aller dehors",
+"src": "v3"
+},
+{
+"k": "Compter : 3, 2, 1!",
+"src": "v3"
+},
+{
+"k": "Rentrer",
+"src": "v3"
+},
+{
+"k": "← Histoires",
+"src": "v3"
+},
+{
+"k": "Autres histoires",
+"src": "v3"
+},
+{
+"k": "🌐 Online duel",
+"src": "v3"
+},
+{
+"k": "Duel en ligne",
+"src": "v3"
+},
+{
+"k": "{} ans",
+"src": "v3"
+},
+{
+"k": "Tour {} / {}",
+"src": "v3"
+},
+{
+"k": "7 derniers jours",
+"src": "v3"
+},
+{
+"k": "{} min de jeu · {}",
+"src": "v3"
+},
+{
+"k": "Content-Type",
+"src": "v3"
+},
+{
+"k": "ElevenLabs",
+"src": "v3"
+},
+{
+"k": "▶️ EL commence",
+"src": "v3"
+},
+{
+"k": "✅ EL fini",
+"src": "v3"
+},
+{
+"k": "❌ EL erreur",
+"src": "v3"
+},
+{
+"k": "▶ Jouer",
+"src": "v3"
+},
+{
+"k": "Record : {}",
+"src": "v3"
+},
+{
+"k": "Carte",
+"src": "v3"
+},
+{
+"k": "Lentement",
+"src": "v3"
+},
+{
+"k": "Premier jeu",
+"src": "v3"
+},
+{
+"k": "10 mots",
+"src": "v3"
+},
+{
+"k": "Apprends 10 mots",
+"src": "v3"
+},
+{
+"k": "50 mots",
+"src": "v3"
+},
+{
+"k": "Apprends 50 mots",
+"src": "v3"
+},
+{
+"k": "100 mots",
+"src": "v3"
+},
+{
+"k": "Apprends 100 mots",
+"src": "v3"
+},
+{
+"k": "Chanteur",
+"src": "v3"
+},
+{
+"k": "Chante 3 chansons",
+"src": "v3"
+},
+{
+"k": "Gagne 10 autocollants",
+"src": "v3"
+},
+{
+"k": "Ouvre 6 mondes",
+"src": "v3"
+},
+{
+"k": "🔓 Nouveau monde ouvert : {} {}!",
+"src": "v3"
+},
+{
+"k": "Continuer : {}",
+"src": "v3"
+},
+{
+"k": "Autres jeux",
+"src": "v3"
+},
+{
+"k": "Boutique",
+"src": "v3"
+},
+{
+"k": "Histoires de l'espace",
+"src": "v3"
+},
+{
+"k": "Examens de l'espace",
+"src": "v3"
+},
+{
+"k": "L'aventure",
+"src": "v3"
+},
+{
+"k": "Histoires",
+"src": "v3"
+},
+{
+"k": "Continuer, {}!",
+"src": "v3"
+},
+{
+"k": "Salut {}!",
+"src": "v3"
+},
+{
+"k": "Niveau {}",
+"src": "v3"
+},
+{
+"k": "Mots",
+"src": "v3"
+},
+{
+"k": "L'album de {}",
+"src": "v3"
+},
+{
+"k": "Parent : continuer",
+"src": "v3"
+},
+{
+"k": "Changer de joueur",
+"src": "v3"
+},
+{
+"k": "niv. {} : {}/{}",
+"src": "v3"
+},
+{
+"k": "· {} ans",
+"src": "v3"
+},
+{
+"k": "🎤 Micro :",
+"src": "v3"
+},
+{
+"k": "Niveaux : {}",
+"src": "v3"
+},
+{
+"k": "Espace parents",
+"src": "v3"
+},
+{
+"k": "Voix anglaise",
+"src": "v3"
+},
+{
+"k": "▶ Tester",
+"src": "v3"
+},
+{
+"k": "Voix ElevenLabs (optionnel)",
+"src": "v3"
+},
+{
+"k": "Voice ID (anglais)",
+"src": "v3"
+},
+{
+"k": "⬆️ Importer",
+"src": "v3"
+},
+{
+"k": "Bobo de base remis.",
+"src": "v3"
+},
+{
+"k": "Test en cours…",
+"src": "v3"
+},
+{
+"k": "Jouets",
+"src": "v3"
+},
+{
+"k": "Cuisine",
+"src": "v3"
+},
+{
+"k": "Salle de bain",
+"src": "v3"
+},
+{
+"k": "Jardin",
+"src": "v3"
+},
+{
+"k": "🌧️ Pluie",
+"src": "v3"
+},
+{
+"k": "🕒 Auto",
+"src": "v3"
+},
+{
+"k": "☀️ Jour",
+"src": "v3"
+},
+{
+"k": "🌇 Soir",
+"src": "v3"
+},
+{
+"k": "🌙 Nuit",
+"src": "v3"
+},
+{
+"k": "Bonjour Bobo, bonjour Bobo",
+"src": "v3"
+},
+{
+"k": "Bonjour maman, bonjour papa",
+"src": "v3"
+},
+{
+"k": "Quel arc-en-ciel!",
+"src": "v3"
+},
+{
+"k": "Twinkle, Twinkle, Little Star",
+"src": "v3"
+},
+{
+"k": "Chanson traditionnelle anglaise",
+"src": "v3"
+},
+{
+"k": "Joyeusement, joyeusement",
+"src": "v3"
+},
+{
+"k": "Fichier MP3",
+"src": "v3"
+},
+{
+"k": "⏸️ Pause",
+"src": "v3"
+},
+{
+"k": "Pause",
+"src": "v3"
+},
+{
+"k": "Autres chansons",
+"src": "v3"
+},
+{
+"k": "Continuer",
+"src": "v3"
+},
+{
+"k": "✔ Enregistrer",
+"src": "v3"
+},
+{
+"k": "▶ Jouer :",
+"src": "v3"
+},
+{
+"k": "800 34px \"Baloo 2\",system-ui,sans-serif",
+"src": "v3"
+},
+{
+"k": "700 26px \"Baloo 2\",system-ui,sans-serif",
+"src": "v3"
+},
+{
+"k": "Aventure 3D",
+"src": "v3"
+},
+{
+"k": "🏆 Famille",
+"src": "v3"
+},
+{
+"k": "🛍️ Boutique",
+"src": "v3"
+},
+{
+"k": "Re-bienvenue :",
+"src": "v3"
+},
+{
+"k": "Jouer",
+"src": "v3"
+},
+{
+"k": "Blub! Blub!",
+"src": "v3"
+},
+{
+"k": "underwater bubbles blub blub",
+"src": "v3"
+},
+{
+"k": "(display-mode: fullscreen)",
+"src": "v3"
+},
+{
+"k": "(display-mode: standalone)",
+"src": "v3"
+},
+{
+"k": "👑 Boss de {}",
+"src": "v3"
+},
+{
+"k": "Boss de {}",
+"src": "v3"
+},
+{
+"k": "Boss battu!",
+"src": "v3"
+},
+{
+"k": "Joueur 2",
+"src": "v3"
+},
+{
+"k": "❓ Comment jouer",
+"src": "v3"
+},
+{
+"k": "🎈 Chasse du jour : find 5",
+"src": "v3"
+},
+{
+"k": "Online!",
+"src": "v3"
+},
+{
+"k": "Jouez ensemble!",
+"src": "v3"
+},
+{
+"k": "envois en cours",
+"src": "v3"
+},
+{
+"k": "Salut!",
+"src": "v3"
+},
+{
+"k": "Too slow! · Trop lent!",
+"src": "v3"
+},
+{
+"k": "I like pizza.",
+"src": "v3"
+},
+{
+"k": "I like cats.",
+"src": "v3"
+},
+{
+"k": "I like milk, but I don't like tea.",
+"src": "v3"
+},
+{
+"k": "I was hungry, so I ate.",
+"src": "v3"
+},
+{
+"k": "Piou! Bon matin!",
+"src": "v3"
+},
+{
+"k": "Meuh! J'aime l'herbe!",
+"src": "v3"
+},
+{
+"k": "L'aventure en ville",
+"src": "v3"
+},
+{
+"k": "I was scared, but I was brave!",
+"src": "v3"
+},
+{
+"k": "Niveau {} · {}",
+"src": "v3"
+},
+{
+"k": "Examens",
+"src": "v3"
+},
+{
+"k": "Niveau 2",
+"src": "v3"
+},
+{
+"k": "Bonjour, explorateur de l'espace!",
+"src": "v3"
+},
+{
+"k": "Bip bloup! Salut l'ami!",
+"src": "v3"
+},
+{
+"k": "Oups",
+"src": "v3"
+},
+{
+"k": "🎮 Joystick : marcher · ✕ : sauter · ○ : jouer",
+"src": "v3"
+},
+{
+"k": "Courriel ou mot de passe incorrect.",
+"src": "v3"
+},
+{
+"k": "Mot de passe incorrect.",
+"src": "v3"
+},
+{
+"k": "Courriel invalide.",
+"src": "v3"
+},
+{
+"k": "Erreur :",
+"src": "v3"
+},
+{
+"k": "☁️ Synchro PC ↔ cell",
+"src": "v3"
+},
+{
+"k": "🔄 Synchroniser maintenant",
+"src": "v3"
+},
+{
+"k": "Se connecter",
+"src": "v3"
+},
+{
+"k": "☁️ connexion…",
+"src": "v3"
+},
+{
+"k": "☁️ connexion OK",
+"src": "v3"
+},
+{
+"k": "☁️ erreur",
+"src": "v3"
+},
+{
+"k": "❌ {} → voix de Windows pour l’instant",
+"src": "v3"
+},
+{
+"k": "🗣️ demande: «{}»",
+"src": "v3"
+},
+{
+"k": "▶️ commence: «{}»",
+"src": "v3"
+},
+{
+"k": "✅ fini: «{}»",
+"src": "v3"
+},
+{
+"k": "❌ erreur voix ({}): «{}»",
+"src": "v3"
+},
+{
+"k": "⏱️ jamais commencé: «{}»",
+"src": "v3"
+},
+{
+"k": "✂️ voix ElevenLabs coupée ({})",
+"src": "v3"
+},
+{
+"k": "un jeu de « {} »",
+"src": "v3"
+},
+{
+"k": "🎤 erreur micro : {}",
+"src": "v3"
+},
+{
+"k": "Adresse : {}",
+"src": "v3"
+},
+{
+"k": "Bobo est maintenant {}! Va le voir dans l’aventure!",
+"src": "v3"
+},
+{
+"k": "ElevenLabs {}",
+"src": "v3"
+},
+{
+"k": "⏸️ EL mis en pause par le cell: «{}»",
+"src": "v3"
+},
+{
+"k": "Et un autocollant {}!",
+"src": "v3"
+},
+{
+"k": "Réviser « {} » ·",
+"src": "v3"
+},
+{
+"k": "Niveau {} : {}!",
+"src": "v3"
+},
+{
+"k": "❌ Désactivé pour {} (cliquer pour réactiver)",
+"src": "v3"
+},
+{
+"k": "✅ Actif (cliquer si le micro ne marche pas pour {})",
+"src": "v3"
+},
+{
+"k": "🔊 {} ne lit pas encore : Bobo lit les boutons",
+"src": "v3"
+},
+{
+"k": "📖 {} sait lire (cliquer s’il a besoin qu’on lise les boutons)",
+"src": "v3"
+},
+{
+"k": "❌ Tes crédits ElevenLabs sont épuisés ({}). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de Windows.",
+"src": "v3"
+},
+{
+"k": "❌ Ça ne marche pas ({}). Vérifie la clé et le Voice ID.",
+"src": "v3"
+},
+{
+"k": ": encore {} étoiles",
+"src": "v3"
+},
+{
+"k": "Re-bienvenue : {}!",
+"src": "v3"
+},
+{
+"k": "Bienvenue au niveau {} : {}! Va vers une maison pour jouer, et trouve les cadeaux!",
+"src": "v3"
+},
+{
+"k": "Tu es {}!",
+"src": "v3"
+},
+{
+"k": "Tu es maintenant {}!",
+"src": "v3"
+},
+{
+"k": "Tu as gagné {}!",
+"src": "v3"
+},
+{
+"k": "est au niveau {}!",
+"src": "v3"
+},
+{
+"k": "🌐 réseau : {} mises à jour/s reçues, {} envois en cours",
+"src": "v3"
+},
+{
+"k": "· {} a quitté",
+"src": "v3"
+},
+{
+"k": "☁️ audio refusé ({})",
+"src": "v3"
+},
+{
+"k": "Examens du niveau {}",
+"src": "v3"
+},
+{
+"k": "Remplacer tout ce qui est sur cet appareil par la sauvegarde ({}",
+"src": "v3"
+},
+{
+"k": "Re-bienvenue : {}",
+"src": "v3"
+},
+{
+"k": "",
+"src": "v3"
+},
+{
+"k": "★",
+"src": "v3"
+},
+{
+"k": "Comment jouer",
+"src": "v3"
+},
+{
+"k": "Aide",
+"src": "v3"
+},
+{
+"k": "Aide : comment jouer",
+"src": "v3"
+},
+{
+"k": "Carte classique",
+"src": "v3"
+},
+{
+"k": "Monde 3D de Bobo",
+"src": "v3"
+},
+{
+"k": "Gauche",
+"src": "v3"
+},
+{
+"k": "Sauter",
+"src": "v3"
+},
+{
+"k": "Courriel",
+"src": "v3"
+},
+{
+"k": "badge",
+"src": "plr"
+},
+{
+"k": "badges",
+"src": "plr"
+},
+{
+"k": "erreur",
+"src": "plr"
+},
+{
+"k": "erreurs",
+"src": "plr"
+},
+{
+"k": "partie terminée",
+"src": "plr"
+},
+{
+"k": "parties terminées",
+"src": "plr"
+},
+{
+"k": "pièce",
+"src": "plr"
+},
+{
+"k": "pièces",
+"src": "plr"
+},
+{
+"k": "question",
+"src": "plr"
+},
+{
+"k": "questions",
+"src": "plr"
+},
+{
+"k": "étoiles",
+"src": "plr"
+},
+{
+"k": "rien pour l’instant 👍",
+"src": "extra"
+},
+{
+"k": "(selon son âge)",
+"src": "extra"
+},
+{
+"k": "(vide pour l’instant)",
+"src": "extra"
+},
+{
+"k": "(diagnostic)",
+"src": "extra"
+},
+{
+"k": "Niveaux :",
+"src": "extra"
+},
+{
+"k": "Nouveau joueur",
+"src": "extra"
+},
+{
+"k": "Nouvelle!",
+"src": "extra"
+},
+{
+"k": "✔ Lue",
+"src": "extra"
+},
+{
+"k": "Version {} · {}",
+"src": "extra"
+},
+{
+"k": "édition famille — gratuite, tout est inclus, aucun achat",
+"src": "extra"
+},
+{
+"k": "app Android · édition famille — gratuite, tout est inclus, aucun achat",
+"src": "extra"
+},
+{
+"k": "📝 Examens à corriger",
+"src": "extra"
+},
+{
+"k": "Aucun examen à corriger pour l’instant.",
+"src": "extra"
+},
+{
+"k": "{} % (recommandé)",
+"src": "extra"
+},
+{
+"k": "Aucune limite",
+"src": "extra"
+},
+{
+"k": "Musique",
+"src": "extra"
+},
+{
+"k": "Voix de Bobo",
+"src": "extra"
+},
+{
+"k": "Effets sonores",
+"src": "extra"
+},
+{
+"k": "🧪 Créer un profil test (tout débloqué)",
+"src": "extra"
+},
+{
+"k": "et un autocollant",
+"src": "extra"
+},
+{
+"k": "🐢 Plus lent",
+"src": "extra"
+},
+{
+"k": "🐇 Vitesse normale",
+"src": "extra"
+},
+{
+"k": "🔁 Rechanter",
+"src": "extra"
+},
+{
+"k": "Entrer",
+"src": "extra"
+},
+{
+"k": "Accueil",
+"src": "extra"
+},
+{
+"k": "Autocollants",
+"src": "extra"
+},
+{
+"k": "Avancer",
+"src": "extra"
+},
+{
+"k": "Reculer",
+"src": "extra"
+},
+{
+"k": "Barre",
+"src": "extra"
+},
+{
+"k": "Badges",
+"src": "extra"
+},
+{
+"k": "Collection",
+"src": "extra"
+},
+{
+"k": "Danseur",
+"src": "extra"
+},
+{
+"k": "Explorateur",
+"src": "extra"
+},
+{
+"k": "Aventurier",
+"src": "extra"
+},
+{
+"k": "Lecteur",
+"src": "extra"
+},
+{
+"k": "Styliste",
+"src": "extra"
+},
+{
+"k": "Apprenti",
+"src": "extra"
+},
+{
+"k": "Apprenti · {} / {} XP",
+"src": "extra"
+},
+{
+"k": "{} · {} / {} XP",
+"src": "extra"
+},
+{
+"k": "Bobo l'ourson",
+"src": "extra"
+},
+{
+"k": "Chanson de Bobo",
+"src": "extra"
+},
+{
+"k": "Chansons",
+"src": "extra"
+},
+{
+"k": "Supprimer",
+"src": "extra"
+},
+{
+"k": "Traditionnelle",
+"src": "extra"
+},
+{
+"k": "⬇️ Exporter",
+"src": "extra"
+},
+{
+"k": "📖 Lecture :",
+"src": "extra"
+},
+{
+"k": "🇫🇷 {}",
+"src": "extra"
+},
+{
+"k": "Parfait!",
+"src": "extra"
+},
+{
+"k": "{} · {}",
+"src": "extra"
+},
+{
+"k": "l'île",
+"src": "extra"
+},
+{
+"k": "le village",
+"src": "extra"
+},
+{
+"k": "la rivière",
+"src": "extra"
+},
+{
+"k": "la ville",
+"src": "extra"
+},
+{
+"k": "l'espace",
+"src": "extra"
+},
+{
+"k": "le royaume",
+"src": "extra"
+},
+{
+"k": "normalement.",
+"src": "extra"
+},
+{
+"k": "La clé ElevenLabs n’est",
+"src": "extra"
+},
+{
+"k": "incluse.",
+"src": "extra"
+},
+{
+"k": "Le micro n'est pas disponible : un parent peut l'autoriser dans Paramètres d'Android → Applications → Bobo English → Autorisations. En attendant, clique « Je l'ai dit! »",
+"src": "extra"
+},
+{
+"k": "Le micro est <b>refusé</b>. Paramètres d’Android → Applications → Bobo English → Autorisations → Micro → <b>Autoriser</b>.",
+"src": "extra"
+},
+{
+"k": "refusé",
+"src": "extra"
+},
+{
+"k": ". Paramètres d’Android → Applications → Bobo English → Autorisations → Micro →",
+"src": "extra"
+},
+{
+"k": "Aucun micro trouvé sur cet appareil.",
+"src": "extra"
+},
+{
+"k": "Le micro est occupé : ferme les autres applis qui l’utilisent (appel, enregistreur), puis réessaie.",
+"src": "extra"
+},
+{
+"k": "Vérifie l’autorisation du micro : Paramètres d’Android → Applications → Bobo English → Autorisations.",
+"src": "extra"
+},
+{
+"k": "Politique de confidentialité",
+"src": "extra"
+},
+{
+"k": "Version {} · app Android · {}",
+"src": "extra"
+},
+{
+"k": "(cliquer pour réactiver)",
+"src": "x4"
+},
+{
+"k": "(montée grâce aux examens ou par toi)",
+"src": "x4"
+},
+{
+"k": "(plus facile)",
+"src": "x4"
+},
+{
+"k": "(recommandé)",
+"src": "x4"
+},
+{
+"k": "+ autocollant",
+"src": "x4"
+},
+{
+"k": "Aperçu : glisse-le où tu veux",
+"src": "x4"
+},
+{
+"k": "Aperçu dans ta chambre",
+"src": "x4"
+},
+{
+"k": "Aucun profil pour l’instant.",
+"src": "x4"
+},
+{
+"k": "Bienvenue au niveau {} :",
+"src": "x4"
+},
+{
+"k": "Cadeau : {}",
+"src": "x4"
+},
+{
+"k": "Clique pour choisir",
+"src": "x4"
+},
+{
+"k": "Clique pour placer",
+"src": "x4"
+},
+{
+"k": "Clique pour mettre",
+"src": "x4"
+},
+{
+"k": "✔ Bobo le porte",
+"src": "x4"
+},
+{
+"k": "✔ Bobo est comme ça",
+"src": "x4"
+},
+{
+"k": "🎓 Réussis un examen",
+"src": "x4"
+},
+{
+"k": "{} pièces",
+"src": "x4"
+},
+{
+"k": "Clique sur le gazon ou un portail pour y aller · Glisse pour tourner · Roulette pour le zoom",
+"src": "x4"
+},
+{
+"k": "Clé refusée : vérifie la clé dans l’espace parents",
+"src": "x4"
+},
+{
+"k": "Crédits épuisés : voix de Windows en attendant",
+"src": "x4"
+},
+{
+"k": "De nouveaux skins arrivent bientôt!",
+"src": "x4"
+},
+{
+"k": "Erreur ElevenLabs {}",
+"src": "x4"
+},
+{
+"k": "Et un autocollant",
+"src": "x4"
+},
+{
+"k": "Flèches et bouton de saut en bas de l’écran",
+"src": "x4"
+},
+{
+"k": "Flèches ou W A S D : marcher · Espace : sauter · E : entrer dans un portail ou creuser un trésor · Souris : tourner la caméra",
+"src": "x4"
+},
+{
+"k": "Joystick : marcher · ✕ : sauter · ○ : jouer · Joystick droit : caméra",
+"src": "x4"
+},
+{
+"k": "La lune",
+"src": "x4"
+},
+{
+"k": "Manette",
+"src": "x4"
+},
+{
+"k": "Plan du vaisseau",
+"src": "x4"
+},
+{
+"k": "Ramasse des étoiles en attendant",
+"src": "x4"
+},
+{
+"k": "Rien ici pour l’instant.",
+"src": "x4"
+},
+{
+"k": "Ton inventaire est vide. Range un meuble avec « ✋ Déplacer » puis « 🎒 Ranger ».",
+"src": "x4"
+},
+{
+"k": "Tu as gagné!",
+"src": "x4"
+},
+{
+"k": "{} a gagné!",
+"src": "x4"
+},
+{
+"k": "Souris",
+"src": "x4"
+},
+{
+"k": "Écran",
+"src": "x4"
+},
+{
+"k": "Égalité!",
+"src": "x4"
+},
+{
+"k": "Égalité! {}",
+"src": "x4"
+},
+{
+"k": "— dernière synchro {}",
+"src": "x4"
+},
+{
+"k": "↻ Tourner",
+"src": "x4"
+},
+{
+"k": "⏳ En attente de correction",
+"src": "x4"
+},
+{
+"k": "▶ Jouer : {}",
+"src": "x4"
+},
+{
+"k": "☁️ connexion… {}",
+"src": "x4"
+},
+{
+"k": "☑️ Choisir le mot",
+"src": "x4"
+},
+{
+"k": "⚠️ Dernier problème : {}",
+"src": "x4"
+},
+{
+"k": "✂️ Bobo coupé ({})",
+"src": "x4"
+},
+{
+"k": "✏️ Écrire le mot",
+"src": "x4"
+},
+{
+"k": "✏️ Écrire le mot manquant",
+"src": "x4"
+},
+{
+"k": "✔ Dans la chambre",
+"src": "x4"
+},
+{
+"k": "✔ Ton animal",
+"src": "x4"
+},
+{
+"k": "✔ Choisi",
+"src": "x4"
+},
+{
+"k": "❌ Ce navigateur ne fait pas la reconnaissance vocale : utilise Edge ou Chrome.",
+"src": "x4"
+},
+{
+"k": "❌ EL bloqué: {}",
+"src": "x4"
+},
+{
+"k": "❌ La reconnaissance vocale est bloquée.",
+"src": "x4"
+},
+{
+"k": "❓ Bobo n’a rien compris.",
+"src": "x4"
+},
+{
+"k": "🌅 Matin",
+"src": "x4"
+},
+{
+"k": "🎤 (micro muet : pas comptée)",
+"src": "x4"
+},
+{
+"k": "🎤 (pas comptée)",
+"src": "x4"
+},
+{
+"k": "🎤 Dire la phrase",
+"src": "x4"
+},
+{
+"k": "🎤 Dire le mot",
+"src": "x4"
+},
+{
+"k": "🎤 erreur: {}",
+"src": "x4"
+},
+{
+"k": "💯 Maîtrise : 100 %!",
+"src": "x4"
+},
+{
+"k": "🔊 Écoute bien et trouve!",
+"src": "x4"
+},
+{
+"k": "🔒 Joue d’abord dans cette maison",
+"src": "x4"
+},
+{
+"k": "🔒 Joue d’abord à cette planète",
+"src": "x4"
+},
+{
+"k": "🧩 Construire la phrase",
+"src": "x4"
+},
+{
+"k": "🧸 Monde 3D",
+"src": "x4"
+},
+{
+"k": "· 🎉 Nouveau record!",
+"src": "x4"
+},
+{
+"k": "· 🏷️ autocollant!",
+"src": "x4"
+},
+{
+"k": "{} : encore {} étoiles",
+"src": "x4"
+},
+{
+"k": "🎒 Ranger",
+"src": "x4"
+},
+{
+"k": "⏩ Tomorrow · demain",
+"src": "x4"
+},
+{
+"k": "📅 Every day · tous les jours",
+"src": "x4"
+},
+{
+"k": "⏪ Yesterday · hier",
+"src": "x4"
+},
+{
+"k": "🌐 Langue de départ",
+"src": "x5"
+},
+{
+"k": "Facultatives",
+"src": "x6"
+}
+]

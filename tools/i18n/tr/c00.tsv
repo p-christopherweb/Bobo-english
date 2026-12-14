@@ -1,0 +1,200 @@
+0	contento	feliz	سعيد	开心	มีความสุข
+1	-	-	-	-	-
+2	-	-	-	-	-
+3	-	-	-	-	-
+4	-	-	-	-	-
+5	abajo	embaixo	تحت	下面	ข้างล่าง
+6	+{} y 10 monedas!{}	+{} e 10 moedas!{}	+{0} و10 قطع نقدية!{1}	+{0} 和 10 枚金币！{1}	+{0} และ 10 เหรียญ!{1}
+7	+{} moneda{}	+{} moeda{}	+{0} قطعة نقدية	+{0} 枚金币	+{0} เหรียญ
+8	+{} estrella{}	+{} estrela{}	+{0} نجمة	+{0} 颗星	+{0} ดาว
+9	uno	um	واحد	一	หนึ่ง
+10	del	do	من	的	ของ
+11	diez	dez	عشرة	十	สิบ
+12	No	Não	لا	不	ไม่
+13	amigo	amigo	صديق	朋友	เพื่อน
+14	gorra	boné	قبعة	鸭舌帽	หมวกแก๊ป
+15	azul	azul	أزرق	蓝色	สีน้ำเงิน
+16	amarillo	amarelo	أصفر	黄色	สีเหลือง
+17	sol	sol	شمس	太阳	ดวงอาทิตย์
+18	no	não	لا	不	ไม่
+19	mano	mão	يد	手	มือ
+20	gol	gol	هدف	球门	ประตู
+21	viento	vento	رياح	风	ลม
+22	cama	cama	سرير	床	เตียง
+23	diente	dente	سن	牙齿	ฟัน
+24	Casa	Casa	البيت	家	บ้าน
+25	no	não	لا	不	ไม่
+26	verde	verde	أخضر	绿色	สีเขียว
+27	esquí	esqui	تزلج	滑雪	สกี
+28	Nivel	Nível	المستوى	等级	ระดับ
+29	Niv. 0	Nív. 0	مستوى 0	等级 0	ระดับ 0
+30	Estrellas	Estrelas	النجوم	星星	ดาว
+31	Monedas	Moedas	القطع النقدية	金币	เหรียญ
+32	Días jugados	Dias jogados	أيام اللعب	游戏天数	วันที่เล่น
+33	Álbum	Álbum	الألبوم	相册	อัลบั้ม
+34	-	-	-	-	-
+35	Animales	Animais	الحيوانات	动物	สัตว์
+36	gato	gato	قطة	猫	แมว
+37	perro	cachorro	كلب	狗	หมา
+38	pájaro	pássaro	عصفور	鸟	นก
+39	pez	peixe	سمكة	鱼	ปลา
+40	caballo	cavalo	حصان	马	ม้า
+41	vaca	vaca	بقرة	奶牛	วัว
+42	cerdo	porco	خنزير	猪	หมู
+43	león	leão	أسد	狮子	สิงโต
+44	rana	sapo	ضفدع	青蛙	กบ
+45	sí	sim	نعم	是	ใช่
+46	conejo	coelho	أرنب	兔子	กระต่าย
+47	Colores	Cores	الألوان	颜色	สี
+48	rojo	vermelho	أحمر	红色	สีแดง
+49	naranja	laranja	برتقالي	橙色	สีส้ม
+50	morado	roxo	بنفسجي	紫色	สีม่วง
+51	rosa	rosa	وردي	粉色	สีชมพู
+52	negro	preto	أسود	黑色	สีดำ
+53	blanco	branco	أبيض	白色	สีขาว
+54	café	marrom	بني	棕色	สีน้ำตาล
+55	Números	Números	الأرقام	数字	ตัวเลข
+56	dos	dois	اثنان	二	สอง
+57	tres	três	ثلاثة	三	สาม
+58	cuatro	quatro	أربعة	四	สี่
+59	cinco	cinco	خمسة	五	ห้า
+60	seis	seis	ستة	六	หก
+61	siete	sete	سبعة	七	เจ็ด
+62	ocho	oito	ثمانية	八	แปด
+63	nueve	nove	تسعة	九	เก้า
+64	Comida	Comida	الطعام	食物	อาหาร
+65	-	-	-	-	-
+66	manzana	maçã	تفاحة	苹果	แอปเปิล
+67	plátano	banana	موزة	香蕉	กล้วย
+68	uvas	uvas	عنب	葡萄	องุ่น
+69	fresa	morango	فراولة	草莓	สตรอว์เบอร์รี
+70	sandía	melancia	بطيخ	西瓜	แตงโม
+71	zanahoria	cenoura	جزرة	胡萝卜	แครอท
+72	pan	pão	خبز	面包	ขนมปัง
+73	leche	leite	حليب	牛奶	นม
+74	queso	queijo	جبن	奶酪	ชีส
+75	huevo	ovo	بيضة	鸡蛋	ไข่
+76	El cuerpo	O corpo	الجسم	身体	ร่างกาย
+77	-	-	-	-	-
+78	ojo	olho	عين	眼睛	ตา
+79	oreja	orelha	أذن	耳朵	หู
+80	nariz	nariz	أنف	鼻子	จมูก
+81	boca	boca	فم	嘴巴	ปาก
+82	pie	pé	قدم	脚	เท้า
+83	pierna	perna	ساق	腿	ขา
+84	brazo	braço	ذراع	手臂	แขน
+85	cabello	cabelo	شعر	头发	ผม
+86	Ropa	Roupas	الملابس	衣服	เสื้อผ้า
+87	suéter	suéter	كنزة	毛衣	เสื้อสเวตเตอร์
+88	pantalón	calça	بنطال	裤子	กางเกง
+89	vestido	vestido	فستان	连衣裙	ชุดกระโปรง
+90	zapatos	sapatos	حذاء	鞋子	รองเท้า
+91	abrigo	casaco	معطف	外套	เสื้อโค้ท
+92	guantes	luvas	قفازات	手套	ถุงมือ
+93	bufanda	cachecol	وشاح	围巾	ผ้าพันคอ
+94	lentes	óculos	نظارة	眼镜	แว่นตา
+95	luna	lua	قمر	月亮	ดวงจันทร์
+96	Deportes	Esportes	الرياضة	运动	กีฬา
+97	-	-	-	-	-
+98	hockey	hóquei	هوكي	冰球	ฮอกกี้
+99	fútbol	futebol	كرة القدم	足球	ฟุตบอล
+100	básquetbol	basquete	كرة السلة	篮球	บาสเกตบอล
+101	béisbol	beisebol	بيسبول	棒球	เบสบอล
+102	fútbol americano	futebol americano	كرة القدم الأمريكية	美式足球	อเมริกันฟุตบอล
+103	tenis	tênis	تنس	网球	เทนนิส
+104	patín	patim	زلاجة	溜冰鞋	รองเท้าสเก็ต
+105	trofeo	troféu	كأس	奖杯	ถ้วยรางวัล
+106	Familia	Família	العائلة	家人	ครอบครัว
+107	-	-	-	-	-
+108	mamá	mamãe	ماما	妈妈	แม่
+109	papá	papai	بابا	爸爸	พ่อ
+110	bebé	bebê	رضيع	宝宝	เด็กทารก
+111	hermana	irmã	أخت	姐妹	พี่สาวน้องสาว
+112	hermano	irmão	أخ	兄弟	พี่ชายน้องชาย
+113	abuela	vovó	جدة	奶奶	ยาย
+114	abuelo	vovô	جد	爷爷	ตา
+115	familia	família	عائلة	家人	ครอบครัว
+116	Escuela	Escola	المدرسة	学校	โรงเรียน
+117	-	-	-	-	-
+118	libro	livro	كتاب	书	หนังสือ
+119	lápiz	lápis	قلم رصاص	铅笔	ดินสอ
+120	escuela	escola	مدرسة	学校	โรงเรียน
+121	mochila	mochila	حقيبة	书包	กระเป๋า
+122	tijeras	tesoura	مقص	剪刀	กรรไกร
+123	regla	régua	مسطرة	尺子	ไม้บรรทัด
+124	computadora	computador	حاسوب	电脑	คอมพิวเตอร์
+125	reloj	relógio	ساعة	钟	นาฬิกา
+126	maestro	professor	معلم	老师	ครู
+127	pincel	pincel	فرشاة رسم	画笔	พู่กัน
+128	-	-	-	-	-
+129	casa	casa	بيت	房子	บ้าน
+130	puerta	porta	باب	门	ประตู
+131	baño	banho	حمام	浴缸	อ่างอาบน้ำ
+132	llave	chave	مفتاح	钥匙	กุญแจ
+133	tele	TV	تلفاز	电视	ทีวี
+134	teléfono	telefone	هاتف	电话	โทรศัพท์
+135	sofá	sofá	أريكة	沙发	โซฟา
+136	luz	luz	ضوء	灯	ไฟ
+137	inodoro	vaso sanitário	مرحاض	马桶	ห้องน้ำ
+138	Clima y naturaleza	Tempo e natureza	الطقس والطبيعة	天气和自然	อากาศและธรรมชาติ
+139	-	-	-	-	-
+140	lluvia	chuva	مطر	雨	ฝน
+141	nieve	neve	ثلج	雪	หิมะ
+142	nube	nuvem	غيمة	云	เมฆ
+143	árbol	árvore	شجرة	树	ต้นไม้
+144	flor	flor	زهرة	花	ดอกไม้
+145	estrella	estrela	نجمة	星星	ดาว
+146	arcoíris	arco-íris	قوس قزح	彩虹	รุ้ง
+147	Emociones	Emoções	المشاعر	情绪	อารมณ์
+148	-	-	-	-	-
+149	triste	triste	حزين	难过	เศร้า
+150	enojado	bravo	غاضب	生气	โกรธ
+151	miedo	medo	خائف	害怕	กลัว
+152	cansado	cansado	متعب	累	เหนื่อย
+153	sorprendido	surpreso	متفاجئ	惊讶	ประหลาดใจ
+154	enfermo	doente	مريض	生病	ป่วย
+155	chistoso	bobo	مضحك	好笑	ตลก
+156	emocionado	animado	متحمس	兴奋	ตื่นเต้น
+157	Acciones	Ações	الأفعال	动作	การกระทำ
+158	-	-	-	-	-
+159	correr	correr	يجري	跑	วิ่ง
+160	nadar	nadar	يسبح	游泳	ว่ายน้ำ
+161	comer	comer	يأكل	吃	กิน
+162	dormir	dormir	ينام	睡觉	นอน
+163	leer	ler	يقرأ	读	อ่าน
+164	cantar	cantar	يغني	唱歌	ร้องเพลง
+165	bailar	dançar	يرقص	跳舞	เต้น
+166	jugar	brincar	يلعب	玩	เล่น
+167	beber	beber	يشرب	喝	ดื่ม
+168	escribir	escrever	يكتب	写	เขียน
+169	Frases cortas	Frases curtas	جمل قصيرة	小句子	ประโยคสั้น ๆ
+170	-	-	-	-	-
+171	hola	olá	مرحبا	你好	สวัสดี
+172	gracias	obrigado	شكرا	谢谢	ขอบคุณ
+173	por favor	por favor	من فضلك	请	ได้โปรด
+174	buenos días	bom dia	صباح الخير	早上好	อรุณสวัสดิ์
+175	buenas noches	boa noite	تصبح على خير	晚安	ราตรีสวัสดิ์
+176	te quiero	eu te amo	أحبك	我爱你	รักนะ
+177	¿cómo estás?	como vai?	كيف حالك؟	你好吗？	สบายดีไหม
+178	estoy feliz	estou feliz	أنا سعيد	我很开心	ฉันมีความสุข
+179	La granja	A fazenda	المزرعة	农场	ฟาร์ม
+180	-	-	-	-	-
+181	pato	pato	بطة	鸭子	เป็ด
+182	gallina	galinha	دجاجة	母鸡	ไก่
+183	oveja	ovelha	خروف	绵羊	แกะ
+184	cabra	cabra	ماعز	山羊	แพะ
+185	pavo	peru	ديك رومي	火鸡	ไก่งวง
+186	tractor	trator	جرار	拖拉机	รถแทรกเตอร์
+187	maíz	milho	ذرة	玉米	ข้าวโพด
+188	pollito	pintinho	كتكوت	小鸡	ลูกเจี๊ยบ
+189	gallo	galo	ديك	公鸡	ไก่ตัวผู้
+190	calabaza	abóbora	قرع	南瓜	ฟักทอง
+191	El mar	O mar	البحر	大海	ทะเล
+192	ballena	baleia	حوت	鲸鱼	ปลาวาฬ
+193	delfín	golfinho	دلفين	海豚	โลมา
+194	tiburón	tubarão	قرش	鲨鱼	ฉลาม
+195	pulpo	polvo	أخطبوط	章鱼	ปลาหมึกยักษ์
+196	cangrejo	caranguejo	سلطعون	螃蟹	ปู
+197	tortuga	tartaruga	سلحفاة	乌龟	เต่า
+198	concha	concha	صدفة	贝壳	เปลือกหอย
+199	barco	barco	قارب	船	เรือ
