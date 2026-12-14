@@ -37,6 +37,11 @@ def main():
     shutil.copy2(os.path.join(HERE, 'web-extra', 'capbridge.js'), WWW)
 
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
+    # le dictionnaire des langues contient les textes français : on le met de côté pendant les remplacements
+    dict_block = ''
+    if '<script>window.BOBO_I18N=' in s:
+        a = s.index('<script>window.BOBO_I18N='); b = s.index('</script>', a) + len('</script>')
+        dict_block = s[a:b]; s = s[:a] + '<!--BOBO_I18N-->' + s[b:]
     # 1) pas de manifeste ni de service worker dans l'app
     s = re.sub(r'<link rel="manifest"[^>]*>\n?', '', s)
     s = re.sub(r'<script>if\("serviceWorker"[^\n]*</script>\n?', '', s)
@@ -81,6 +86,8 @@ def main():
     s = s[:first_script] + boot + s[first_script:]
     s = rep(s, "${COMMERCIAL?'édition commerciale':'édition famille — gratuite, tout est inclus, aucun achat'}",
             "${COMMERCIAL?'édition commerciale':(window.BOBO_PLAY?'app Android · ':'')+'édition famille — gratuite, tout est inclus, aucun achat'}${window.BOBO_PLAY?' · <a href=\"confidentialite.html\">Politique de confidentialité</a>':''}")
+    if dict_block:
+        s = s.replace('<!--BOBO_I18N-->', dict_block, 1)
     open(os.path.join(WWW, 'index.html'), 'w', encoding='utf-8').write(s)
     shutil.copy2(os.path.join(HERE, 'web-extra', 'confidentialite.html'), WWW)
     print('www prêt :', WWW)
