@@ -4,7 +4,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 rm -rf lib && mkdir -p lib/baloo
 echo "export * from 'three';" > lib-three-entry.mjs
-echo "export { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';" > lib-gltf-entry.mjs
+echo "export { GLTFLoader } from './node_modules/three/examples/jsm/loaders/GLTFLoader.js';" > lib-gltf-entry.mjs
 npx esbuild lib-three-entry.mjs --bundle --format=esm --minify --outfile=lib/three.mjs
 npx esbuild lib-gltf-entry.mjs --bundle --format=esm --minify --external:three --outfile=lib/gltf.mjs
 # le GLTFLoader doit utiliser exactement le même three.js que le jeu
