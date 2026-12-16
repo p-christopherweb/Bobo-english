@@ -30,14 +30,24 @@
     }
     PAT.sort(function(a,b){return b.w-a.w}); /* les modèles les plus précis d'abord */
   }
-  var depth=0;function fill(v,g){var n=0;return v.replace(/\{(\d?)\}/g,function(_,d){var x=g[d!==''?+d:n++];x=x==null?'':x;if(depth<2&&/[A-Za-zÀ-ÿ]/.test(x)){depth++;try{x=BT(x)}finally{depth--}}return x})}
+  /* {} = valeur suivante ; {1} = valeur n° 1 ; {0|carte|cartes} = singulier ou pluriel selon le nombre n° 0 */
+  var depth=0;function fill(v,g){var n=0;return v.replace(/\{(\d?)(?:\|([^|}]*)\|([^}]*))?\}/g,function(_,d,one,many){
+    var x=g[d!==''?+d:n++];x=x==null?'':x;
+    if(one!=null){var num=parseInt(String(x).replace(/[^\d-]/g,''),10);return num===1||num===-1?one:many}
+    if(depth<3&&/[A-Za-zÀ-ÿ]/.test(x)){depth++;try{x=BT(x)}finally{depth--}}return x})}
   /* traduit une chaîne française ; la rend telle quelle si inconnue */
   function BT(s){
     if(id==='fr'||s==null)return s;
     var t=String(s),core=t.trim();if(!core)return t;
     var hit=M.get(core);
     if(hit==null){for(var j=0;j<PAT.length;j++){var m=PAT[j].re.exec(core);if(m){hit=fill(PAT[j].v,m.slice(1));break}}}
-    if(hit==null)return t;
+    if(hit==null&&core.indexOf(' · ')>0&&depth<3){ /* listes « a · b · c » : chaque morceau est traduit */
+      depth++;try{var parts=core.split(' · '),ch=false;for(var q=0;q<parts.length;q++){var tp=BT(parts[q]);if(tp!==parts[q]){parts[q]=tp;ch=true}}if(ch)hit=parts.join(' · ')}finally{depth--}}
+    if(hit==null&&depth<3){ /* morceau collé à un séparateur : « · La jungle » ou « Réviser « x » · » */
+      var em=/^([·:•–—]\s*)([\s\S]+?)$/.exec(core)||/^([\s\S]+?)(\s*[·:•])$/.exec(core);
+      if(em){var pre=core.charAt(0)===em[1].charAt(0)&&em[1].length<em[0].length&&/^[·:•–—]/.test(em[1]);var inner=pre?em[2]:em[1];
+        depth++;try{var ti=BT(inner);if(ti!==inner)hit=pre?em[1]+ti:ti+em[2]}finally{depth--}}}
+    if(hit==null){if(window.BT_MISS&&/[A-Za-zÀ-ÿ]{2}/.test(core))BT_MISS.add(core);return t}
     var a=t.indexOf(core);return t.slice(0,a)+hit+t.slice(a+core.length);
   }
   window.BT=BT;window.BT_SIZE=M.size+PAT.length;
