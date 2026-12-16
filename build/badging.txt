@@ -1,0 +1,6 @@
+package: name='com.boboenglish.app' versionCode='14' versionName='2026.12.16' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.RECORD_AUDIO'
+uses-permission: name='android.permission.MODIFY_AUDIO_SETTINGS'
+uses-permission: name='com.boboenglish.app.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'Bobo English'
