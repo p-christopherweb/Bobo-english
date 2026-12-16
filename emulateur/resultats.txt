@@ -1,0 +1,35 @@
+Appareil : sdk_gphone64_x86_64 · Android 14 (API 34)
+Permissions déclarées : ["android.permission.RECORD_AUDIO: granted=false","android.permission.MODIFY_AUDIO_SETTINGS","android.permission.MODIFY_AUDIO_SETTINGS: granted=true","android.permission.RECORD_AUDIO","versionCode=14 minSdk=24 targetSdk=36"]
+Hors ligne : l'app ne déclare pas INTERNET : chaque test ci-dessous se fait sans réseau pour l'app
+Version / app native / classe play : ["2026.12.16",true,"play native touch"]
+Synchro, duel en ligne, ElevenLabs (doivent être absents) : {"syc":"absent","onl":"absent","useEL":false}
+Police Baloo 2 chargée localement : true
+WebGL : WebGL 2.0 (OpenGL ES 3.0 Chromium) · WebKit WebGL
+three.js + GLTFLoader livrés (sans réseau) : three r160 · GLTFLoader function
+Voix Android (TTS) : voix disponibles : 53 en anglais / 421 au total
+Voix Android (TTS) : « Hello! » prononcé : start→end
+Boîte de permission micro affichée : oui → « Ne pas autoriser » touché
+Reconnaissance vocale, micro refusé : error:not-allowed→end
+Reconnaissance vocale, micro autorisé (émulateur sans voix réelle) : error:no-speech→end
+Enregistrement d'examen (getUserMedia + MediaRecorder), micro autorisé : blob 6898 octets, audio/webm;codecs=opus, volume max 1 %
+Accueil après création des profils : ["hub","▶️ | Continue, Zoé! | Continuer, Zoé! | 🐶 Animaux · Écoute et répète"]
+Débordement à l'accueil (taille par défaut) : {"vw":412,"scrollW":412,"coupes":["lvt lk:🔒 5 ✅ 0/6","lvt lk:🔒 6 ✅ 0/5"]}
+Jeu ouvert par Continuer : game
+Retour Android, écran par écran : game → modes → map → hub
+Retour Android depuis l'accueil → fenêtre au premier plan : mCurrentFocus=Window{bd52624 u0 com.boboenglish.app/com.boboenglish.app.MainActivity}
+Retour dans l'app : écran (progression gardée) : ["hub",2]
+Chanson lancée : bouton : ⏸️ Pause
+Pause
+Après bouton Accueil d'Android (app en arrière-plan) : bouton : ⏸️ Pause
+Pause
+Au retour : la chanson attend Reprendre : ▶️ Resume
+Reprendre
+Après fermeture forcée et relance : pièces (attendu 777), profil : [777,"Zoé","hub"]
+Mondes avancés (aventures 3D) : [{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":2,"carte":"vadv","apresRetour":"DÉLAI DÉPASSÉ"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":3,"carte":"DÉLAI DÉPASSÉ","apresRetour":"DÉLAI DÉPASSÉ"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":4,"carte":"DÉLAI DÉPASSÉ","apresRetour":"DÉLAI DÉPASSÉ"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":5,"carte":"DÉLAI DÉPASSÉ","apresRetour":"hub"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":6,"carte":"vadv","apresRetour":"DÉLAI DÉPASSÉ"}]
+Accueil 390 px (téléphone étroit) : {"vw":391,"scrollW":391,"coupes":["lvt:🚀 5 L'espace","lvt on:🏰 6 Le royaume"]}
+Jeu 390 px (téléphone étroit) : {"vw":391,"scrollW":391,"coupes":[]}
+Accueil 412 px (grand téléphone) : {"vw":412,"scrollW":412,"coupes":["lvt:🚀 5 L'espace","lvt on:🏰 6 Le royaume"]}
+Jeu 412 px (grand téléphone) : {"vw":412,"scrollW":412,"coupes":[]}
+Accueil 800 px (tablette) : {"vw":800,"scrollW":800,"coupes":[]}
+Jeu 800 px (tablette) : {"vw":800,"scrollW":800,"coupes":[]}
+Erreurs JavaScript pendant tout le test : ["DOMException: Failed to execute 'createObjectStore' on 'IDBDatabase': The database is not running a version change transaction.\n    at r.onupgradeneeded (https://localhost/:3465:110)","DOMException: Failed to execute 'createObjectStore' on 'IDBDatabase': The database is not running a version change transaction.\n    at r.onupgradeneeded (https://localhost/:3465:110)"]
