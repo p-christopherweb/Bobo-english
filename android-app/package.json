@@ -1,7 +1,7 @@
 {
   "name": "bobo-english-android",
   "private": true,
-  "version": "2026.12.15",
+  "version": "2026.12.16",
   "description": "Bobo English \u2014 app Android (Capacitor) construite \u00e0 partir de index.html",
   "dependencies": {
     "@capacitor/android": "^8.0.0",
