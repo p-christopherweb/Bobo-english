@@ -1,0 +1,44 @@
+1772	Camas	Camas	أسرّة	床	เตียง
+1773	Mesas	Mesas	طاولات	桌子	โต๊ะ
+1774	Para guardar	Arrumação	خزائن	收纳	ที่เก็บของ
+1775	Plantas	Plantas	نباتات	植物	ต้นไม้
+1776	Empezar	Começar	ابدأ	开始	เริ่ม
+1777	Jugar otra vez	Jogar de novo	العب مرة أخرى	再玩一次	เล่นอีกครั้ง
+1778	Seguir	Continuar	تابع	继续	เล่นต่อ
+1779	Volver	Voltar	رجوع	返回	กลับ
+1780	y	e	و	和	และ
+1781	un juego	um jogo	لعبة واحدة	一个游戏	หนึ่งเกม
+1782	✨ ¡Listo!	✨ Pronto!	✨ جاهز!	✨ 准备好了！	✨ พร้อมแล้ว!
+1783	🔒 Falta:	🔒 Falta:	🔒 ينقصك:	🔒 还差：	🔒 ยังขาด:
+1784	← Canciones	← Músicas	→ الأغاني	← 歌曲	← เพลง
+1785	✏️ Corregir de nuevo	✏️ Corrigir de novo	✏️ أعد التصحيح	✏️ 重新批改	✏️ ตรวจใหม่
+1786	Repasar « {0} »	Revisar « {0} »	راجع « {0} »	复习“{0}”	ทบทวน « {0} »
+1787	{0} de {1}	{0} de {1}	{0} كما في {1}	{0}，比如 {1}	{0} เช่น {1}
+1788	Tarjeta	Carta	بطاقة	卡片	การ์ด
+1789	🎒 Inventario	🎒 Inventário	🎒 المخزون	🎒 物品栏	🎒 กระเป๋าของ
+1790	🎒 Inventario ({0})	🎒 Inventário ({0})	🎒 المخزون ({0})	🎒 物品栏（{0}）	🎒 กระเป๋าของ ({0})
+1791	La habitación de Bobo	O quarto do Bobo	غرفة بوبو	Bobo的房间	ห้องของโบโบ
+1792	La nave de Bobo	A nave do Bobo	مركبة بوبو	Bobo的飞船	ยานของโบโบ
+1793	No hay voz en este idioma en este dispositivo: Bobo muestra el texto.	Não há voz neste idioma neste aparelho: o Bobo mostra o texto.	لا يوجد صوت بهذه اللغة على هذا الجهاز: بوبو يعرض النص.	这台设备没有这种语言的语音：Bobo 会显示文字。	อุปกรณ์นี้ไม่มีเสียงภาษานี้ โบโบจะแสดงข้อความแทน
+7	+{0} {0|moneda|monedas}	+{0} {0|moeda|moedas}	=	=	=
+8	+{0} {0|estrella|estrellas}	+{0} {0|estrela|estrelas}	=	=	=
+444	{0|Queda|Quedan} {0} {0|respuesta|respuestas} por corregir (✔ o ✘).	{0|Falta|Faltam} {0} {0|resposta|respostas} para corrigir (✔ ou ✘).	=	=	=
+459	Te {0|falta|faltan} {0} {0|estrella|estrellas}. ¡Juega más para ganar!	{0|Falta|Faltam} {0} {0|estrela|estrelas}. Jogue mais para ganhar!	=	=	=
+984	¡El tesoro te espera! {0|Queda|Quedan} {0} {0|palada|paladas}.	O tesouro está esperando! {0|Falta|Faltam} {0} {0|pazada|pazadas}.	=	=	=
+1209	¡El cristal te espera! {0|Falta|Faltan} {0} {0|respuesta correcta|respuestas correctas}.	O cristal está esperando! {0|Falta|Faltam} {0} {0|resposta certa|respostas certas}.	=	=	=
+1212	¡Yupi! ¡Hoy {0|queda|quedan} {0} {0|regalo|regalos} por encontrar!	Oba! Ainda {0|falta|faltam} {0} {0|presente|presentes} para encontrar hoje!	=	=	=
+1213	¡Guau! ¡Una estrella del espacio! ¡Hoy {0|queda|quedan} {0} {0|cristal|cristales} por encontrar!	Uau! Uma estrela do espaço! Ainda {0|falta|faltam} {0} {0|cristal|cristais} para encontrar hoje!	=	=	=
+1275	{0} {0|respuesta correcta|respuestas correctas} · {3}{4}	{0} {0|resposta certa|respostas certas} · {3}{4}	=	=	=
+1278	{0} {0|respuesta correcta|respuestas correctas} (opciones revisadas por el juego, palabras reconocidas por el micrófono)	{0} {0|resposta certa|respostas certas} (escolhas verificadas pelo jogo, palavras reconhecidas pelo microfone)	=	=	=
+1288	{0} ⭐ · {1} · {2} {2|palabra vista|palabras vistas} · {3} {3|dicha|dichas} bien al micrófono · {4} {4|día jugado|días jugados} · {7}	{0} ⭐ · {1} · {2} {2|palavra vista|palavras vistas} · {3} {3|dita|ditas} certo no microfone · {4} {4|dia jogado|dias jogados} · {7}	=	=	=
+961	=	=	اقفز على رؤوس الأشرار ({0}) لتفتح!	=	=
+1285	=	=	البطاقات هنا: {0} / {1} · المجموع: {2} · اضغط على بطاقة لتستمع إليها	=	=
+1286	=	=	الملصقات: {0} / {1} · الملصق التالي بعد {2} ⭐	=	=
+1289	=	=	{0} المستوى {1} · هذا الأسبوع: {2} ⭐ · المجموع: {3} ⭐ · الزعماء المهزومون: {4}	=	=
+1456	=	=	دقائق اللعب: {0} · {1}	=	=
+1602	=	=	🌐 الشبكة: تحديثات مستلمة في الثانية: {0}، إرسالات جارية: {1}	=	=
+1677	-	-	-	-	-
+1794	🔁 Leer otra vez	🔁 Ler de novo	🔁 اقرأ مرة أخرى	🔁 再读一次	🔁 อ่านอีกครั้ง
+1795	Pregunta	Pergunta	السؤال	题目	คำถาม
+1796	¿Correcta?	Correta?	صحيحة؟	对吗？	ถูกไหม?
+878	Canción de Bobo, con la melodía de « Martinillo » (Frère Jacques)	=	=	Bobo 的歌，用《两只老虎》（Frère Jacques）的曲调	=

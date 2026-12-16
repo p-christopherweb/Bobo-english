@@ -19,3 +19,10 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 
 ## Vérifier qu'il ne reste pas de français
 `python3 crawl.py <index.html absolu> es 150 sortie.json` puis `python3 leftover2.py sortie.json`.
+
+## Audit des langues (2026.12.16)
+- `pre2.py index.html sortie.html` : corrections du code demandées par l'audit (boutons Rejouer/Reprendre/Chansons, prérequis des examens assemblés morceau par morceau, pluriels selon la langue avec `plr`, carte à jouer ≠ carte géographique, « voix de l’appareil », message quand la langue n'a pas de voix, tableau de correction à 390 px, jours de la semaine, dates isolées en arabe).
+- `tr/rev1.tsv` : corrections du relecteur (fichier Excel) ; `=` garde la traduction précédente. `tr/z01.tsv` : clés ajoutées par l'audit, pluriels es/pt et compteurs arabes.
+- Syntaxe des pluriels dans les traductions : `{0|singulier|pluriel}` (choisit selon le nombre du paramètre 0 ; 1 = singulier).
+- `update_html.py index.html dict.js runtime.js [sortie]` : remplace seulement le dictionnaire et le moteur dans une page déjà traduite.
+- Tests : `test_i18n.py index.html keys.json` (traductions manquantes, paramètres, fragments assemblés, compteurs 0/1/2/3/11/27, ni « Windows » ni 🇫🇷 ajoutés) ; `flows.py index.html <langue> <largeur> <dossier>` (parcours complet d'un enfant de 6 ans puis du parent, profil temporaire supprimé à la fin) ; `analyze.py dossier/*.json` (français resté à l'écran, voix utilisées).

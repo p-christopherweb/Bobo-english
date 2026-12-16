@@ -992,7 +992,7 @@
 "src": "s"
 },
 {
-"k": "→ voix de Windows pour l’instant",
+"k": "→ voix de l’appareil pour l’instant",
 "src": "s"
 },
 {
@@ -2940,7 +2940,7 @@
 "src": "t"
 },
 {
-"k": "Revenir aux voix de Windows",
+"k": "Revenir aux voix de l’appareil",
 "src": "t"
 },
 {
@@ -3024,7 +3024,7 @@
 "src": "s"
 },
 {
-"k": "). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de Windows.",
+"k": "). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de l’appareil.",
 "src": "s"
 },
 {
@@ -6292,7 +6292,7 @@
 "src": "v3"
 },
 {
-"k": "❌ {} → voix de Windows pour l’instant",
+"k": "❌ {} → voix de l’appareil pour l’instant",
 "src": "v3"
 },
 {
@@ -6372,7 +6372,7 @@
 "src": "v3"
 },
 {
-"k": "❌ Tes crédits ElevenLabs sont épuisés ({}). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de Windows.",
+"k": "❌ Tes crédits ElevenLabs sont épuisés ({}). Recharge ton forfait sur elevenlabs.io ou attends le mois prochain. En attendant, Bobo utilise la voix de l’appareil.",
 "src": "v3"
 },
 {
@@ -6860,7 +6860,7 @@
 "src": "x4"
 },
 {
-"k": "Crédits épuisés : voix de Windows en attendant",
+"k": "Crédits épuisés : voix de l’appareil en attendant",
 "src": "x4"
 },
 {
@@ -7086,5 +7086,105 @@
 {
 "k": "Facultatives",
 "src": "x6"
+},
+{
+"k": "Lits",
+"src": "audit"
+},
+{
+"k": "Tables",
+"src": "audit"
+},
+{
+"k": "Rangement",
+"src": "audit"
+},
+{
+"k": "Plantes",
+"src": "audit"
+},
+{
+"k": "Commencer",
+"src": "audit"
+},
+{
+"k": "Rejouer",
+"src": "audit"
+},
+{
+"k": "Reprendre",
+"src": "audit"
+},
+{
+"k": "Retour",
+"src": "audit"
+},
+{
+"k": "et",
+"src": "audit"
+},
+{
+"k": "un jeu",
+"src": "audit"
+},
+{
+"k": "✨ Prêt!",
+"src": "audit"
+},
+{
+"k": "🔒 Il manque :",
+"src": "audit"
+},
+{
+"k": "← Chansons",
+"src": "audit"
+},
+{
+"k": "✏️ Recorriger",
+"src": "audit"
+},
+{
+"k": "Réviser « {} »",
+"src": "audit"
+},
+{
+"k": "{} comme {}",
+"src": "audit"
+},
+{
+"k": "Carte à jouer",
+"src": "audit"
+},
+{
+"k": "🎒 Inventaire",
+"src": "audit"
+},
+{
+"k": "🎒 Inventaire ({})",
+"src": "audit"
+},
+{
+"k": "La chambre de Bobo",
+"src": "audit"
+},
+{
+"k": "Le vaisseau de Bobo",
+"src": "audit"
+},
+{
+"k": "Pas de voix dans cette langue sur cet appareil : Bobo affiche le texte.",
+"src": "audit"
+},
+{
+"k": "🔁 Relire",
+"src": "audit"
+},
+{
+"k": "Question",
+"src": "audit"
+},
+{
+"k": "Correct?",
+"src": "audit"
 }
 ]
