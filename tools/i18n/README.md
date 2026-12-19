@@ -34,3 +34,6 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 - Arabe : l'anglais entre « » est isolé (LRI…PDI) pour que « I am… » ne s'inverse pas.
 - Chinois : symboles « » rétablis comme dans la relecture (ids 878, 1786).
 - Zone parents : « ▶ Tester » de la voix de la langue de départ teste vraiment cette voix (il faisait parler la voix anglaise). Test : `test_novoice.py` (voix du PC Windows reproduites : seulement anglais et français).
+
+## Retouche 2026.12.19b
+- Difficulté : le suffixe entre parenthèses (selon son âge / plus facile / montée grâce aux examens ou par toi) est traduit séparément ; arabe « (ترتفع بالاختبارات أو بقرار منك) ». Test : `test_difficulte.py`.

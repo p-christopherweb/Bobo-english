@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.19'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.19b'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -86,6 +86,10 @@ rep("const w={fr:exWName(e.wi)};", "const w={fr:BT(exWName(e.wi))};")
 # Zone parents : « ▶ Tester » de la voix de la langue de départ faisait parler la voix anglaise ; il teste maintenant la bonne voix
 rep("$('#tf').onclick=()=>{hush();ef(\"Hi! I'm Bobo! Let's learn English together!\",'Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};",
     "$('#tf').onclick=()=>{hush();fr('Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};")
+
+# difficulté : le suffixe entre parenthèses était collé à la phrase traduite et restait en français
+rep("${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p>",
+    "${(BL.id==='zh'?'':' ')+BT((k.lvl||0)>0?'(montée grâce aux examens ou par toi)':(k.lvl||0)<0?'(plus facile)':'(selon son âge)')}</p>")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
