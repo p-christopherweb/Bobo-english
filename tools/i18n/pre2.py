@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.19b'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.20'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -90,6 +90,14 @@ rep("$('#tf').onclick=()=>{hush();ef(\"Hi! I'm Bobo! Let's learn English togethe
 # difficulté : le suffixe entre parenthèses était collé à la phrase traduite et restait en français
 rep("${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p>",
     "${(BL.id==='zh'?'':' ')+BT((k.lvl||0)>0?'(montée grâce aux examens ou par toi)':(k.lvl||0)<0?'(plus facile)':'(selon son âge)')}</p>")
+
+# double tape : la 2e tape d'un double clic tombait sur l'écran suivant (ex. « Autres jeux » puis un jeu ouvert tout seul).
+# Pendant 400 ms après chaque changement d'écran, les clics dans le panneau sont ignorés.
+rep("syInit();\nif(S.cur&&kid())hub();else profiles();",
+    "{let scrT=0;new MutationObserver(()=>{scrT=Date.now()}).observe(panel,{childList:true});\n document.addEventListener('click',e=>{if(Date.now()-scrT<400&&panel.contains(e.target)&&e.isTrusted){e.stopImmediatePropagation();e.preventDefault()}},true)}\nsyInit();\nif(S.cur&&kid())hub();else profiles();")
+
+# Zone parents sur téléphone : champs courriel / mot de passe / fichier hauts de 21 px → difficiles à toucher
+rep("input[type=range]{height:36px}", "input[type=range]{height:36px}\n#sye,#syp{min-height:44px;font-size:16px;padding:6px 10px;box-sizing:border-box}#glb{min-height:44px;max-width:100%}")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)

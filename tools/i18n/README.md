@@ -37,3 +37,7 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 
 ## Retouche 2026.12.19b
 - Difficulté : le suffixe entre parenthèses (selon son âge / plus facile / montée grâce aux examens ou par toi) est traduit séparément ; arabe « (ترتفع بالاختبارات أو بقرار منك) ». Test : `test_difficulte.py`.
+
+## Validation mobile 2026.12.20
+- `mobile.py <url> <langue> <largeur> <dossier>` (servir le dossier en http, ex. `python3 -m http.server`) : écrans, débordements, retours, changement de joueur, rechargement, doubles/triples tapes comparées à une partie en simple tape.
+- Corrigé : la 2e tape d’un double tap tombait sur l’écran suivant (ex. « Autres jeux » ouvrait un jeu tout seul) → clics ignorés 400 ms après un changement d’écran. Champs courriel / mot de passe / fichier de la Zone parents agrandis (44 px).
