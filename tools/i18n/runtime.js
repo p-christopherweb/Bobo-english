@@ -25,6 +25,8 @@
   if(id!=='fr'&&D&&D[id]){
     for(var i=0;i<D.keys.length;i++){
       var k=D.keys[i],v=D[id][i];if(!v)continue;
+      /* arabe : l'anglais entre « » est isolé (LRI…PDI) pour que « I am… » ne s'inverse pas dans le texte droite-gauche */
+      if(L.rtl)v=v.replace(/«\s*([^«»]*[A-Za-z][^«»]*?)\s*»/g,'\u2066« $1 »\u2069');
       if(k.indexOf('{}')<0)M.set(k,v);
       else PAT.push({re:new RegExp('^'+k.split('{}').map(esc).join('([\\s\\S]*?)')+'$'),v:v,w:k.replace(/\{\}/g,'').length});
     }
@@ -33,9 +35,13 @@
   /* {} = valeur suivante ; {1} = valeur n° 1 ; {0|carte|cartes} = singulier ou pluriel selon le nombre n° 0 */
   var depth=0;function fill(v,g){var n=0;return v.replace(/\{(\d?)(?:\|([^|}]*)\|([^}]*))?\}/g,function(_,d,one,many){
     var x=g[d!==''?+d:n++];x=x==null?'':x;
-    if(one!=null){var num=parseInt(String(x).replace(/[^\d-]/g,''),10);return num===1||num===-1?one:many}
+    if(one!=null){var num=Math.abs(parseInt(String(x).replace(/[^\d-]/g,''),10));var f=many.split('|');
+      /* 4 formes = règle arabe : 1 | 2 | 0 et 3-10 | 11 et plus ; « # » = le nombre */
+      if(f.length===3){var m100=num%100;var r=num===1?one:num===2?f[0]:(num===0||(m100>=3&&m100<=10))?f[1]:f[2];return r.replace(/#/g,num)}
+      return (num===1?one:f[0]).replace(/#/g,num)}
     if(depth<3&&/[A-Za-zÀ-ÿ]/.test(x)){depth++;try{x=BT(x)}finally{depth--}}return x})}
   /* traduit une chaîne française ; la rend telle quelle si inconnue */
+  var EMO=null;try{EMO=new RegExp('^((?:\\p{Extended_Pictographic}|\\uFE0F|\\u200D|\\s)+)([A-Za-zÀ-ÿ«][\\s\\S]*)$','u')}catch(e){}
   function BT(s){
     if(id==='fr'||s==null)return s;
     var t=String(s),core=t.trim();if(!core)return t;
@@ -47,6 +53,8 @@
       var em=/^([·:•–—]\s*)([\s\S]+?)$/.exec(core)||/^([\s\S]+?)(\s*[·:•])$/.exec(core);
       if(em){var pre=core.charAt(0)===em[1].charAt(0)&&em[1].length<em[0].length&&/^[·:•–—]/.test(em[1]);var inner=pre?em[2]:em[1];
         depth++;try{var ti=BT(inner);if(ti!==inner)hit=pre?em[1]+ti:ti+em[2]}finally{depth--}}}
+    if(hit==null&&depth<3&&EMO){ /* nom précédé d'un emoji : « 🏘️ La place du bonjour » (anciens examens, niveaux) */
+      var ep=EMO.exec(core);if(ep){depth++;try{var te=BT(ep[2]);if(te!==ep[2])hit=ep[1]+te}finally{depth--}}}
     if(hit==null){if(window.BT_MISS&&/[A-Za-zÀ-ÿ]{2}/.test(core))BT_MISS.add(core);return t}
     var a=t.indexOf(core);return t.slice(0,a)+hit+t.slice(a+core.length);
   }

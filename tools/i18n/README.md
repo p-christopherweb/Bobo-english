@@ -26,3 +26,11 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 - Syntaxe des pluriels dans les traductions : `{0|singulier|pluriel}` (choisit selon le nombre du paramètre 0 ; 1 = singulier).
 - `update_html.py index.html dict.js runtime.js [sortie]` : remplace seulement le dictionnaire et le moteur dans une page déjà traduite.
 - Tests : `test_i18n.py index.html keys.json` (traductions manquantes, paramètres, fragments assemblés, compteurs 0/1/2/3/11/27, ni « Windows » ni 🇫🇷 ajoutés) ; `flows.py index.html <langue> <largeur> <dossier>` (parcours complet d'un enfant de 6 ans puis du parent, profil temporaire supprimé à la fin) ; `analyze.py dossier/*.json` (français resté à l'écran, voix utilisées).
+
+## Retouches 2026.12.19
+- Boutons retour : l'aide dans la langue de départ (Jeux, Accueil, Carte, Arrêter…) est affichée sous l'anglais (elle était cachée par le CSS).
+- Anciens examens : les noms précédés d'un emoji (« 🏘️ La place du bonjour ») sont traduits à l'affichage ; les notes ne changent pas. Test : `test_oldexams.py`.
+- Difficulté : une seule phrase traduite avec le nombre ; arabe avec la règle 1 / 2 / 3-10 / 11+ (syntaxe `{0|un|deux|quelques|beaucoup}`, `#` = le nombre).
+- Arabe : l'anglais entre « » est isolé (LRI…PDI) pour que « I am… » ne s'inverse pas.
+- Chinois : symboles « » rétablis comme dans la relecture (ids 878, 1786).
+- Zone parents : « ▶ Tester » de la voix de la langue de départ teste vraiment cette voix (il faisait parler la voix anglaise). Test : `test_novoice.py` (voix du PC Windows reproduites : seulement anglais et français).

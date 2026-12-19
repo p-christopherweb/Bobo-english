@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.16'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.19'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -71,6 +71,21 @@ rep(".exrow .exi{font-size:36px}", ".exrow .exi{font-size:36px}\n@media(max-widt
 # arabe : date et nombre de questions isolés pour que l'ordre droite-gauche ne les mélange pas
 rep("<br><small>${new Date(e.d).toLocaleString(BL.loc,{dateStyle:'medium',timeStyle:'short'})} · ${plr(e.items.length,'question','questions')}</small>",
     "<br><small><bdi>${new Date(e.d).toLocaleString(BL.loc,{dateStyle:'medium',timeStyle:'short'})}</bdi> · <bdi>${plr(e.items.length,'question','questions')}</bdi></small>")
+
+# --- retouches 2026.12.19 ---
+# boutons retour (← Games, ← Home, ← Map, ← Stop) : l'aide dans la langue de départ était cachée par le CSS
+rep(".back .frs,.mini .frs{display:none}", ".mini .frs{display:none}\n.back .frs{display:block;font-size:.6em;margin-top:0}")
+# difficulté : une seule phrase traduite avec le nombre (évite « طفل عمره العمر بالسنوات: 6 » en arabe)
+rep("Difficulté : comme un enfant de <b>${effAge(k)} ans</b>", "${BT('Difficulté : comme un enfant de '+effAge(k)+' ans')}")
+# noms des examens (y compris les anciens examens sauvegardés) traduits au moment de l'affichage
+rep("${esc(k.name)} · ${esc(exWName(e.wi))} · <b>", "${esc(k.name)} · <bdi>${esc(BT(exWName(e.wi)))}</bdi> · <b>")
+# arabe + anglais : le nom (ex. « I am… ») isolé pour que les guillemets ne s'inversent pas
+rep("<b>${esc(k.name)}</b> · ${esc(w.fr)}<br>", "<b>${esc(k.name)}</b> · <bdi>${esc(w.fr)}</bdi><br>")
+rep("const w={fr:exWName(e.wi)};", "const w={fr:BT(exWName(e.wi))};")
+
+# Zone parents : « ▶ Tester » de la voix de la langue de départ faisait parler la voix anglaise ; il teste maintenant la bonne voix
+rep("$('#tf').onclick=()=>{hush();ef(\"Hi! I'm Bobo! Let's learn English together!\",'Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};",
+    "$('#tf').onclick=()=>{hush();fr('Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
