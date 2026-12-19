@@ -10,7 +10,7 @@ ok=True
 with sync_playwright() as p:
   b=p.chromium.launch()
   for L in sys.argv[2].split(',') if len(sys.argv)>2 else ['es','pt','ar','zh','th','fr']:
-    st={'lang':L,'cur':'k1','kids':[{'id':'k1','name':'Zoé','age':6,'av':'🦊','stars':0,'best':{},'words':{},'noMic':True}]}
+    st={'lang':L,'cur':'k1','kids':[{'id':'k1','name':'Zoé','age':6,'av':'🦊','stars':0,'best':{},'words':{},'noMic':True,'stickers':[],'badges':[],'trophies':[],'chests':[],'cnt':{},'demo':{},'hist':[],'lvl':0,'coins':0}]}
     pg=b.new_page(viewport={'width':390,'height':844})
     pg.add_init_script("if(!sessionStorage.getItem('x')){sessionStorage.setItem('x',1);localStorage.setItem('bobo-english-v2',%s)};"%json.dumps(json.dumps(st))+MOCK)
     pg.goto('file://'+F);pg.wait_for_timeout(1200)
