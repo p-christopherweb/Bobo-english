@@ -41,3 +41,4 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 ## Validation mobile 2026.12.20
 - `mobile.py <url> <langue> <largeur> <dossier>` (servir le dossier en http, ex. `python3 -m http.server`) : écrans, débordements, retours, changement de joueur, rechargement, doubles/triples tapes comparées à une partie en simple tape.
 - Corrigé : la 2e tape d’un double tap tombait sur l’écran suivant (ex. « Autres jeux » ouvrait un jeu tout seul) → clics ignorés 400 ms après un changement d’écran. Champs courriel / mot de passe / fichier de la Zone parents agrandis (44 px).
+- 2026.12.20 (suite) : la garde ne bloque que la tape qui suit de moins de 350 ms celle qui a changé l’écran ; réponses validées une seule fois (examens ×3, « Passer », fin d’histoire, quiz du monde 3D). Test : `test_double.py` (le quiz 3D se teste sur une copie instrumentée).

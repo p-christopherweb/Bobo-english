@@ -1006,7 +1006,7 @@ async function learn(){if(idx>=round.length)return finish();
   panel.innerHTML=top(dots())+`<div class="card big"><div class="pic">${pic(it)}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="word">${esc(cap(it.en))}</div><div class="fr">${esc(it.fr)}</div>
   <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="mic"></button></div>
   <p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
-  bindBack();const next=()=>{idx++;learn()};$('#skip').onclick=()=>{errors++;next()};
+  bindBack();const next=()=>{idx++;learn()};$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;next()};
   $('#again').onclick=()=>{if(!busy){hush();say(sp(it))}};
   const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
   $('#mic').onclick=async()=>{if(busy)return;if(!micOK)return praise(it,next,'self');
@@ -1269,12 +1269,12 @@ async function examRun(wi){const k=kid(),w=WORLDS[wi],age=effAge(k);view='exam';
   const shell=(inner)=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
     <div class="exhead" style="--c1:${w.c1}">${w.npc} Examen : ${esc(w.fr)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;
     $('#bk').onclick=()=>{hush();examHub()}};
-  const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return finishEx();show()};
+  const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return finishEx();show()};
   const show=()=>{if(my!==seq)return;const q=items[qi],it={en:q.en,p:q.p,t:q.t};
     if(q.type==='listen'){const others=pool().filter(x=>x.en!==q.en).sort(()=>Math.random()-.5).slice(0,age<=5?1:2),ch=[it,...others].sort(()=>Math.random()-.5);
       shell(`<h3>🔊 Écoute et choisis</h3><div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch" data-i="${i}"><span class="pic">${pic(c)}</span></button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
       const sayIt=()=>{hush();say(cap(q.en))};sayIt();$('#again').onclick=sayIt;
-      $$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=ch[+b.dataset.i].en;q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
+      $$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=ch[+b.dataset.i].en;q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
     else if(q.type==='say'){shell(`<h3>🎤 Dis le mot en anglais</h3><div class="qbig pic">${pic(it)}</div><div class="row"><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
       hush();ef('Say the word in English!','Dis le mot en anglais!');let blob=null,silent=0;
       $('#rec').onclick=async()=>{const b=$('#rec');b.disabled=true;b.textContent='🔴 Je t’écoute…';hush();try{blob=await recAudio(3200)}catch(e){blob=null}if(my!==seq)return;b.disabled=false;b.textContent='🎤 Appuie et parle';
@@ -1440,7 +1440,7 @@ async function story(si,node){view='story';reset();const my=seq,s=STORIES[si],n=
   <div class="row"><button class="mini" id="tr">🔤 En français</button><button class="mini" id="ag">🔊 Réécouter</button></div>
   <div class="chs">${n.end?`<button class="btn green" id="fin">⭐ The end!</button>`:n.c.map((c,i)=>`<button class="btn ${i%2?'ghost':''}" data-i="${i}">${esc(c[0])}<small>${esc(c[1])}</small></button>`).join('')}</div></div>`;
   $('#bk').onclick=()=>stories(s.l2?2:1);$('#tr').onclick=()=>{$('#ft').hidden=!$('#ft').hidden};$('#ag').onclick=()=>{hush();say(n.t)};
-  if(n.end){$('#fin').onclick=()=>{const k=kid();k.storyDone=k.storyDone||[];if(!k.storyDone.includes(si))k.storyDone.push(si);ev('story');if(s.l2)ev('story2');coinFly(6,panel);const r=award(2);view='end';reset();
+  if(n.end){$('#fin').onclick=()=>{if($('#fin').dataset.u)return;$('#fin').dataset.u=1;const k=kid();k.storyDone=k.storyDone||[];if(!k.storyDone.includes(si))k.storyDone.push(si);ev('story');if(s.l2)ev('story2');coinFly(6,panel);const r=award(2);view='end';reset();
     endScreen(2,'Fin de l’histoire!','+2 étoiles · +6 pièces',r,[['ag','🔁 Relire','',()=>story(si,'s')],['ls','Autres histoires','ghost',()=>stories(s.l2?2:1)],['hb','Accueil','blue',hub]],{paid:6})}}
   else $$('.chs .btn').forEach(b=>b.onclick=async()=>{if(busy)return;busy=true;const c=n.c[+b.dataset.i];SFX.tick();hush();await say(c[0]);if(my===seq)story(si,c[2])});
   await say(n.t)}
@@ -1789,7 +1789,7 @@ async function phrases(){if(idx>=round.length)return finish();
   <div class="phr" id="phr">${words.map((w,i)=>`<span data-i="${i}">${esc(w)}</span>`).join(' ')}</div>
   <div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div>
   <p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
-  bindBack();const next=()=>{idx++;phrases()};$('#skip').onclick=()=>{errors++;hush();next()};
+  bindBack();const next=()=>{idx++;phrases()};$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;hush();next()};
   const sayIt=()=>{hush();say(it.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
   $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
   const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
@@ -3101,8 +3101,8 @@ function w3ask(wi,o){const{it}=w3pickWord(wi,o.last);const th=WORLDS[wi].th.map(
     <h3>${esc(q)}</h3>${name?`<div class="qbig pic">${pic(it)}</div>`:''}<div class="qch${ch.length===2?' n2':''}">${ch.map((c,i)=>`<button class="ch${word?' word':''}" data-i="${i}">${word?esc(cap(c.en)):`<span class="pic">${pic(c)}</span>`}</button>`).join('')}</div>
     <div class="qbar"><button class="btn ghost" id="qsay">🔊 Again<small class="frs">Encore</small></button>${o.flee?'':`<button class="mini" id="qx">Later<small class="frs">Plus tard</small></button>`}</div></div></div>`);
   const speak=()=>{hush();say(listen?q+' '+cap(it.en)+'!':q)};speak();$('#qsay').onclick=speak;const qx=$('#qx');if(qx)qx.onclick=()=>{w3quizClose();o.onClose&&o.onClose()};
-  let tries=0;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled)return;
-    if(c.en===it.en){b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;if(k.miss&&k.miss[it.en])k.miss[it.en]=Math.max(0,k.miss[it.en]-1);k.words=k.words||{};k.words[it.en]=(k.words[it.en]||0)+1;persist();
+  let tries=0,won=false;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled||won)return;
+    if(c.en===it.en){won=true;b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;if(k.miss&&k.miss[it.en])k.miss[it.en]=Math.max(0,k.miss[it.en]-1);k.words=k.words||{};k.words[it.en]=(k.words[it.en]||0)+1;persist();
       hush();say(rand(['Great job!','Yes! Well done!','Super!','You got it!'])+' '+cap(it.en)+'!');if(isPetit()){try{confetti(30)}catch(e){}}setTimeout(()=>{w3quizClose();o.onRight&&o.onRight(it,tries)},1100)}
     else{tries++;b.disabled=true;b.classList.add('ko');SFX.bad();gpRumble(.5,.2,150);miss(it);hush();say('Try again! '+q);o.onWrong&&o.onWrong(it)}});
   setTimeout(()=>{const f=$('#w3quiz .ch');f&&f.focus()},60)}
@@ -3793,10 +3793,10 @@ function examRunV(hid){const k=kid(),H=stOf(hid),age=effAge(k);view='exam';reset
   V.slice(p,p+=nSay).forEach(v=>items.push({type:'say',s:v.s,en:v.s,p:v.e}));
   const ex={id:'ex'+Date.now().toString(36),wi:'V:'+hid,d:Date.now(),items,st:'run'};let qi=0;
   const shell=inner=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div><div class="exhead" style="--c1:${H.c}">${H.i} Test : ${esc(H.en)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;$('#bk').onclick=()=>{hush();examHubV(H.L)}};
-  const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return fin();show()};const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
+  const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()};const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
   const show=()=>{if(my!==seq)return;const q=items[qi];
     if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.p}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
+      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
     else if(q.type==='build'){let built=[];shell(`<h3>🧩 Build the sentence<small class="frs">Construis la phrase</small></h3><div class="emo">${q.p}</div><div class="vbuilt" id="built"></div><div class="vtiles">${q.w.map((w,j)=>`<button class="vtile" data-j="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button><button class="btn green" id="ok" disabled>Next ➜<small class="frs">Suivant</small></button></div>`);
       const paint=()=>{$('#built').innerHTML=q.w.map((_,j)=>built[j]!=null?`<span class="vslot on">${esc(q.w[built[j]])}</span>`:'<span class="vslot"></span>').join('');$$('.exq .vtile').forEach(b=>b.classList.toggle('used',built.includes(+b.dataset.j)));$('#ok').disabled=built.length<q.w.length};paint();
       const sp=()=>{hush();say(q.en)};sp();$('#again').onclick=sp;$('#undo').onclick=()=>{built.pop();paint()};
@@ -4104,7 +4104,7 @@ function sayPlay(){const k=kid(),d=diff(),n=d.tiny?4:d.easy?5:6;let pool=l2Sente
   const show=async()=>{if(i>=Q.length)return spaceFinish('say',errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i],words=q.s.split(' ');let tries=0;const need=(d.tiny?.45:d.easy?.55:.65)-(S.micEasy?.2:0);
     panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk('☄️')} <b>Talking Comet</b></div><div class="emo">${q.e}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>
       ${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="slow">🐢 Slowly<small class="frs">Lentement</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
-    $('#bk').onclick=spBack;const next=()=>{i++;show()};$('#skip').onclick=()=>{errs++;hush();next()};
+    $('#bk').onclick=spBack;const next=()=>{i++;show()};$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errs++;hush();next()};
     const sayIt=()=>{hush();say(q.s)};$('#again').onclick=()=>{if(!busy)sayIt()};
     $('#slow').onclick=async()=>{if(busy)return;hush();busy=true;for(const w of words){if(my!==seq)return;await say(w.replace(/[.?!,]/g,''));await wait(120)}busy=false};
     const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'No microphone? Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
@@ -4148,11 +4148,11 @@ async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=eff
   const ex={id:'ex'+Date.now().toString(36),wi:'L2:'+pid,d:Date.now(),items,st:'run'};let qi=0;
   const shell=inner=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
     <div class="exhead" style="--c1:${P.c}">${stk(P.pl)} Test : ${esc(P.en)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;$('#bk').onclick=()=>{hush();examHub2()}};
-  const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return fin();show()};
+  const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()};
   const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
   const show=()=>{if(my!==seq)return;const q=items[qi];
     if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
+      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
     else if(q.type==='say'){shell(`<h3>🎤 Say the sentence<small class="frs">Dis la phrase en anglais</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${esc(q.s)}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
       const sp=()=>{hush();say(q.s)};$('#again').onclick=sp;hush();ef('Listen, then say the sentence!','Écoute, puis dis la phrase!').then(()=>{if(my===seq)sp()});let blob=null,silent=0;
       $('#rec').onclick=async()=>{const b=$('#rec');b.disabled=true;b.textContent='🔴 Je t’écoute…';hush();try{blob=await recAudio(5500)}catch(e){blob=null}if(my!==seq)return;b.disabled=false;b.textContent='🎤 Appuie et parle';
@@ -4403,8 +4403,8 @@ function syUI(){const c=$('#syc');if(!c)return;
   $('#syf').onclick=()=>go(async e=>{await idt('sendOobCode',{requestType:'PASSWORD_RESET',email:e});return 'Courriel de réinitialisation envoyé.'});
 }
 if(/[?&]dbg\b/.test(location.search))window.BD={NET,SY,netShowMsg,get W3(){return W3},w3proSand,w3enter,get S(){return S},persist};
-{let scrT=0;new MutationObserver(()=>{scrT=Date.now()}).observe(panel,{childList:true});
- document.addEventListener('click',e=>{if(Date.now()-scrT<400&&panel.contains(e.target)&&e.isTrusted){e.stopImmediatePropagation();e.preventDefault()}},true)}
+{let lastT=0,chg=false;new MutationObserver(()=>{chg=true}).observe(panel,{childList:true});
+ document.addEventListener('click',e=>{if(!e.isTrusted)return;const now=Date.now();if(chg&&now-lastT<350&&panel.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();return}lastT=now;chg=false},true)}
 syInit();
 if(S.cur&&kid())hub();else profiles();
 }

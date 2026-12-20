@@ -92,12 +92,27 @@ rep("${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (p
     "${(BL.id==='zh'?'':' ')+BT((k.lvl||0)>0?'(montée grâce aux examens ou par toi)':(k.lvl||0)<0?'(plus facile)':'(selon son âge)')}</p>")
 
 # double tape : la 2e tape d'un double clic tombait sur l'écran suivant (ex. « Autres jeux » puis un jeu ouvert tout seul).
-# Pendant 400 ms après chaque changement d'écran, les clics dans le panneau sont ignorés.
+# Seule la tape qui suit de moins de 350 ms celle qui a changé l'écran est ignorée (une tape volontaire sur un écran qui change tout seul passe).
 rep("syInit();\nif(S.cur&&kid())hub();else profiles();",
-    "{let scrT=0;new MutationObserver(()=>{scrT=Date.now()}).observe(panel,{childList:true});\n document.addEventListener('click',e=>{if(Date.now()-scrT<400&&panel.contains(e.target)&&e.isTrusted){e.stopImmediatePropagation();e.preventDefault()}},true)}\nsyInit();\nif(S.cur&&kid())hub();else profiles();")
+    "{let lastT=0,chg=false;new MutationObserver(()=>{chg=true}).observe(panel,{childList:true});\n document.addEventListener('click',e=>{if(!e.isTrusted)return;const now=Date.now();if(chg&&now-lastT<350&&panel.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();return}lastT=now;chg=false},true)}\nsyInit();\nif(S.cur&&kid())hub();else profiles();")
 
 # Zone parents sur téléphone : champs courriel / mot de passe / fichier hauts de 21 px → difficiles à toucher
 rep("input[type=range]{height:36px}", "input[type=range]{height:36px}\n#sye,#syp{min-height:44px;font-size:16px;padding:6px 10px;box-sizing:border-box}#glb{min-height:44px;max-width:100%}")
+
+# --- réponses validées une seule fois (2026.12.20) ---
+# examens (3 versions) : une seule réponse par question, et la question suivante une seule fois (sinon question sautée / examen enregistré 2 fois)
+s = s.replace("const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return fin();show()}", "const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()}")
+rep("const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return finishEx();show()}", "const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return finishEx();show()}")
+s = s.replace("$$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=", "$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=")
+# « Passer » : un seul passage par mot
+s = s.replace("$('#skip').onclick=()=>{errors++;next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;next()}")
+s = s.replace("$('#skip').onclick=()=>{errors++;hush();next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;hush();next()}")
+s = s.replace("$('#skip').onclick=()=>{errs++;hush();next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errs++;hush();next()}")
+# fin d'histoire : étoiles et pièces données une seule fois
+rep("if(n.end){$('#fin').onclick=()=>{const k=kid();", "if(n.end){$('#fin').onclick=()=>{if($('#fin').dataset.u)return;$('#fin').dataset.u=1;const k=kid();")
+# aventures 3D : bonne réponse comptée une seule fois (mot, pièces, coffre, porte)
+rep("let tries=0;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled)return;", "let tries=0,won=false;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled||won)return;")
+rep("if(c.en===it.en){b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;", "if(c.en===it.en){won=true;b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
