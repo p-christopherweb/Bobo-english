@@ -48,3 +48,8 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 - Examens : les questions au micro deviennent « 👂 Écoute et choisis la phrase » (même nombre, notées automatiquement). Anciens examens et notes inchangés.
 - Zone parents : « Bonnes réponses aux exercices » / « Pratique orale non évaluée » ; ancien compteur « reconnus au micro (avant le 21 déc. 2026) » gardé s’il existe.
 - Test : `test_sansmicro.py` (copie instrumentée, espionne getUserMedia / SpeechRecognition / MediaRecorder).
+
+## 2026.12.21b
+- Statistiques parentales : les jeux du village, de l’espace (planètes, verbes irréguliers, comète) comptent la partie terminée, les bonnes réponses, les erreurs et les « Je l’ai dit! » (une seule fois chacun) ; le quiz du monde 3D compte sa bonne réponse. Historique : nom de la maison / planète.
+- « À réviser ensuite » : mot + phrase + traduction (ex. name — « My name is Bobo. » (Je m’appelle Bobo.)), plus de « () » vide ; la phrase de l’examen est gardée à la correction.
+- Tests : `test_stats.py` (scénario du testeur), `test_stats_space.py`.

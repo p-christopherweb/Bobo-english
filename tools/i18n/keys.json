@@ -7230,5 +7230,13 @@
 {
 "k": "{} jours joués",
 "src": "sansmicro"
+},
+{
+"k": "Village",
+"src": "stats"
+},
+{
+"k": "Espace",
+"src": "stats"
 }
 ]

@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.21'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.21b'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -161,6 +161,45 @@ rep("${learnedN} mots rencontrés · ${Object.keys(k.said||{}).length} dits corr
     "${learnedN} mots rencontrés · ${Object.keys(k.said||{}).length?BT(Object.keys(k.said||{}).length+' mots reconnus au micro (avant le 21 déc. 2026)')+' · ':''}")
 rep("✅ <b>Réussites évaluées :</b> ${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} (choix vérifiés par le jeu, mots reconnus au micro)<br>🗣️ <b>Pratique non évaluée :</b> ${pr} « Je l’ai dit! » ou voix non reconnue<br>",
     "✅ <b>Bonnes réponses aux exercices :</b> ${ok} (vérifiées par le jeu)<br>🗣️ <b>Pratique orale non évaluée :</b> ${pr} « Je l’ai dit! »<br>")
+
+# ===================== 2026.12.21b : statistiques parentales et révisions =====================
+# suivi commun : bonne réponse / erreur / répétition non évaluée, et partie terminée (village, espace, verbes irréguliers, quiz 3D)
+rep("function miss(it){const k=kid();if(!k||!it)return;todayLog(k).ko++;",
+    "function stLog(kind){const k=kid();if(!k)return;const L=todayLog(k);if(kind==='ok')L.ok++;else if(kind==='ko')L.ko++;else L.pr=(L.pr||0)+1;persist()}\n"
+    "function stGame(t,m,st){const k=kid();if(!k)return;(k.hist=k.hist||[]).unshift({d:Date.now(),t,m,st});if(k.hist.length>30)k.hist.length=30;persist()}\n"
+    "function miss(it){const k=kid();if(!k||!it)return;todayLog(k).ko++;")
+# village (maisons)
+rep("const good=async()=>{lock=true;SFX.good();act('clap',1000);ev('ok');coinAdd(1);hush();await say(v.s);",
+    "const good=async()=>{lock=true;SFX.good();act('clap',1000);ev('ok');stLog('ok');coinAdd(1);hush();await say(v.s);")
+rep("const bad=async(fin)=>{tries++;errs++;SFX.bad();anim('sad');const f=$('#frh');",
+    "const bad=async(fin)=>{tries++;errs++;stLog('ko');SFX.bad();anim('sad');const f=$('#frh');")
+rep("const win=async how=>{busy=true;ev('prac');if(how==='self'){gSelf++}else if(how==='voice'){gSelf++;ev('vsay');ev('say2')}else{gEval++;ev('vsay');ev('say2');ev('ok')}",
+    "const win=async how=>{busy=true;ev('prac');if(how==='self'){gSelf++;stLog('pr')}else if(how==='voice'){gSelf++;stLog('pr');ev('vsay');ev('say2')}else{gEval++;stLog('ok');ev('vsay');ev('say2');ev('ok')}")
+rep("ev('game:vil');ev('vhouse:'+id);ev('stars',st);", "ev('game:vil');ev('vhouse:'+id);ev('stars',st);stGame('V:'+id,'vil',st);")
+# espace : planètes, verbes irréguliers, comète qui parle
+rep("SFX.good();act('clap',1000);ev('ok');coinAdd(1);hush();await say(q.s.replace('___',q.a));", "SFX.good();act('clap',1000);ev('ok');stLog('ok');coinAdd(1);hush();await say(q.s.replace('___',q.a));")
+rep("      else{tries++;errs++;b.disabled=true;b.classList.add('no');SFX.bad();anim('sad');const f=$('#frh');if(f&", "      else{tries++;errs++;stLog('ko');b.disabled=true;b.classList.add('no');SFX.bad();anim('sad');const f=$('#frh');if(f&")
+rep("SFX.good();act('clap',900);ev('ok');coinAdd(1);hush();await say(step===1?", "SFX.good();act('clap',900);ev('ok');stLog('ok');coinAdd(1);hush();await say(step===1?")
+rep("      else{tr++;errs++;b.disabled=true;b.classList.add('no');SFX.bad();hush();say('Try again!');", "      else{tr++;errs++;stLog('ko');b.disabled=true;b.classList.add('no');SFX.bad();hush();say('Try again!');")
+rep("coinAdd(pc>=.99?2:1);ev('prac');if(how==='self'){gSelf++}else if(how==='voice'){gSelf++;ev('say2')}else{gEval++;ev('ok');ev('say2')}",
+    "coinAdd(pc>=.99?2:1);ev('prac');if(how==='self'){gSelf++;stLog('pr')}else if(how==='voice'){gSelf++;stLog('pr');ev('say2')}else{gEval++;stLog('ok');ev('ok');ev('say2')}")
+rep("ev('game:space');ev('planet:'+id);ev('sst',st);ev('stars',st);", "ev('game:space');ev('planet:'+id);ev('sst',st);ev('stars',st);stGame('P:'+id,'space',st);")
+# quiz du monde 3D : réponse évaluée (pas une partie)
+rep("if(c.en===it.en){won=true;b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;", "if(c.en===it.en){won=true;b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;stLog('ok');")
+# historique parental : noms des maisons et planètes
+rep("const hist=(k.hist||[]).slice(0,8).map(h=>{const t=THEMES.find(x=>x.id===h.t),m=MODES.find(x=>x.id===h.m);return `<li>${new Date(h.d).toLocaleDateString(BL.loc,{weekday:'short',day:'numeric',month:'short'})} · ${t?t.fr:''} · ${m?m.fr:esc(h.m)} · ${'★'.repeat(h.st)}</li>`}",
+    "const hist=(k.hist||[]).slice(0,8).map(h=>{const t=THEMES.find(x=>x.id===h.t),m=MODES.find(x=>x.id===h.m),vh=/^V:/.test(h.t||'')&&stOf(h.t.slice(2)),pl=/^P:/.test(h.t||'')&&PLANETS.find(x=>x.id===h.t.slice(2)),nm=t?t.fr:vh?(vh.i+' '+vh.fr):pl?('🚀 '+pl.fr):'',mm=m?m.fr:h.m==='vil'?'Village':h.m==='space'?'Espace':esc(h.m);return `<li>${new Date(h.d).toLocaleDateString(BL.loc,{weekday:'short',day:'numeric',month:'short'})} · ${esc(nm)} · ${mm} · ${'★'.repeat(h.st)}</li>`}")
+# révisions : contexte de la phrase gardé à la correction, affichage compréhensible (plus de « name () »)
+rep("counted.filter(q=>!q.ok&&q.en&&q.en.split(' ').length<=2).forEach(q=>{kk.miss[q.en]=(kk.miss[q.en]||0)+1});e.missDone=1",
+    "counted.filter(q=>!q.ok&&q.en&&q.en.split(' ').length<=2).forEach(q=>{kk.miss[q.en]=(kk.miss[q.en]||0)+1;if(q.s&&/___/.test(q.s))(kk.missCtx=kk.missCtx||{})[q.en]=q.s});e.missDone=1")
+rep("🔁 <b>À réviser ensuite :</b> ${hard.length?hard.map(([w])=>`${esc(w)} (${esc(FRW[w]||'')})`).join(', '):'rien pour l’instant 👍'}",
+    "🔁 <b>À réviser ensuite :</b> ${hard.length?hard.map(([w])=>revLabel(k,w)).join(', '):'rien pour l’instant 👍'}")
+rep("function report(k){",
+    "function revLabel(k,w){const f=FRW[w];if(f)return `<bdi>${esc(w)}</bdi> (<span>${esc(f)}</span>)`;const all=[];Object.values(VS).forEach(L=>L.forEach(v=>all.push({k:v.k,s:v.s,fr:v.fr})));\n"
+    "  [SPR,SVB,SAD].forEach(A=>A.forEach(q=>all.push({k:q.a,s:q.s.replace('___',q.a).replace(/ \\(me too!\\)/,''),fr:q.fr})));IRR.flat().forEach(v=>all.push({k:v[1],s:v[3].replace('___',v[1]),fr:v[4]}));\n"
+    "  const ctx=(k.missCtx||{})[w],lw=String(w).toLowerCase(),m=all.filter(x=>x.k&&x.k.toLowerCase()===lw);let c=(ctx&&m.find(x=>x.s===ctx.replace('___',x.k)))||m[0];if(!c&&ctx)c={s:ctx.replace('___',w)};\n"
+    "  if(!c){const nz=x=>String(x).toLowerCase().replace(/[^a-z' ]/g,'').trim(),z=all.find(x=>nz(x.s)===nz(w));if(z)return `<bdi dir=\"ltr\">« ${esc(z.s)} »</bdi>${z.fr?` (<span>${esc(z.fr)}</span>)`:''}`}\n"
+    "  return c?`<bdi dir=\"ltr\">${esc(w)} — « ${esc(c.s)} »</bdi>${c.fr?` (<span>${esc(c.fr)}</span>)`:''}`:`<bdi>${esc(w)}</bdi>`}\nfunction report(k){")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
