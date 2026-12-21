@@ -142,11 +142,11 @@ rep("V.slice(nPick+nWrite,nPick+nWrite+nSay).forEach(x=>items.push({type:'say',s
 rep("shuffle(l2Sentences(pid,k)).slice(0,nSay).forEach(x=>items.push({type:'say',s:x.s,en:x.s,p:x.e}))}",
     "{const L2=shuffle(l2Sentences(pid,k));L2.slice(0,nSay).forEach(x=>items.push({type:'hear',s:x.s,en:x.s,p:x.e,o:shuffle([x.s,...shuffle(L2.filter(y=>y.s!==x.s)).slice(0,2).map(y=>y.s)])}))}}")
 HEAR = ("else if(q.type==='hear'){shell(`<h3>👂 Listen and choose the sentence<small class=\"frs\">Écoute et choisis la phrase</small></h3><div class=\"qch hear\">${q.o.map((o,i)=>`<button class=\"ch word\" data-i=\"${i}\">${esc(o)}</button>`).join('')}</div><button class=\"btn ghost\" id=\"again\">🔊 Again<small class=\"frs\">Encore</small></button>`);\n"
-        "      const sp=()=>{hush();say(q.en)};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}\n    ")
+        "      const sp=()=>{hush();say(q.en,'en-US','👂 …')};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}\n    ")
 n = s.count("else if(q.type==='say'){shell(`<h3>🎤 Say the sentence")
 assert n == 2, n
 s = s.replace("else if(q.type==='say'){shell(`<h3>🎤 Say the sentence", HEAR + "else if(q.type==='say'){shell(`<h3>🎤 Say the sentence")
-s = s.replace(".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}", ".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.qch.hear{grid-template-columns:1fr;max-width:520px}.qch.hear .ch.word{min-height:58px;font-size:20px;white-space:normal;line-height:1.25;padding:10px 14px}", 1)
+s = s.replace(".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}", ".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.exq .qch.hear{grid-template-columns:1fr;max-width:520px}.exq .qch.hear .ch.word{min-height:58px;font-size:20px;white-space:normal;line-height:1.25;padding:10px 14px}", 1)
 # correction parentale : le nouveau type est noté automatiquement ; les anciens examens au micro restent corrigeables tels quels
 rep("const kind={listen:'🔊 Écoute et choisis',", "const kind={hear:'👂 Écoute et choisis la phrase',listen:'🔊 Écoute et choisis',")
 rep("const ans=q.type==='listen'||q.type==='pick'||q.type==='build'?", "const ans=q.type==='listen'||q.type==='pick'||q.type==='build'||q.type==='hear'?")
