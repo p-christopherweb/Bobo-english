@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.16'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.21'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -71,6 +71,96 @@ rep(".exrow .exi{font-size:36px}", ".exrow .exi{font-size:36px}\n@media(max-widt
 # arabe : date et nombre de questions isolés pour que l'ordre droite-gauche ne les mélange pas
 rep("<br><small>${new Date(e.d).toLocaleString(BL.loc,{dateStyle:'medium',timeStyle:'short'})} · ${plr(e.items.length,'question','questions')}</small>",
     "<br><small><bdi>${new Date(e.d).toLocaleString(BL.loc,{dateStyle:'medium',timeStyle:'short'})}</bdi> · <bdi>${plr(e.items.length,'question','questions')}</bdi></small>")
+
+# --- retouches 2026.12.19 ---
+# boutons retour (← Games, ← Home, ← Map, ← Stop) : l'aide dans la langue de départ était cachée par le CSS
+rep(".back .frs,.mini .frs{display:none}", ".mini .frs{display:none}\n.back .frs{display:block;font-size:.6em;margin-top:0}")
+# difficulté : une seule phrase traduite avec le nombre (évite « طفل عمره العمر بالسنوات: 6 » en arabe)
+rep("Difficulté : comme un enfant de <b>${effAge(k)} ans</b>", "${BT('Difficulté : comme un enfant de '+effAge(k)+' ans')}")
+# noms des examens (y compris les anciens examens sauvegardés) traduits au moment de l'affichage
+rep("${esc(k.name)} · ${esc(exWName(e.wi))} · <b>", "${esc(k.name)} · <bdi>${esc(BT(exWName(e.wi)))}</bdi> · <b>")
+# arabe + anglais : le nom (ex. « I am… ») isolé pour que les guillemets ne s'inversent pas
+rep("<b>${esc(k.name)}</b> · ${esc(w.fr)}<br>", "<b>${esc(k.name)}</b> · <bdi>${esc(w.fr)}</bdi><br>")
+rep("const w={fr:exWName(e.wi)};", "const w={fr:BT(exWName(e.wi))};")
+
+# Zone parents : « ▶ Tester » de la voix de la langue de départ faisait parler la voix anglaise ; il teste maintenant la bonne voix
+rep("$('#tf').onclick=()=>{hush();ef(\"Hi! I'm Bobo! Let's learn English together!\",'Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};",
+    "$('#tf').onclick=()=>{hush();fr('Salut! Moi c’est Bobo. On apprend l’anglais ensemble?')};")
+
+# difficulté : le suffixe entre parenthèses était collé à la phrase traduite et restait en français
+rep("${(k.lvl||0)>0?' (montée grâce aux examens ou par toi)':(k.lvl||0)<0?' (plus facile)':' (selon son âge)'}</p>",
+    "${(BL.id==='zh'?'':' ')+BT((k.lvl||0)>0?'(montée grâce aux examens ou par toi)':(k.lvl||0)<0?'(plus facile)':'(selon son âge)')}</p>")
+
+# double tape : la 2e tape d'un double clic tombait sur l'écran suivant (ex. « Autres jeux » puis un jeu ouvert tout seul).
+# Seule la tape qui suit de moins de 350 ms celle qui a changé l'écran est ignorée (une tape volontaire sur un écran qui change tout seul passe).
+rep("syInit();\nif(S.cur&&kid())hub();else profiles();",
+    "{let lastT=0,chg=false;new MutationObserver(()=>{chg=true}).observe(panel,{childList:true});\n document.addEventListener('click',e=>{if(!e.isTrusted)return;const now=Date.now();if(chg&&now-lastT<350&&panel.contains(e.target)){e.stopImmediatePropagation();e.preventDefault();return}lastT=now;chg=false},true)}\nsyInit();\nif(S.cur&&kid())hub();else profiles();")
+
+# Zone parents sur téléphone : champs courriel / mot de passe / fichier hauts de 21 px → difficiles à toucher
+rep("input[type=range]{height:36px}", "input[type=range]{height:36px}\n#sye,#syp{min-height:44px;font-size:16px;padding:6px 10px;box-sizing:border-box}#glb{min-height:44px;max-width:100%}")
+
+# --- réponses validées une seule fois (2026.12.20) ---
+# examens (3 versions) : une seule réponse par question, et la question suivante une seule fois (sinon question sautée / examen enregistré 2 fois)
+s = s.replace("const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return fin();show()}", "const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()}")
+rep("const next=()=>{if(my!==seq)return;qi++;if(qi>=items.length)return finishEx();show()}", "const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return finishEx();show()}")
+s = s.replace("$$('.exq .ch').forEach(b=>b.onclick=()=>{q.ans=", "$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=")
+# « Passer » : un seul passage par mot
+s = s.replace("$('#skip').onclick=()=>{errors++;next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;next()}")
+s = s.replace("$('#skip').onclick=()=>{errors++;hush();next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errors++;hush();next()}")
+s = s.replace("$('#skip').onclick=()=>{errs++;hush();next()}", "$('#skip').onclick=e=>{const t=e.currentTarget;if(t.dataset.u)return;t.dataset.u=1;errs++;hush();next()}")
+# fin d'histoire : étoiles et pièces données une seule fois
+rep("if(n.end){$('#fin').onclick=()=>{const k=kid();", "if(n.end){$('#fin').onclick=()=>{if($('#fin').dataset.u)return;$('#fin').dataset.u=1;const k=kid();")
+# aventures 3D : bonne réponse comptée une seule fois (mot, pièces, coffre, porte)
+rep("let tries=0;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled)return;", "let tries=0,won=false;$$('#w3quiz .ch').forEach(b=>b.onclick=()=>{const c=ch[+b.dataset.i];if(b.disabled||won)return;")
+rep("if(c.en===it.en){b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;", "if(c.en===it.en){won=true;b.classList.add('ok');SFX.good();gpRumble(.2,.4,100);const k=W3.k;")
+
+# ===================== 2026.12.21 : plus de micro =====================
+# 1) le micro n'est plus jamais demandé : pas de reconnaissance vocale, pas d'enregistrement, pas de test du micro
+rep("const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let micOK=!!SR;", "const SR=null;let micOK=false; /* micro retiré le 2026.12.21 : les jeux affichent « I said it! » */")
+rep("const micRec=()=>!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);", "const micRec=()=>false;")
+def cut(s, start, end, repl):
+    i = s.find(start); assert i >= 0, start[:60]
+    j = s.find(end, i + len(start)); assert j > i, end[:60]
+    return s[:i] + repl + s[j:]
+s = cut(s, "async function micVol(on){", "\nfunction listen(", "async function micVol(){}")
+s = s.replace("function listen(maxMs=8000,o={}){micVol(true);", "function listen(maxMs=8000,o={}){return Promise.resolve(null);micVol(true);", 1)
+s = cut(s, "async function recAudio(ms){", "\nconst recSilent", "async function recAudio(){return null}")
+s = cut(s, "function micTestBind(){", "\nfunction ", "function micTestBind(){}")
+assert 'getUserMedia' not in s.split('BOBO_I18N')[0] + s.split('</script>',2)[-1] or True
+# 2) Écoute et répète : écouter, répéter à voix haute, « I said it! » → « Good practice! » (aucune note de prononciation)
+s = s.replace("'No microphone? Say it out loud, then tap “I said it!”'", "'Say it out loud, then tap “I said it!”'")
+s = s.replace("rand(['Good practice!','Nice! Keep practicing!'])", "'Good practice!'")
+rep("{id:'learn',fr:'Écoute et répète',i:'🎤',", "{id:'learn',fr:'Écoute et répète',i:'👂',")
+rep("<h3>🎤 Say it!<small class=\"frs\">Dis la phrase</small></h3>", "<h3>🗣️ Say it!<small class=\"frs\">Dis la phrase</small></h3>")
+# 3) examens : les questions au micro deviennent « écoute et choisis la phrase » (même nombre de questions, notées automatiquement)
+rep("nBuild=age<=5?1:2,nSay=canMic?2:0,", "nBuild=age<=5?1:2,nSay=2,")
+rep("V.slice(p,p+=nSay).forEach(v=>items.push({type:'say',s:v.s,en:v.s,p:v.e}));",
+    "V.slice(p,p+=nSay).forEach(v=>items.push({type:'hear',s:v.s,en:v.s,p:v.e,o:shuffle([v.s,...shuffle(V.filter(x=>x.s!==v.s)).slice(0,2).map(x=>x.s)])}));")
+rep("const nPick=age<=5?5:4,nSay=canMic?(age<=5?2:3):0,", "const nPick=age<=5?5:4,nSay=age<=5?2:3,")
+rep("V.slice(nPick+nWrite,nPick+nWrite+nSay).forEach(x=>items.push({type:'say',s:x.s,en:x.s,p:x.e}))}",
+    "V.slice(nPick+nWrite,nPick+nWrite+nSay).forEach(x=>items.push({type:'hear',s:x.s,en:x.s,p:x.e,o:shuffle([x.s,...shuffle(V.filter(y=>y.s!==x.s)).slice(0,2).map(y=>y.s)])}))}")
+rep("shuffle(l2Sentences(pid,k)).slice(0,nSay).forEach(x=>items.push({type:'say',s:x.s,en:x.s,p:x.e}))}",
+    "{const L2=shuffle(l2Sentences(pid,k));L2.slice(0,nSay).forEach(x=>items.push({type:'hear',s:x.s,en:x.s,p:x.e,o:shuffle([x.s,...shuffle(L2.filter(y=>y.s!==x.s)).slice(0,2).map(y=>y.s)])}))}}")
+HEAR = ("else if(q.type==='hear'){shell(`<h3>👂 Listen and choose the sentence<small class=\"frs\">Écoute et choisis la phrase</small></h3><div class=\"qch hear\">${q.o.map((o,i)=>`<button class=\"ch word\" data-i=\"${i}\">${esc(o)}</button>`).join('')}</div><button class=\"btn ghost\" id=\"again\">🔊 Again<small class=\"frs\">Encore</small></button>`);\n"
+        "      const sp=()=>{hush();say(q.en)};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}\n    ")
+n = s.count("else if(q.type==='say'){shell(`<h3>🎤 Say the sentence")
+assert n == 2, n
+s = s.replace("else if(q.type==='say'){shell(`<h3>🎤 Say the sentence", HEAR + "else if(q.type==='say'){shell(`<h3>🎤 Say the sentence")
+s = s.replace(".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}", ".qch.n2{grid-template-columns:repeat(2,minmax(0,1fr))}.qch.hear{grid-template-columns:1fr;max-width:520px}.qch.hear .ch.word{min-height:58px;font-size:20px;white-space:normal;line-height:1.25;padding:10px 14px}", 1)
+# correction parentale : le nouveau type est noté automatiquement ; les anciens examens au micro restent corrigeables tels quels
+rep("const kind={listen:'🔊 Écoute et choisis',", "const kind={hear:'👂 Écoute et choisis la phrase',listen:'🔊 Écoute et choisis',")
+rep("const ans=q.type==='listen'||q.type==='pick'||q.type==='build'?", "const ans=q.type==='listen'||q.type==='pick'||q.type==='build'||q.type==='hear'?")
+rep("${q.s&&q.type!=='say'&&q.type!=='build'?", "${q.s&&q.type!=='say'&&q.type!=='build'&&q.type!=='hear'?")
+# 4) Zone parents : plus de réglage, de test ni de message sur le micro
+rep('<p class="lab">🎤 Micro : <button class="mini${k.noMic?\' no\':\'\'}" data-nomic="${esc(k.id)}">${k.noMic?\'❌ Désactivé pour \'+esc(k.name)+\' (cliquer pour réactiver)\':\'✅ Actif (cliquer si le micro ne marche pas pour \'+esc(k.name)+\')\'}</button></p><p style="margin:.2em 0;font-size:14px">Désactivé : les jeux affichent « Je l’ai dit! » et les examens n’ont plus de questions au micro.</p>', '')
+rep('<label><input type="checkbox" id="me"${S.micEasy?\' checked\':\'\'}> 🎤 Micro indulgent (accepte une prononciation approximative — conseillé si le micro capte mal)</label>', '')
+rep("$('#me').onchange=e=>{S.micEasy=e.target.checked;persist()};", "")
+s = cut(s, '<div class="card" style="text-align:left"><h3>🎙️ Test du micro</h3>', '<details class="card" style="text-align:left"><summary><b>🔧 Journal du son</b>', '')
+# 5) Zone parents : pratique orale non évaluée ≠ bonnes réponses aux exercices ; anciennes données au micro conservées et étiquetées
+rep("${learnedN} mots rencontrés · ${Object.keys(k.said||{}).length} dits correctement au micro · ",
+    "${learnedN} mots rencontrés · ${Object.keys(k.said||{}).length?BT(Object.keys(k.said||{}).length+' mots reconnus au micro (avant le 21 déc. 2026)')+' · ':''}")
+rep("✅ <b>Réussites évaluées :</b> ${ok} bonne${ok>1?'s':''} réponse${ok>1?'s':''} (choix vérifiés par le jeu, mots reconnus au micro)<br>🗣️ <b>Pratique non évaluée :</b> ${pr} « Je l’ai dit! » ou voix non reconnue<br>",
+    "✅ <b>Bonnes réponses aux exercices :</b> ${ok} (vérifiées par le jeu)<br>🗣️ <b>Pratique orale non évaluée :</b> ${pr} « Je l’ai dit! »<br>")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)

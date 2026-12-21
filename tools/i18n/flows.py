@@ -21,7 +21,7 @@ with sync_playwright() as p:
     pg.on('pageerror', lambda e: R['errors'].append(str(e)[:300]))
     pg.add_init_script("""window.BT_MISS=new Set();window.__SP=[];
       speechSynthesis.speak=u=>{__SP.push([u.lang,u.text]);setTimeout(()=>{u.onstart&&u.onstart({});u.onend&&u.onend({})},15)};
-      window.SpeechRecognition=undefined;window.webkitSpeechRecognition=undefined;window.confirm=()=>true;""")
+      window.__MIC=[];if(navigator.mediaDevices){const g=navigator.mediaDevices.getUserMedia;navigator.mediaDevices.getUserMedia=(...a)=>{__MIC.push('gUM');return g&&g.apply(navigator.mediaDevices,a)}};window.SpeechRecognition=function(){__MIC.push('SR');throw new Error('x')};window.webkitSpeechRecognition=window.SpeechRecognition;window.confirm=()=>true;""")
     # profil existant d'une famille (doit rester intact) + langue choisie
     fam = {'id': 'fam1', 'name': 'Famille', 'age': 8, 'av': '🦊', 'stars': 12, 'stickers': [], 'best': {}, 'words': {}, 'badges': [], 'trophies': [], 'chests': [], 'cnt': {}, 'demo': {}, 'hist': [], 'lvl': 0, 'coins': 7}
     pg.goto(base); pg.evaluate("s=>{localStorage.clear();localStorage.setItem('bobo-english-v2',s)}", json.dumps({'lang': LANG, 'kids': [fam], 'cur': None}))
@@ -59,8 +59,8 @@ with sync_playwright() as p:
     tid = tid[0][0] if tid else None
     # sans micro (réglage parents)
     parent(); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-    ok = click(f'[data-nomic="{tid}"]', 600); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
-    step('Micro désactivé pour Test (Zone parents)', ok)
+    ok = not pg.query_selector('[data-nomic],#mtb,#me'); pg.evaluate("document.querySelectorAll('details').forEach(d=>d.open=true)")
+    step('Zone parents : aucun réglage ni test du micro', ok)
     click('#bk', 900)
     if not vis('#cont'):
         pg.evaluate(f"document.querySelector('.kidb[data-id=\"{tid}\"]')&&document.querySelector('.kidb[data-id=\"{tid}\"]').click()"); pg.wait_for_timeout(1200)
@@ -198,6 +198,7 @@ with sync_playwright() as p:
     click(f'[data-d="{tid}"]', 500); click(f'[data-d="{tid}"]', 900)
     left = pg.evaluate("JSON.parse(localStorage.getItem('bobo-english-v2')).kids.map(k=>k.name)")
     step('Profil Test supprimé, profil Famille conservé', 'Test' not in left and 'Famille' in left, left)
+    mic = pg.evaluate('window.__MIC'); step('Aucun accès au micro pendant tout le parcours', not mic, mic)
     R['miss'] = pg.evaluate("[...(window.BT_MISS||[])]")
     seen()
     b.close()

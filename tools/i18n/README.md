@@ -26,3 +26,25 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 - Syntaxe des pluriels dans les traductions : `{0|singulier|pluriel}` (choisit selon le nombre du paramètre 0 ; 1 = singulier).
 - `update_html.py index.html dict.js runtime.js [sortie]` : remplace seulement le dictionnaire et le moteur dans une page déjà traduite.
 - Tests : `test_i18n.py index.html keys.json` (traductions manquantes, paramètres, fragments assemblés, compteurs 0/1/2/3/11/27, ni « Windows » ni 🇫🇷 ajoutés) ; `flows.py index.html <langue> <largeur> <dossier>` (parcours complet d'un enfant de 6 ans puis du parent, profil temporaire supprimé à la fin) ; `analyze.py dossier/*.json` (français resté à l'écran, voix utilisées).
+
+## Retouches 2026.12.19
+- Boutons retour : l'aide dans la langue de départ (Jeux, Accueil, Carte, Arrêter…) est affichée sous l'anglais (elle était cachée par le CSS).
+- Anciens examens : les noms précédés d'un emoji (« 🏘️ La place du bonjour ») sont traduits à l'affichage ; les notes ne changent pas. Test : `test_oldexams.py`.
+- Difficulté : une seule phrase traduite avec le nombre ; arabe avec la règle 1 / 2 / 3-10 / 11+ (syntaxe `{0|un|deux|quelques|beaucoup}`, `#` = le nombre).
+- Arabe : l'anglais entre « » est isolé (LRI…PDI) pour que « I am… » ne s'inverse pas.
+- Chinois : symboles « » rétablis comme dans la relecture (ids 878, 1786).
+- Zone parents : « ▶ Tester » de la voix de la langue de départ teste vraiment cette voix (il faisait parler la voix anglaise). Test : `test_novoice.py` (voix du PC Windows reproduites : seulement anglais et français).
+
+## Retouche 2026.12.19b
+- Difficulté : le suffixe entre parenthèses (selon son âge / plus facile / montée grâce aux examens ou par toi) est traduit séparément ; arabe « (ترتفع بالاختبارات أو بقرار منك) ». Test : `test_difficulte.py`.
+
+## Validation mobile 2026.12.20
+- `mobile.py <url> <langue> <largeur> <dossier>` (servir le dossier en http, ex. `python3 -m http.server`) : écrans, débordements, retours, changement de joueur, rechargement, doubles/triples tapes comparées à une partie en simple tape.
+- Corrigé : la 2e tape d’un double tap tombait sur l’écran suivant (ex. « Autres jeux » ouvrait un jeu tout seul) → clics ignorés 400 ms après un changement d’écran. Champs courriel / mot de passe / fichier de la Zone parents agrandis (44 px).
+- 2026.12.20 (suite) : la garde ne bloque que la tape qui suit de moins de 350 ms celle qui a changé l’écran ; réponses validées une seule fois (examens ×3, « Passer », fin d’histoire, quiz du monde 3D). Test : `test_double.py` (le quiz 3D se teste sur une copie instrumentée).
+
+## 2026.12.21 : sans micro
+- Aucune reconnaissance vocale, aucun enregistrement, aucun test ni réglage du micro. « Écoute et répète » : Bobo dit le mot, l’enfant le répète à voix haute puis touche « I said it! » → « Good practice! » (pratique orale non évaluée).
+- Examens : les questions au micro deviennent « 👂 Écoute et choisis la phrase » (même nombre, notées automatiquement). Anciens examens et notes inchangés.
+- Zone parents : « Bonnes réponses aux exercices » / « Pratique orale non évaluée » ; ancien compteur « reconnus au micro (avant le 21 déc. 2026) » gardé s’il existe.
+- Test : `test_sansmicro.py` (copie instrumentée, espionne getUserMedia / SpeechRecognition / MediaRecorder).

@@ -7186,5 +7186,49 @@
 {
 "k": "Correct?",
 "src": "audit"
+},
+{
+"k": "Difficulté : comme un enfant de {} ans",
+"src": "audit2"
+},
+{
+"k": "Écoute et choisis la phrase",
+"src": "sansmicro"
+},
+{
+"k": "👂 Écoute et choisis la phrase",
+"src": "sansmicro"
+},
+{
+"k": "Bonnes réponses aux exercices :",
+"src": "sansmicro"
+},
+{
+"k": "{} (vérifiées par le jeu)",
+"src": "sansmicro"
+},
+{
+"k": "Pratique orale non évaluée :",
+"src": "sansmicro"
+},
+{
+"k": "{} « Je l’ai dit! »",
+"src": "sansmicro"
+},
+{
+"k": "{} mots reconnus au micro (avant le 21 déc. 2026)",
+"src": "sansmicro"
+},
+{
+"k": "{} mots rencontrés",
+"src": "sansmicro"
+},
+{
+"k": "{} jour joué",
+"src": "sansmicro"
+},
+{
+"k": "{} jours joués",
+"src": "sansmicro"
 }
 ]
