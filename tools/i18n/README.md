@@ -37,3 +37,19 @@ L'anglais (ce que l'enfant apprend) n'est jamais traduit.
 
 ## Retouche 2026.12.19b
 - Difficulté : le suffixe entre parenthèses (selon son âge / plus facile / montée grâce aux examens ou par toi) est traduit séparément ; arabe « (ترتفع بالاختبارات أو بقرار منك) ». Test : `test_difficulte.py`.
+
+## Validation mobile 2026.12.20
+- `mobile.py <url> <langue> <largeur> <dossier>` (servir le dossier en http, ex. `python3 -m http.server`) : écrans, débordements, retours, changement de joueur, rechargement, doubles/triples tapes comparées à une partie en simple tape.
+- Corrigé : la 2e tape d’un double tap tombait sur l’écran suivant (ex. « Autres jeux » ouvrait un jeu tout seul) → clics ignorés 400 ms après un changement d’écran. Champs courriel / mot de passe / fichier de la Zone parents agrandis (44 px).
+- 2026.12.20 (suite) : la garde ne bloque que la tape qui suit de moins de 350 ms celle qui a changé l’écran ; réponses validées une seule fois (examens ×3, « Passer », fin d’histoire, quiz du monde 3D). Test : `test_double.py` (le quiz 3D se teste sur une copie instrumentée).
+
+## 2026.12.21 : sans micro
+- Aucune reconnaissance vocale, aucun enregistrement, aucun test ni réglage du micro. « Écoute et répète » : Bobo dit le mot, l’enfant le répète à voix haute puis touche « I said it! » → « Good practice! » (pratique orale non évaluée).
+- Examens : les questions au micro deviennent « 👂 Écoute et choisis la phrase » (même nombre, notées automatiquement). Anciens examens et notes inchangés.
+- Zone parents : « Bonnes réponses aux exercices » / « Pratique orale non évaluée » ; ancien compteur « reconnus au micro (avant le 21 déc. 2026) » gardé s’il existe.
+- Test : `test_sansmicro.py` (copie instrumentée, espionne getUserMedia / SpeechRecognition / MediaRecorder).
+
+## 2026.12.21b
+- Statistiques parentales : les jeux du village, de l’espace (planètes, verbes irréguliers, comète) comptent la partie terminée, les bonnes réponses, les erreurs et les « Je l’ai dit! » (une seule fois chacun) ; le quiz du monde 3D compte sa bonne réponse. Historique : nom de la maison / planète.
+- « À réviser ensuite » : mot + phrase + traduction (ex. name — « My name is Bobo. » (Je m’appelle Bobo.)), plus de « () » vide ; la phrase de l’examen est gardée à la correction.
+- Tests : `test_stats.py` (scénario du testeur), `test_stats_space.py`.
