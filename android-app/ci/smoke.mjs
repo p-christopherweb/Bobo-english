@@ -57,16 +57,9 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   log('three.js + GLTFLoader livrés (sans réseau)', await A.ev("Promise.all([BOBO_APP.loadThree(),BOBO_APP.loadGLTF()]).then(([t,g])=>'three r'+t.REVISION+' · GLTFLoader '+(typeof g)).catch(e=>'ÉCHEC '+e)", 30000));
   log('Voix Android (TTS) : voix disponibles', await A.ev("new Promise(r=>setTimeout(()=>r(speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang)).length+' en anglais / '+speechSynthesis.getVoices().length+' au total'),3000))"));
   log('Voix Android (TTS) : « Hello! » prononcé', await A.ev("new Promise(r=>{const u=new SpeechSynthesisUtterance('Hello! I am Bobo.');u.lang='en-US';const ev=[];u.onstart=()=>ev.push('start');u.onend=()=>{ev.push('end');r(ev.join('→'))};u.onerror=e=>{ev.push('error:'+e.error);r(ev.join('→'))};speechSynthesis.speak(u);setTimeout(()=>r(ev.join('→')+' (délai 10 s)'),10000)})", 15000));
-  // micro : refusé d'abord, puis autorisé
-  sh(`adb shell pm revoke ${PKG} android.permission.RECORD_AUDIO || true`);
-  const srTest = "new Promise(r=>{const ev=[];const s=new SpeechRecognition();s.lang='en-US';s.onresult=e=>ev.push('result:'+e.results[0][0].transcript);s.onerror=e=>ev.push('error:'+e.error);s.onend=()=>{ev.push('end');r(ev.join('→'))};s.start();setTimeout(()=>r(ev.join('→')+' (délai)'),9000)})";
-  const pRefus = A.ev(srTest, 15000); await sleep(2500); shot('demande-micro');
-  // refuse via l'interface système si une boîte s'affiche
-  try { const xml = sh('adb shell uiautomator dump /sdcard/ui.xml >/dev/null && adb shell cat /sdcard/ui.xml'); const m = xml.match(/text="(Don.t allow|Ne pas autoriser|Deny)"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"/i); if (m) sh(`adb shell input tap ${(+m[2] + +m[4]) >> 1} ${(+m[3] + +m[5]) >> 1}`); log('Boîte de permission micro affichée', m ? 'oui → « Ne pas autoriser » touché' : 'non trouvée'); } catch (e) { log('Boîte de permission', 'lecture impossible'); }
-  log('Reconnaissance vocale, micro refusé', await pRefus);
-  sh(`adb shell pm grant ${PKG} android.permission.RECORD_AUDIO`);
-  log('Reconnaissance vocale, micro autorisé (émulateur sans voix réelle)', await A.ev(srTest, 15000));
-  log('Enregistrement d\'examen (getUserMedia + MediaRecorder), micro autorisé', await A.ev("BOBO_APP.recAudio(1500).then(b=>b?('blob '+b.size+' octets, '+b.type+', volume max '+Math.round(b.peak*100)+' %'):'aucun son').catch(e=>'ÉCHEC '+e)", 15000));
+  // micro retiré (2026.12.21) : aucune permission micro, aucune reconnaissance vocale dans l'app
+  log('Permission micro déclarée', (() => { try { return /RECORD_AUDIO/.test(sh(`adb shell dumpsys package ${PKG} | grep -i permission`)) ? 'OUI (à corriger)' : 'non'; } catch (e) { return 'lecture impossible'; } })());
+  log('Reconnaissance vocale dans l\'app', await A.ev("typeof window.SpeechRecognition+' / '+typeof window.webkitSpeechRecognition"));
 
   // profil, jeux, bouton Retour
   await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé'), mk('b', 'Milo', { av: '🐼' })], cur: 'a', view3d: false }))}),location.reload(),1)`);

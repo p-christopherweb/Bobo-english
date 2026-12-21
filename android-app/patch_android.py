@@ -2,7 +2,7 @@
 """Ajuste le projet Android généré par `npx cap add android` :
 - cible et compile avec l'API 36 (Android 16), exigence Google Play depuis le 31 août 2026 ;
 - numéro de version (versionName = version du jeu, versionCode = numéro de build) ;
-- permissions minimales : micro seulement (RECORD_AUDIO). INTERNET est retiré : tout est livré dans l'app ;
+- permissions minimales : aucune permission dangereuse (micro retiré le 2026.12.21). INTERNET est retiré : tout est livré dans l'app ;
 - icônes et écran de démarrage de Bobo.
 Usage : python3 patch_android.py <versionName> <versionCode>
 """
@@ -39,12 +39,11 @@ def perms(s):
         s = s.replace('<manifest ', '<manifest xmlns:tools="http://schemas.android.com/tools" ', 1)
     s = re.sub(r'\s*<uses-permission android:name="android.permission.INTERNET"\s*/>', '', s)
     extra = ('\n    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />'
-             '\n    <uses-permission android:name="android.permission.RECORD_AUDIO" />'
-             # nécessaire pour que la vue web obtienne le micro (enregistrement des examens) ; permission normale, sans demande
-             '\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />'
+             # micro retiré (2026.12.21) : on enlève aussi la permission si une bibliothèque l'ajoute
+             '\n    <uses-permission android:name="android.permission.RECORD_AUDIO" tools:node="remove" />'
+             '\n    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" tools:node="remove" />'
              '\n    <uses-permission android:name="com.google.android.gms.permission.AD_ID" tools:node="remove" />'
              '\n    <queries>'
-             '\n        <intent><action android:name="android.speech.RecognitionService" /></intent>'
              '\n        <intent><action android:name="android.intent.action.TTS_SERVICE" /></intent>'
              '\n    </queries>\n')
     s = s.replace('</manifest>', extra + '</manifest>')

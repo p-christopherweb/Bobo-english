@@ -1,5 +1,5 @@
 /* Bobo English — pont Android (Capacitor).
-   Dans l'app Android, la WebView n'a ni reconnaissance vocale (SpeechRecognition) ni synthèse vocale fiable (speechSynthesis).
+   Dans l'app Android, la WebView n'a pas de synthèse vocale fiable (speechSynthesis). (Le micro n'est plus utilisé depuis 2026.12.21.)
    Ce fichier les remplace par les services Android natifs, sans toucher au code du jeu.
    Il gère aussi le bouton Retour d'Android et la mise en arrière-plan. Il ne fait rien dans un navigateur ordinaire. */
 (function(){
@@ -33,38 +33,7 @@
     window.SpeechSynthesisUtterance=U;
   }
 
-  /* ---------- reconnaissance vocale : SpeechRecognizer d'Android ---------- */
-  var SRP=P.SpeechRecognition;
-  if(SRP){
-    function R(){this.lang='en-US';this.interimResults=false;this.maxAlternatives=5;this.continuous=false;this._live=false}
-    R.prototype._err=function(code){if(typeof this.onerror==='function')this.onerror({error:code})};
-    R.prototype._end=function(){if(!this._live)return;this._live=false;if(typeof this.onend==='function')this.onend({})};
-    R.prototype.start=function(){
-      var self=this;self._live=true;
-      (async function(){
-        try{
-          var p=await SRP.checkPermissions();
-          if(!p||p.speechRecognition!=='granted')p=await SRP.requestPermissions();
-          if(!p||p.speechRecognition!=='granted'){self._err('not-allowed');return self._end()}
-          var av=await SRP.available();
-          if(!av||!av.available){self._err('service-not-allowed');return self._end()}
-          if(typeof self.onstart==='function')self.onstart({});
-          if(typeof self.onaudiostart==='function')self.onaudiostart({});
-          var r=await SRP.start({language:self.lang||'en-US',maxResults:Math.max(1,self.maxAlternatives||5),partialResults:false,popup:false});
-          if(!self._live)return;
-          var m=(r&&r.matches)||[];
-          if(m.length){
-            var res=m.map(function(t,i){return{transcript:String(t),confidence:i?0.5:0.9}});res.isFinal=true;
-            if(typeof self.onresult==='function')self.onresult({resultIndex:0,results:[res]});
-          }else self._err('no-speech');
-        }catch(e){var msg=String(e&&(e.message||e)||'');self._err(/permission/i.test(msg)?'not-allowed':'no-speech')}
-        self._end();
-      })();
-    };
-    R.prototype.stop=function(){try{SRP.stop()}catch(e){}};
-    R.prototype.abort=function(){try{SRP.stop()}catch(e){}this._end()};
-    window.SpeechRecognition=R;window.webkitSpeechRecognition=R;
-  }
+  /* reconnaissance vocale retirée (2026.12.21) : Bobo n'utilise plus le micro */
 
 
   /* ---------- sauvegarde doublée dans le stockage natif d'Android ----------
