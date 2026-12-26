@@ -88,10 +88,12 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   await A.ev("document.querySelector('#homeBtn')&&document.querySelector('#homeBtn').click(),1"); await sleep(800);
 
   // persistance : fermeture forcée, redémarrage
-  await A.ev("(BOBO_APP.S.kids[0].coins=777,BOBO_APP.persist(),1)");
+  await A.ev("(BOBO_APP.S.kids[0].coins=777,BOBO_APP.persist(),1)"); await sleep(300);
+  log('Copie native avant fermeture (diagnostic)', await A.ev("(async()=>{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Preferences;if(!P)return 'Preferences absent';const r=await P.get({key:'bobo-save'});if(!r||!r.value)return 'vide';const o=JSON.parse(r.value);return {t:o.t,coins:JSON.parse(o.v).kids[0].coins,lsT:localStorage.getItem('bobo-native-t')}})()"));
   A.close(); sh(`adb shell am force-stop ${PKG}`); await sleep(1500);
   A = await launch();
   log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[BOBO_APP.S.kids[0].coins,BOBO_APP.S.kids[0].name,BOBO_APP.view]"));
+  log('Copie native après relance (diagnostic)', await A.ev("(async()=>{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Preferences;if(!P)return 'Preferences absent';const r=await P.get({key:'bobo-save'});if(!r||!r.value)return 'vide';const o=JSON.parse(r.value);return {t:o.t,coins:JSON.parse(o.v).kids[0].coins,lsT:localStorage.getItem('bobo-native-t'),restaure:sessionStorage.getItem('bobo-restored')}})()"));
 
   // monde 3D (niveau 2)
   await A.ev(`(localStorage.setItem('bobo-english-v2',${JSON.stringify(JSON.stringify({ kids: [mk('a', 'Zoé', { lv: 2, stars: 400 })], cur: 'a', unlockAll: true, view3d: false }))}),location.reload(),1)`);
