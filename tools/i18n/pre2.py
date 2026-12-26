@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.21b'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.26'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -200,6 +200,19 @@ rep("function report(k){",
     "  const ctx=(k.missCtx||{})[w],lw=String(w).toLowerCase(),m=all.filter(x=>x.k&&x.k.toLowerCase()===lw);let c=(ctx&&m.find(x=>x.s===ctx.replace('___',x.k)))||m[0];if(!c&&ctx)c={s:ctx.replace('___',w)};\n"
     "  if(!c){const nz=x=>String(x).toLowerCase().replace(/[^a-z' ]/g,'').trim(),z=all.find(x=>nz(x.s)===nz(w));if(z)return `<bdi dir=\"ltr\">« ${esc(z.s)} »</bdi>${z.fr?` (<span>${esc(z.fr)}</span>)`:''}`}\n"
     "  return c?`<bdi dir=\"ltr\">${esc(w)} — « ${esc(c.s)} »</bdi>${c.fr?` (<span>${esc(c.fr)}</span>)`:''}`:`<bdi>${esc(w)}</bdi>`}\nfunction report(k){")
+
+# 2026.12.26 : ponts et quais des mondes 3D (rivière, royaume) : Bobo marche dessus au lieu de passer au travers
+rep("function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o});P.pmov=[];P.flames=[];",
+    "function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o});P.pmov=[];P.flames=[];\n"
+    "  W3.PLAT=[];const plat=(x,z,hw,hd,top,rp,col)=>{W3.PLAT.push({x,z,hw,hd,top,rp});const L=Math.hypot(rp,top),an=Math.atan2(top,rp);[-1,1].forEach(e=>{const m=new T.Mesh(new T.BoxGeometry(hw*2,.12,L),M(col));m.rotation.x=e*an;m.position.set(x,top/2-.04,z+e*(hd+rp/2));m.castShadow=m.receiveShadow=true;sc.add(m)})};")
+rep("dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk)});",
+    "dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk);plat(p.x,p.z-s*4.2,1.2,3,.5,1,'#a0522d')});")
+rep("g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g)});",
+    "g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g);plat(x,c,1.5,7,.95,2.2,'#b5651d')});")
+rep("const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set(0,.2,cz+15);sc.add(br);",
+    "const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set(0,.2,cz+15);sc.add(br);plat(0,cz+15,3,2.5,.35,.8,'#8d5a2b');")
+rep("function w3ground(){let g=0;",
+    "function w3ground(){let g=0;(W3.PLAT||[]).forEach(p=>{const dx=Math.abs(W3.pos[0]-p.x),dz=Math.abs(W3.pos[1]-p.z);if(dx<=p.hw+.15&&dz<=p.hd+p.rp)g=Math.max(g,p.top*Math.min(1,(p.hd+p.rp-dz)/p.rp))});")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
