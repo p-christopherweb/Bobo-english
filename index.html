@@ -2812,7 +2812,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.21b';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.26';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3039,7 +3039,7 @@ function w3petsTick(dt){const P=W3.pro;if(!P||!P.pets)return;const bx=W3.pos[0],
         if(!W3.TR.some(([a2,b2,r2])=>Math.hypot(a2-x,b2-z)<r2+.8)&&!W3.P.some(p=>Math.hypot(p.x-x,p.z-z)<3))pt.tgt=[x,z];else pt.wait=.5}}
     pt.mx.update(dt)})}
 /* ---------- parcours entre les mondes : pièces, piliers et méchants à écraser ---------- */
-function w3ground(){let g=0;(W3.PIL||[]).forEach(p=>{if(Math.hypot(W3.pos[0]-p.x,W3.pos[1]-p.z)<p.r+.2&&W3.y>=p.top-.35)g=Math.max(g,p.top)});return g}
+function w3ground(){let g=0;(W3.PLAT||[]).forEach(p=>{const dx=Math.abs(W3.pos[0]-p.x),dz=Math.abs(W3.pos[1]-p.z);if(dx<=p.hw+.15&&dz<=p.hd+p.rp)g=Math.max(g,p.top*Math.min(1,(p.hd+p.rp-dz)/p.rp))});(W3.PIL||[]).forEach(p=>{if(Math.hypot(W3.pos[0]-p.x,W3.pos[1]-p.z)<p.r+.2&&W3.y>=p.top-.35)g=Math.max(g,p.top)});return g}
 function w3pillarPush(){(W3.PIL||[]).forEach(p=>{const dx=W3.pos[0]-p.x,dz=W3.pos[1]-p.z,d=Math.hypot(dx,dz),m=p.r+.42;if(d<m&&d>0&&W3.y<p.top-.35){W3.pos[0]=p.x+dx/d*m;W3.pos[1]=p.z+dz/d*m}})}
 const coinSnd=()=>{tone(988,0,.08,'square',.06);tone(1319,.07,.28,'square',.06)};
 const boingSnd=()=>{tone(220,0,.12,'sine',.25);tone(440,.05,.18,'triangle',.15);tone(660,.1,.15,'sine',.1)};
@@ -4022,6 +4022,7 @@ function vPathTick(P,dt,t){(P.pmov||[]).forEach(m=>{m.u+=dt*m.sp;const p=m.f(m.u
   (P.flames||[]).forEach((f,i)=>{f.scale.y=1+Math.sin(t*12+i)*.25;f.scale.x=1+Math.cos(t*10+i)*.15});
   if(P.water&&P.water.material.uniforms)P.water.material.uniforms.uT.value=t}
 function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({color:c,roughness:.75,...o});P.pmov=[];P.flames=[];
+  W3.PLAT=[];const plat=(x,z,hw,hd,top,rp,col)=>{W3.PLAT.push({x,z,hw,hd,top,rp});const L=Math.hypot(rp,top),an=Math.atan2(top,rp);[-1,1].forEach(e=>{const m=new T.Mesh(new T.BoxGeometry(hw*2,.12,L),M(col));m.rotation.x=e*an;m.position.set(x,top/2-.04,z+e*(hd+rp/2));m.castShadow=m.receiveShadow=true;sc.add(m)})};
   const box=(w,h,d,c,x,y,z,col)=>{const m=new T.Mesh(new T.BoxGeometry(w,h,d),M(c));m.position.set(x,y,z);m.castShadow=m.receiveShadow=true;sc.add(m);if(col)W3.TR.push([x,z,col]);return m};
   if(TH==='river'){
     const ribbon=(w,y,mat,seg=180)=>{const pos=[],idx=[],uv=[];for(let i=0;i<=seg;i++){const x=-95+i*190/seg,c=rivZ(x);pos.push(x,y,c-w,x,y,c+w);uv.push(i/6,0,i/6,1);if(i<seg){const a=i*2;idx.push(a,a+1,a+2,a+1,a+3,a+2)}}const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('uv',new T.Float32BufferAttribute(uv,2));g.setIndex(idx);g.computeVertexNormals();const m=new T.Mesh(g,mat);m.receiveShadow=true;sc.add(m);return m};
@@ -4030,9 +4031,9 @@ function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({co
       fragmentShader:'uniform float uT;varying vec2 vU;void main(){float w=sin(vU.x*20.-uT*2.+sin(vU.y*9.)*1.5)*.5+.5;float e=smoothstep(0.,.12,vU.y)*smoothstep(1.,.88,vU.y);vec3 c=mix(vec3(.16,.52,.85),vec3(.45,.78,.98),w*.5+(1.-e)*.5);c+=vec3(.25)*step(.93,w)*e;gl_FragColor=vec4(c,.93);'+GLSL_OUT+'}'}));
     for(let i=0;i<40;i++){const x=(R()-.5)*170,l=new T.Mesh(new T.CircleGeometry(.4+R()*.25,14).rotateX(-Math.PI/2),M('#51cf66'));l.position.set(x,.08,rivZ(x)+(R()-.5)*8);sc.add(l)}
     W3.P.forEach(p=>{const s=Math.sign(p.hz-rivZ(p.hx)),dk=new T.Group();const d=new T.Mesh(new T.BoxGeometry(2.4,.2,6),M('#a0522d'));d.position.y=.4;dk.add(d);for(let j=0;j<4;j++)[-1.1,1.1].forEach(xx=>{const pl=new T.Mesh(new T.CylinderGeometry(.12,.12,1.2),M('#6c4423'));pl.position.set(xx,.1,-2.6+j*1.75);dk.add(pl)});
-      dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk)});
+      dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk);plat(p.x,p.z-s*4.2,1.2,3,.5,1,'#a0522d')});
     [-36,-6,18,48].forEach(x=>{const g=new T.Group(),c=rivZ(x);const d=new T.Mesh(new T.BoxGeometry(3,.3,14),M('#b5651d'));d.position.y=.8;g.add(d);[-1.4,1.4].forEach(xx=>{const r=new T.Mesh(new T.BoxGeometry(.15,.15,14),M('#6c4423'));r.position.set(xx,1.6,0);g.add(r);for(let z=-6.5;z<=6.6;z+=1.6){const p2=new T.Mesh(new T.BoxGeometry(.15,.9,.15),M('#6c4423'));p2.position.set(xx,1.15,z);g.add(p2)}});
-      g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g)});
+      g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g);plat(x,c,1.5,7,.95,2.2,'#b5651d')});
     // phare au bout de la rivière + collines
     {const x=62,z=rivZ(62)+11,lh=new T.Group();for(let i=0;i<6;i++){const s=new T.Mesh(new T.CylinderGeometry(1.2-i*.13,1.3-i*.13,1.3,20),M(i%2?'#ffffff':'#e03131'));s.position.y=.65+i*1.3;lh.add(s)}const lamp=new T.Mesh(new T.SphereGeometry(.6,16,12),new T.MeshStandardMaterial({color:'#fff3bf',emissive:new T.Color('#ffd43b'),emissiveIntensity:1}));lamp.position.y=8.3;lh.add(lamp);lh.position.set(x,0,z);w3shadow(lh);sc.add(lh);W3.TR.push([x,z,1.6])}
     for(let i=0;i<14;i++){const a=i/14*6.283,r=74+R()*10,h=new T.Mesh(new T.SphereGeometry(14+R()*8,24,12),M(['#6fb256','#5c9e48','#7cc35a'][i%3]));h.scale.y=.45;h.position.set(Math.cos(a)*r,-2,Math.sin(a)*r);sc.add(h)}
@@ -4072,7 +4073,7 @@ function vWorld(T,sc,P,TH,R,st){const M=(c,o={})=>new T.MeshStandardMaterial({co
     const keep=new T.Mesh(new T.BoxGeometry(12,14,10),M(s2));keep.position.set(0,7,cz-2);C.add(keep);tower(0,cz-2,3,20,'#5f3dc4');tower(-5,cz+1,1.6,16,'#1c7ed6');tower(5,cz+1,1.6,16,'#1c7ed6');
     const gate=new T.Mesh(new T.BoxGeometry(5,5.5,.4),M('#6c4423'));gate.position.set(0,2.75,cz+12.1);C.add(gate);const arch=new T.Mesh(new T.CylinderGeometry(2.5,2.5,.45,20,1,false,0,Math.PI),M('#6c4423'));arch.rotation.x=Math.PI/2;arch.rotation.z=Math.PI/2;arch.position.set(0,5.5,cz+12.1);
     w3shadow(C);sc.add(C);for(let x=-17;x<=17;x+=2)W3.TR.push([x,cz+11,1.3]);[-17,17].forEach(x=>{for(let z=cz-11;z<=cz+11;z+=2)W3.TR.push([x,z,1.3])});
-    const moat=new T.Mesh(new T.PlaneGeometry(44,4).rotateX(-Math.PI/2),M('#4dabf7',{roughness:.2}));moat.position.set(0,.04,cz+15);sc.add(moat);const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set(0,.2,cz+15);sc.add(br);
+    const moat=new T.Mesh(new T.PlaneGeometry(44,4).rotateX(-Math.PI/2),M('#4dabf7',{roughness:.2}));moat.position.set(0,.04,cz+15);sc.add(moat);const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set(0,.2,cz+15);sc.add(br);plat(0,cz+15,3,2.5,.35,.8,'#8d5a2b');
     // montagnes
     for(let i=0;i<22;i++){const a=i/22*6.283,r=80+R()*8,h=26+R()*24,m=new T.Mesh(new T.ConeGeometry(12+R()*6,h,7),M(['#8d8678','#7c776b','#9b9486'][i%3]));m.position.set(Math.cos(a)*r,h/2-2,Math.sin(a)*r);sc.add(m);const sn=new T.Mesh(new T.ConeGeometry(4.5,h*.28,7),M('#f8f9fa'));sn.position.set(m.position.x,h-2-h*.14+.5,m.position.z);sc.add(sn)}
     // torches le long de la rue
