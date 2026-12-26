@@ -93,6 +93,7 @@ const overflow = `(()=>{const w=innerWidth;const bad=[...document.querySelectorA
   A.close(); sh(`adb shell am force-stop ${PKG}`); await sleep(1500);
   A = await launch();
   log('Après fermeture forcée et relance : pièces (attendu 777), profil', await A.ev("[BOBO_APP.S.kids[0].coins,BOBO_APP.S.kids[0].name,BOBO_APP.view]"));
+  log('Voix préparées (index + lecture d’un son)', await A.ev("(async()=>{try{const j=await (await fetch('voix/index.json')).json();const f=Object.values(j.sons)[0];const a=new Audio('voix/'+f);a.muted=true;await new Promise((r,x)=>{a.onloadedmetadata=r;a.onerror=()=>x(new Error('mp3 illisible'));a.load()});return {sons:Object.keys(j.sons).length,duree:+a.duration.toFixed(2)}}catch(e){return 'ERREUR '+e.message}})()"));
   log('Copie native après relance (diagnostic)', await A.ev("(async()=>{const P=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.Preferences;if(!P)return 'Preferences absent';const r=await P.get({key:'bobo-save'});if(!r||!r.value)return 'vide';const o=JSON.parse(r.value);return {t:o.t,coins:JSON.parse(o.v).kids[0].coins,lsT:localStorage.getItem('bobo-native-t'),restaure:sessionStorage.getItem('bobo-restored')}})()"));
 
   // monde 3D (niveau 2)
