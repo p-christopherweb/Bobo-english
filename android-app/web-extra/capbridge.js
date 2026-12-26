@@ -43,18 +43,23 @@
   var PREF=P.Preferences,KEY='bobo-english-v2',TK='bobo-native-t';
   if(PREF){
     try{
+      /* Le jeu sauvegarde déjà au démarrage, avant que la copie native soit lue : on retient donc l'horodatage
+         d'avant le démarrage, et la copie native n'est mise à jour qu'une fois cette vérification faite. */
       var LS=window.localStorage,oSet=Storage.prototype.setItem,oRem=Storage.prototype.removeItem;
+      var lt0=+(LS.getItem(TK)||0),ready=false,pend=null;
+      function push(o){try{PREF.set({key:'bobo-save',value:JSON.stringify(o)}).catch(function(){})}catch(e){}}
       Storage.prototype.setItem=function(k,v){oSet.call(this,k,v);
         if(this===LS&&k===KEY){var t=Date.now();try{oSet.call(LS,TK,String(t))}catch(e){}
-          try{PREF.set({key:'bobo-save',value:JSON.stringify({t:t,v:String(v)})}).catch(function(){})}catch(e){}}};
-      Storage.prototype.removeItem=function(k){oRem.call(this,k);if(this===LS&&k===KEY){try{PREF.remove({key:'bobo-save'})}catch(e){}}};
+          var o={t:t,v:String(v)};if(ready)push(o);else pend=o}};
+      Storage.prototype.removeItem=function(k){oRem.call(this,k);if(this===LS&&k===KEY){pend=null;try{PREF.remove({key:'bobo-save'})}catch(e){}}};
+      function go(){ready=true;if(pend){push(pend);pend=null}}
       PREF.get({key:'bobo-save'}).then(function(r){
-        if(!r||!r.value)return;var o=JSON.parse(r.value),lt=+(LS.getItem(TK)||0);
-        if(o&&o.t>lt&&typeof o.v==='string'&&o.v!==LS.getItem(KEY)){
-          oSet.call(LS,KEY,o.v);oSet.call(LS,TK,String(o.t));
-          if(!sessionStorage.getItem('bobo-restored')){sessionStorage.setItem('bobo-restored','1');location.reload()}
-        }
-      }).catch(function(){});
+        var o=r&&r.value?JSON.parse(r.value):null;
+        if(o&&o.t>lt0&&typeof o.v==='string'&&o.v!==LS.getItem(KEY)&&!sessionStorage.getItem('bobo-restored')){
+          sessionStorage.setItem('bobo-restored','1');pend=null;
+          oSet.call(LS,KEY,o.v);oSet.call(LS,TK,String(o.t));location.reload();return}
+        go();
+      }).catch(go);
     }catch(e){}
   }
 
