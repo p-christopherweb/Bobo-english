@@ -1492,7 +1492,7 @@ function report(k){const days=[...Array(7)].map((_,i)=>{const d=new Date(Date.no
 
 /* ---------- ElevenLabs ---------- */
 let idb=null;
-const db=()=>idb||(idb=new Promise((res,rej)=>{try{const r=indexedDB.open('bobo-audio',1);r.onupgradeneeded=()=>r.result.createObjectStore('a');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const db=()=>idb||(idb=new Promise((res,rej)=>{try{const r=indexedDB.open('bobo-audio',1);r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('a'))r.result.createObjectStore('a')}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const dget=k=>db().then(d=>new Promise(r=>{const q=d.transaction('a').objectStore('a').get(k);q.onsuccess=()=>r(q.result||null);q.onerror=()=>r(null)})).catch(()=>null);
 const dput=(k,v)=>db().then(d=>{d.transaction('a','readwrite').objectStore('a').put(v,k)}).catch(()=>{});
 async function elSay(text,lang,my){const v=!lang.startsWith('en')&&S.el.vf?S.el.vf:S.el.ve,key=v+'|'+text;let blob=await dget(key);
@@ -2818,7 +2818,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.26b';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.26c';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3171,7 +3171,7 @@ async function w3companion(){const P=W3.pro;if(!P||!P.getModel)return;const want
     P.comp={name:want,holder:h,mx,A,cur:null};P.petPlay(P.comp,'idle')}catch(e){}}
 function w3compTick(dt){const P=W3.pro,c=P&&P.comp;if(!c)return;const h=c.holder,f=W3.face,tx=W3.pos[0]-Math.sin(f)*1.8+Math.cos(f)*1.1,tz=W3.pos[1]-Math.cos(f)*1.8-Math.sin(f)*1.1,dx=tx-h.position.x,dz=tz-h.position.z,d=Math.hypot(dx,dz);
   if(d>25){h.position.x=tx;h.position.z=tz}else if(d>.4){const sp=Math.min(9,d*3);h.position.x+=dx/d*sp*dt;h.position.z+=dz/d*sp*dt;let df=Math.atan2(dx,dz)-h.rotation.y;while(df>Math.PI)df-=6.283;while(df<-Math.PI)df+=6.283;h.rotation.y+=df*Math.min(1,dt*8);P.petPlay(c,'walk')}
-  else{P.petPlay(c,W3.y>.3?'gesture-positive':'idle')}h.position.y=W3.y>.2?W3.y*.6:0;c.mx.update(dt)}
+  else{P.petPlay(c,!W3.onG&&W3.y>.3?'gesture-positive':'idle')}h.position.y=!W3.onG&&W3.y>.2?W3.y*.6:0;c.mx.update(dt)}
 /* --- 2e joueur (2e manette) --- */
 async function w3p2Spawn(){const P=W3.pro;if(!P||!P.getModel||W3.p2||W3.p2load)return;W3.p2load=1;
   try{const g=await P.getModel('pet_panda');const T=P.T,o=g.scene.clone();w3fit(T,o,1.6);w3shadow(o);const h=new T.Group();h.add(o);h.position.set(W3.pos[0]+2,0,W3.pos[1]);P.sc.add(h);
@@ -3475,7 +3475,7 @@ function collectHTML(k){const met=k.met||[],all=Object.keys(PETSND);const words=
 let THREE3=null,THREEP=null,GLTFL=null,w3gen=0;const T3URL='https://cdn.jsdelivr.net/npm/three@0.160.0/';
 function loadThree(){if(THREE3)return Promise.resolve(THREE3);if(!THREEP)THREEP=Promise.race([import(T3URL+'+esm'),new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),12000))]).then(m=>THREE3=m).catch(e=>{THREEP=null;throw e});return THREEP}
 function loadGLTF(){return GLTFL?Promise.resolve(GLTFL):import(T3URL+'examples/jsm/loaders/GLTFLoader.js/+esm').then(m=>GLTFL=m.GLTFLoader)}
-const ADB=()=>new Promise((res,rej)=>{const r=indexedDB.open('bobo-assets',1);r.onupgradeneeded=()=>r.result.createObjectStore('f');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
+const ADB=()=>new Promise((res,rej)=>{const r=indexedDB.open('bobo-assets',1);r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')}catch(e){}};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)});
 const aGet=k=>ADB().then(db=>new Promise(res=>{const q=db.transaction('f').objectStore('f').get(k);q.onsuccess=()=>res(q.result||null);q.onerror=()=>res(null)})).catch(()=>null);
 const aPut=(k,v)=>ADB().then(db=>new Promise((res,rej)=>{const t=db.transaction('f','readwrite');v==null?t.objectStore('f').delete(k):t.objectStore('f').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)}));
 function w3fallback(){try{W3&&W3.ro&&W3.ro.disconnect();W3&&W3.pro&&W3.pro.dispose()}catch(_){}const k=kid();W3=null;const o=$('#w3c');if(!o||!k)return;const c2=o.cloneNode(false);o.replaceWith(c2);w3start(c2,k,false)}
@@ -3579,7 +3579,7 @@ function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;
   {const tg=W3.P.find(p=>p.u&&(!p.played||(p.gate&&!p.gate.open)));const ar=P.arrow,bm=P.beam;
    if(tg){const dx=tg.x-W3.pos[0],dz=tg.z-W3.pos[1],d=Math.hypot(dx,dz);bm.visible=true;bm.position.x=tg.x;bm.position.z=tg.z;bm.material.opacity=.22+Math.sin(tl*2)*.06;
      ar.visible=d>7;const a=Math.atan2(dx,dz);ar.position.set(W3.pos[0]+Math.sin(a)*1.6,W3.y+.35+Math.sin(tl*4)*.08,W3.pos[1]+Math.cos(a)*1.6);ar.rotation.set(0,a,0)}else{ar.visible=false;bm.visible=false}}const M=P.model;if(M){M.holder.position.set(W3.pos[0],W3.y,W3.pos[1]);M.holder.rotation.y=W3.face;
-    if(M.mix){const w=W3.y>.05&&M.acts.jump?'jump':W3.moving?(M.acts.walk?'walk':'idle'):(M.acts.idle?'idle':null);
+    if(M.mix){const w=!W3.onG&&W3.y>.05&&M.acts.jump?'jump':W3.moving?(M.acts.walk?'walk':'idle'):(M.acts.idle?'idle':null);
       if(w!==M.cur){const nx=w&&M.acts[w],pv=M.cur&&M.acts[M.cur];if(nx)nx.reset().fadeIn(.2).play();if(pv)pv.fadeOut(.2);M.cur=w}M.mix.update(dt)}
     if(!M.mix||!M.acts.walk){M.bob.position.y=W3.moving?Math.abs(Math.sin(W3.walk))*.12:Math.sin(tl*2.2)*.02;M.bob.rotation.z=W3.moving?Math.sin(W3.walk)*.07:0}}
   P.R.render(P.sc,P.cam)}

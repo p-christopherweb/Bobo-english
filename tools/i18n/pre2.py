@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.26b'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.26c'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -223,6 +223,14 @@ rep("function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||te
     "  a.play().catch(e=>{if(!ok&&!done){done=true;talk(0);res(my===seq?tts(text,lang):null)}})})}\n"
     "function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;\n"
     "  if(VX&&lang.startsWith('en')&&VX[text]){slog('🎙️ «'+text+'»');return vxPlay(VX[text],text,lang,seq)}else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');\n")
+
+# 2026.12.26c : sur un pont, Bobo garde l'animation de marche (avant : animation de saut dès qu'il était au-dessus du sol)
+rep("const w=W3.y>.05&&M.acts.jump?'jump'", "const w=!W3.onG&&W3.y>.05&&M.acts.jump?'jump'")
+rep("else{P.petPlay(c,W3.y>.3?'gesture-positive':'idle')}h.position.y=W3.y>.2?W3.y*.6:0;", "else{P.petPlay(c,!W3.onG&&W3.y>.3?'gesture-positive':'idle')}h.position.y=!W3.onG&&W3.y>.2?W3.y*.6:0;")
+
+# 2026.12.26c : ouverture des mémoires de sons/images plus robuste au tout premier démarrage
+rep("r.onupgradeneeded=()=>r.result.createObjectStore('a');", "r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('a'))r.result.createObjectStore('a')}catch(e){}};")
+rep("r.onupgradeneeded=()=>r.result.createObjectStore('f');", "r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')}catch(e){}};")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
