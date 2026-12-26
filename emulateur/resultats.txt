@@ -1,0 +1,35 @@
+Appareil : sdk_gphone64_x86_64 · Android 14 (API 34)
+Permissions déclarées : ["versionCode=20 minSdk=24 targetSdk=36"]
+Hors ligne : l'app ne déclare pas INTERNET : chaque test ci-dessous se fait sans réseau pour l'app
+Version / app native / classe play : ["2026.12.26",true,"play native touch"]
+Synchro, duel en ligne, ElevenLabs (doivent être absents) : {"syc":"absent","onl":"absent","useEL":false}
+Police Baloo 2 chargée localement : true
+WebGL : WebGL 2.0 (OpenGL ES 3.0 Chromium) · WebKit WebGL
+three.js + GLTFLoader livrés (sans réseau) : three r160 · GLTFLoader function
+Voix Android (TTS) : voix disponibles : 0 en anglais / 0 au total
+Voix Android (TTS) : « Hello! » prononcé : start→end
+Permission micro déclarée : non
+Reconnaissance vocale dans l'app : undefined / function
+Accueil après création des profils : ["hub","▶️ | Continue, Zoé! | Continuer, Zoé! | 🐶 Animaux · Écoute et répète"]
+Débordement à l'accueil (taille par défaut) : {"vw":412,"scrollW":412,"coupes":["lvt lk:🔒 5 ✅ 0/6","lvt lk:🔒 6 ✅ 0/5"]}
+Jeu ouvert par Continuer : game
+Retour Android, écran par écran : game → modes → map → hub
+Retour Android depuis l'accueil → fenêtre au premier plan : mCurrentFocus=Window{aa0b2e6 u0 com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+Retour dans l'app : écran (progression gardée) : ["hub",2]
+Chanson lancée : bouton : ⏸️ Pause
+Pause
+Après bouton Accueil d'Android (app en arrière-plan) : bouton : ⏸️ Pause
+Pause
+Au retour : la chanson attend Reprendre : ▶️ Resume
+Reprendre
+Copie native avant fermeture (diagnostic) : {"t":1798283345425,"coins":777,"lsT":"1798283345425"}
+Après fermeture forcée et relance : pièces (attendu 777), profil : [777,"Zoé","hub"]
+Copie native après relance (diagnostic) : {"t":1798283345425,"coins":777,"lsT":"1798283345425","restaure":null}
+Mondes avancés (aventures 3D) : [{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":2,"carte":"vadv","apresRetour":"DÉLAI DÉPASSÉ"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":3,"carte":"vadv","apresRetour":"DÉLAI DÉPASSÉ"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":4,"carte":"vadv","apresRetour":"hub"},{"niveau":5,"carte":"sadv","w3":true,"canvas":true,"msg":"","apresRetour":"hub"},{"0":"D","1":"É","2":"L","3":"A","4":"I","5":" ","6":"D","7":"É","8":"P","9":"A","10":"S","11":"S","12":"É","niveau":6,"carte":"vadv","apresRetour":"DÉLAI DÉPASSÉ"}]
+Accueil 390 px (téléphone étroit) : {"vw":391,"scrollW":391,"coupes":["lvt:🚀 5 L'espace","lvt on:🏰 6 Le royaume"]}
+Jeu 390 px (téléphone étroit) : {"vw":391,"scrollW":391,"coupes":[]}
+Accueil 412 px (grand téléphone) : {"vw":412,"scrollW":412,"coupes":["lvt:🚀 5 L'espace","lvt on:🏰 6 Le royaume"]}
+Jeu 412 px (grand téléphone) : {"vw":412,"scrollW":412,"coupes":[]}
+Accueil 800 px (tablette) : {"vw":800,"scrollW":800,"coupes":[]}
+Jeu 800 px (tablette) : {"vw":800,"scrollW":800,"coupes":[]}
+Erreurs JavaScript pendant tout le test : aucune
