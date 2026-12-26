@@ -907,7 +907,13 @@ function pick(lang){if(!voices.length)loadV();const l=lang.toLowerCase(),b=l.sli
 const SLOG=[];const slog=m=>{m=BT(m);const t=new Date();SLOG.push(t.toTimeString().slice(3,8)+'.'+String(t.getMilliseconds()).padStart(3,'0').slice(0,1)+' '+m);if(SLOG.length>60)SLOG.shift()};
 let elFail=false,elRetry=0,elLast='',curA=null;
 const useEL=()=>S.el&&S.el.key&&S.el.ve&&(!elFail||Date.now()>elRetry);
+let VX=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())fetch('voix/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sons){VX=j.sons;slog('🎙️ voix préparées : '+Object.keys(VX).length)}}).catch(()=>{})}catch(e){}
+function vxPlay(f,text,lang,my){return new Promise(res=>{const a=new Audio('voix/'+f);if(curA)try{curA.pause()}catch(e){}curA=a;let done=false,ok=false;
+  const fin=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;res()};a.volume=S.vol?S.vol.voice:1;try{a.preservesPitch=true;a.playbackRate=Math.max(.6,Math.min(1.25,(S.rate||.9)/.9))}catch(e){}
+  a.onplay=()=>{ok=true;talk(1)};a.onended=fin;a.onpause=()=>{if(!a.ended)fin()};a.onerror=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;slog('❌ voix préparée illisible : «'+text+'»');res(my===seq?tts(text,lang):null)};
+  a.play().catch(e=>{if(!ok&&!done){done=true;talk(0);res(my===seq?tts(text,lang):null)}})})}
 function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;
+  if(VX&&lang.startsWith('en')&&VX[text]){slog('🎙️ «'+text+'»');return vxPlay(VX[text],text,lang,seq)}else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');
   if(useEL()){const my=seq;return elSay(text,lang,my).then(r=>{elFail=false;return r}).catch(e=>{const st=e&&e.st,d=(e&&e.d)||'',quota=/quota|credit|limit/i.test(d)||st===402,bad=st===401&&!quota;elFail=true;elRetry=Date.now()+(quota||bad?10*60000:st?60000:20000);
     elLast=(quota?'Crédits ElevenLabs épuisés':bad?'Clé ElevenLabs refusée':st?'Erreur ElevenLabs '+st:'Pas d’internet pour ElevenLabs')+(d?' ('+d+')':'');slog('❌ '+elLast+' → voix de l’appareil pour l’instant');
     if((quota||bad)&&!say.told){say.told=1;toast(`<span class="medal">🔇</span><div><small>Voix ElevenLabs</small><b>${esc(quota?'Crédits épuisés : voix de l’appareil en attendant':'Clé refusée : vérifie la clé dans l’espace parents')}</b></div>`)}
@@ -2812,7 +2818,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.26';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.26b';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);

@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.26'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.26b'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -213,6 +213,16 @@ rep("const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set
     "const br=new T.Mesh(new T.BoxGeometry(6,.3,5),M('#8d5a2b'));br.position.set(0,.2,cz+15);sc.add(br);plat(0,cz+15,3,2.5,.35,.8,'#8d5a2b');")
 rep("function w3ground(){let g=0;",
     "function w3ground(){let g=0;(W3.PLAT||[]).forEach(p=>{const dx=Math.abs(W3.pos[0]-p.x),dz=Math.abs(W3.pos[1]-p.z);if(dx<=p.hw+.15&&dz<=p.hd+p.rp)g=Math.max(g,p.top*Math.min(1,(p.hd+p.rp-dz)/p.rp))});")
+
+# 2026.12.26 : voix ElevenLabs préparées d'avance (app Android seulement : dossier voix/ fourni avec l'app)
+rep("function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;\n",
+    "let VX=null;try{if(window.Capacitor&&Capacitor.isNativePlatform&&Capacitor.isNativePlatform())fetch('voix/index.json').then(r=>r.ok?r.json():null).then(j=>{if(j&&j.sons){VX=j.sons;slog('🎙️ voix préparées : '+Object.keys(VX).length)}}).catch(()=>{})}catch(e){}\n"
+    "function vxPlay(f,text,lang,my){return new Promise(res=>{const a=new Audio('voix/'+f);if(curA)try{curA.pause()}catch(e){}curA=a;let done=false,ok=false;\n"
+    "  const fin=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;res()};a.volume=S.vol?S.vol.voice:1;try{a.preservesPitch=true;a.playbackRate=Math.max(.6,Math.min(1.25,(S.rate||.9)/.9))}catch(e){}\n"
+    "  a.onplay=()=>{ok=true;talk(1)};a.onended=fin;a.onpause=()=>{if(!a.ended)fin()};a.onerror=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;slog('❌ voix préparée illisible : «'+text+'»');res(my===seq?tts(text,lang):null)};\n"
+    "  a.play().catch(e=>{if(!ok&&!done){done=true;talk(0);res(my===seq?tts(text,lang):null)}})})}\n"
+    "function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;\n"
+    "  if(VX&&lang.startsWith('en')&&VX[text]){slog('🎙️ «'+text+'»');return vxPlay(VX[text],text,lang,seq)}else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');\n")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)

@@ -35,6 +35,9 @@ def main():
             shutil.copytree(os.path.join(ROOT, d), os.path.join(WWW, d))
     shutil.copytree(LIB, os.path.join(WWW, 'lib'))
     shutil.copy2(os.path.join(HERE, 'web-extra', 'capbridge.js'), WWW)
+    # voix ElevenLabs préparées d'avance (générées par Chris sur son PC, aucune clé dans l'app)
+    if os.path.isdir(os.path.join(HERE, 'voix')):
+        shutil.copytree(os.path.join(HERE, 'voix'), os.path.join(WWW, 'voix'))
 
     s = open(os.path.join(ROOT, 'index.html'), encoding='utf-8').read()
     # le dictionnaire des langues contient les textes français : on le met de côté pendant les remplacements
