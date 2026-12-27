@@ -61,10 +61,10 @@ function vToyRiver(T,sc,P,R){const TX=vToyTextures(T),lite=matchMedia('(pointer:
   if(P.water)P.water.material=new T.ShaderMaterial({transparent:true,uniforms:{uT:{value:0}},
     vertexShader:'varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader:'uniform float uT;varying vec2 vU;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
-    'void main(){float e=min(vU.y,1.-vU.y)*2.;float t=uT*.22;vec2 p=vW.xz*.55;float a=n(p+vec2(t,t*.4)),b=n(p*2.1-vec2(t*.8,-t*.5));float r=a*.6+b*.4;'+
+    'void main(){float e=min(vU.y,1.-vU.y)*2.;float t=uT*.16;vec2 p=vW.xz*1.15;float a=n(p+vec2(t,t*.4)),b=n(p*2.1-vec2(t*.8,-t*.5));float r=a*.6+b*.4;'+
     'vec3 deep=vec3(.03,.42,.50),shal=vec3(.20,.72,.70);vec3 c=mix(shal,deep,smoothstep(.05,.8,e));'+
-    'float rip=smoothstep(.55,.62,r)-smoothstep(.62,.72,r);c+=vec3(.10,.16,.15)*rip;'+
-    'float fo=smoothstep(.06,.0,e)*(.5+.5*n(vW.xz*1.5+t));c=mix(c,vec3(.92,.98,.97),fo*.45);gl_FragColor=vec4(c,.95);'+GLSL_OUT+'}'});
+    'float rip=smoothstep(.585,.60,r)-smoothstep(.60,.625,r);c+=vec3(.04,.07,.07)*rip;'+
+    'float fo=smoothstep(.06,.0,e)*(.5+.5*n(vW.xz*1.5+t));c=mix(c,vec3(.92,.98,.97),fo*.22);gl_FragColor=vec4(c,.95);'+GLSL_OUT+'}'});
   {const N=lite?160:320,geo=new T.IcosahedronGeometry(.32,1),im=new T.InstancedMesh(geo,new T.MeshStandardMaterial({roughness:.9}),N),d=new T.Object3D(),cc=new T.Color();let k=0;
     for(let t=0;t<N*3&&k<N;t++){const x=(R()-.5)*184,s=R()<.5?-1:1,off=5.05+R()*.9,z=rivZ(x)+s*off;if(Math.hypot(x,z)>ISL-2||[-36,-6,18,48].some(b=>Math.abs(b-x)<2.2)||W3.P.some(p=>Math.abs(p.x-x)<1.8&&Math.abs(p.z-z)<6))continue;
       d.position.set(x,.02,z);d.rotation.set(R()*3,R()*3,R()*3);const sc2=.45+R()*.8;d.scale.set(sc2*(1+R()*.5),sc2*.55,sc2);d.updateMatrix();im.setMatrixAt(k,d.matrix);im.setColorAt(k,cc.set(['#b9b2a6','#a39d92','#cfc6b6','#9aa39b'][k%4]));k++}
@@ -94,12 +94,13 @@ function vToyRiver(T,sc,P,R){const TX=vToyTextures(T),lite=matchMedia('(pointer:
   const blob=new T.Mesh(new T.PlaneGeometry(1.5,1.5).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false}));blob.renderOrder=2;sc.add(blob);P.toyBlob=blob;
   if(typeof vZoneSetup==='function')try{vZoneSetup(T,sc,P)}catch(e){console.warn('zone',e)}
   if(typeof vZoneMassifs==='function')try{vZoneMassifs(T,sc,P,R)}catch(e){console.warn('massifs',e)}
+  if(typeof vZoneDecor==='function')try{vZoneDecor(T,sc,P,R)}catch(e){console.warn('decor',e)}
 }
 /* collision des maisons : plusieurs petits cercles qui suivent la façade au lieu d'un grand cercle (Bobo peut s'approcher de la porte) */
 function vToyHouseCol(){W3.P.forEach(p=>{const i=W3.TR.findIndex(t=>Math.hypot(t[0]-p.hx,t[1]-p.hz)<.2&&t[2]>2.5);if(i<0)return;W3.TR.splice(i,1);[-1.55,0,1.55].forEach(x=>[-1,1].forEach(z=>W3.TR.push([p.hx+x,p.hz+z,1.25])))})}
 function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(n).then(gl=>{if(!W3||W3.pro!==P)return null;const o=(gl.scene||gl).clone(true);w3fit(T,o,h);const g=new T.Group();g.add(o);g.position.set(x,0,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return {g,gl,o}}).catch(()=>null);
-  (P.toyComps||[]).forEach(([x,z,sd],i)=>{put('Bush_Common_Flowers',x,z,1.1,R()*6);put(['Flower_3_Group','Flower_4_Group'][i%2],x+sd*.9,z+.6,.55,R()*6);put('Rock_Medium_'+(1+i%3),x-sd*.7,z-.5,.45,R()*6)});
-  if(typeof vZoneMassifAssets==='function')vZoneMassifAssets(T,sc,P,R,put);
+  if(typeof vZoneDecor!=='function')(P.toyComps||[]).forEach(([x,z,sd],i)=>{put('Bush_Common_Flowers',x,z,1.1,R()*6);put(['Flower_3_Group','Flower_4_Group'][i%2],x+sd*.9,z+.6,.55,R()*6);put('Rock_Medium_'+(1+i%3),x-sd*.7,z-.5,.45,R()*6)});
+  if(typeof vZoneMassifAssets==='function'&&typeof vZoneDecor!=='function')vZoneMassifAssets(T,sc,P,R,put);
   P.toyPets=[];const spots=[[-30,'pet_bunny'],[6,'pet_chick'],[30,'pet_bunny'],[-14,'pet_chick'],[20,'pet_cat']];
   spots.forEach(([x0,n],i)=>{const s=i%2?-1:1,z0=rivZ(x0)+s*13.5;put(n,x0,z0,.55,R()*6).then(r=>{if(!r)return;const mx=new T.AnimationMixer(r.o),cl=r.gl.animations||[],A={};['idle','walk'].forEach(k=>{const c=cl.find(a=>a.name===k);if(c)A[k]=mx.clipAction(c)});if(A.idle)A.idle.play();
     P.toyPets.push({g:r.g,mx,A,cur:'idle',home:[x0,z0],tg:null,wait:1+R()*3,s})})});
@@ -108,6 +109,7 @@ function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(
 }
 function vToyTick(P,t,dt){
   if(typeof vZoneTick==='function')vZoneTick(P);
+  if(typeof vZoneSwim==='function')vZoneSwim(P,t,dt);
   if(P.toyBlob){const g=W3.onG?W3.y:(w3ground?w3ground():0),hh=Math.max(0,W3.y-g);P.toyBlob.position.set(W3.pos[0],g+.04,W3.pos[1]);const s=1/(1+hh*.6);P.toyBlob.scale.set(s,1,s);P.toyBlob.material.opacity=.9*s}
   const M=P.model;if(M&&M.holder){if(!M.bodyB){M.holder.traverse(o=>{if(o.isBone&&o.name==='body')M.bodyB=o});M.bodyB=M.bodyB||-1}
     if(M.bodyB&&M.bodyB!==-1){const k=W3.moving?.008:.022,b=Math.sin(t*2.3);M.bodyB.scale.set(1-b*k*.4,1+b*k,1-b*k*.4)}}

@@ -67,7 +67,7 @@ function vBeauRiver(T,sc,P,R){
       d.position.set(x,0,z);d.rotation.set(0,R()*6.28,0);d.scale.set(1,s,1);d.updateMatrix();stem.setMatrixAt(k,d.matrix);d.position.y=.32*s;d.scale.set(1,.7,1);d.updateMatrix();head.setMatrixAt(k,d.matrix);head.setColorAt(k,cc.set(FC[k%FC.length]));k++}
     head.count=stem.count=k;sc.add(stem,head)}
   if(!OFF.grass){ /* roseaux le long des rives */
-    const N=lite?70:140,reed=new T.InstancedMesh(new T.CylinderGeometry(.03,.045,1.3,5).translate(0,.65,0),new T.MeshLambertMaterial({color:'#8cc152'}),N),top=new T.InstancedMesh(new T.CapsuleGeometry(.07,.24,3,6),new T.MeshLambertMaterial({color:'#9c6a3c'}),N);sway(reed.material,'.35');
+    const N=W3.beau?1:(lite?70:140),reed=new T.InstancedMesh(new T.CylinderGeometry(.03,.045,1.3,5).translate(0,.65,0),new T.MeshLambertMaterial({color:'#8cc152'}),N),top=new T.InstancedMesh(new T.CapsuleGeometry(.07,.24,3,6),new T.MeshLambertMaterial({color:'#9c6a3c'}),N);sway(reed.material,'.35');
     const d=new T.Object3D();let k=0;for(let t=0;t<N*3&&k<N;t++){const x=(R()-.5)*180,s=R()<.5?-1:1,z=rivZ(x)+s*(5.4+R()*1.6);if(Math.hypot(x,z)>ISL-2||[-36,-6,18,48].some(b=>Math.abs(b-x)<2.5)||W3.P.some(p=>Math.hypot(p.x-x,p.z-z)<4))continue;
       const h=.7+R()*.6;d.position.set(x,0,z);d.rotation.set((R()-.5)*.15,0,(R()-.5)*.15);d.scale.set(1,h,1);d.updateMatrix();reed.setMatrixAt(k,d.matrix);d.position.y=1.25*h;d.scale.set(1,1,1);d.updateMatrix();top.setMatrixAt(k,d.matrix);k++}
     reed.count=top.count=k;sc.add(reed,top)}
