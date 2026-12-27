@@ -1,0 +1,10 @@
+/* 2026.12.27b : boutons du monde 3D harmonisés (fond crème, formes rondes, grandes zones tactiles, marges de sécurité) */
+.w3fsb,.w3jump,.w3pad button{background:#fff7e8!important;border:2px solid #f0d9b0!important;color:#9a5212!important;box-shadow:0 4px 0 #e7c992,0 8px 16px rgba(90,60,20,.18)!important;border-radius:20px!important;transition:transform .08s,box-shadow .08s}
+.w3fsb:active,.w3jump:active,.w3pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #e7c992,0 4px 10px rgba(90,60,20,.18)!important}
+.w3fsb{width:56px!important;height:56px!important;display:grid;place-items:center;padding:0}.w3fsb svg{width:28px;height:28px}
+.w3fsbar{top:max(10px,env(safe-area-inset-top))!important;right:max(10px,env(safe-area-inset-right))!important;gap:10px!important}
+.w3jump{width:84px!important;height:84px!important;border-radius:50%!important;display:grid;place-items:center;padding:0;right:max(20px,calc(env(safe-area-inset-right) + 12px))!important;bottom:max(20px,calc(env(safe-area-inset-bottom) + 12px))!important}.w3jump svg{width:40px;height:40px}
+.w3pad{left:max(18px,calc(env(safe-area-inset-left) + 10px))!important;bottom:max(18px,calc(env(safe-area-inset-bottom) + 10px))!important;grid-template-columns:repeat(3,60px)!important;grid-template-rows:repeat(2,60px)!important}.w3pad button svg{width:26px;height:26px}
+.w3joy{background:radial-gradient(circle,rgba(255,247,232,.6),rgba(255,247,232,.32))!important;border:3px solid rgba(240,217,176,.95)!important;left:max(22px,calc(env(safe-area-inset-left) + 12px))!important;bottom:max(22px,calc(env(safe-area-inset-bottom) + 12px))!important}
+.w3joy .w3knob{background:radial-gradient(circle at 35% 30%,#fffdf8,#f6e3bf)!important;border:2px solid #f0d9b0;box-shadow:0 4px 10px rgba(90,60,20,.25)!important}
+@media (max-height:500px){.w3fsb{width:50px!important;height:50px!important}.w3jump{width:78px!important;height:78px!important}}

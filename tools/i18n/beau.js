@@ -40,7 +40,7 @@ function vBeauRiver(T,sc,P,R){
   if(P.sun){P.sun.color.set('#fff0dc');P.sun.shadow.radius=4}
   
   /* 2. eau : profondeur, reflets du soleil, écume sur les rives, petites vagues */
-  if(P.water&&!OFF.water)P.water.material=new T.ShaderMaterial({transparent:true,uniforms:{uT:{value:0},sun:{value:SUN}},
+  if(P.water&&!OFF.water&&!W3.beau)P.water.material=new T.ShaderMaterial({transparent:true,uniforms:{uT:{value:0},sun:{value:SUN}},
     vertexShader:'uniform float uT;varying vec2 vU;varying vec3 vW;void main(){vU=uv;vec3 p=position;p.y+=sin(p.x*.6+uT*1.3)*.03*sin(uv.y*3.14);vec4 w=modelMatrix*vec4(p,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
     fragmentShader:'uniform float uT;uniform vec3 sun;varying vec2 vU;varying vec3 vW;float h(vec2 p){return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453);}float n(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}'+
     'void main(){float e=min(vU.y,1.-vU.y)*2.;vec2 p=vW.xz*.7;float a=n(p+vec2(uT*.5,uT*.18)),b=n(p*1.9-vec2(uT*.35,-uT*.2));'+
@@ -52,7 +52,7 @@ function vBeauRiver(T,sc,P,R){
   /* 3. herbe qui bouge au vent, fleurs, roseaux */
   const wind={value:0};P.beauWind=wind;
   const sway=(m,amp)=>{m.onBeforeCompile=s=>{s.uniforms.uW=wind;s.vertexShader='uniform float uW;\n'+s.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wp0=instanceMatrix*vec4(0.,0.,0.,1.);float sw=sin(uW*1.7+wp0.x*.35+wp0.z*.25)*.6+sin(uW*2.9+wp0.x*.9)*.25;transformed.x+=sw*'+amp+'*position.y*position.y;transformed.z+=sw*'+amp+'*.5*position.y*position.y;')}};
-  const ok=(x,z,m)=>Math.hypot(x,z)<ISL-2&&Math.abs(z-rivZ(x))>7.6+m&&!W3.P.some(p=>Math.hypot(p.x-x,p.z-z)<3.4)&&!(W3.TR||[]).some(t=>Math.hypot(t[0]-x,t[1]-z)<(t[2]||1)+.6);
+  const ok=(x,z,m)=>!(W3.onPath&&W3.onPath(x,z,.2))&&Math.hypot(x,z)<ISL-2&&Math.abs(z-rivZ(x))>7.6+m&&!W3.P.some(p=>Math.hypot(p.x-x,p.z-z)<3.4)&&!(W3.TR||[]).some(t=>Math.hypot(t[0]-x,t[1]-z)<(t[2]||1)+.6);
   if(!OFF.grass){ /* touffe : 5 brins en éventail */
     const pos=[],col=[];for(let b=0;b<5;b++){const a=b/5*6.283+R(),hgt=.5+R()*.35,w=.055,dx=Math.cos(a)*.06,dz=Math.sin(a)*.06,tx=Math.cos(a)*.13,tz=Math.sin(a)*.13;
       pos.push(dx-w*Math.sin(a),0,dz+w*Math.cos(a), dx+w*Math.sin(a),0,dz-w*Math.cos(a), tx,hgt,tz);col.push(.12,.30,.07, .12,.30,.07, .36,.62,.18)}
@@ -67,7 +67,7 @@ function vBeauRiver(T,sc,P,R){
       d.position.set(x,0,z);d.rotation.set(0,R()*6.28,0);d.scale.set(1,s,1);d.updateMatrix();stem.setMatrixAt(k,d.matrix);d.position.y=.32*s;d.scale.set(1,.7,1);d.updateMatrix();head.setMatrixAt(k,d.matrix);head.setColorAt(k,cc.set(FC[k%FC.length]));k++}
     head.count=stem.count=k;sc.add(stem,head)}
   if(!OFF.grass){ /* roseaux le long des rives */
-    const N=lite?120:240,reed=new T.InstancedMesh(new T.CylinderGeometry(.02,.03,1.3,5).translate(0,.65,0),new T.MeshLambertMaterial({color:'#6f9a3a'}),N),top=new T.InstancedMesh(new T.CapsuleGeometry(.06,.22,3,6),new T.MeshLambertMaterial({color:'#7a4b2a'}),N);sway(reed.material,'.35');
+    const N=lite?70:140,reed=new T.InstancedMesh(new T.CylinderGeometry(.03,.045,1.3,5).translate(0,.65,0),new T.MeshLambertMaterial({color:'#8cc152'}),N),top=new T.InstancedMesh(new T.CapsuleGeometry(.07,.24,3,6),new T.MeshLambertMaterial({color:'#9c6a3c'}),N);sway(reed.material,'.35');
     const d=new T.Object3D();let k=0;for(let t=0;t<N*3&&k<N;t++){const x=(R()-.5)*180,s=R()<.5?-1:1,z=rivZ(x)+s*(5.4+R()*1.6);if(Math.hypot(x,z)>ISL-2||[-36,-6,18,48].some(b=>Math.abs(b-x)<2.5)||W3.P.some(p=>Math.hypot(p.x-x,p.z-z)<4))continue;
       const h=.7+R()*.6;d.position.set(x,0,z);d.rotation.set((R()-.5)*.15,0,(R()-.5)*.15);d.scale.set(1,h,1);d.updateMatrix();reed.setMatrixAt(k,d.matrix);d.position.y=1.25*h;d.scale.set(1,1,1);d.updateMatrix();top.setMatrixAt(k,d.matrix);k++}
     reed.count=top.count=k;sc.add(reed,top)}
