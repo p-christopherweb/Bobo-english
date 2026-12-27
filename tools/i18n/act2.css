@@ -1,0 +1,13 @@
+/* 2026.12.27g : panneaux crème → texte bleu nuit partout (thème clair ou sombre), effets du bilan réduits, notifications hors des résultats */
+.panel:has(.vq),.panel:has(.end){--ink:#1d1a4d;--soft:#4a4470;--card:#ffffff;--line:#ecd9ad;--bg:#fff4dc;--panel:#fffaf0;color:#1d1a4d!important;color-scheme:light}
+.panel:has(.vq) :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.ask,.sent,.score,.sph,.phr,.enc),.panel:has(.end) :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.enc){color:inherit}
+.panel:has(.vq) .frs,.panel:has(.end) .frs,.panel:has(.vq) .tip,.panel:has(.end) .lead{color:#4a4470!important}
+.panel:has(.vq) .sph b{color:#1d1a4d!important}
+.panel:has(.vq) .btn .frs,.panel:has(.end) .btn .frs,.panel:has(.vq) .btn small,.panel:has(.end) .btn small{color:inherit!important;opacity:.92}
+.vq .btn.ghost{--b:#0e9089!important;--bd:#0a6d68!important}.end .btn.blue{--b:#0e9089!important;--bd:#0a6d68!important}.vq .btn:not(.ghost):not(.blue):not(.green){--b:#e2405b;--bd:#b52a43}
+.end .rays{opacity:.28!important;width:300px!important;height:300px!important;margin:-150px 0 0 -150px!important;top:56px!important}
+.end .bigstars .on{text-shadow:0 3px 0 #e08a00!important}
+.end h2,.end .lead,.end .xpend,.end .loot{position:relative;z-index:1}
+.vq .ill{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
+@media (orientation:landscape){body:has(.panel .end) .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(30vw,300px);padding:6px 12px 6px 6px!important}
+ body:has(.panel .end) .toast .medal{width:42px;height:42px;font-size:22px}body:has(.panel .end) .toast b{font-size:15px}body:has(.panel .end) .toast small{font-size:12px}}
