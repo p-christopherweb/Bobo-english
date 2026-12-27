@@ -48,9 +48,10 @@ function vToyHouse(T,h,open){const TX=vToyTextures(T),R=rng(h.id.length*31+h.id.
   win(-1.6,2.15,2.2,0);win(1.6,2.15,2.2,0);win(2.5,2.15,0,Math.PI/2);win(-2.5,2.15,0,-Math.PI/2);
   [-2.2,2.2].forEach(x=>[-1.9,1.9].forEach(z=>add(new T.CylinderGeometry(.16,.18,.5,10),'#6c4423',x,.05,z)));
   const g=new T.Group();
-  g.add(vMergeList(T,parts.c,new T.MeshStandardMaterial({vertexColors:true,roughness:.78})));
-  g.add(vMergeList(T,parts.roof,new T.MeshStandardMaterial({vertexColors:true,map:TX.tile,roughness:.7})));
-  g.add(vMergeList(T,parts.door,new T.MeshStandardMaterial({vertexColors:true,map:TX.plank,roughness:.8})));
+  const ZT=typeof vZoneTextures==='function'?vZoneTextures(T):null;
+  const mc=vMergeList(T,parts.c,new T.MeshStandardMaterial(ZT?{vertexColors:true,roughness:.82,map:ZT.plaster,normalMap:ZT.plasterN,normalScale:new T.Vector2(.5,.5)}:{vertexColors:true,roughness:.78}));if(ZT)vBakeAO(mc,.32);g.add(mc);
+  g.add(vMergeList(T,parts.roof,new T.MeshStandardMaterial(ZT?{vertexColors:true,map:TX.tile,normalMap:ZT.tileN,normalScale:new T.Vector2(1.1,1.1),roughness:.62}:{vertexColors:true,map:TX.tile,roughness:.7})));
+  g.add(vMergeList(T,parts.door,new T.MeshStandardMaterial(ZT?{vertexColors:true,map:TX.plank,normalMap:ZT.woodN,normalScale:new T.Vector2(.8,.8),roughness:.75}:{vertexColors:true,map:TX.plank,roughness:.8})));
   const gm=vMergeList(T,parts.glass,new T.MeshStandardMaterial({color:'#bfe6ff',roughness:.15,metalness:.1,emissive:new T.Color(open?'#ffd27a':'#334455'),emissiveIntensity:open?.55:.15}));gm.castShadow=false;g.add(gm);
   return g}
 function vToyRiver(T,sc,P,R){const TX=vToyTextures(T),lite=matchMedia('(pointer:coarse)').matches||(navigator.hardwareConcurrency||8)<6;W3.beau=1;W3.dist=8.4;W3.camH=.42;W3.camY=1.35;
@@ -90,6 +91,7 @@ function vToyRiver(T,sc,P,R){const TX=vToyTextures(T),lite=matchMedia('(pointer:
   vToyHouseCol();
   const blobT=w3ctex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,4,32,32,31);g.addColorStop(0,'rgba(30,40,20,.55)');g.addColorStop(1,'rgba(30,40,20,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
   const blob=new T.Mesh(new T.PlaneGeometry(1.5,1.5).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false}));blob.renderOrder=2;sc.add(blob);P.toyBlob=blob;
+  if(typeof vZoneSetup==='function')try{vZoneSetup(T,sc,P)}catch(e){console.warn('zone',e)}
 }
 /* collision des maisons : plusieurs petits cercles qui suivent la façade au lieu d'un grand cercle (Bobo peut s'approcher de la porte) */
 function vToyHouseCol(){W3.P.forEach(p=>{const i=W3.TR.findIndex(t=>Math.hypot(t[0]-p.hx,t[1]-p.hz)<.2&&t[2]>2.5);if(i<0)return;W3.TR.splice(i,1);[-1.55,0,1.55].forEach(x=>[-1,1].forEach(z=>W3.TR.push([p.hx+x,p.hz+z,1.25])))})}
@@ -102,6 +104,7 @@ function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(
     m.onBeforeCompile=sh=>{sh.uniforms.uW=wind;sh.vertexShader='uniform float uW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wq=modelMatrix*vec4(position,1.);float ss=sin(uW*1.3+wq.x*.3+wq.z*.2)*.5+sin(uW*2.1+wq.z*.5)*.2;transformed.x+=ss*.06*max(position.y,0.);transformed.z+=ss*.03*max(position.y,0.);')};m.needsUpdate=true}),2500);
 }
 function vToyTick(P,t,dt){
+  if(typeof vZoneTick==='function')vZoneTick(P);
   if(P.toyBlob){const g=W3.onG?W3.y:(w3ground?w3ground():0),hh=Math.max(0,W3.y-g);P.toyBlob.position.set(W3.pos[0],g+.04,W3.pos[1]);const s=1/(1+hh*.6);P.toyBlob.scale.set(s,1,s);P.toyBlob.material.opacity=.9*s}
   const M=P.model;if(M&&M.holder){if(!M.bodyB){M.holder.traverse(o=>{if(o.isBone&&o.name==='body')M.bodyB=o});M.bodyB=M.bodyB||-1}
     if(M.bodyB&&M.bodyB!==-1){const k=W3.moving?.008:.022,b=Math.sin(t*2.3);M.bodyB.scale.set(1-b*k*.4,1+b*k,1-b*k*.4)}}
