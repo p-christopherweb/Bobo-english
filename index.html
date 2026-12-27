@@ -692,7 +692,7 @@ textarea.inp{width:min(100%,520px);font:inherit}
 .end .bigstars .on{text-shadow:0 3px 0 #e08a00!important}
 .end h2,.end .lead,.end .xpend,.end .loot{position:relative;z-index:1}
 .vq .ill{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
-@media (orientation:landscape){body.endv .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(30vw,300px);padding:6px 12px 6px 6px!important}
+@media (orientation:landscape){body.endv .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(21.5vw,300px);padding:6px 12px 6px 6px!important}
  body.endv .toast .medal{width:42px;height:42px;font-size:22px}body.endv .toast b{font-size:15px}body.endv .toast small{font-size:12px}}
 
 @supports not (color:light-dark(red,red)){:root{color-scheme:light;--bg:#ffd23f;--panel:#fffaf0;--ink:#1d1a4d;--soft:#6b6490;--line:#f1e3b8;--sky:#d6f1ff;--card:#ffffff;--glass:rgba(255,252,244,.9);--glassb:rgba(255,255,255,.85);--star:transparent;--hill1:#a8e68a;--hill2:#77d36a;--hill3:#52bd55;--cloud:#ffffff}}
@@ -710,7 +710,7 @@ textarea.inp{width:min(100%,520px);font:inherit}
 .panel.pend .bigstars span{color:#d6bf8a}.panel.pend .bigstars .on{color:#ffb300}
 .panel.pend .xpend .xpg{color:#5b2fd6!important}
 /* bilan : confettis derrière le panneau des résultats */
-.panel.pend{position:relative;z-index:12}
+.panel.pend,.panel.pvq{position:relative;z-index:12}
 body.endv .cf,body.endv .flycoin{z-index:8}
 /* bilan : notifications hors des résultats */
 body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
@@ -3862,7 +3862,7 @@ const ILLA={hats:'hat',fishes:'fish',boats:'boat',ducks:'duck',frogs:'frog',ball
 function illFor(s){if(!s)return null;const w=s.toLowerCase().replace(/[^a-z\- ]/g,' ').split(/\s+/).filter(Boolean);const col=w.find(x=>ILLC[x]);if(!col)return null;
   for(let i=w.length-1;i>=0;i--){const n=ILLS[w[i]]?w[i]:ILLA[w[i]];if(n)return `<svg class="ill" viewBox="0 0 100 100" aria-hidden="true" style="width:1em;height:1em;vertical-align:middle;overflow:visible">${ILLS[n](ILLC[col])}</svg>`}return null}
 function vIllu(v){return illFor(v&&v.s)||esc(v&&v.e||'')}
-function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e)}catch(_){}}
+function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e||q)}catch(_){}}
 try{new MutationObserver(creamSync).observe(panel,{childList:true})}catch(_){}
 function webInfo(){const m=navigator.userAgent.match(/Chrome\/(\d+)/);const sup=(f)=>{try{return f()}catch(_){return false}};
   const hs=sup(()=>CSS.supports('selector(:has(a))')),ld=sup(()=>CSS.supports('color','light-dark(red,red)'));

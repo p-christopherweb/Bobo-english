@@ -32,7 +32,7 @@ FB='@supports not (color:light-dark(red,red)){:root{color-scheme:light;'+';'.joi
 CSS=open(os.path.join(H,'act3.css'),encoding='utf-8').read()
 rep("/* 2026.12.27b : boutons du monde 3D", FB+CSS+"\n/* 2026.12.27b : boutons du monde 3D")
 # 3) classes posées par JS (observateur sur le panneau)
-JS=r"""function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e)}catch(_){}}
+JS=r"""function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e||q)}catch(_){}}
 try{new MutationObserver(creamSync).observe(panel,{childList:true})}catch(_){}
 function webInfo(){const m=navigator.userAgent.match(/Chrome\/(\d+)/);const sup=(f)=>{try{return f()}catch(_){return false}};
   const hs=sup(()=>CSS.supports('selector(:has(a))')),ld=sup(()=>CSS.supports('color','light-dark(red,red)'));

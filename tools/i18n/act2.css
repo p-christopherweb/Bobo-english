@@ -9,5 +9,5 @@
 .end .bigstars .on{text-shadow:0 3px 0 #e08a00!important}
 .end h2,.end .lead,.end .xpend,.end .loot{position:relative;z-index:1}
 .vq .ill{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
-@media (orientation:landscape){body:has(.panel .end) .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(30vw,300px);padding:6px 12px 6px 6px!important}
+@media (orientation:landscape){body:has(.panel .end) .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(21.5vw,300px);padding:6px 12px 6px 6px!important}
  body:has(.panel .end) .toast .medal{width:42px;height:42px;font-size:22px}body:has(.panel .end) .toast b{font-size:15px}body:has(.panel .end) .toast small{font-size:12px}}

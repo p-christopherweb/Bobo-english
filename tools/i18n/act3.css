@@ -12,7 +12,7 @@
 .panel.pend .bigstars span{color:#d6bf8a}.panel.pend .bigstars .on{color:#ffb300}
 .panel.pend .xpend .xpg{color:#5b2fd6!important}
 /* bilan : confettis derrière le panneau des résultats */
-.panel.pend{position:relative;z-index:12}
+.panel.pend,.panel.pvq{position:relative;z-index:12}
 body.endv .cf,body.endv .flycoin{z-index:8}
 /* bilan : notifications hors des résultats */
 body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
