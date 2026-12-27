@@ -15,7 +15,7 @@ def rep(x, y, n=1):
         sys.exit(f'pre2 : {c} occurrence(s) au lieu de {n} : {x[:90]}')
     s = s.replace(x, y)
 
-rep("const APPV='2026.12.15'", "const APPV='2026.12.26c'")
+rep("const APPV='2026.12.15'", "const APPV='2026.12.27'")
 
 # C7 — retours en anglais seul : aide dans la langue de départ (comme les autres boutons du jeu)
 n_home = len(re.findall(r'← Home</button>', s)); rep('← Home</button>', '← Home<small class="frs">Accueil</small></button>', n_home)
@@ -231,6 +231,17 @@ rep("else{P.petPlay(c,W3.y>.3?'gesture-positive':'idle')}h.position.y=W3.y>.2?W3
 # 2026.12.26c : ouverture des mémoires de sons/images plus robuste au tout premier démarrage
 rep("r.onupgradeneeded=()=>r.result.createObjectStore('a');", "r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('a'))r.result.createObjectStore('a')}catch(e){}};")
 rep("r.onupgradeneeded=()=>r.result.createObjectStore('f');", "r.onupgradeneeded=()=>{try{if(!r.result.objectStoreNames.contains('f'))r.result.createObjectStore('f')}catch(e){}};")
+
+# 2026.12.27 : pilote « beaux graphismes » dans le monde de la rivière (lumière, ciel, eau, herbe, ponts en planches, vie)
+BEAU=open('/tmp/i18n/beau.js',encoding='utf-8').read()
+rep("function vWorld(T,sc,P,TH,R,st){", BEAU+"function vWorld(T,sc,P,TH,R,st){")
+rep("W3.PLAT.push({x,z,hw,hd,top,rp});const L=Math.hypot(rp,top),an=Math.atan2(top,rp);[-1,1].forEach(", "W3.PLAT.push({x,z,hw,hd,top,rp});if(!col)return;const L=Math.hypot(rp,top),an=Math.atan2(top,rp);[-1,1].forEach(")
+rep("[-36,-6,18,48].forEach(x=>{const g=new T.Group(),c=rivZ(x);const d=new T.Mesh(new T.BoxGeometry(3,.3,14),M('#b5651d'));d.position.y=.8;g.add(d);[-1.4,1.4].forEach(xx=>{const r=new T.Mesh(new T.BoxGeometry(.15,.15,14),M('#6c4423'));r.position.set(xx,1.6,0);g.add(r);for(let z=-6.5;z<=6.6;z+=1.6){const p2=new T.Mesh(new T.BoxGeometry(.15,.9,.15),M('#6c4423'));p2.position.set(xx,1.15,z);g.add(p2)}});\n      g.position.set(x,0,c);g.rotation.y=Math.atan2(Math.cos(x/15)*7/15,1)*0;w3shadow(g);sc.add(g);plat(x,c,1.5,7,.95,2.2,'#b5651d')});",
+    "[-36,-6,18,48].forEach(x=>{const c=rivZ(x),g=vBeauBridge(T,M,R,x,c);w3shadow(g);sc.add(g);plat(x,c,1.5,7,.95,2.2,null)});")
+rep("W3.P.forEach(p=>{const s=Math.sign(p.hz-rivZ(p.hx)),dk=new T.Group();const d=new T.Mesh(new T.BoxGeometry(2.4,.2,6),M('#a0522d'));d.position.y=.4;dk.add(d);for(let j=0;j<4;j++)[-1.1,1.1].forEach(xx=>{const pl=new T.Mesh(new T.CylinderGeometry(.12,.12,1.2),M('#6c4423'));pl.position.set(xx,.1,-2.6+j*1.75);dk.add(pl)});\n      dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk);plat(p.x,p.z-s*4.2,1.2,3,.5,1,'#a0522d')});",
+    "W3.P.forEach(p=>{const s=Math.sign(p.hz-rivZ(p.hx)),dk=vBeauDock(T,M,R);\n      dk.position.set(p.x,0,p.z-s*4.2);w3shadow(dk);sc.add(dk);plat(p.x,p.z-s*4.2,1.2,3,.5,1,null)});")
+rep("f:u=>{const x=((u%180)+180)%180-90;return[x,0,rivZ(x)+off]}})})}", "f:u=>{const x=((u%180)+180)%180-90;return[x,0,rivZ(x)+off]}})});try{vBeauRiver(T,sc,P,R)}catch(e){console.warn('beau',e)}}")
+rep("function vPathTick(P,dt,t){", "function vPathTick(P,dt,t){if(P.beau)try{P.beau(t,dt)}catch(e){P.beau=null;console.warn('beau',e)}")
 
 s = s.replace('<!--DICT-->', DICT, 1)
 open(out, 'w', encoding='utf-8').write(s)
