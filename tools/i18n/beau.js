@@ -8,9 +8,9 @@ function vMerge(T,g){ /* fusionne toutes les pièces d'un groupe en un seul obje
   const out=new T.Group();out.position.copy(g.position);out.rotation.copy(g.rotation);out.add(m);return out}
 function vBeauPlanks(T,M,g,w,len,y,col,R,dark){ /* planches individuelles, couleur et hauteur légèrement variées */
   const n=Math.max(2,Math.round(len/.5)),pw=len/n-.05,base=new T.Color(col);
-  for(let i=0;i<n;i++){const c=base.clone().offsetHSL((R()-.5)*.02,(R()-.5)*.08,(R()-.5)*.09),p=new T.Mesh(new T.BoxGeometry(w+(R()-.5)*.12,.14,pw),M('#'+c.getHexString(),{roughness:.85}));
+  for(let i=0;i<n;i++){const c=base.clone().offsetHSL((R()-.5)*.02,(R()-.5)*.08,(R()-.5)*.09),p=new T.Mesh(vRBox(T,w+(R()-.5)*.12,.14,pw,.06,.045),M('#'+c.getHexString(),{roughness:.85}));
     p.position.set((R()-.5)*.05,y+(R()-.5)*.025,-len/2+(i+.5)*len/n);p.rotation.y=(R()-.5)*.03;p.castShadow=p.receiveShadow=true;g.add(p)}
-  [-1,1].forEach(s=>{const b=new T.Mesh(new T.BoxGeometry(.22,.26,len),M(dark));b.position.set(s*(w/2-.08),y-.17,0);b.castShadow=true;g.add(b)})}
+  [-1,1].forEach(s=>{const b=new T.Mesh(vRBox(T,.22,.26,len,.09,.07),M(dark));b.position.set(s*(w/2-.08),y-.17,0);b.castShadow=true;g.add(b)})}
 function vBeauBridge(T,M,R,x,c){const g=new T.Group(),wood='#c98a4b',dark='#6b4426',L=14;
   vBeauPlanks(T,M,g,3,L,.88,wood,R,dark);
   [-1.45,1.45].forEach(xx=>{for(let z=-6.6;z<=6.61;z+=2.2){const p=new T.Mesh(new T.CylinderGeometry(.11,.13,1.05,12),M(dark));p.position.set(xx,1.36,z);p.castShadow=true;g.add(p);
@@ -57,10 +57,10 @@ function vBeauRiver(T,sc,P,R){
     const pos=[],col=[];for(let b=0;b<5;b++){const a=b/5*6.283+R(),hgt=.5+R()*.35,w=.055,dx=Math.cos(a)*.06,dz=Math.sin(a)*.06,tx=Math.cos(a)*.13,tz=Math.sin(a)*.13;
       pos.push(dx-w*Math.sin(a),0,dz+w*Math.cos(a), dx+w*Math.sin(a),0,dz-w*Math.cos(a), tx,hgt,tz);col.push(.12,.30,.07, .12,.30,.07, .36,.62,.18)}
     const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.computeVertexNormals();
-    const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});sway(m,'.9');const N=lite?2500:6000,im=new T.InstancedMesh(g,m,N),d=new T.Object3D();let k=0;
+    const m=new T.MeshLambertMaterial({vertexColors:true,side:T.DoubleSide});sway(m,'.9');const N=W3.beau?(lite?1000:2400):(lite?2500:6000),im=new T.InstancedMesh(g,m,N),d=new T.Object3D();let k=0;
     for(let t=0;t<N*3&&k<N;t++){const x=(R()-.5)*2*ISL,z=(R()-.5)*2*ISL;if(!ok(x,z,0))continue;d.position.set(x,0,z);d.rotation.y=R()*6.28;const s=.7+R()*.9;d.scale.set(s,s*(.8+R()*.6),s);d.updateMatrix();im.setMatrixAt(k++,d.matrix)}
     im.count=k;im.receiveShadow=true;sc.add(im)}
-  if(!OFF.grass){ /* fleurs : tige + corolle colorée */
+  if(!OFF.grass&&!W3.beau){ /* fleurs : tige + corolle colorée */
     const FC=['#ff6b9a','#ffd43b','#ffffff','#b197fc','#ff922b'],N=lite?260:600;
     const head=new T.InstancedMesh(new T.SphereGeometry(.09,8,6),new T.MeshLambertMaterial({}),N),stem=new T.InstancedMesh(new T.CylinderGeometry(.012,.012,.32,4).translate(0,.16,0),new T.MeshLambertMaterial({color:'#3f8a2c'}),N);sway(stem.material,'.8');
     const d=new T.Object3D(),cc=new T.Color();let k=0;for(let t=0;t<N*4&&k<N;t++){const x=(R()-.5)*2*ISL,z=(R()-.5)*2*ISL;if(!ok(x,z,.5))continue;const s=.8+R()*.6;

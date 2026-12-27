@@ -87,16 +87,19 @@ function vToyRiver(T,sc,P,R){const TX=vToyTextures(T),lite=matchMedia('(pointer:
   if(W3.npcPos)W3.npcPos.forEach(q=>{for(let k=0;k<8&&([-36,-6,18,48].some(b=>Math.abs(b-q[0])<2.6&&Math.abs(q[1]-rivZ(q[0]))<11)||onPath(q[0],q[1],.3));k++){q[0]+=2.2;q[1]=rivZ(q[0])+Math.sign(q[1]-rivZ(q[0])||1)*Math.max(13.2,Math.abs(q[1]-rivZ(q[0])))}});
   const comps=[];W3.P.forEach(p=>{const s=Math.sign(p.hz-rivZ(p.hx));[-1,1].forEach(side=>{const x=p.hx+side*3.9,z=p.hz-s*1.0;comps.push([x,z,side*s])})});
   comps.forEach(([x,z])=>W3.TR.push([x,z,.7]));
+  if(W3.DEC){const RR=rng(17);for(let i=W3.DEC.length-1;i>=0;i--){if(/Grass|Fern|Clover|Plant/.test(W3.DEC[i].m)&&RR()<.65)W3.DEC.splice(i,1)}}
   P.toyComps=comps;
   vToyHouseCol();
   const blobT=w3ctex(64,64,(x,w,h)=>{const g=x.createRadialGradient(32,32,4,32,32,31);g.addColorStop(0,'rgba(30,40,20,.55)');g.addColorStop(1,'rgba(30,40,20,0)');x.fillStyle=g;x.fillRect(0,0,w,h)});
   const blob=new T.Mesh(new T.PlaneGeometry(1.5,1.5).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:blobT,transparent:true,depthWrite:false}));blob.renderOrder=2;sc.add(blob);P.toyBlob=blob;
   if(typeof vZoneSetup==='function')try{vZoneSetup(T,sc,P)}catch(e){console.warn('zone',e)}
+  if(typeof vZoneMassifs==='function')try{vZoneMassifs(T,sc,P,R)}catch(e){console.warn('massifs',e)}
 }
 /* collision des maisons : plusieurs petits cercles qui suivent la façade au lieu d'un grand cercle (Bobo peut s'approcher de la porte) */
 function vToyHouseCol(){W3.P.forEach(p=>{const i=W3.TR.findIndex(t=>Math.hypot(t[0]-p.hx,t[1]-p.hz)<.2&&t[2]>2.5);if(i<0)return;W3.TR.splice(i,1);[-1.55,0,1.55].forEach(x=>[-1,1].forEach(z=>W3.TR.push([p.hx+x,p.hz+z,1.25])))})}
 function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(n).then(gl=>{if(!W3||W3.pro!==P)return null;const o=(gl.scene||gl).clone(true);w3fit(T,o,h);const g=new T.Group();g.add(o);g.position.set(x,0,z);g.rotation.y=ry||0;w3shadow(g);sc.add(g);return {g,gl,o}}).catch(()=>null);
   (P.toyComps||[]).forEach(([x,z,sd],i)=>{put('Bush_Common_Flowers',x,z,1.1,R()*6);put(['Flower_3_Group','Flower_4_Group'][i%2],x+sd*.9,z+.6,.55,R()*6);put('Rock_Medium_'+(1+i%3),x-sd*.7,z-.5,.45,R()*6)});
+  if(typeof vZoneMassifAssets==='function')vZoneMassifAssets(T,sc,P,R,put);
   P.toyPets=[];const spots=[[-30,'pet_bunny'],[6,'pet_chick'],[30,'pet_bunny'],[-14,'pet_chick'],[20,'pet_cat']];
   spots.forEach(([x0,n],i)=>{const s=i%2?-1:1,z0=rivZ(x0)+s*13.5;put(n,x0,z0,.55,R()*6).then(r=>{if(!r)return;const mx=new T.AnimationMixer(r.o),cl=r.gl.animations||[],A={};['idle','walk'].forEach(k=>{const c=cl.find(a=>a.name===k);if(c)A[k]=mx.clipAction(c)});if(A.idle)A.idle.play();
     P.toyPets.push({g:r.g,mx,A,cur:'idle',home:[x0,z0],tg:null,wait:1+R()*3,s})})});

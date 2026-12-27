@@ -38,9 +38,34 @@ function vZoneBobo(P){const M=P.model,T=P.T;if(!M||M.zoneMat||!M.holder)return;M
   const m=new T.MeshPhysicalMaterial({map:old.map,roughness:.72,metalness:0,sheen:1,sheenRoughness:.55,sheenColor:new T.Color('#ffe7cf'),side:old.side});if(m.map){m.map.anisotropy=8;m.map.needsUpdate=true}o.material=m})}
 function vZoneSetup(T,sc,P){const R=P.R||W3.pro.R;
   R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=.72;
-  if(P.sun){P.sun.color.set('#ffe6c4');P.sun.intensity=2.6;const c=P.sun.shadow.camera;c.left=-18;c.right=18;c.top=18;c.bottom=-18;c.updateProjectionMatrix();P.sun.shadow.bias=-.0004;P.sun.shadow.normalBias=.03}
-  sc.children.forEach(o=>{if(o.isHemisphereLight){o.color.set('#e8f2ff');o.groundColor.set('#8fbf6e');o.intensity=.95}});
+  if(P.sun){P.sun.color.set('#ffe6c4');P.sun.intensity=1.85;const c=P.sun.shadow.camera;c.left=-18;c.right=18;c.top=18;c.bottom=-18;c.updateProjectionMatrix();P.sun.shadow.bias=-.0004;P.sun.shadow.normalBias=.03}
+  sc.children.forEach(o=>{if(o.isHemisphereLight){o.color.set('#e8f2ff');o.groundColor.set('#9cc77c');o.intensity=1.15}});
   const rim=new T.DirectionalLight('#fff4e2',1.1);sc.add(rim,rim.target);P.zoneRim=rim;
-  const fill=new T.DirectionalLight('#cfe3ff',.35);fill.position.set(30,25,40);sc.add(fill)}
-function vZoneTick(P){if(P.zoneRim&&P.cam){const r=P.zoneRim,cx=P.cam.position.x,cz=P.cam.position.z,bx=W3.pos[0],bz=W3.pos[1],dx=bx-cx,dz=bz-cz,d=Math.hypot(dx,dz)||1;r.position.set(bx+dx/d*12,7,bz+dz/d*12);r.target.position.set(bx,1,bz)}
+  const fill=new T.DirectionalLight('#cfe3ff',.35);fill.position.set(30,25,40);sc.add(fill);
+  /* lumière douce dans le même axe que le soleil, sans ombre : les ombres restent lisibles mais ne sont plus noires */
+  const soft=new T.DirectionalLight('#fff1dc',.8);sc.add(soft,soft.target);P.zoneSoft=soft;
+  try{vZoneGround(T,sc)}catch(e){console.warn('sol',e)}try{vZoneBanks(T,sc,P)}catch(e){console.warn('berges',e)}}
+function vZoneTick(P){if(P.zoneSoft&&P.sun){P.zoneSoft.position.copy(P.sun.position);P.zoneSoft.target.position.copy(P.sun.target.position)}if(P.zoneRim&&P.cam){const r=P.zoneRim,cx=P.cam.position.x,cz=P.cam.position.z,bx=W3.pos[0],bz=W3.pos[1],dx=bx-cx,dz=bz-cz,d=Math.hypot(dx,dz)||1;r.position.set(bx+dx/d*12,7,bz+dz/d*12);r.target.position.set(bx,1,bz)}
   if(P.model&&!P.model.zoneMat)vZoneBobo(P)}
+/* ---- 2026.12.27d : ombres adoucies, sol moins moucheté, berges arrondies, massifs ---- */
+function vZoneGround(T,sc){const R=rng(33),c=document.createElement('canvas');c.width=c.height=512;const x=c.getContext('2d');x.fillStyle='#8fd16c';x.fillRect(0,0,512,512);
+  for(let i=0;i<70;i++){const r=40+R()*90,X=R()*512,Y=R()*512,g=x.createRadialGradient(X,Y,0,X,Y,r),col=R()<.5?'120,190,90':'165,220,120';g.addColorStop(0,`rgba(${col},.22)`);g.addColorStop(1,`rgba(${col},0)`);x.fillStyle=g;x.fillRect(X-r,Y-r,2*r,2*r)}
+  for(let i=0;i<1400;i++){x.fillStyle=R()<.5?'rgba(95,160,70,.10)':'rgba(190,235,150,.10)';x.fillRect(R()*512,R()*512,1+R()*2,2+R()*3)}
+  const t=new T.CanvasTexture(c);t.colorSpace=T.SRGBColorSpace;t.wrapS=t.wrapT=T.RepeatWrapping;t.repeat.set(9,9);t.anisotropy=4;
+  sc.children.forEach(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='CylinderGeometry'&&o.geometry.parameters&&o.geometry.parameters.radiusTop>40&&o.material&&o.material.map){o.material.map=t;o.material.needsUpdate=true}})}
+function vZoneBanks(T,sc,P){if(P.bankA)P.bankA.visible=false;if(P.bankB)P.bankB.visible=false;const N=vNoise2();
+  const prof=[[4.85,.0,'#a99568'],[5.25,.05,'#bba67a'],[5.7,.095,'#d9c597'],[6.3,.105,'#e4d2a4'],[6.95,.08,'#e6d6ac'],[7.45,.045,'#cbd49a'],[7.95,.02,'#9fd078']].map(([o,y,c])=>[o,y,new T.Color(c)]);
+  [-1,1].forEach(s=>{const pos=[],col=[],idx=[],seg=230,K=prof.length;for(let i=0;i<=seg;i++){const x=-95+i*190/seg,cz=rivZ(x),j=N(x*.18,s*3,.5)*.35,dz=Math.cos(x/15)*7/15,nl=1/Math.hypot(1,dz);
+      prof.forEach(([o,y,c],k)=>{const oo=o+(k>0&&k<K-1?j:0)+(k===K-1?j*1.4:0);pos.push(x-s*dz*nl*oo*0,y,cz+s*oo*nl);const v=1+N(x*.6,k,s)*.06;col.push(c.r*v,c.g*v,c.b*v)});
+      if(i<seg)for(let k=0;k<K-1;k++){const a=i*K+k,b=a+K;if(s<0)idx.push(a,b,a+1,a+1,b,b+1);else idx.push(a,a+1,b,a+1,b+1,b)}}
+    const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(pos,3));g.setAttribute('color',new T.Float32BufferAttribute(col,3));g.setIndex(idx);g.computeVertexNormals();
+    const m=new T.Mesh(g,new T.MeshStandardMaterial({vertexColors:true,roughness:1}));m.receiveShadow=true;sc.add(m)})}
+function vZoneMassifs(T,sc,P,R){const out=[],br=[-36,-6,18,48];
+  for(let side=-1;side<=1;side+=2)for(let x=-84;x<=84;x+=11){const xx=x+(R()-.5)*5,off=13.2+R()*2.2,z=rivZ(xx)+side*off;
+    if(Math.hypot(xx,z)>ISL-4||br.some(b=>Math.abs(b-xx)<3.5)||W3.P.some(p=>Math.abs(p.hx-xx)<6&&Math.abs(p.hz-z)<6.5)||(W3.onPath&&W3.onPath(xx,z,1.2))||W3.TR.some(t=>Math.hypot(t[0]-xx,t[1]-z)<(t[2]||1)+1.4)||(W3.npcPos||[]).some(q=>Math.hypot(q[0]-xx,q[1]-z)<3))continue;
+    out.push([xx,z,R()*6.28])}
+  const soil=new T.MeshStandardMaterial({color:'#7c9a52',roughness:1}),hd=new T.Object3D(),FC=['#ff7aa8','#ffd43b','#ffffff','#b197fc','#ff922b'],heads=new T.InstancedMesh(new T.SphereGeometry(.11,8,6),new T.MeshStandardMaterial({roughness:.6}),out.length*10),cc=new T.Color();let k=0;
+  out.forEach(([x,z,a],i)=>{const m=new T.Mesh(new T.SphereGeometry(1.35,20,10,0,6.283,0,1.2),soil);m.scale.set(1,.16,.8);m.rotation.y=a;m.position.set(x,-.03,z);m.receiveShadow=true;sc.add(m);W3.TR.push([x,z,.75]);
+    for(let j=0;j<10;j++){const r=.45+R()*.6,an=R()*6.28;hd.position.set(x+Math.cos(an)*r,.32+R()*.12,z+Math.sin(an)*r*.8);hd.updateMatrix();heads.setMatrixAt(k,hd.matrix);heads.setColorAt(k,cc.set(FC[(i+j)%FC.length]));k++}});
+  heads.count=k;sc.add(heads);P.zoneMassifs=out}
+function vZoneMassifAssets(T,sc,P,R,put){(P.zoneMassifs||[]).forEach(([x,z,a],i)=>{put('Bush_Common_Flowers',x,z,1.15,a);put(['Flower_3_Group','Flower_4_Group'][i%2],x+Math.cos(a)*.95,z+Math.sin(a)*.7,.6,a);put(['Flower_4_Group','Flower_3_Group'][i%2],x-Math.cos(a)*.9,z-Math.sin(a)*.6,.55,a+1);if(i%2)put('Rock_Medium_'+(1+i%3),x+Math.sin(a)*.9,z-Math.cos(a)*.7,.4,a)})}
