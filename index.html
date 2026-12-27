@@ -643,23 +643,23 @@ textarea.inp{width:min(100%,520px);font:inherit}
 .vq .ch.ok,.wch .ch.ok{color:#14532d!important}.vq .ch.no{color:#5c1a1a!important}
 .vq .blank{color:#0f8580;border-bottom-color:#17b3ac}
 /* identité : panneau crème, choix crème bordés, touches turquoise et dorées */
-.panel:has(.vq),.panel:has(.end){background:#fffaf0!important;border:2px solid #f3e2bf!important}
+.panel.pvq,.panel.pend{background:#fffaf0!important;border:2px solid #f3e2bf!important}
 .vq .ch{background:#fffdf7!important;border:2px solid #f0dcb4!important;box-shadow:0 5px 0 #ead2a2!important}
 .vq .ch:not(:disabled):active{border-color:#17b3ac!important}
 .vq .ch.ok{background:#e3f8e8!important;border-color:#2f9e44!important}
 .vq .btn.ghost{--b:#17b3ac;--bd:#0f8580}
 .vq .choices.wch{flex:0 0 auto!important;align-items:center;max-width:620px;margin:0 auto;width:100%}.vq .choices.wch .ch{min-height:64px!important}
-.panel:has(.vq) .back,.panel:has(.end) .back{background:#fff7e8!important;border:2px solid #f0d9b0;color:#9a5212!important}
-.panel:has(.vq) .score{background:#fff1c7;border:2px solid #f3d27a;border-radius:999px;padding:2px 12px;color:#7a5200}
+.panel.pvq .back,.panel.pend .back{background:#fff7e8!important;border:2px solid #f0d9b0;color:#9a5212!important}
+.panel.pvq .score{background:#fff1c7;border:2px solid #f3d27a;border-radius:999px;padding:2px 12px;color:#7a5200}
 .end .btn{--b:#f6b93b;--bd:#d18e0c;color:#3b2a00!important;text-shadow:none!important}.end .btn.blue{--b:#17b3ac;--bd:#0f8580;color:#fff!important}
 /* téléphone en paysage : tout reste visible, barres système comprises */
 @media (orientation:landscape) and (max-height:540px){
  main{padding-left:max(10px,env(safe-area-inset-left))!important;padding-right:max(10px,env(safe-area-inset-right))!important;padding-bottom:max(6px,env(safe-area-inset-bottom))!important;gap:10px!important}
- main:has(.vq),main:has(.end){grid-template-columns:minmax(0,.5fr) minmax(0,1.7fr)!important}
+ main.mvq,main.mend{grid-template-columns:minmax(0,.5fr) minmax(0,1.7fr)!important}
  header{margin:4px max(10px,env(safe-area-inset-right)) 6px max(10px,env(safe-area-inset-left))!important;padding:3px 10px!important}
- .panel:has(.vq){min-height:0!important;max-height:calc(100dvh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:8px 14px!important;gap:4px!important;border-radius:22px!important}
- .panel:has(.end){min-height:0!important;max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:8px 14px!important;gap:4px!important;border-radius:22px!important}
- .panel:has(.vq) .top{gap:6px}.panel:has(.vq) .back{min-height:34px;padding:2px 12px;font-size:15px}
+ .panel.pvq{min-height:0!important;max-height:calc(100dvh - 10px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:8px 14px!important;gap:4px!important;border-radius:22px!important}
+ .panel.pend{min-height:0!important;max-height:calc(100dvh - 74px - env(safe-area-inset-top) - env(safe-area-inset-bottom));overflow-y:auto;padding:8px 14px!important;gap:4px!important;border-radius:22px!important}
+ .panel.pvq .top{gap:6px}.panel.pvq .back{min-height:34px;padding:2px 12px;font-size:15px}
  .vq{gap:3px!important;padding:2px!important}
  .vq .sph{font-size:13px}.vq h3{font-size:19px!important;margin:0!important;line-height:1.15}.vq h3 small{display:inline;margin-left:6px;font-size:12px}
  .vq .emo{font-size:min(44px,11dvh)!important;line-height:1.05}
@@ -682,18 +682,46 @@ textarea.inp{width:min(100%,520px);font:inherit}
 }
 
 /* 2026.12.27g : panneaux crème → texte bleu nuit partout (thème clair ou sombre), effets du bilan réduits, notifications hors des résultats */
-.panel:has(.vq),.panel:has(.end){--ink:#1d1a4d;--soft:#4a4470;--card:#ffffff;--line:#ecd9ad;--bg:#fff4dc;--panel:#fffaf0;color:#1d1a4d!important;color-scheme:light}
-.panel:has(.vq) :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.ask,.sent,.score,.sph,.phr,.enc),.panel:has(.end) :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.enc){color:inherit}
-.panel:has(.vq) .frs,.panel:has(.end) .frs,.panel:has(.vq) .tip,.panel:has(.end) .lead{color:#4a4470!important}
-.panel:has(.vq) .sph b{color:#1d1a4d!important}
-.panel:has(.vq) .btn .frs,.panel:has(.end) .btn .frs,.panel:has(.vq) .btn small,.panel:has(.end) .btn small{color:inherit!important;opacity:.92}
+.panel.pvq,.panel.pend{--ink:#1d1a4d;--soft:#4a4470;--card:#ffffff;--line:#ecd9ad;--bg:#fff4dc;--panel:#fffaf0;color:#1d1a4d!important;color-scheme:light}
+.panel.pvq :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.ask,.sent,.score,.sph,.phr,.enc),.panel.pend :is(h1,h2,h3,p,small,b,span,.frs,.lead,.tip,.enc){color:inherit}
+.panel.pvq .frs,.panel.pend .frs,.panel.pvq .tip,.panel.pend .lead{color:#4a4470!important}
+.panel.pvq .sph b{color:#1d1a4d!important}
+.panel.pvq .btn .frs,.panel.pend .btn .frs,.panel.pvq .btn small,.panel.pend .btn small{color:inherit!important;opacity:.92}
 .vq .btn.ghost{--b:#0e9089!important;--bd:#0a6d68!important}.end .btn.blue{--b:#0e9089!important;--bd:#0a6d68!important}.vq .btn:not(.ghost):not(.blue):not(.green){--b:#e2405b;--bd:#b52a43}
 .end .rays{opacity:.28!important;width:300px!important;height:300px!important;margin:-150px 0 0 -150px!important;top:56px!important}
 .end .bigstars .on{text-shadow:0 3px 0 #e08a00!important}
 .end h2,.end .lead,.end .xpend,.end .loot{position:relative;z-index:1}
 .vq .ill{filter:drop-shadow(0 3px 0 rgba(0,0,0,.12))}
-@media (orientation:landscape){body:has(.panel .end) .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(30vw,300px);padding:6px 12px 6px 6px!important}
- body:has(.panel .end) .toast .medal{width:42px;height:42px;font-size:22px}body:has(.panel .end) .toast b{font-size:15px}body:has(.panel .end) .toast small{font-size:12px}}
+@media (orientation:landscape){body.endv .toast{right:auto!important;left:max(12px,env(safe-area-inset-left))!important;top:auto!important;bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--ti,0)*74px)!important;max-width:min(30vw,300px);padding:6px 12px 6px 6px!important}
+ body.endv .toast .medal{width:42px;height:42px;font-size:22px}body.endv .toast b{font-size:15px}body.endv .toast small{font-size:12px}}
+
+@supports not (color:light-dark(red,red)){:root{color-scheme:light;--bg:#ffd23f;--panel:#fffaf0;--ink:#1d1a4d;--soft:#6b6490;--line:#f1e3b8;--sky:#d6f1ff;--card:#ffffff;--glass:rgba(255,252,244,.9);--glassb:rgba(255,255,255,.85);--star:transparent;--hill1:#a8e68a;--hill2:#77d36a;--hill3:#52bd55;--cloud:#ffffff}}
+/* 2026.12.27h : panneaux crème sans dépendre de :has() ni de light-dark() (WebView Android plus anciennes) */
+.panel.pvq,.panel.pend{background:#fffaf0!important;color:#1d1a4d!important;color-scheme:light;--ink:#1d1a4d;--soft:#4a4470;--card:#ffffff;--line:#ecd9ad;--bg:#fff4dc;--panel:#fffaf0;--glass:rgba(255,252,244,.9);--blue:#2457d6}
+.panel.pvq :is(h1,h2,h3,h4,p,li,label,.ask,.sent,.phr,.sph b,.heard,.score),.panel.pend :is(h1,h2,h3,h4,p,li,label,.xpend,.lootc b,.neww b,.eprog){color:#1d1a4d!important}
+.panel.pvq :is(.frs,.tip,.heard),.panel.pend :is(.frs,.lead,.neww small,.eprog small){color:#4a4470!important;opacity:1!important}
+.panel.pend .enc{color:#2457d6!important}
+.panel.pvq .score{color:#7a5200!important}
+.panel.pvq .btn,.panel.pend .btn{color:#ffffff!important}
+.panel.pvq .btn .frs,.panel.pend .btn .frs,.panel.pvq .btn small,.panel.pend .btn small{color:inherit!important;opacity:.92!important}
+.panel.pvq .back,.panel.pend .back{color:#9a5212!important}.panel.pvq .back .frs,.panel.pend .back .frs{color:#9a5212!important}
+.panel.pvq .link{color:#2457d6!important}
+.panel.pvq .ch.vpic,.panel.pvq .ch.word{background:#ffffff}
+.panel.pend .bigstars span{color:#d6bf8a}.panel.pend .bigstars .on{color:#ffb300}
+.panel.pend .xpend .xpg{color:#5b2fd6!important}
+/* bilan : confettis derrière le panneau des résultats */
+.panel.pend{position:relative;z-index:12}
+body.endv .cf,body.endv .flycoin{z-index:8}
+/* bilan : notifications hors des résultats */
+body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
+@media (orientation:portrait){body.endv .toast{right:auto!important;left:8px!important;top:calc(8px + var(--ti,0)*62px)!important;max-width:min(58vw,260px);padding:5px 10px 5px 5px!important;transform-origin:left top}
+ body.endv .toast .medal{width:38px;height:38px;font-size:20px}body.endv .toast b{font-size:14px}body.endv .toast small{font-size:11px}}
+/* espace parents : version bien visible */
+.verbadge{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-.3em 0 .5em;padding:6px 12px;border-radius:999px;background:#1d1a4d;color:#fff;font-size:15px;font-weight:700}
+.verbadge b{color:#ffd23f}.verbadge small{font-weight:600;opacity:.85;font-size:12px}
+
+/* mot mis en évidence dans les questions : corail plus foncé sur fond clair */
+.ask b{color:#c8243f}@supports (color:light-dark(red,red)){.ask b{color:light-dark(#c8243f,#ff8597)}}.panel.pvq .ask b,.panel.pend .ask b{color:#c8243f!important}
 
 /* 2026.12.27b : boutons du monde 3D harmonisés (fond crème, formes rondes, grandes zones tactiles, marges de sécurité) */
 .w3fsb,.w3jump,.w3pad button{background:#fff7e8!important;border:2px solid #f0d9b0!important;color:#9a5212!important;box-shadow:0 4px 0 #e7c992,0 8px 16px rgba(90,60,20,.18)!important;border-radius:20px!important;transition:transform .08s,box-shadow .08s}
@@ -2069,7 +2097,7 @@ function parent(keep){if(!keep)reset();else noEnter=true;view='parent';document.
     <div><p class="lab">Dernières activités</p><ul class="hist">${hist}</ul>
     <p class="lab">📖 Lecture : <button class="mini" data-nr="${esc(k.id)}">${k.nr||k.age<=5?'🔊 '+esc(k.name)+' ne lit pas encore : Bobo lit les boutons':'📖 '+esc(k.name)+' sait lire (cliquer s’il a besoin qu’on lise les boutons)'}</button></p><p class="lab">Niveaux : ${LVTAB.filter(t=>t[0]>1).map(([n,ic,nm])=>lvOpen(k,n)?`<span class="lvchip">${ic} ${n} ✅</span>`:`<button class="mini" data-lu="${esc(k.id)}|${n}">${ic} ${n} · Débloquer</button>`).join(' ')}</p><p style="margin:.2em 0;font-size:14px">Un niveau s'ouvre quand l'enfant a au moins <b>${passPct()} %</b> à tous les examens du niveau d'avant (${LVTAB.filter(t=>t[0]>1).map(([n])=>`niv. ${n} : ${lvGot(k,n)}/${lvReq(n).length}`).join(' · ')}). Tu peux quand même débloquer un niveau toi-même.</p><p class="lab">${BT('Difficulté : comme un enfant de '+effAge(k)+' ans')}${(BL.id==='zh'?'':' ')+BT((k.lvl||0)>0?'(montée grâce aux examens ou par toi)':(k.lvl||0)<0?'(plus facile)':'(selon son âge)')}</p><p style="margin:.2em 0;font-size:15px">Monte toute seule d’un cran chaque fois que ${esc(k.name)} a 90 % ou plus à un examen.</p><div class="opts"><button class="opt" data-lv="-" data-k="${esc(k.id)}">➖ Plus facile</button><button class="opt${(k.lvl||0)===0?' sel':''}" data-lv="0" data-k="${esc(k.id)}">Selon l’âge</button><button class="opt" data-lv="+" data-k="${esc(k.id)}">➕ Plus difficile</button></div>
     <div class="row" style="justify-content:flex-start"><button class="mini" data-e="${esc(k.id)}">Modifier le profil</button><button class="mini warn" data-d="${esc(k.id)}">Supprimer</button></div></div></div></details>`}).join('');
-  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2><p style="margin:-.4em 0 .6em;font-size:12px;opacity:.55">Version ${APPV} · ${COMMERCIAL?'édition commerciale':'édition famille — gratuite, tout est inclus, aucun achat'}</p>
+  panel.innerHTML=`<div class="top"><button class="back" id="bk">← Quitter l’espace parents</button></div><h2>Espace parents</h2><p class="verbadge">🔖 Version <b>${APPV}</b><small>${webInfo()}</small></p><p style="margin:0 0 .6em;font-size:12px;opacity:.7">${COMMERCIAL?'édition commerciale':'édition famille — gratuite, tout est inclus, aucun achat'}</p>
   ${examParentHTML()}<p class="lab">Les enfants</p>${kidsHtml||'<p class="lead">Aucun profil pour l’instant.</p>'}
   <div class="row" style="justify-content:flex-start;margin:0"><button class="mini" id="add">＋ Ajouter un enfant</button></div>
   <p class="lab">Seuil pour ouvrir le niveau suivant</p><div class="set"><div class="opts">${[80,90,100].map(v=>`<button class="opt${passPct()===v?' sel':''}" data-pass="${v}">${v} %${v===80?' (recommandé)':''}</button>`).join('')}</div><small class="lead" style="font-size:15px">Un seuil plus bas évite qu’un enfant reste bloqué pour une seule question. Les mots ratés restent dans « À réviser ensuite » pour les parents. Les niveaux déjà ouverts restent ouverts. 100 % reste l’objectif de maîtrise : il donne la médaille 💯.</small></div>
@@ -2891,7 +2919,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.27g';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.27h';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3834,6 +3862,11 @@ const ILLA={hats:'hat',fishes:'fish',boats:'boat',ducks:'duck',frogs:'frog',ball
 function illFor(s){if(!s)return null;const w=s.toLowerCase().replace(/[^a-z\- ]/g,' ').split(/\s+/).filter(Boolean);const col=w.find(x=>ILLC[x]);if(!col)return null;
   for(let i=w.length-1;i>=0;i--){const n=ILLS[w[i]]?w[i]:ILLA[w[i]];if(n)return `<svg class="ill" viewBox="0 0 100 100" aria-hidden="true" style="width:1em;height:1em;vertical-align:middle;overflow:visible">${ILLS[n](ILLC[col])}</svg>`}return null}
 function vIllu(v){return illFor(v&&v.s)||esc(v&&v.e||'')}
+function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e)}catch(_){}}
+try{new MutationObserver(creamSync).observe(panel,{childList:true})}catch(_){}
+function webInfo(){const m=navigator.userAgent.match(/Chrome\/(\d+)/);const sup=(f)=>{try{return f()}catch(_){return false}};
+  const hs=sup(()=>CSS.supports('selector(:has(a))')),ld=sup(()=>CSS.supports('color','light-dark(red,red)'));
+  return (m?'moteur Chrome '+m[1]:'moteur web inconnu')+(hs&&ld?'':' · repli couleurs actif')}
 function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5;const pool=shuffle(VS[id]);
   const types=tiny?['listen','pick','listen','say','pick','build']:['listen','pick','build','say','pick','build','say'];
   const Q0=[];const Q=types.map((t,j)=>{let v=pool[j%pool.length];if(t==='build'&&tiny){const sh=pool.find(x=>vWords(x.s).length<=3&&!Q0.includes(x));if(sh)v=sh}Q0.push(v);return{t,v}});let i=0,errs=0;

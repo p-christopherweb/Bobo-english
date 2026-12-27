@@ -1,0 +1,26 @@
+/* 2026.12.27h : panneaux crème sans dépendre de :has() ni de light-dark() (WebView Android plus anciennes) */
+.panel.pvq,.panel.pend{background:#fffaf0!important;color:#1d1a4d!important;color-scheme:light;--ink:#1d1a4d;--soft:#4a4470;--card:#ffffff;--line:#ecd9ad;--bg:#fff4dc;--panel:#fffaf0;--glass:rgba(255,252,244,.9);--blue:#2457d6}
+.panel.pvq :is(h1,h2,h3,h4,p,li,label,.ask,.sent,.phr,.sph b,.heard,.score),.panel.pend :is(h1,h2,h3,h4,p,li,label,.xpend,.lootc b,.neww b,.eprog){color:#1d1a4d!important}
+.panel.pvq :is(.frs,.tip,.heard),.panel.pend :is(.frs,.lead,.neww small,.eprog small){color:#4a4470!important;opacity:1!important}
+.panel.pend .enc{color:#2457d6!important}
+.panel.pvq .score{color:#7a5200!important}
+.panel.pvq .btn,.panel.pend .btn{color:#ffffff!important}
+.panel.pvq .btn .frs,.panel.pend .btn .frs,.panel.pvq .btn small,.panel.pend .btn small{color:inherit!important;opacity:.92!important}
+.panel.pvq .back,.panel.pend .back{color:#9a5212!important}.panel.pvq .back .frs,.panel.pend .back .frs{color:#9a5212!important}
+.panel.pvq .link{color:#2457d6!important}
+.panel.pvq .ch.vpic,.panel.pvq .ch.word{background:#ffffff}
+.panel.pend .bigstars span{color:#d6bf8a}.panel.pend .bigstars .on{color:#ffb300}
+.panel.pend .xpend .xpg{color:#5b2fd6!important}
+/* bilan : confettis derrière le panneau des résultats */
+.panel.pend{position:relative;z-index:12}
+body.endv .cf,body.endv .flycoin{z-index:8}
+/* bilan : notifications hors des résultats */
+body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
+@media (orientation:portrait){body.endv .toast{right:auto!important;left:8px!important;top:calc(8px + var(--ti,0)*62px)!important;max-width:min(58vw,260px);padding:5px 10px 5px 5px!important;transform-origin:left top}
+ body.endv .toast .medal{width:38px;height:38px;font-size:20px}body.endv .toast b{font-size:14px}body.endv .toast small{font-size:11px}}
+/* espace parents : version bien visible */
+.verbadge{display:inline-flex;flex-wrap:wrap;gap:6px;align-items:center;margin:-.3em 0 .5em;padding:6px 12px;border-radius:999px;background:#1d1a4d;color:#fff;font-size:15px;font-weight:700}
+.verbadge b{color:#ffd23f}.verbadge small{font-weight:600;opacity:.85;font-size:12px}
+
+/* mot mis en évidence dans les questions : corail plus foncé sur fond clair */
+.ask b{color:#c8243f}@supports (color:light-dark(red,red)){.ask b{color:light-dark(#c8243f,#ff8597)}}.panel.pvq .ask b,.panel.pend .ask b{color:#c8243f!important}
