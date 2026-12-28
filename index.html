@@ -726,12 +726,14 @@ body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
 /* 2026.12.28a : trou visible dans les phrases à compléter (panneau et bulle de Bobo) */
 .blank.gap:empty{display:inline-block;min-width:3.2em;height:1.05em;border:0;border-bottom:4px solid #0e9089;background:#e6fcf5;border-radius:6px;vertical-align:-.16em;margin:0 .14em}
 .bgap{display:inline-block;width:2.6em;height:.95em;border-bottom:3px solid #0e9089;background:#e6fcf5;border-radius:4px;vertical-align:-.14em;margin:0 .12em}
-.gapok{color:#0a6d68!important;background:#d3f9d8;border-radius:6px;padding:0 .18em}
+.gapok{color:#0a6d68!important;background:#d3f9d8;border-radius:6px;padding:0 .18em;font-weight:900}
 /* scènes de position */
 .ill.prep{filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
-.vq .emo>.ill.prep,.exq .emo>.ill.prep,.qbig>.ill.prep{width:2.1em!important;height:1.3em!important}
-@media (orientation:landscape) and (max-height:540px){.vq .emo>.ill.prep,.exq .emo>.ill.prep{width:min(2.3em,22.6dvh)!important;height:min(1.42em,14dvh)!important}}
-.ch.vpic .ill.prep{width:1.5em!important;height:.94em!important}
+.vq .emo>.ill.prep,.exq .emo>.ill.prep,.qbig>.ill.prep{width:2.6em!important;height:1.62em!important}
+@media (orientation:landscape) and (max-height:540px){.vq .emo>.ill.prep,.exq .emo>.ill.prep{width:min(3em,30dvh)!important;height:min(1.9em,19dvh)!important}}
+.vq .emo.sm>.ill.prep{width:2.1em!important;height:1.3em!important}
+@media (orientation:landscape) and (max-height:540px){.vq .emo.sm>.ill.prep{width:min(2.2em,21dvh)!important;height:min(1.36em,13dvh)!important}}
+.ch.vpic .ill.prep{width:2.3em!important;height:1.44em!important}
 /* notifications compactes pendant les exercices et le bilan */
 .toast.mini{padding:4px 12px 4px 4px!important;gap:8px!important;border-radius:14px!important;min-height:0;height:40px;box-shadow:0 6px 16px rgba(25,30,80,.22)!important;animation:tinm .35s ease-out!important}
 .toast.mini .medal{width:32px!important;height:32px!important;font-size:18px!important;flex:none}
@@ -3913,7 +3915,7 @@ function prepSVG(sc){const R=PR[sc.ref],a=R[sc.pos];if(!a)return '';const subj=a
   return `<svg class="ill prep" viewBox="0 0 160 100" role="img" aria-label="${esc(sc.subj+' '+PWORD[sc.pos]+' '+sc.ref)}" style="width:1.6em;height:1em;vertical-align:middle;overflow:visible">${PG}${body}</svg>`}
 function prepVariants(v){const sc=prepParse(v.s);if(!sc)return null;const R=PR[sc.ref];return Object.keys(PWORD).filter(p=>p!==sc.pos&&R[p]&&R[p][2]>.001&&!((R.no||{})[sc.subj]||[]).includes(p)).map(p=>({s:v.s,fr:v.fr,e:v.e,_sc:{subj:sc.subj,ref:sc.ref,pos:p}}))}
 /* ---- 2026.12.28a : trous visibles, phrase complète après validation, mots prononcés seulement avec une vraie voix ---- */
-function vFill(v){return esc(vBlank(v.s,v.k)).replace('___','<b class="gapok">'+esc(v.k)+'</b>')}
+function vFill(v){return esc(vBlank(v.s,v.k)).replace('___','<span class="gapok">'+esc(v.k)+'</span>')}
 function sayGap(s){const p=say(String(s).replace('___','hmm'),'en-US',String(s).replace('___','_____'));try{if(!say.quiet)bub.innerHTML=esc(String(s)).replace('___','<span class="bgap" aria-label="blank"></span>')}catch(e){}return p}
 function vReveal(t,v){try{if(t==='pick'){const e=$('#sent');if(e)e.innerHTML=vFill(v);$$('#ch .ch').forEach(b=>{if(b.textContent.trim()===v.k)b.classList.add('ok')})}
   else if(t==='build'){const e=$('#built');if(e){e.classList.remove('no');e.innerHTML=vWords(v.s).map(w=>`<span class="vslot on">${esc(w)}</span>`).join('')}}}catch(e){}}
@@ -3959,14 +3961,14 @@ function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5
       $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.j];if(o===v.k){b.classList.add('ok');$('#sent').innerHTML=vFill(v);good()}else{b.disabled=true;b.classList.add('no');if(await bad())return}});
       sp()}
     else if(t==='build'){const W=vWords(v.s),extra=!tiny&&effAge(k)>=7?[shuffle(v.o)[0]].filter(x=>!W.includes(x)):[],tiles=shuffle(W.map((w,j)=>({w,j})).concat(extra.map(w=>({w,j:-1}))));let built=[];
-      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🧩 Build the sentence<small class="frs">Construis la phrase dans le bon ordre</small></h3><div class="emo">${vIllu(v)}</div><div class="vbuilt" id="built"></div><div class="vtiles" id="tiles">${tiles.map((x,j)=>`<button class="vtile" data-j="${j}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button></div>${frh}</div>`;
+      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🧩 Build the sentence<small class="frs">Construis la phrase dans le bon ordre</small></h3><div class="emo sm">${vIllu(v)}</div><div class="vbuilt" id="built"></div><div class="vtiles" id="tiles">${tiles.map((x,j)=>`<button class="vtile" data-j="${j}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button></div>${frh}</div>`;
       const paint=()=>{$('#built').innerHTML=W.map((_,j)=>built[j]!=null?`<span class="vslot on">${esc(tiles[built[j]].w)}</span>`:'<span class="vslot"></span>').join('');$$('#tiles .vtile').forEach(b=>b.classList.toggle('used',built.includes(+b.dataset.j)))};paint();
       const sp=()=>{hush();say(v.s)};$('#again').onclick=sp;$('#undo').onclick=()=>{if(lock)return;built.pop();paint()};
       $$('#tiles .vtile').forEach(b=>b.onclick=async()=>{if(lock)return;const j=+b.dataset.j;if(built.includes(j))return;built.push(j);hush();vSayWord(tiles[j].w);paint();
         if(built.length===W.length){const ans=built.map(x=>tiles[x].w).join(' ').toLowerCase();if(ans===W.join(' ').toLowerCase()){$('#built').classList.add('ok');ev('vbuild');good()}else{$('#built').classList.add('no');setTimeout(()=>{const e=$('#built');if(e)e.classList.remove('no')},600);if(await bad())return;built=[];paint()}}});
       sp()}
     else{/* dire la phrase au micro */const words=v.s.split(' '),need=(tiny?.45:.55)-(S.micEasy?.2:0);
-      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🗣️ Say it!<small class="frs">Dis la phrase</small></h3><div class="emo">${vIllu(v)}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>${frh}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
+      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🗣️ Say it!<small class="frs">Dis la phrase</small></h3><div class="emo sm">${vIllu(v)}</div><div class="wavebar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="phr" id="phr">${words.map((w,j)=>`<span data-i="${j}">${esc(w)}</span>`).join(' ')}</div>${frh}<div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="mic"></button></div><p class="heard" id="heard"></p><button class="link" id="skip">Skip ➜<small class="frs">Passer</small></button></div>`;
       const setMic=on=>{const b=$('#mic');if(!on&&/listening|Your turn|out loud/i.test(bub.textContent))bub.textContent=micOK?'Your turn!':'Say it out loud, then tap “I said it!”';if(!b)return;b.classList.toggle('on',!!on);b.innerHTML=on?`👂 Listening…<small class="frs">J'écoute…</small>`:micOK?`🎤 Your turn!<small class="frs">À toi!</small>`:`✋ I said it!<small class="frs">Je l'ai dit!</small>`};setMic();
       const sp=()=>{hush();say(v.s)};$('#again').onclick=()=>{if(!busy)sp()};$('#skip').onclick=()=>{errs++;hush();nextQ(0)};
       const paint=hit=>$$('#phr span').forEach((e,j)=>{e.className=hit?(hit[j]?'ok':'no'):''});

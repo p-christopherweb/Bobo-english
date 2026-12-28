@@ -1,5 +1,5 @@
 /* ---- 2026.12.28a : trous visibles, phrase complète après validation, mots prononcés seulement avec une vraie voix ---- */
-function vFill(v){return esc(vBlank(v.s,v.k)).replace('___','<b class="gapok">'+esc(v.k)+'</b>')}
+function vFill(v){return esc(vBlank(v.s,v.k)).replace('___','<span class="gapok">'+esc(v.k)+'</span>')}
 function sayGap(s){const p=say(String(s).replace('___','hmm'),'en-US',String(s).replace('___','_____'));try{if(!say.quiet)bub.innerHTML=esc(String(s)).replace('___','<span class="bgap" aria-label="blank"></span>')}catch(e){}return p}
 function vReveal(t,v){try{if(t==='pick'){const e=$('#sent');if(e)e.innerHTML=vFill(v);$$('#ch .ch').forEach(b=>{if(b.textContent.trim()===v.k)b.classList.add('ok')})}
   else if(t==='build'){const e=$('#built');if(e){e.classList.remove('no');e.innerHTML=vWords(v.s).map(w=>`<span class="vslot on">${esc(w)}</span>`).join('')}}}catch(e){}}

@@ -16,6 +16,8 @@ rep("function vIllu(v){return illFor(v&&v.s)||esc(v&&v.e||'')}",
     rd('prep.js')+rd('v28.js')+"function vIllu(v){if(v&&v._sc)return prepSVG(v._sc);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}")
 rep("const others=shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);",
     "const pv=prepVariants(v),others=pv&&pv.length?shuffle(pv).slice(0,tiny?1:2):shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);")
+rep('Construis la phrase dans le bon ordre</small></h3><div class="emo">','Construis la phrase dans le bon ordre</small></h3><div class="emo sm">')
+rep('Dis la phrase</small></h3><div class="emo">${vIllu(v)}','Dis la phrase</small></h3><div class="emo sm">${vIllu(v)}')
 # 3) trous visibles et phrase complète après validation
 n1=s.count('\'<span class="blank">___</span>\'');assert n1>=4,n1
 s=s.replace('\'<span class="blank">___</span>\'','\'<span class="blank gap"></span>\'')
