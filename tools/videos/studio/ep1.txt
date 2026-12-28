@@ -1,0 +1,108 @@
+#title THE TOWN WHERE WALKING FORWARD IS ILLEGAL
+#music tense
+street.day | wide+shake | zef -700 >250 panic scared; flic -1000 >-60 up angry; e:🚨 700 y=-560 s=1.2 wobble | N: You are running for your life through a beautiful little town. A police officer is chasing you. And your crime? | whistle@0.2,steps@0.6
+street.day | close:zef | zef 0 panic shock; flic -330 point angry | N: You took one single step... forward. | hit@0
+street.day | mid | zef 150 panic scared R; flic -190 point angry | flic: Stop right there! I saw your toes! They were pointing where you were going! // zef: That's how feet work! // flic: Not in this town, criminal! | whistle@0
+burst.sunset | fix | p:big 0 y=-560 s=1.15 a="THE TOWN WHERE/WALKING FORWARD/IS ILLEGAL"; zef -640 y=20 panic shock; p:ban 660 a=🚶 | _3.8 | tada@0.1
+#music playful
+road.day | pan | e:🚌 -300 >250 y=0 s=3; e:☀️ 700 y=-700 s=1.6 spin | N: Let's rewind to this morning. You are on a bus, on your way to visit your cousin. You fall asleep, and you miss your stop by about four hundred kilometers. | tick@1
+road.day | mid | zef 0 think sleepy; p:board 400 a="WELCOME TO BACKWARDVILLE"; e:💨 -500 y=-60 | N: When you wake up, the bus is gone, and you are standing in front of a sign. Welcome to Backwardville. Population: two thousand and twelve.
+road.day | close:zef | zef 0 shrug happy; p:board 400 a="WELCOME TO BACKWARDVILLE" | zef: Backwardville? Cute name. How weird can it be? // N: Oh, you sweet, innocent tourist. | xylod@end
+square.day | wide | dame -700 >300 back happy; gars 600 >-350 back; mamie 100 >800 back joy; prof -200 >-850 back | N: Very weird. Because in the town square, every single person is walking backwards. | hit@0,steps@1
+square.day | pan | mamie 450 >-450 back joy hold=🛍️; e:🐕 100 >-650 y=0 s=1.1 | N: Grandmothers with their groceries. Backwards. Dogs on their morning walk. Backwards. Even the pigeons look slightly confused, and pigeons are always confused. | steps@0
+road.day | wide | p:car 700 >-500 R; p:car -300 >-1500 R a=2f7de1 @0.2; flic 780 up happy | N: The cars drive in reverse. Nobody here has ever used first gear. Mechanics sell it separately, as a decoration. | whistle@0.4
+street.day | mid | zef -200 shock; dame 700 >60 back joy | N: You stand there, frozen, as a woman reverses toward you at full speed.
+- | wide | zef -170 y=10 dizzy rot=-20; dame 60 dizzy rot=15; e:💥 -60 y=-250 s=2.2 @0.05 =0.9 | dame: Oops! Sorry, darling! That's my ninth one today! // zef: Your ninth person? // dame: No no, my ninth lamppost. You're softer. | crash@0
+street.day | wide | lila -250 back idle hold=🔍; gars 250 idle hold=🔍 back; p:lamp -700; p:ban 720 a=🚶 | N: To avoid accidents, the locals carry little mirrors. Rich people have three. The really rich hire a man who just yells, careful, careful, a wall.
+burst.blue | fix | p:card 0 y=-560 s=.85 a="47,000 bumps a day"; dame -330 y=40 dizzy; gars 330 y=40 dizzy | N: The town records forty seven thousand bumps a day. That is twenty three bumps per citizen, before lunch. | cash@0.8
+cafe.day | wide | gars -500 idle happy hold=☕ back >-150; mamie 420 idle joy; e:☕ 60 y=-330 spin @2.6 | N: Waiters pour the coffee over their shoulder. They aim by sound. The tip is not optional, and neither are the burns. | splash@3
+shop.day | mid | zef -250 think; dame 250 talk happy; p:desk 260 y=60 | N: The number one industry in Backwardville is pillows. You wear them on your back. The summer collection is very fluffy.
+#music sneaky
+street.day | wide | zef -500 >200 idle happy | N: Now, you don't know the rule yet. So you do what you've done every day since you were one year old. You walk forward. | steps@2
+street.day | wide | zef 0 shock; dame -450 point shock L; gars 480 face shock; mamie 720 panic scared; lila -760 face shock | N: And the whole street goes silent. Someone drops a baguette. | thud@2.4
+street.day | close:mamie | mamie 200 panic scared; zef -300 shrug shock | mamie: He's walking with his face first! Cover the children's eyes! | hit@0
+street.day | mid | flic 260 point angry; zef -260 up scared | N: And that is how you meet Sergeant Reverse, the strictest police officer in town. // flic: Hands up! Turn around! No, not that way! The other around! | whistle@0
+street.day | close:flic | flic 200 idle angry hold=📜; zef -260 shrug sad | flic: Article one. All citizens shall walk with their backs to the future. Article two. No peeking at the future.
+- | close:zef | zef -200 shrug bored; flic 220 cross angry | zef: But why? // flic: Why? Why?! // N: Nobody has ever asked him that. You can hear his brain trying to find reverse. | tick@3
+street.day | wide+shake | zef -100 >800 panic scared; flic -600 >250 up angry; e:💨 -250 y=-80 @0.4 | N: So you run. Forward. Which is one crime per step. By the end of the street you owe the town four thousand dollars. | steps@0,whistle@1.2,cash@end
+alley.sunset | wide | zef -500 >0 sneak scared | N: You dive into a dark alley. You catch your breath. And then, behind the garbage can, somebody whispers. | whoosh@0
+#music jazzy
+alley.sunset | mid | louche 230 sneak smug; zef -200 shock | louche: Psst. Hey, kid. You look like someone who likes... directions. // zef: Who are you? // louche: They call me Straight Ahead Steve.
+alley.sunset | close:louche | louche 200 idle smug hold=💼; zef -260 think | louche: I've got what you need. A left turn. A diagonal. And for special customers... // N: He opens the suitcase, very slowly. | slide@4
+burst.night | fix | e:👟 0 y=-430 s=4 wobble; e:✨ 0 y=-430 orbit | N: Inside, there is a single sneaker. The brand logo has been scratched off. It is pointing... forward. | harp@0
+alley.sunset | close:louche | louche 200 point smug; zef -260 love | louche: One step, twenty dollars. Pure forward. Imported straight from the city. // zef: It's so beautiful. | cash@2
+alley.sunset | wide | zef -350 >-120 cheer joy; louche 350 cross smug | N: You pay. You take one step. The wind hits your face for the first time in an hour. Your nose leads the way. You are alive! | harp@2
+alley.night | wide | zef 0 panic scared; flic -500 point angry; louche 420 >1200 panic scared; e:🔦 -330 y=-260 s=1.1 | flic: Freeze! Forward trafficking! That's the worst kind of trafficking! // N: Steve disappears backwards, with twenty years of experience. | whistle@0,siren@1
+#music sad
+jail.day | mid | p:bench 0 y=10 s=.8; zef 0 sit sad y=20; p:bars 0 y=100 | N: And so, you end up in prison. On your first day of vacation. Your cousin is still waiting with a lasagna. | wah@1
+jail.day | close:zef | zef -150 sit sad; mamie 250 idle smug; p:bars 0 y=100 | N: Your cellmate is Dorothy, eighty three years old. // zef: What did you do? // mamie: Moonwalk. // zef: But that's backwards! // mamie: It looks forward, sweetheart. That's what makes it so dangerous.
+jail.day | wide | mamie -50 dance joy; zef 330 cheer joy; e:🎵 -300 y=-500 floaty; e:🎶 250 y=-520 floaty; p:bars 0 y=100 | N: She does seventeen seconds of it in the cell. It is the most beautiful thing you've ever seen. They add six months to her sentence. | gavel@end
+#music epic
+court.day | wide | juge 0 y=-100 idle angry; p:desk 0 y=10 s=1.4; zef -560 pray scared; flic 580 cross smug | N: The next day, you go on trial. The judge enters backwards, trips on the stairs, and sits down on the clerk. | thud@3.4,gavel@end
+court.day | close:juge | juge 0 y=-100 point angry; p:desk 0 y=10 s=1.4; zef -560 pray scared; flic 580 cross smug | juge: The verdict is guilty! Now, let us hear the evidence. // zef: Shouldn't that be the other way around? // juge: Shouldn't what be the other way around? | gavel@0
+court.day | wide | flic -480 idle angry hold=🔍; p:screen 150 a="👣"; zef 700 shrug sad | flic: Exhibit A. Footprints. Look at the direction, Your Honor. Heel, then toe. Heel, then toe. It's disgusting. | hit@0
+court.day | mid | dame -330 y=70 sleep shock rot=78; gars 60 face shock; lila 370 think normal | N: A lady in the audience faints. She falls forward, so they arrest her too. | thud@1.6,whistle@2.4
+court.day | close:zef | zef -200 talk angry; juge 300 think normal | zef: Your Honor, I have just one question. Who made this law? And why?
+court.day | wide | juge 0 y=-100 think shock; p:desk 0 y=10 s=1.4; zef -560 cross smug; flic 580 think shock; dame 830 think | N: Silence. The judge looks at the sergeant. The sergeant looks at the clerk. The clerk looks backwards, because that's the law. | tick@1
+court.day | close:juge | juge 0 y=-100 up angry; p:desk 0 y=10 s=1.4; zef -560 pray scared | juge: That information is in the archives. And nobody can go there. It's straight ahead. // N: You are sentenced to thirty days of walking lessons. | gavel@3
+#music playful
+school.day | wide | prof 300 point happy; zef -400 idle sad; e:👶 -100 s=1.1; e:👶 -640 s=1.1; p:ok 700 a=👣 | N: Backwards school. Your classmates are three years old, and they are much better than you.
+school.day | mid | prof 280 talk happy; zef -100 think bored | prof: Repeat after me. The future is behind us! The past is in front of us! And the wall... // N: Bonk. // prof: ...is right here. | thud@end
+park.day | pan | zef 500 >-400 back sad; lila 800 >-100 back happy | N: But day after day, you improve. You learn to feel the lampposts. You learn to smell the stairs. You learn to trust your own bottom. | steps@0
+park.day | wide | gars -600 >500 back joy; dame -850 >250 back panic; prof -300 >750 back scared; p:ok 860 a=🏁 | N: You even watch the big Sunday race. Nobody can see who's winning. The champion finds out three hours later, when someone tells him he's in another town. | whistle@0,clap@5
+kitchen.day | mid | zef -200 idle happy hold=🍰; mamie 230 talk joy; p:table 0 y=50 | N: And honestly? Some things are better here. In Backwardville, dinner starts with dessert. Then cheese. Then you're too full for the broccoli. Every night. | ding@2
+bedroom.night | wide | zef -70 y=35 sleep zzz rot=-84; p:bed 0 y=20 s=1.3; e:📖 520 y=-60 | N: Bedtime stories start with, they lived happily ever after. Then everything slowly goes wrong, until they've never met. Sleep well, kids. | harp@0
+cafe.day | mid | gars -250 idle love; dame 230 idle joy hold=🎂 | N: Birthdays are fantastic. You blow the candles, they light up, and you get one year younger. On paper, the mayor is minus four. | ding@1.2
+#music sneaky
+street.night | wide | zef -200 idle sad; lila 700 >130 back smug | N: But one evening, a girl bumps into you. On purpose. And she slips a note into your pocket. | thud@1.5
+- | close:lila | lila 130 sneak smug; zef -200 think | lila: Don't look at me. Midnight. The old shoe shop. Knock three times... forward. // zef: How do you knock forward? // lila: You just knock, genius. | tick@0
+burst.night | fix | p:paper 0 y=-400 s=1.15 a="MIDNIGHT. SHOE SHOP. BRING YOUR TOES." | N: The note is signed with only three letters. F. F. F. The Forward Freedom Front. | hit@1.4
+shop.day | wide | zef -400 >0 sneak scared; e:🕛 0 y=-660 s=1.3 | N: At midnight, you knock. A shelf slides open. Behind the winter boots, a staircase goes down. | bell@0,slide@3
+#music happy
+bunker.day | pan | crowd:dance:joy; p:ok 0 y=-60 s=.8 a=👟 | N: And underground, you see it. A secret club, where people walk... in every direction they want! | tada@1
+bunker.day | wide | dame -700 >600 happy; gars 650 >-600 joy; mamie -200 dance joy; e:🪩 0 y=-720 s=1.8 wobble | N: Forward! Sideways! In circles! There's a man in the corner doing diagonals, and he's crying with joy. | xylo@0
+bunker.day | close:lila | lila 150 talk happy; zef -220 love | lila: I'm Lila. I run this place. My grandfather walked forward once, in nineteen sixty two. He got as far as the bakery. We still have his shoe.
+bunker.day | wide! | lila 100 point smug; zef -230 think normal; p:board 620 y=-20 a="THE ARCHIVES: 300 STEPS THAT WAY" | lila: The truth about the law is in the archives. Under the town hall. Three hundred steps, straight ahead. Nobody here has ever done more than eleven in a row. // zef: I used to do ten thousand a day.
+bunker.day | wide | zef 0 hips smug; lila -350 face shock; gars 380 face shock; mamie 680 pray love; dame -680 pray love; e:✨ 0 y=-330 orbit | N: The room goes quiet. Ten thousand. A day. An old man kneels. You have never felt so athletic in your life. | harp@0
+#music tense
+hall.day | wide | zef -650 >100 sneak scared; lila -900 >-180 sneak normal | N: So that night, you sneak into the town hall. One step. Two steps. Ten steps. Straight ahead. | steps@1
+hall.night | wide | flic 380 sleep zzz; zef -550 >60 sneak scared | N: There is one guard. It's Sergeant Reverse. He sleeps standing up, facing the wall, so that nobody can surprise him from the front.
+hall.night | close:lila | lila -100 panic scared; zef 230 sneak shock | N: You are two meters from the door, when Lila's shoe goes... // lila: Squeak. // zef: Did you just say squeak? // lila: I panicked! | pop@1.8
+hall.night | wide+shake | flic 500 point angry L; zef -100 >-1100 panic scared; lila -350 >-1300 panic scared; e:🚨 750 y=-600 wobble | flic: Who goes there? Who goes... forward there?! | alarm@0
+hall.night | mid | zef -150 back dance happy; lila 180 back dance happy; flic 620 think normal | N: And that's when you use everything you learned at school. You turn around. You walk backwards. Into the archives. // flic: Oh, good evening, citizens. Lovely reversing. | xylo@3
+#music dreamy
+lab.night | wide | zef -250 think shock; lila 230 idle shock hold=🔦; p:box -650 a="1802"; p:box 640 a="1804"; p:box 700 y=-150 s=.8 a="LUNCH" | N: You did it. Around you, two hundred years of dusty boxes. And in the middle, one tiny envelope. The very first law of Backwardville. | harp@0
+burst.blue | fix | p:paper 0 y=-400 s=1.15 a="LAW NUMBER ONE" ; e:🕯️ -640 y=-300 s=1.7; e:🕯️ 640 y=-300 s=1.7 | N: You open it. Your hands are shaking. It was written by the founder of the town, Mayor Archibald the First.
+#music playful
+park.day | wide | maire 0 idle happy hold=🖌️; p:board 430 a="FORWARD!" ; e:🐝 -350 y=-420 floaty | N: Two hundred years ago, Archibald painted a big sign for the town entrance. It said, always move forward. He was so proud of it. | birds@0
+park.day | mid | maire -120 panic shock; p:board 380 rot=180 y=-540 a="FORWARD!"; e:🔨 60 y=-420 spin | N: But the carpenter hung it upside down, facing the wrong way. So everybody who obeyed the sign had to turn around. | crash@2,wah@end
+square.day | wide | maire 0 shrug sad; dame -420 back happy >-900; gars 380 back happy >900; mamie 640 y=20 back >200 joy | N: Archibald tried to explain. But the people were already so good at it. And they had printed the T-shirts. So he sighed, and he signed the law. | thud@end
+lab.night | close:zef | zef -200 face shock; lila 200 face shock | zef: So for two hundred years, people have been hitting lampposts... // lila: ...because of one bad carpenter?! | hit@end
+#music epic
+square.day | wide | crowd:idle:normal; e:🔔 0 y=-690 wobble s=1.4 | N: The next morning, you ring the big bell. The whole town arrives, backwards, and it takes a while, because they all have to park. | bell@0
+square.day | mid | maire 330 talk angry; zef -260 idle smug hold=📜; lt a="MAYOR ARCHIBALD THE NINTH|Has never seen his own feet" | maire: What is the meaning of this? I was in the middle of my dessert! It's eight in the morning!
+square.day | close:zef | zef 0 up happy; lila -330 cheer joy; maire 380 cross angry | zef: People of Backwardville! The law is a mistake! The sign was upside down! You can walk forward! You could always walk forward!
+square.day | wide | crowd:think:shock | N: Nobody moves. Two thousand people look at their own feet, like they are meeting them for the first time. | tick@1
+square.day | close:mamie | mamie 0 idle normal; flic 350 think shock; dame -350 face shock | N: And then Dorothy, eighty three years old, released this morning for good behavior, lifts one foot.
+- | mid | mamie -200 >200 joy; flic 620 face shock; dame -560 pray love | N: And she puts it down. In front of her. // mamie: Oh! So that's what my knees are for! | ding@1.2
+#music happy
+square.day | pan | crowd:cheer:joy; e:🎉 0 y=-500 rain s=.8 | N: The crowd goes wild! People walk forward! People run forward! | clap@0,tada@0.4
+street.day | wide+shake | dame -800 >600 joy cheer; gars -400 >900 joy; prof 700 >-500 panic joy; e:💥 60 y=-280 s=2.4 @2.2 | N: And they immediately crash into each other, because now everyone can see where they're going, and nobody wants to let the others pass. | crash@2.2,crash@3.4
+burst.sunset | fix | p:card 0 y=-560 s=.85 a="94,000 bumps a day"; flic -330 y=40 dizzy; dame 330 y=40 dizzy | N: By the evening, the town has recorded ninety four thousand bumps. A new world record. | cash@0.8,wah@end
+jail.day | wide | flic 330 shrug sad; juge -330 think shock; p:bars 0 y=100 | N: The prison is empty. The judge has to apologize to eleven thousand people. He starts at the end of the list, out of habit. | xylod@end
+hall.day | mid | maire 230 idle sad; zef -230 think normal; lila -520 shrug | maire: This is a disaster. Forward is chaos. Backwards is bruises. What do we do now? // zef: Have you tried... letting people choose?
+hall.day | close:maire | maire 200 think shock; zef -260 shrug happy | maire: Choose? // N: He writes the word down. He doesn't know how to spell it. // maire: Choose. How exotic. | type@1
+square.sunset | wide | dame -700 >100 happy; mamie 500 >-300 back joy; gars 750 >200 dance joy; flic 0 y=30 up happy; p:ok -850 a=👟 | N: And so a new law is passed. Mornings, forward. Afternoons, backwards. And on Sundays, sideways, like crabs, for the children. | ding@1.5
+alley.sunset | mid | louche 0 idle sad hold=👟; e:🪰 200 y=-400 floaty | N: Straight Ahead Steve lost his job overnight. Nobody buys a step when steps are free. So he's selling something new. // louche: Psst. Hey, kid. Wanna try... standing still?
+square.sunset | wide | p:statue 0 s=1.2; zef 0 y=-206 hips happy s=.8; crowd:pray:love | N: And you? They built you a statue. It's lovely. It's facing the wall. Old habits. | tada@0.5
+#music dreamy
+road.sunset | mid | zef -230 wave happy; lila 230 wave happy; e:🚌 750 s=2.2 | lila: You could stay, you know. // zef: I'd love to. But my cousin's lasagna has been in the oven for five weeks. | birds@0
+road.sunset | wide | e:🚌 0 >900 s=3; lila -600 wave sad; mamie -800 y=20 dance joy; flic -330 salute happy | N: The whole town comes to say goodbye. They wave as the bus leaves. In reverse, of course. The driver is local. | steps@0
+#music sneaky
+road.night | wide | e:🚌 -300 >200 s=3; e:💤 -100 y=-420 floaty | N: You sit down. You close your eyes. Just for a minute. What could possibly happen? | tick@2
+street.night | mid | zef 0 think sleepy; p:board 420 a="WELCOME TO SITLESS CITY" | N: And when you wake up, the bus is gone. There's a sign. And all around you, people are standing. Very, very straight.
+street.night | close:zef | zef 0 shrug bored; flic 420 y=0 sneak smug | zef: Well, my feet hurt. I'll just sit down on this ben... | whistle@end
+burst.sunset | fix | p:ban 0 y=-60 s=1.6 a=🪑; zef -560 y=30 panic scared; flic 560 y=30 point angry | flic: Stop right there! I saw your bottom! | siren@0.4
+#music happy
+burst.blue | fix | p:big 0 y=-560 s=.75 a="WHICH LAW WOULD/YOU BREAK FIRST?"; zef -400 y=30 wave joy; lila 0 y=30 dance joy; mamie 400 y=30 dance joy | N: So tell me in the comments. Backwardville, or Sitless City: where would you get arrested first? Subscribe, watch your step, and see you in the next ridiculous world! | ding@4
+burst.blue | fix | zef -500 >500 y=30 back joy; flic -900 >100 y=30 up angry back; p:card 0 y=-600 s=.7 a="THE END" | _3 | whistle@0.2,tada@1.2
