@@ -110,6 +110,7 @@ function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(
 function vToyTick(P,t,dt){
   if(typeof vZoneTick==='function')vZoneTick(P);
   if(typeof vZoneSwim==='function')vZoneSwim(P,t,dt);
+  try{vRiverFloat(P,t)}catch(e){console.warn('float',e)}
   if(P.toyBlob){const g=W3.onG?W3.y:(w3ground?w3ground():0),hh=Math.max(0,W3.y-g);P.toyBlob.position.set(W3.pos[0],g+.04,W3.pos[1]);const s=1/(1+hh*.6);P.toyBlob.scale.set(s,1,s);P.toyBlob.material.opacity=.9*s}
   const M=P.model;if(M&&M.holder){if(!M.bodyB){M.holder.traverse(o=>{if(o.isBone&&o.name==='body')M.bodyB=o});M.bodyB=M.bodyB||-1}
     if(M.bodyB&&M.bodyB!==-1){const k=W3.moving?.008:.022,b=Math.sin(t*2.3);M.bodyB.scale.set(1-b*k*.4,1+b*k,1-b*k*.4)}}

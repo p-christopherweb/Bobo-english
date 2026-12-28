@@ -723,6 +723,24 @@ body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
 /* mot mis en évidence dans les questions : corail plus foncé sur fond clair */
 .ask b{color:#c8243f}@supports (color:light-dark(red,red)){.ask b{color:light-dark(#c8243f,#ff8597)}}.panel.pvq .ask b,.panel.pend .ask b{color:#c8243f!important}
 
+/* 2026.12.28a : trou visible dans les phrases à compléter (panneau et bulle de Bobo) */
+.blank.gap:empty{display:inline-block;min-width:3.2em;height:1.05em;border:0;border-bottom:4px solid #0e9089;background:#e6fcf5;border-radius:6px;vertical-align:-.16em;margin:0 .14em}
+.bgap{display:inline-block;width:2.6em;height:.95em;border-bottom:3px solid #0e9089;background:#e6fcf5;border-radius:4px;vertical-align:-.14em;margin:0 .12em}
+.gapok{color:#0a6d68!important;background:#d3f9d8;border-radius:6px;padding:0 .18em}
+/* scènes de position */
+.ill.prep{filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
+.vq .emo>.ill.prep,.exq .emo>.ill.prep,.qbig>.ill.prep{width:2.1em!important;height:1.3em!important}
+@media (orientation:landscape) and (max-height:540px){.vq .emo>.ill.prep,.exq .emo>.ill.prep{width:min(2.3em,22.6dvh)!important;height:min(1.42em,14dvh)!important}}
+.ch.vpic .ill.prep{width:1.5em!important;height:.94em!important}
+/* notifications compactes pendant les exercices et le bilan */
+.toast.mini{padding:4px 12px 4px 4px!important;gap:8px!important;border-radius:14px!important;min-height:0;height:40px;box-shadow:0 6px 16px rgba(25,30,80,.22)!important;animation:tinm .35s ease-out!important}
+.toast.mini .medal{width:32px!important;height:32px!important;font-size:18px!important;flex:none}
+.toast.mini>div{min-width:0}
+.toast.mini b{font-size:13px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.toast.mini small{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.toast.mini.ico{padding:4px!important}.toast.mini.ico>div:not(.medal){display:none}
+@keyframes tinm{from{opacity:0;transform:translateY(12px)}}
+
 /* 2026.12.27b : boutons du monde 3D harmonisés (fond crème, formes rondes, grandes zones tactiles, marges de sécurité) */
 .w3fsb,.w3jump,.w3pad button{background:#fff7e8!important;border:2px solid #f0d9b0!important;color:#9a5212!important;box-shadow:0 4px 0 #e7c992,0 8px 16px rgba(90,60,20,.18)!important;border-radius:20px!important;transition:transform .08s,box-shadow .08s}
 .w3fsb:active,.w3jump:active,.w3pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #e7c992,0 4px 10px rgba(90,60,20,.18)!important}
@@ -1015,7 +1033,7 @@ function vxPlay(f,text,lang,my){return new Promise(res=>{const a=new Audio('voix
   a.onplay=()=>{ok=true;talk(1)};a.onended=fin;a.onpause=()=>{if(!a.ended)fin()};a.onerror=()=>{if(done)return;done=true;talk(0);if(curA===a)curA=null;slog('❌ voix préparée illisible : «'+text+'»');res(my===seq?tts(text,lang):null)};
   a.play().catch(e=>{if(!ok&&!done){done=true;talk(0);res(my===seq?tts(text,lang):null)}})})}
 function say(text,lang='en-US',show){if(!say.quiet)bub.textContent=show||text;
-  if(VX&&lang.startsWith('en')&&VX[text]){slog('🎙️ «'+text+'»');return vxPlay(VX[text],text,lang,seq)}else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');
+  if(VX&&lang.startsWith('en')&&VX[text]){slog('🎙️ «'+text+'»');return vxPlay(VX[text],text,lang,seq)}else if(VX&&lang.startsWith('en')){const parts=(String(text).match(/[^.!?]+[.!?]+/g)||[]).map(x=>x.trim()).filter(Boolean),got=parts.filter(x=>VX[x]);if(parts.length>1&&got.length){slog('🎙️ en morceaux : «'+text+'»');const my=seq;return got.reduce((p,x)=>p.then(()=>my===seq?vxPlay(VX[x],x,lang,my):null),Promise.resolve()).then(()=>{if(!say.quiet&&my===seq)bub.textContent=show||text})}slog('🗣️ pas de voix préparée : «'+text+'»')}
   if(useEL()){const my=seq;return elSay(text,lang,my).then(r=>{elFail=false;return r}).catch(e=>{const st=e&&e.st,d=(e&&e.d)||'',quota=/quota|credit|limit/i.test(d)||st===402,bad=st===401&&!quota;elFail=true;elRetry=Date.now()+(quota||bad?10*60000:st?60000:20000);
     elLast=(quota?'Crédits ElevenLabs épuisés':bad?'Clé ElevenLabs refusée':st?'Erreur ElevenLabs '+st:'Pas d’internet pour ElevenLabs')+(d?' ('+d+')':'');slog('❌ '+elLast+' → voix de l’appareil pour l’instant');
     if((quota||bad)&&!say.told){say.told=1;toast(`<span class="medal">🔇</span><div><small>Voix ElevenLabs</small><b>${esc(quota?'Crédits épuisés : voix de l’appareil en attendant':'Clé refusée : vérifie la clé dans l’espace parents')}</b></div>`)}
@@ -1328,10 +1346,10 @@ function spaceFinish(id,errs,total){const k=kid(),st=errs<=Math.max(1,total/6)?3
   view='end';reset();endScreen(st,gEval===0&&gSelf>0?'Belle pratique!':st===3&&errs===0&&!gSelf?'Parfait!':st>=2?'Bravo!':'Bien essayé!',`+${st} 🌟 space stars`,r,[['re',`🔁 Play again<small class="frs">Rejouer</small>`,'',()=>spGo(id)],['sp',SPRET==='adv'?`🌙 Moon<small class="frs">Retour à la lune</small>`:`🚀 Space<small class="frs">L'espace</small>`,'blue',spBack]],{coins:st*3,enc:''})}
 function spacePlay(id){const k=kid(),P=PLANETS.find(p=>p.id===id),Q=spaceQs(id,k);let i=0,errs=0;SPACEMODE=true;
   const show=()=>{if(i>=Q.length)return spaceFinish(id,errs,Q.length);view='game';reset();document.documentElement.classList.add('spacemode');const my=seq,q=Q[i];let tries=0,lock=false;
-    const sent=q.s.replace('___','<span class="blank">___</span>');
+    const sent=q.s.replace('___','<span class="blank gap"></span>');
     panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big spq"><div class="sph">${stk(P.pl)} <b>${P.en}</b></div><div class="emo">${q.e}</div>${q.hint?`<div class="tnh">${{pres:'📅 Every day · tous les jours',past:'⏪ Yesterday · hier',fut:'⏩ Tomorrow · demain'}[q.hint]}</div>`:''}<p class="ask sent" id="sent">${sent}</p>
       <div class="choices${q.o.length===3?' c3':''} wch" id="ch">${q.o.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}</div>`;
-    $('#bk').onclick=spBack;const speak=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=speak;
+    $('#bk').onclick=spBack;const speak=()=>{hush();sayGap(q.s)};$('#again').onclick=speak;
     $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.j];
       if(o===q.a){lock=true;b.classList.add('ok');$('#sent').innerHTML=q.s.replace('___',`<span class="blank ok">${esc(q.a)}</span>`);SFX.good();act('clap',1000);ev('ok');stLog('ok');coinAdd(1);hush();await say(q.s.replace('___',q.a));if(my!==seq)return;await say(rand(GOOD));if(my===seq){i++;show()}}
       else{tries++;errs++;stLog('ko');b.disabled=true;b.classList.add('no');SFX.bad();anim('sad');const f=$('#frh');if(f&&tries>=1)f.hidden=false;hush();say('Try again!');if(tries>=2){lock=true;$('#sent').innerHTML=q.s.replace('___',`<span class="blank ok">${esc(q.a)}</span>`);await say(q.s.replace('___',q.a));if(my===seq){i++;show()}}}});
@@ -1345,9 +1363,9 @@ function irrPlay(){const k=kid();SPACEMODE=true;const si=Math.min(k.irr||0,IRR.l
     if(step===0){shell(`<div class="emo">${v[2]}</div><div class="irrc"><span>${v[0]}</span><b>➜</b><span class="past">${v[1]}</span></div><p class="ask sent">${v[3].replace('___',`<span class="blank ok">${v[1]}</span>`)}</p><p class="tip">🇫🇷 ${esc(v[4])}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="nx">Next ➜<small class="frs">Suivant</small></button></div>`);
       const sp=async()=>{hush();await say(v[0]+'.');await wait(150);await say(v[1]+'!');await wait(200);await say(v[3].replace('___',v[1]))};$('#again').onclick=sp;$('#nx').onclick=next;if(i===0){hush();ef('Five new verbs! Listen: today and yesterday.','Cinq nouveaux verbes! Écoute : aujourd\'hui et hier.').then(sp)}else sp();return}
     const opts=step===1?shuffle([v[1],v[0]+'ed',rand(set.filter(x=>x!==v))[1]].filter((x,j,a)=>a.indexOf(x)===j)):shuffle([v[1],v[0],v[0]+'ing'].filter((x,j,a)=>a.indexOf(x)===j));
-    const q=step===1?`<div class="emo">${v[2]}</div><p class="ask sent">Today: <b>${v[0]}</b> · Yesterday: <span class="blank" id="bl">___</span></p>`:`<div class="emo">${v[2]}</div><p class="ask sent" id="sent">${v[3].replace('___','<span class="blank" id="bl">___</span>')}</p>`;
+    const q=step===1?`<div class="emo">${v[2]}</div><p class="ask sent">Today: <b>${v[0]}</b> · Yesterday: <span class="blank gap" id="bl"></span></p>`:`<div class="emo">${v[2]}</div><p class="ask sent" id="sent">${v[3].replace('___','<span class="blank gap" id="bl"></span>')}</p>`;
     shell(q+`<div class="choices${opts.length===3?' c3':''} wch" id="ch">${opts.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>`);
-    const say1=()=>{hush();say(step===1?`${v[0]}. Yesterday?`:v[3].replace('___','hmm'))};$('#again').onclick=say1;let lock=false,tr=0;
+    const say1=()=>{hush();(step===1?say(`${v[0]}. Yesterday?`):sayGap(v[3]))};$('#again').onclick=say1;let lock=false,tr=0;
     $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=opts[+b.dataset.j];const my2=seq;
       if(o===v[1]){lock=true;b.classList.add('ok');$('#bl').textContent=v[1];$('#bl').classList.add('ok');SFX.good();act('clap',900);ev('ok');stLog('ok');coinAdd(1);hush();await say(step===1?`${v[0]}, ${v[1]}!`:v[3].replace('___',v[1]));if(my2===seq)next()}
       else{tr++;errs++;stLog('ko');b.disabled=true;b.classList.add('no');SFX.bad();hush();say('Try again!');if(tr>=2){lock=true;$('#bl').textContent=v[1];await say(v[1]+'!');if(my2===seq)next()}}});
@@ -1919,7 +1937,7 @@ async function build(){if(idx>=round.length)return finish();
   bindBack();$('#again').onclick=()=>{if(!busy){hush();say(it.s)}};const slots=$$('.slots span');
   const press=async b=>{if(busy||b.disabled)return;const w=tiles[+b.dataset.i];
     if(w===W[pos]){b.disabled=true;slots[pos].textContent=w;slots[pos].className='f';pos++;SFX.tick();hush();
-      if(pos===W.length){busy=true;SFX.good();act('clap',1300);confetti();coinAdd(1);ev('ok');await say(it.s);if(my!==seq)return;await say(rand(GOOD));if(my===seq){busy=false;idx++;build()}}else say(w)}
+      if(pos===W.length){busy=true;SFX.good();act('clap',1300);confetti();coinAdd(1);ev('ok');await say(it.s);if(my!==seq)return;await say(rand(GOOD));if(my===seq){busy=false;idx++;build()}}else vSayWord(w)}
     else{errors++;SFX.bad();b.style.animation='shake .4s';setTimeout(()=>b.style.animation='',400);anim('sad')}};
   $$('.lt').forEach(b=>{b.onclick=()=>{if(!b.dataset.drag)press(b)};dragify(b,(x,y)=>{if(overSlots(x,y))press(b)})});
   if(!await intro(my))return;await say(it.s)}
@@ -1968,7 +1986,7 @@ const BADGES=[
  ['mission','🎯','Missions','Réussis 5 missions',k=>((k.cnt||{}).missions||0)>=5]];
 function checkBadges(k){k.badges=k.badges||[];const out=[];BADGES.forEach(b=>{if(!k.badges.includes(b[0])&&b[4](k)){k.badges.push(b[0]);out.push(b)}});return out}
 function toast(html){const t=document.createElement('div');t.className='toast';t.innerHTML=html;document.body.appendChild(t);
-  const all=$$('.toast');t.style.top=84+(all.length-1)*78+'px';t.style.setProperty('--ti',all.length-1);setTimeout(()=>t.classList.add('out'),2800);setTimeout(()=>t.remove(),3300)}
+  const all=$$('.toast');t.style.top=84+(all.length-1)*78+'px';t.style.setProperty('--ti',all.length-1);try{vToastPlace()}catch(e){}setTimeout(()=>t.classList.add('out'),2800);setTimeout(()=>{t.remove();try{vToastPlace()}catch(e){}},3300)}
 function announce(r){(r.badges||[]).forEach((b,i)=>setTimeout(()=>{toast(`<span class="medal">${b[1]}</span><div><small>New badge!</small><b>${b[2]}</b></div>`);SFX.chest()},700+i*900));
   (r.trophies||[]).forEach((w,i)=>setTimeout(()=>{toast(`<span class="medal gold">🏆</span><div><small>Trophée gagné!</small><b>${w.fr}</b></div>`);SFX.win()},1000+i*900))}
 function award(n){const k=kid(),before=k.stars;k.stars+=n;let newSt=null;try{const nr=ROOMS.find(r=>r.need>before&&r.need<=k.stars);if(nr)setTimeout(()=>toast(`<span class="medal gold">${nr.i}</span><div><small>Nouvelle pièce dans ta maison!</small><b>${nr.fr}</b></div>`),2500)}catch(e){}
@@ -2919,7 +2937,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.27h';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.28a';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3861,7 +3879,60 @@ const ILLS={
 const ILLA={hats:'hat',fishes:'fish',boats:'boat',ducks:'duck',frogs:'frog',balls:'ball',clouds:'cloud',cats:'cat',dogs:'dog',cars:'car',flowers:'flower',apples:'apple',balloons:'balloon',shirts:'shirt','t-shirt':'shirt',tshirt:'shirt',stars:'star',birds:'bird',kites:'kite',umbrellas:'umbrella',cups:'cup',shoes:'shoe',socks:'sock',bags:'bag',houses:'house'};
 function illFor(s){if(!s)return null;const w=s.toLowerCase().replace(/[^a-z\- ]/g,' ').split(/\s+/).filter(Boolean);const col=w.find(x=>ILLC[x]);if(!col)return null;
   for(let i=w.length-1;i>=0;i--){const n=ILLS[w[i]]?w[i]:ILLA[w[i]];if(n)return `<svg class="ill" viewBox="0 0 100 100" aria-hidden="true" style="width:1em;height:1em;vertical-align:middle;overflow:visible">${ILLS[n](ILLC[col])}</svg>`}return null}
-function vIllu(v){return illFor(v&&v.s)||esc(v&&v.e||'')}
+/* ---- 2026.12.28a : scènes de position (on / in / under / behind / next to) : on voit vraiment où est l'objet ---- */
+const PS={ /* sujets : dessinés à partir du bas-centre (x,y), échelle s */
+ cat:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-12 0q-2-16 12-20 14 4 12 20z" fill="#ff9f43" stroke="#0004" stroke-width="1.5"/><path d="M10-4q12 0 10-12" stroke="#ff9f43" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="0" cy="-26" r="10" fill="#ff9f43" stroke="#0004" stroke-width="1.5"/><path d="M-9-31l-2-10 8 5zM9-31l2-10-8 5z" fill="#ff9f43" stroke="#0004" stroke-width="1.5"/><circle cx="-4" cy="-27" r="1.8" fill="#222"/><circle cx="4" cy="-27" r="1.8" fill="#222"/><path d="M-2-22l2 1.5 2-1.5" stroke="#c2185b" stroke-width="1.3" fill="none"/></g>`,
+ ball:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="-11" r="11" fill="#fff" stroke="#333" stroke-width="1.5"/><path d="M0-15l4 3-1.5 4.5h-5L-4-12z" fill="#333"/><path d="M-10-14l3 1M10-14l-3 1M-5-1l2-4M5-1l-2-4" stroke="#333" stroke-width="1.5"/></g>`,
+ bird:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-9" rx="11" ry="8" fill="#4dabf7" stroke="#0004" stroke-width="1.5"/><circle cx="8" cy="-17" r="6" fill="#4dabf7" stroke="#0004" stroke-width="1.5"/><path d="M13-17l6 2-6 2z" fill="#fb8c00"/><circle cx="9.5" cy="-18" r="1.4" fill="#222"/><path d="M-4-11q5-7 10 0" fill="#1c7ed6"/><path d="M-10-9l-7-4 1 8z" fill="#1c7ed6"/><path d="M-2-1v2M3-1v2" stroke="#fb8c00" stroke-width="1.6"/></g>`,
+ fish:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M13-8l10-7v14z" fill="#e8590c" stroke="#0004" stroke-width="1.5"/><ellipse cx="0" cy="-8" rx="15" ry="8" fill="#ff922b" stroke="#0004" stroke-width="1.5"/><circle cx="-8" cy="-10" r="2.6" fill="#fff"/><circle cx="-8.5" cy="-10" r="1.3" fill="#222"/><path d="M0-15q4 7 0 14" stroke="#e8590c" stroke-width="1.5" fill="none"/></g>`,
+ book:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-16 0h32v-7h-32z" fill="#f1f3f5" stroke="#0004" stroke-width="1.2"/><path d="M-17-6h34v-5h-34z" fill="#e03131" stroke="#0004" stroke-width="1.5"/><path d="M-17 0h34v1.5h-34z" fill="#c92a2a"/><path d="M-10-8.5h12" stroke="#ffd43b" stroke-width="1.5"/></g>`,
+ frog:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-8" rx="13" ry="8" fill="#51cf66" stroke="#0004" stroke-width="1.5"/><circle cx="-6" cy="-16" r="4.5" fill="#51cf66" stroke="#0004" stroke-width="1.5"/><circle cx="6" cy="-16" r="4.5" fill="#51cf66" stroke="#0004" stroke-width="1.5"/><circle cx="-6" cy="-16.5" r="2.2" fill="#fff"/><circle cx="6" cy="-16.5" r="2.2" fill="#fff"/><circle cx="-6" cy="-16" r="1.1" fill="#222"/><circle cx="6" cy="-16" r="1.1" fill="#222"/><path d="M-5-7q5 4 10 0" stroke="#2b8a3e" stroke-width="1.5" fill="none"/><path d="M-13-1h6M7-1h6" stroke="#2f9e44" stroke-width="3" stroke-linecap="round"/></g>`,
+ duck:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="2" cy="-8" rx="14" ry="8" fill="#ffd43b" stroke="#0004" stroke-width="1.5"/><circle cx="-8" cy="-20" r="7" fill="#ffd43b" stroke="#0004" stroke-width="1.5"/><path d="M-15-20l-7 2 7 2z" fill="#fb8c00"/><circle cx="-9.5" cy="-22" r="1.4" fill="#222"/><path d="M2-11q7-4 11 2" stroke="#f59f00" stroke-width="1.5" fill="none"/></g>`,
+ dog:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M14-14q10-4 8-12" stroke="#a0522d" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="-16" y="-20" width="32" height="13" rx="6" fill="#c0803a" stroke="#0004" stroke-width="1.5"/><path d="M-13-8v8M-5-8v8M6-8v8M13-8v8" stroke="#a0522d" stroke-width="4" stroke-linecap="round"/><circle cx="-18" cy="-24" r="9" fill="#c0803a" stroke="#0004" stroke-width="1.5"/><ellipse cx="-12" cy="-26" rx="3.5" ry="7" fill="#8d5a3b"/><circle cx="-21" cy="-26" r="1.6" fill="#222"/><ellipse cx="-26" cy="-22" rx="2.6" ry="2" fill="#222"/></g>`,
+ hat:(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cx="0" cy="-3" rx="18" ry="4" fill="#5f3dc4" stroke="#0004" stroke-width="1.5"/><path d="M-11-3v-17q11-4 22 0v17z" fill="#5f3dc4" stroke="#0004" stroke-width="1.5"/><path d="M-11-8h22v4h-22z" fill="#e03131"/></g>`
+};
+const PG=`<ellipse cx="80" cy="91" rx="74" ry="7" fill="#b2f2bb"/>`;
+const PR={ /* repères : dessin + où se place le sujet pour chaque position ; back/front = couches devant le sujet */
+ table:{d:`<rect x="44" y="54" width="72" height="7" rx="2" fill="#c0803a" stroke="#0004" stroke-width="1.5"/><path d="M50 61v29M110 61v29" stroke="#8d5a3b" stroke-width="5" stroke-linecap="round"/>`,on:[80,54,1],under:[80,90,.85],next:[136,90,.9]},
+ box:{d:`<path d="M56 60h48v30h-48z" fill="#e8a65d" stroke="#0004" stroke-width="1.5"/><path d="M56 60l-6-7h22zM104 60l6-7h-22z" fill="#d9480f" opacity=".55"/>`,front:`<path d="M56 64h48v26h-48z" fill="#e8a65d" stroke="#0004" stroke-width="1.5"/><path d="M60 70h40" stroke="#c0803a" stroke-width="2"/>`,in:[80,74,1],on:[80,58,1],next:[136,90,.95]},
+ tree:{d:`<path d="M73 90V52h14v38z" fill="#8d5a3b" stroke="#0004" stroke-width="1.5"/><circle cx="80" cy="36" r="27" fill="#51cf66" stroke="#2b8a3e" stroke-width="2"/><circle cx="66" cy="30" r="5" fill="#69db7c"/><circle cx="92" cy="42" r="6" fill="#69db7c"/>`,in:[80,44,.75],on:[80,10,.75],under:[100,90,.8],behind:[80,90,1],next:[138,90,.9],no:{dog:['in','on','under'],cat:['in','on','under'],bird:['behind'],frog:['in','on'],duck:['in','on']}},
+ water:{d:`<path d="M24 90q0-26 56-28 56 2 56 28z" fill="#4dabf7" stroke="#1c7ed6" stroke-width="2"/>`,front:`<path d="M24 90q0-26 56-28 56 2 56 28z" fill="#74c0fc" opacity=".62"/><path d="M40 70q8-4 16 0t16 0 16 0 16 0 16 0" stroke="#e7f5ff" stroke-width="2.5" fill="none" stroke-linecap="round"/>`,in:[80,84,1],on:[80,58,1],next:[146,92,.7]},
+ river:'water',
+ bed:{d:`<path d="M38 90V44h9v46zM118 90V62" stroke="#0004" stroke-width="0"/><rect x="38" y="44" width="9" height="46" rx="3" fill="#8d5a3b" stroke="#0004" stroke-width="1.5"/><rect x="44" y="62" width="76" height="10" rx="3" fill="#c0803a" stroke="#0004" stroke-width="1.5"/><path d="M114 72v18M50 72v18" stroke="#8d5a3b" stroke-width="5" stroke-linecap="round"/><rect x="47" y="55" width="72" height="9" rx="4" fill="#a5d8ff" stroke="#0004" stroke-width="1.5"/><ellipse cx="57" cy="54" rx="9" ry="4.5" fill="#fff" stroke="#0004" stroke-width="1.2"/>`,on:[92,55,1],under:[84,90,.7],next:[140,90,.9]},
+ bridge:{d:`<path d="M10 92h140v-10h-140z" fill="#4dabf7"/><path d="M14 92V56h132v36h-22q0-28-44-28t-44 28z" fill="#adb5bd" stroke="#0004" stroke-width="1.5"/><path d="M10 50h140v7h-140z" fill="#8d5a3b" stroke="#0004" stroke-width="1.5"/><path d="M14 74h18M128 74h18M14 64h132" stroke="#868e96" stroke-width="1.5"/>`,on:[80,50,1],under:[80,90,.85],next:[150,92,.7]},
+ boat:{d:`<path d="M10 92h140v-16h-140z" fill="#4dabf7"/><path d="M78 66V24" stroke="#6d4c41" stroke-width="3"/><path d="M80 26l24 36h-24z" fill="#fff" stroke="#0003" stroke-width="1.5"/>`,front:`<path d="M48 64h66l-9 16h-48z" fill="#e03131" stroke="#0004" stroke-width="1.5"/><path d="M12 84q8-4 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke="#e7f5ff" stroke-width="2" fill="none"/>`,in:[66,72,.85],next:[130,84,.9],behind:[96,70,.9]},
+ rock:{d:`<path d="M54 90q-4-22 14-26 18-6 30 4 10 8 6 22z" fill="#adb5bd" stroke="#0004" stroke-width="1.5"/><path d="M66 72q8-4 14 0" stroke="#ced4da" stroke-width="3" fill="none" stroke-linecap="round"/>`,on:[80,66,1],next:[134,90,1],behind:[90,79,1]},
+ head:{d:`<path d="M50 92q0-22 30-22t30 22z" fill="#4dabf7" stroke="#0004" stroke-width="1.5"/><circle cx="80" cy="52" r="20" fill="#f3c69b" stroke="#0004" stroke-width="1.5"/><circle cx="73" cy="52" r="2.2" fill="#222"/><circle cx="87" cy="52" r="2.2" fill="#222"/><path d="M74 60q6 5 12 0" stroke="#b5651d" stroke-width="2" fill="none" stroke-linecap="round"/>`,on:[80,35,1.05],next:[134,90,.95]}
+};
+const PWORD={on:'on',in:'in',under:'under',behind:'behind',next:'next to'};
+function prepParse(s){const m=String(s||'').match(/^(?:The|A|My|One|There is an?|There is a)\s+(\w+)\s+(?:is\s+)?(next to|behind|under|on|in)\s+(?:the|my|a)\s+(\w+)[.!]?$/i);if(!m)return null;
+  const subj=m[1].toLowerCase(),pos=m[2].toLowerCase()==='next to'?'next':m[2].toLowerCase();let ref=m[3].toLowerCase();if(typeof PR[ref]==='string')ref=PR[ref];
+  if(!PS[subj]||!PR[ref]||!PR[ref][pos])return null;return{subj,ref,pos}}
+function prepSVG(sc){const R=PR[sc.ref],a=R[sc.pos];if(!a)return '';const subj=a[2]>.001?PS[sc.subj](a[0],a[1],a[2]):'';
+  const back=sc.pos==='behind',body=back?subj+R.d+(R.front||''):sc.pos==='in'?R.d+subj+(R.front||''):R.d+(R.front||'')+subj;
+  return `<svg class="ill prep" viewBox="0 0 160 100" role="img" aria-label="${esc(sc.subj+' '+PWORD[sc.pos]+' '+sc.ref)}" style="width:1.6em;height:1em;vertical-align:middle;overflow:visible">${PG}${body}</svg>`}
+function prepVariants(v){const sc=prepParse(v.s);if(!sc)return null;const R=PR[sc.ref];return Object.keys(PWORD).filter(p=>p!==sc.pos&&R[p]&&R[p][2]>.001&&!((R.no||{})[sc.subj]||[]).includes(p)).map(p=>({s:v.s,fr:v.fr,e:v.e,_sc:{subj:sc.subj,ref:sc.ref,pos:p}}))}
+/* ---- 2026.12.28a : trous visibles, phrase complète après validation, mots prononcés seulement avec une vraie voix ---- */
+function vFill(v){return esc(vBlank(v.s,v.k)).replace('___','<b class="gapok">'+esc(v.k)+'</b>')}
+function sayGap(s){const p=say(String(s).replace('___','hmm'),'en-US',String(s).replace('___','_____'));try{if(!say.quiet)bub.innerHTML=esc(String(s)).replace('___','<span class="bgap" aria-label="blank"></span>')}catch(e){}return p}
+function vReveal(t,v){try{if(t==='pick'){const e=$('#sent');if(e)e.innerHTML=vFill(v);$$('#ch .ch').forEach(b=>{if(b.textContent.trim()===v.k)b.classList.add('ok')})}
+  else if(t==='build'){const e=$('#built');if(e){e.classList.remove('no');e.innerHTML=vWords(v.s).map(w=>`<span class="vslot on">${esc(w)}</span>`).join('')}}}catch(e){}}
+/* sur Android, un mot isolé n'est dit que s'il a une voix préparée (sinon la voix robot couperait l'exercice) */
+function vSayWord(w){if(VX&&!(window.__EL&&__EL.key)){const c=[w,w.toLowerCase(),w.charAt(0).toUpperCase()+w.slice(1)].find(x=>VX[x]);if(c)return say(c);try{bub.textContent=w}catch(e){}return Promise.resolve()}return say(w)}
+/* notifications : petites, dans une zone libre (jamais sur Bobo, sa bulle, l'exercice ou les commandes) */
+function vToastPlace(){const ts=$$('.toast').filter(t=>!t.classList.contains('out'));if(!ts.length)return;const on=document.body.classList.contains('endv');
+  ts.forEach(t=>t.classList.toggle('mini',on));if(!on)return;
+  const W=innerWidth,H=innerHeight,prot=[];const add=e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.width&&r.height)prot.push([r.left-4,r.top-4,r.right+4,r.bottom+4])};
+  add($('#bobo'));add($('#bubble'));add(panel);add($('header'));$$('.stage button,.hwrap button').forEach(add);
+  const free=(x,y,w,h)=>x>=4&&y>=4&&x+w<=W-4&&y+h<=H-4&&!prot.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
+  const find=(w,h)=>{for(let y=H-4-h;y>=4;y-=6)for(let x=4;x+w<=W-4;x+=6)if(free(x,y,w,h))return[x,y];return null};
+  [...ts].reverse().forEach((t,k)=>{const S=(p,v)=>t.style.setProperty(p,v,'important');t.classList.remove('ico');S('max-width','260px');S('width','auto');
+    const w=Math.min(260,t.offsetWidth||200),h=40;let pos=find(w,h);if(!pos){t.classList.add('ico');pos=find(40,40)}
+    if(!pos||k>=3){(vToastPlace.q=vToastPlace.q||[]).push(t.innerHTML);t.remove();return}S('left',pos[0]+'px');S('top',pos[1]+'px');S('right','auto');S('bottom','auto');prot.push([pos[0]-3,pos[1]-3,pos[0]+(t.classList.contains('ico')?40:w)+3,pos[1]+h+3])})}
+try{addEventListener('resize',()=>vToastPlace())}catch(e){}
+/* une notification sans place libre attend l'écran suivant (rien n'est perdu) */
+try{new MutationObserver(()=>setTimeout(()=>{const q=vToastPlace.q;if(!q||!q.length||document.body.classList.contains('endv'))return;vToastPlace.q=[];q.slice(0,3).forEach((h,i)=>setTimeout(()=>toast(h),300+i*700))},50)).observe(panel,{childList:true})}catch(e){}
+function vIllu(v){if(v&&v._sc)return prepSVG(v._sc);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}
 function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e||q)}catch(_){}}
 try{new MutationObserver(creamSync).observe(panel,{childList:true})}catch(_){}
 function webInfo(){const m=navigator.userAgent.match(/Chrome\/(\d+)/);const sup=(f)=>{try{return f()}catch(_){return false}};
@@ -3876,22 +3947,22 @@ function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5
     const frh=`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(v.fr)}</p>`;
     const nextQ=async(ok)=>{if(my!==seq)return;i++;show()};
     const good=async()=>{lock=true;SFX.good();act('clap',1000);ev('ok');stLog('ok');coinAdd(1);hush();await say(v.s);if(my!==seq)return;await say(rand(GOOD));nextQ(1)};
-    const bad=async(fin)=>{tries++;errs++;stLog('ko');SFX.bad();anim('sad');const f=$('#frh');if(f)f.hidden=false;hush();if(tries>=2||fin){lock=true;await say(v.s);if(my===seq)nextQ(0);return true}say('Try again!');return false};
-    if(t==='listen'){const others=shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);
+    const bad=async(fin)=>{tries++;errs++;stLog('ko');SFX.bad();anim('sad');const f=$('#frh');if(f)f.hidden=false;hush();if(tries>=2||fin){lock=true;vReveal(t,v);await say(v.s);if(my===seq)nextQ(0);return true}say('Try again!');return false};
+    if(t==='listen'){const pv=prepVariants(v),others=pv&&pv.length?shuffle(pv).slice(0,tiny?1:2):shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);
       panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>👂 Listen and find!<small class="frs">Écoute et trouve la bonne image</small></h3><div class="choices${opts.length===3?' c3':''}" id="ch">${opts.map((o,j)=>`<button class="ch vpic" data-j="${j}"><span class="emo">${vIllu(o)}</span></button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>${frh}</div>`;
       const sp=()=>{hush();say(v.s)};$('#again').onclick=sp;
       $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;if(opts[+b.dataset.j]===v){b.classList.add('ok');good()}else{b.disabled=true;b.classList.add('no');if(await bad())return}});
       if(i===0){await ef('Listen to the sentence and find the right picture!','Écoute la phrase et trouve la bonne image!');if(my!==seq)return}sp()}
     else if(t==='pick'){const q={s:vBlank(v.s,v.k),o:shuffle([v.k,...v.o.slice(0,tiny?1:2)])};
-      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<div class="emo">${vIllu(v)}</div><p class="ask sent" id="sent">${esc(q.s).replace('___','<span class="blank">___</span>')}</p><div class="choices${q.o.length===3?' c3':''} wch" id="ch">${q.o.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>${frh}</div>`;
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=sp;
-      $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.j];if(o===v.k){b.classList.add('ok');$('#sent').innerHTML=esc(v.s);good()}else{b.disabled=true;b.classList.add('no');if(await bad())return}});
+      panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<div class="emo">${vIllu(v)}</div><p class="ask sent" id="sent">${esc(q.s).replace('___','<span class="blank gap"></span>')}</p><div class="choices${q.o.length===3?' c3':''} wch" id="ch">${q.o.map((o,j)=>`<button class="ch word" data-j="${j}">${esc(o)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button></div>${frh}</div>`;
+      const sp=()=>{hush();sayGap(q.s)};$('#again').onclick=sp;
+      $$('#ch .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.j];if(o===v.k){b.classList.add('ok');$('#sent').innerHTML=vFill(v);good()}else{b.disabled=true;b.classList.add('no');if(await bad())return}});
       sp()}
     else if(t==='build'){const W=vWords(v.s),extra=!tiny&&effAge(k)>=7?[shuffle(v.o)[0]].filter(x=>!W.includes(x)):[],tiles=shuffle(W.map((w,j)=>({w,j})).concat(extra.map(w=>({w,j:-1}))));let built=[];
       panel.innerHTML=top(`<span class="score">${i+1} / ${Q.length}</span>`)+`<div class="card big vq">${head}<h3>🧩 Build the sentence<small class="frs">Construis la phrase dans le bon ordre</small></h3><div class="emo">${vIllu(v)}</div><div class="vbuilt" id="built"></div><div class="vtiles" id="tiles">${tiles.map((x,j)=>`<button class="vtile" data-j="${j}">${esc(x.w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button></div>${frh}</div>`;
       const paint=()=>{$('#built').innerHTML=W.map((_,j)=>built[j]!=null?`<span class="vslot on">${esc(tiles[built[j]].w)}</span>`:'<span class="vslot"></span>').join('');$$('#tiles .vtile').forEach(b=>b.classList.toggle('used',built.includes(+b.dataset.j)))};paint();
       const sp=()=>{hush();say(v.s)};$('#again').onclick=sp;$('#undo').onclick=()=>{if(lock)return;built.pop();paint()};
-      $$('#tiles .vtile').forEach(b=>b.onclick=async()=>{if(lock)return;const j=+b.dataset.j;if(built.includes(j))return;built.push(j);hush();say(tiles[j].w);paint();
+      $$('#tiles .vtile').forEach(b=>b.onclick=async()=>{if(lock)return;const j=+b.dataset.j;if(built.includes(j))return;built.push(j);hush();vSayWord(tiles[j].w);paint();
         if(built.length===W.length){const ans=built.map(x=>tiles[x].w).join(' ').toLowerCase();if(ans===W.join(' ').toLowerCase()){$('#built').classList.add('ok');ev('vbuild');good()}else{$('#built').classList.add('no');setTimeout(()=>{const e=$('#built');if(e)e.classList.remove('no')},600);if(await bad())return;built=[];paint()}}});
       sp()}
     else{/* dire la phrase au micro */const words=v.s.split(' '),need=(tiny?.45:.55)-(S.micEasy?.2:0);
@@ -3905,7 +3976,7 @@ function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5
         if(heard===null){micOK=false;setMic(false);bub.textContent='Say it out loud, then tap “I said it!”';$('#heard').textContent="Le micro n'est pas disponible. En attendant, clique « Je l'ai dit! »";return}
         if(!heard.length){busy=true;if(listen.voice){tries++;if(tries>=2){busy=false;return win('voice')}await ef("I heard you, but say it again a little slower!","Je t'ai entendu, mais redis-le un peu plus lentement!");busy=false;return}await ef("I can't hear you. Come closer and speak louder!","Je n'ai rien entendu. Approche-toi et parle plus fort!");busy=false;return}
         const r=phrScore(heard,v.s);paint(r.hit);$('#heard').textContent=`Bobo a entendu : « ${heard[0]} » — ${Math.round(r.pc*100)} %`;if(r.pc>=need)return win();
-        tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;if(tries>=3){await say('Good try! '+v.s);if(my===seq){busy=false;nextQ(0)}return}
+        tries++;errs++;SFX.bad();anim('sad');busy=true;const f=$('#frh');if(f)f.hidden=false;if(tries>=3){await say('Good try!');if(my!==seq)return;await say(v.s);if(my===seq){busy=false;nextQ(0)}return}
         await ef('Almost! Listen and say it again.','Presque! Écoute et redis-le.');if(my!==seq)return;await say(v.s);busy=false};
       await say(v.s);if(my!==seq)return;await say(rand(['Your turn!','Now you say it!','Say it with me!']))}
     $('#bk').onclick=back};
@@ -3927,32 +3998,32 @@ function examHubV(L=2){view='examhub';reset();hdr();const k=kid();if(!k)return p
   setTimeout(()=>{if(view==='examhub')ef('Pick a test! Mom or dad will check it.','Choisis un examen. Papa ou maman va le corriger!')},500)}
 function examRunV(hid){const k=kid(),H=stOf(hid),age=effAge(k);view='exam';reset();hdr();const my=seq,canMic=micRec()&&!k.noMic;
   const V=shuffle(VS[hid]),nPick=age<=5?4:3,nBuild=age<=5?1:2,nSay=2,nWrite=age>=7?2:0;let p=0;const items=[];
-  V.slice(p,p+=nPick).forEach(v=>items.push({type:'pick',s:vBlank(v.s,v.k),en:v.k,p:v.e,o:shuffle([v.k,...v.o])}));
-  V.slice(p,p+=nBuild).forEach(v=>items.push({type:'build',s:vWords(v.s).join(' '),en:vWords(v.s).join(' '),p:v.e,w:shuffle(vWords(v.s))}));
-  V.slice(p,p+=nWrite).forEach(v=>items.push({type:'write',s:vBlank(v.s,v.k),en:v.k,p:v.e}));
-  V.slice(p,p+=nSay).forEach(v=>items.push({type:'hear',s:v.s,en:v.s,p:v.e,o:shuffle([v.s,...shuffle(V.filter(x=>x.s!==v.s)).slice(0,2).map(x=>x.s)])}));
+  V.slice(p,p+=nPick).forEach(v=>items.push({type:'pick',s:vBlank(v.s,v.k),en:v.k,p:v.e,ps:v.s,o:shuffle([v.k,...v.o])}));
+  V.slice(p,p+=nBuild).forEach(v=>items.push({type:'build',s:vWords(v.s).join(' '),en:vWords(v.s).join(' '),p:v.e,ps:v.s,w:shuffle(vWords(v.s))}));
+  V.slice(p,p+=nWrite).forEach(v=>items.push({type:'write',s:vBlank(v.s,v.k),en:v.k,p:v.e,ps:v.s}));
+  V.slice(p,p+=nSay).forEach(v=>items.push({type:'hear',s:v.s,en:v.s,p:v.e,ps:v.s,o:shuffle([v.s,...shuffle(V.filter(x=>x.s!==v.s)).slice(0,2).map(x=>x.s)])}));
   const ex={id:'ex'+Date.now().toString(36),wi:'V:'+hid,d:Date.now(),items,st:'run'};let qi=0;
   const shell=inner=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div><div class="exhead" style="--c1:${H.c}">${H.i} Test : ${esc(H.en)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;$('#bk').onclick=()=>{hush();examHubV(H.L)}};
-  const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()};const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
+  const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()};const blank=s=>esc(s).replace('___','<span class="blank gap"></span>');
   const show=()=>{if(my!==seq)return;const q=items[qi];
-    if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.p}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
-    else if(q.type==='build'){let built=[];shell(`<h3>🧩 Build the sentence<small class="frs">Construis la phrase</small></h3><div class="emo">${q.p}</div><div class="vbuilt" id="built"></div><div class="vtiles">${q.w.map((w,j)=>`<button class="vtile" data-j="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button><button class="btn green" id="ok" disabled>Next ➜<small class="frs">Suivant</small></button></div>`);
+    if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.ps?vIllu({s:q.ps,e:q.p}):q.p}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
+      const sp=()=>{hush();sayGap(q.s)};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
+    else if(q.type==='build'){let built=[];shell(`<h3>🧩 Build the sentence<small class="frs">Construis la phrase</small></h3><div class="emo">${q.ps?vIllu({s:q.ps,e:q.p}):q.p}</div><div class="vbuilt" id="built"></div><div class="vtiles">${q.w.map((w,j)=>`<button class="vtile" data-j="${j}">${esc(w)}</button>`).join('')}</div><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn ghost" id="undo">↩️<small class="frs">Effacer</small></button><button class="btn green" id="ok" disabled>Next ➜<small class="frs">Suivant</small></button></div>`);
       const paint=()=>{$('#built').innerHTML=q.w.map((_,j)=>built[j]!=null?`<span class="vslot on">${esc(q.w[built[j]])}</span>`:'<span class="vslot"></span>').join('');$$('.exq .vtile').forEach(b=>b.classList.toggle('used',built.includes(+b.dataset.j)));$('#ok').disabled=built.length<q.w.length};paint();
       const sp=()=>{hush();say(q.en)};sp();$('#again').onclick=sp;$('#undo').onclick=()=>{built.pop();paint()};
       $$('.exq .vtile').forEach(b=>b.onclick=()=>{const j=+b.dataset.j;if(built.includes(j))return;built.push(j);paint()});
       $('#ok').onclick=()=>{q.ans=built.map(j=>q.w[j]).join(' ');q.auto=q.ans.toLowerCase()===q.en.toLowerCase();q.ok=q.auto;next()}}
     else if(q.type==='hear'){shell(`<h3>👂 Listen and choose the sentence<small class="frs">Écoute et choisis la phrase</small></h3><div class="qch hear">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
       const sp=()=>{hush();say(q.en,'en-US','👂 …')};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
-    else if(q.type==='say'){shell(`<h3>🎤 Say the sentence<small class="frs">Dis la phrase en anglais</small></h3><div class="emo">${q.p}</div><p class="ask sent">${esc(q.s)}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
+    else if(q.type==='say'){shell(`<h3>🎤 Say the sentence<small class="frs">Dis la phrase en anglais</small></h3><div class="emo">${q.ps?vIllu({s:q.ps,e:q.p}):q.p}</div><p class="ask sent">${esc(q.s)}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
       const sp=()=>{hush();say(q.s)};$('#again').onclick=sp;sp();let blob=null,silent=0;
       $('#rec').onclick=async()=>{const b=$('#rec');b.disabled=true;b.textContent='🔴 Je t’écoute…';hush();try{blob=await recAudio(4500)}catch(e){blob=null}if(my!==seq)return;b.disabled=false;b.textContent='🎤 Appuie et parle';
         if(!blob){$('#rmsg').textContent='Le micro ne marche pas. Cette question ne comptera pas.';q.type='listen-skip';q.ok=null;setTimeout(next,1400);return}
         if(recSilent(blob)){silent++;blob=null;if(silent>=2){$('#rmsg').textContent='🎤 Bobo n’entend rien : cette question ne comptera pas.';q.type='listen-skip';q.ok=null;q.mic0=1;setTimeout(next,2200);return}$('#rmsg').textContent='🎤 Je n’entends rien! Rapproche-toi et parle plus fort.';return}
         $('#after').hidden=false;$('#rmsg').textContent='Bravo! Écoute-toi ou passe à la suite.'};
       $('#play').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};$('#redo').onclick=()=>$('#rec').click();$('#ok').onclick=async()=>{if(blob){await dput('exam|'+ex.id+'|'+qi,blob);q.rec=1}q.ok=null;next()}}
-    else{shell(`<h3>✏️ Write the missing word<small class="frs">Écris le mot qui manque</small></h3><div class="emo">${q.p}</div><p class="ask sent">${blank(q.s)}</p><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=sp;sp();setTimeout(()=>$('#wr')&&$('#wr').focus(),100);
+    else{shell(`<h3>✏️ Write the missing word<small class="frs">Écris le mot qui manque</small></h3><div class="emo">${q.ps?vIllu({s:q.ps,e:q.p}):q.p}</div><p class="ask sent">${blank(q.s)}</p><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div>`);
+      const sp=()=>{hush();sayGap(q.s)};$('#again').onclick=sp;sp();setTimeout(()=>$('#wr')&&$('#wr').focus(),100);
       const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase().replace(/\s+/g,' ')===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
   const fin=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();setTimeout(()=>{try{syAudioFlush()}catch(e){}},1500);SFX.win();try{confetti(40)}catch(e){}
     panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Test finished!<small class="frs">Examen terminé!</small></h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction.</p><div class="row"><button class="btn green" id="ok">← Tests<small class="frs">Examens</small></button></div></div>`;
@@ -4363,9 +4434,33 @@ function vToyAssets(T,sc,P,R){vToyHouseCol();const put=(n,x,z,h,ry)=>P.getModel(
   const wind=P.beauWind||{value:0},done=new Set();setTimeout(()=>sc.traverse(o=>{const m=o.material;if(!o.isMesh||!m||done.has(m)||!/leaf|leaves|flower|grass|fern|bush|plant|clover/i.test(m.name||''))return;done.add(m);
     m.onBeforeCompile=sh=>{sh.uniforms.uW=wind;sh.vertexShader='uniform float uW;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\nvec4 wq=modelMatrix*vec4(position,1.);float ss=sin(uW*1.3+wq.x*.3+wq.z*.2)*.5+sin(uW*2.1+wq.z*.5)*.2;transformed.x+=ss*.06*max(position.y,0.);transformed.z+=ss*.03*max(position.y,0.);')};m.needsUpdate=true}),2500);
 }
+/* ---- 2026.12.28a : voiliers posés sur l'eau (coque à moitié immergée) et poisson qui nage dans la rivière ---- */
+const V_BR=[-36,-6,18,48],V_WY=.06,V_HALF=5.2;
+function vRiverSegs(){const s=[],e=[-90,...V_BR,90];for(let i=0;i<e.length-1;i++){let a=e[i]+3.6,b=e[i+1]-3.6;while(b>a&&Math.hypot(b,rivZ(b))>ISL-5)b-=1;while(b>a&&Math.hypot(a,rivZ(a))>ISL-5)a+=1;if(b-a>8)s.push([a,b])}return s}
+/* les pontons avancent dans l'eau : on s'écarte vers le milieu en passant devant */
+function vLaneAt(x,lane,tg){let L=lane;(W3.P||[]).forEach(p=>{const sd=Math.sign(p.hz-rivZ(p.hx));if(sd!==Math.sign(lane))return;const d=Math.abs(x-p.x),k=d>=3.4?0:d<=1.8?1:(3.4-d)/1.6,kk=k*k*(3-2*k);L=L+(Math.sign(lane)*Math.min(Math.abs(lane),tg)-L)*kk});return L}
+function vRiverFloat(P,t){
+  if(!P.floatBoats){const T=P.T,boats=[];P.sc.traverse(o=>{if(o.isMesh&&o.geometry&&o.geometry.type==='ConeGeometry'&&o.geometry.parameters.radialSegments===3&&Math.abs(o.scale.z-.1)<.01&&o.parent&&o.parent.parent)boats.push(o.parent)});
+    const segs=vRiverSegs().sort((a,b)=>Math.abs((a[0]+a[1])/2+4)-Math.abs((b[0]+b[1])/2+4));
+    P.floatBoats=boats.map((g,i)=>{const p=g.position;const k=W3.TR.findIndex(r=>Math.abs(r[0]-p.x)<.01&&Math.abs(r[1]-p.z)<.01);if(k>=0)W3.TR.splice(k,1);
+      g.parent.remove(g);g.rotation.set(0,0,0);g.traverse(m=>{if(m.isMesh){m.castShadow=true;m.receiveShadow=true}});P.sc.add(g);
+      const sg=segs[i%segs.length],lane=(i%2?-1:1)*(i>=segs.length?2.6:1.7),tr=[0,0,1.05];W3.TR.push(tr);
+      return{g,a:sg[0]+1.2,b:sg[1]-1.2,lane,ph:i*2.1,sp:.045+.012*(i%3),tr}});
+    P.floatSegs=segs}
+  P.floatBoats.forEach(B=>{const m=(B.a+B.b)/2,A=(B.b-B.a)/2,u=t*B.sp+B.ph,x=m+A*Math.sin(u),dx=Math.cos(u)*A*B.sp||1e-4,z=rivZ(x)+vLaneAt(x,B.lane,1.05),dz=dx*(7/15)*Math.cos(x/15);
+    B.g.position.set(x,V_WY-.4+Math.sin(t*1.6+B.ph)*.035,z);B.g.rotation.set(Math.sin(t*1.1+B.ph)*.03,Math.atan2(-dz,dx),Math.sin(t*1.3+B.ph)*.045);B.tr[0]=x;B.tr[1]=z});
+  if(!P.floatFish){const np=(P.sx&&P.sx.npcs||[]).find(n=>n.n==='pet_fish'&&n.g&&n.g.children.length);if(np){const T=P.T;
+      const k=W3.TR.findIndex(r=>Math.abs(r[0]-np.x)<.01&&Math.abs(r[1]-np.z)<.01);let tr=[np.x,np.z,.6];if(k>=0)tr=W3.TR[k];else W3.TR.push(tr);
+      np.g.updateMatrixWorld(true);let body=null;np.g.traverse(m=>{if(m.isMesh&&(!body||m.name==='body'))body=m});const bw=new T.Vector3();if(body)body.getWorldPosition(bw);const off=body?bw.y-np.g.position.y:.4;
+      const side=Math.sign(np.z-rivZ(np.x))||-1,segs=P.floatSegs||vRiverSegs(),sg=segs.reduce((b,s)=>Math.abs((s[0]+s[1])/2-np.x)<Math.abs((b[0]+b[1])/2-np.x)?s:b,segs[0]);
+      Object.assign(np,{swim:1,tr,fa:sg[0]+.8,fb:sg[1]-.8,lane:side*3.1,fy:V_WY-.04-off,ph:1.3});P.floatFish=np}}
+}
+function vFishTick(n,t){if(!n.swim)return;const m=(n.fa+n.fb)/2,A=(n.fb-n.fa)/2,u=t*.11+n.ph,x=m+A*Math.sin(u),dx=Math.cos(u)||1e-4,w=Math.sin(t*2.2)*.35,z=rivZ(x)+vLaneAt(x,n.lane,1.25)+w*Math.min(1,Math.abs(vLaneAt(x,n.lane,1.25))/3.1),dz=dx*(7/15)*Math.cos(x/15)+Math.cos(t*2.2)*.35*2.2/(A*.11);
+  n.x=x;n.z=z;n.g.position.set(x,n.fy+Math.sin(t*3)*.03,z);n.g.rotation.set(0,Math.atan2(dx,dz),Math.sin(t*6)*.06);if(n.tr){n.tr[0]=x;n.tr[1]=z}}
 function vToyTick(P,t,dt){
   if(typeof vZoneTick==='function')vZoneTick(P);
   if(typeof vZoneSwim==='function')vZoneSwim(P,t,dt);
+  try{vRiverFloat(P,t)}catch(e){console.warn('float',e)}
   if(P.toyBlob){const g=W3.onG?W3.y:(w3ground?w3ground():0),hh=Math.max(0,W3.y-g);P.toyBlob.position.set(W3.pos[0],g+.04,W3.pos[1]);const s=1/(1+hh*.6);P.toyBlob.scale.set(s,1,s);P.toyBlob.material.opacity=.9*s}
   const M=P.model;if(M&&M.holder){if(!M.bodyB){M.holder.traverse(o=>{if(o.isBone&&o.name==='body')M.bodyB=o});M.bodyB=M.bodyB||-1}
     if(M.bodyB&&M.bodyB!==-1){const k=W3.moving?.008:.022,b=Math.sin(t*2.3);M.bodyB.scale.set(1-b*k*.4,1+b*k,1-b*k*.4)}}
@@ -4643,10 +4738,10 @@ async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=eff
   const shell=inner=>{panel.innerHTML=`<div class="top"><button class="back" id="bk">← Stop<small class="frs">Arrêter</small></button><span class="score">📝 ${qi+1} / ${items.length}</span></div>
     <div class="exhead" style="--c1:${P.c}">${stk(P.pl)} Test : ${esc(P.en)}</div><span class="meter big"><i style="width:${qi/items.length*100}%"></i></span><div class="exq">${inner}</div>`;$('#bk').onclick=()=>{hush();examHub2()}};
   const next=()=>{if(my!==seq||next.q===qi)return;next.q=qi;qi++;if(qi>=items.length)return fin();show()};
-  const blank=s=>esc(s).replace('___','<span class="blank">___</span>');
+  const blank=s=>esc(s).replace('___','<span class="blank gap"></span>');
   const show=()=>{if(my!==seq)return;const q=items[qi];
     if(q.type==='pick'){shell(`<h3>☑️ Choose the right word<small class="frs">Choisis le bon mot</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${blank(q.s)}</p><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
+      const sp=()=>{hush();sayGap(q.s)};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;SFX.tick&&SFX.tick();b.classList.add('pick');setTimeout(next,350)})}
     else if(q.type==='hear'){shell(`<h3>👂 Listen and choose the sentence<small class="frs">Écoute et choisis la phrase</small></h3><div class="qch hear">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button>`);
       const sp=()=>{hush();say(q.en,'en-US','👂 …')};sp();$('#again').onclick=sp;$$('.exq .ch').forEach(b=>b.onclick=()=>{if(b.parentElement.dataset.a)return;b.parentElement.dataset.a=1;q.ans=q.o[+b.dataset.i];q.auto=q.ans===q.en;q.ok=q.auto;b.classList.add('pick');setTimeout(next,350)})}
     else if(q.type==='say'){shell(`<h3>🎤 Say the sentence<small class="frs">Dis la phrase en anglais</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${esc(q.s)}</p><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn big" id="rec">🎤 Appuie et parle</button></div><div class="row" id="after" hidden><button class="btn ghost" id="play">▶ Écouter</button><button class="btn ghost" id="redo">🔁 Recommencer</button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div><p class="heard" id="rmsg"></p>`);
@@ -4658,7 +4753,7 @@ async function examRun2(pid){const k=kid(),P=PLANETS.find(p=>p.id===pid),age=eff
       $('#play').onclick=()=>{if(blob)new Audio(URL.createObjectURL(blob)).play()};$('#redo').onclick=()=>$('#rec').click();
       $('#ok').onclick=async()=>{if(blob){await dput('exam|'+ex.id+'|'+qi,blob);q.rec=1}q.ok=null;next()}}
     else{shell(`<h3>✏️ Write the missing word<small class="frs">Écris le mot qui manque</small></h3><div class="emo">${q.p||''}</div><p class="ask sent">${blank(q.s)}</p><input class="inp exin" id="wr" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Écris ici…"><div class="row"><button class="btn ghost" id="again">🔊 Again<small class="frs">Encore</small></button><button class="btn green" id="ok">Next ➜<small class="frs">Suivant</small></button></div>`);
-      const sp=()=>{hush();say(q.s.replace('___','hmm'))};$('#again').onclick=sp;sp();setTimeout(()=>$('#wr')&&$('#wr').focus(),100);
+      const sp=()=>{hush();sayGap(q.s)};$('#again').onclick=sp;sp();setTimeout(()=>$('#wr')&&$('#wr').focus(),100);
       const go=()=>{q.ans=$('#wr').value.trim();q.ok=null;q.guess=q.ans.toLowerCase().replace(/\s+/g,' ')===q.en.toLowerCase();next()};$('#ok').onclick=go;$('#wr').onkeydown=e=>{if(e.key==='Enter')go()}}};
   const fin=()=>{ex.st='pending';k.exams=k.exams||[];k.exams.push(ex);persist();setTimeout(()=>{try{syAudioFlush()}catch(e){}},1500);ev('stars',1);SFX.win();try{confetti(40)}catch(e){}
     panel.innerHTML=`<div class="end"><div class="bigstars"><span class="on">📝</span></div><h2>Test finished!<small class="frs">Examen terminé!</small></h2><p class="lead">Ton examen est envoyé à papa ou maman pour la correction. À 70 % ou plus : surprise + 5 🌟!</p><div class="row"><button class="btn green" id="ok">← Space tests<small class="frs">Examens de l'espace</small></button></div></div>`;
@@ -4760,7 +4855,7 @@ function w3spaceTick(dt,now){const P=W3.pro,X=P&&P.sx;if(!X)return;const t=now/1
   if(P.dust)P.dust.rotation.y=t*.01;
   X.ufos.forEach(u=>{u.a+=u.sp*dt;u.s.position.set(Math.cos(u.a)*u.r+W3.pos[0]*.15,u.y+Math.sin(t*2+u.r)*.5,Math.sin(u.a)*u.r+W3.pos[1]*.15)});
   X.movers.forEach(m=>{m.a+=m.s*dt;const x=Math.cos(m.a)*m.r,z=Math.sin(m.a)*m.r;m.g.position.set(x,m.y+(m.fly?Math.sin(t*1.3+m.r)*.6:0),z);m.g.rotation.y=Math.atan2(-Math.sin(m.a)*Math.sign(m.s),Math.cos(m.a)*Math.sign(m.s))+(m.fly?0:0);if(m.fly)m.g.rotation.z=-Math.sign(m.s)*.25});
-  X.npcs.forEach(n=>{const d=Math.hypot(n.x-W3.pos[0],n.z-W3.pos[1]);n.g.position.y=Math.abs(Math.sin(t*3+n.x))*(d<6?.25:.05);if(d<6)n.g.rotation.y=Math.atan2(W3.pos[0]-n.x,W3.pos[1]-n.z);
+  X.npcs.forEach(n=>{if(n.swim)vFishTick(n,t);const d=Math.hypot(n.x-W3.pos[0],n.z-W3.pos[1]);if(!n.swim)n.g.position.y=Math.abs(Math.sin(t*3+n.x))*(d<6?.25:.05);if(d<6&&!n.swim)n.g.rotation.y=Math.atan2(W3.pos[0]-n.x,W3.pos[1]-n.z);
     if(d<2.8&&!n.told&&!W3.quiz){n.told=1;if(!n.met){n.met=1;ev('npc')}hush();ef(n.en,n.fr);setTimeout(()=>{n.told=0},20000)}});
   let cn=null,cd=2.6;X.crys.forEach(c=>{if(c.halo)vGiftFx(c,t);else{c.aura.material.opacity=.12+Math.sin(t*2+c.x)*.07;c.aura.rotation.y=t}const d=Math.hypot(c.x-W3.pos[0],c.z-W3.pos[1]);if(d<cd&&!c.done){cd=d;cn=c}});
   X.fx=X.fx.filter(f=>{f.v[1]-=9*dt;f.m.position.x+=f.v[0]*dt;f.m.position.y+=f.v[1]*dt;f.m.position.z+=f.v[2]*dt;f.life-=dt;if(f.life<=0){P.sc.remove(f.m);return false}return true});
@@ -4771,10 +4866,10 @@ function sxMine(c){const k=W3.k,N=4,my=W3.gen,ids=['pron','verb','adv','time'];l
   W3.keys={};W3.target=null;const dx=c.x-W3.pos[0],dz=c.z-W3.pos[1];W3.face=Math.atan2(dx,dz);
   const ask=()=>{if(!W3||W3.gen!==my)return;if(c.dug>=N)return sxWin(c);const q=Q[c.dug];W3.quiz=true;if(document.pointerLockElement){W3.unlocking=true;w3unlock()}
     const wrap=$('#w3wrap');let ov=$('#w3quiz');if(ov)ov.remove();
-    wrap.insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox"><div class="qwho">${W3.vil?'🎁 <b>Magic gift</b>':'💎 <b>Magic crystal</b>'} — question ${c.dug+1} / ${N}<div class="qdig">${'💎'.repeat(c.dug)}${'▫️'.repeat(N-c.dug)}</div></div><div class="qbig">${q.e||'🚀'}</div>${q.hint?`<div class="tnh">${{pres:'📅 Every day · tous les jours',past:'⏪ Yesterday · hier',fut:'⏩ Tomorrow · demain'}[q.hint]}</div>`:''}
-      <h3 id="sxs">${esc(q.s).replace('___','<span class="blank">___</span>')}</h3><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div>${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}
+    wrap.insertAdjacentHTML('beforeend',`<div class="w3quiz" id="w3quiz"><div class="qbox"><div class="qwho">${W3.vil?'🎁 <b>Magic gift</b>':'💎 <b>Magic crystal</b>'} — question ${c.dug+1} / ${N}<div class="qdig">${'💎'.repeat(c.dug)}${'▫️'.repeat(N-c.dug)}</div></div><div class="qbig">${q.full?vIllu({s:q.full,e:q.e}):(q.e||'🚀')}</div>${q.hint?`<div class="tnh">${{pres:'📅 Every day · tous les jours',past:'⏪ Yesterday · hier',fut:'⏩ Tomorrow · demain'}[q.hint]}</div>`:''}
+      <h3 id="sxs">${esc(q.s).replace('___','<span class="blank gap"></span>')}</h3><div class="qch${q.o.length===2?' n2':''}">${q.o.map((o,i)=>`<button class="ch word" data-i="${i}">${esc(o)}</button>`).join('')}</div>${q.fr?`<p class="tip frhint" id="frh" hidden>🇫🇷 ${esc(q.fr)}</p>`:''}
       <div class="qbar"><button class="btn ghost" id="qsay">🔊 Again<small class="frs">Encore</small></button><button class="mini" id="qx">Later<small class="frs">Plus tard</small></button></div></div></div>`);
-    const speak=()=>{hush();say(q.s.replace('___','hmm'))};speak();$('#qsay').onclick=speak;$('#qx').onclick=()=>{w3quizClose();hush();ef(`The ${W3.vil?'gift':'crystal'} is waiting! ${N-c.dug} more!`,`Le cristal t'attend! Encore ${N-c.dug} bonne${N-c.dug>1?'s':''} réponse${N-c.dug>1?'s':''}.`)};
+    const speak=()=>{hush();sayGap(q.s)};speak();$('#qsay').onclick=speak;$('#qx').onclick=()=>{w3quizClose();hush();ef(`The ${W3.vil?'gift':'crystal'} is waiting! ${N-c.dug} more!`,`Le cristal t'attend! Encore ${N-c.dug} bonne${N-c.dug>1?'s':''} réponse${N-c.dug>1?'s':''}.`)};
     let tries=0,lock=false;$$('#w3quiz .ch').forEach(b=>b.onclick=async()=>{if(lock||b.disabled)return;const o=q.o[+b.dataset.i];
       if(o===q.a){lock=true;b.classList.add('ok');$('#sxs').innerHTML=esc(q.s).replace('___',`<span class="blank ok">${esc(q.a)}</span>`);SFX.good();gpRumble(.2,.4,100);ev('ok');hush();await say(q.s.replace('___',q.a));if(!W3||W3.gen!==my)return;
         c.dug++;sxSpark(c);c.g.scale.setScalar(W3.vil?1+c.dug*.08:1-c.dug*.15);w3quizClose();setTimeout(ask,500)}

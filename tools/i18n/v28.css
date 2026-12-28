@@ -1,0 +1,17 @@
+/* 2026.12.28a : trou visible dans les phrases à compléter (panneau et bulle de Bobo) */
+.blank.gap:empty{display:inline-block;min-width:3.2em;height:1.05em;border:0;border-bottom:4px solid #0e9089;background:#e6fcf5;border-radius:6px;vertical-align:-.16em;margin:0 .14em}
+.bgap{display:inline-block;width:2.6em;height:.95em;border-bottom:3px solid #0e9089;background:#e6fcf5;border-radius:4px;vertical-align:-.14em;margin:0 .12em}
+.gapok{color:#0a6d68!important;background:#d3f9d8;border-radius:6px;padding:0 .18em}
+/* scènes de position */
+.ill.prep{filter:drop-shadow(0 2px 0 rgba(0,0,0,.08))}
+.vq .emo>.ill.prep,.exq .emo>.ill.prep,.qbig>.ill.prep{width:2.1em!important;height:1.3em!important}
+@media (orientation:landscape) and (max-height:540px){.vq .emo>.ill.prep,.exq .emo>.ill.prep{width:min(2.3em,22.6dvh)!important;height:min(1.42em,14dvh)!important}}
+.ch.vpic .ill.prep{width:1.5em!important;height:.94em!important}
+/* notifications compactes pendant les exercices et le bilan */
+.toast.mini{padding:4px 12px 4px 4px!important;gap:8px!important;border-radius:14px!important;min-height:0;height:40px;box-shadow:0 6px 16px rgba(25,30,80,.22)!important;animation:tinm .35s ease-out!important}
+.toast.mini .medal{width:32px!important;height:32px!important;font-size:18px!important;flex:none}
+.toast.mini>div{min-width:0}
+.toast.mini b{font-size:13px!important;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.15}
+.toast.mini small{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
+.toast.mini.ico{padding:4px!important}.toast.mini.ico>div:not(.medal){display:none}
+@keyframes tinm{from{opacity:0;transform:translateY(12px)}}
