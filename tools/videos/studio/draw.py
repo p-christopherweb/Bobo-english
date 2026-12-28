@@ -171,6 +171,7 @@ CAST = {
     'noiraud': H(cat=1, skin='3f3a5c', coat='3a8f7a', legs='225a4c', belly='6a6490', trim='fff', stripes='2f2a48', iris='ffe14a', scale=.95),
     'reine': H(cat=1, skin='fff4ea', coat='6a2fb0', legs='45207a', belly='ffffff', trim='ffd43b', stripes='f0d8c8', iris='4ab8f0', hat='crown', build=1.2, scale=1.1),
     'grav': H(skin='8fb4e8', coat='5a5f78', legs='34384e', hair='none', haircol='34406e', head='pear', nose='6a90c8', trim='ff9d2e', stache='34406e', build=1.5, iris='2a3a6a', scale=1.12),
+    'ombre': H(skin='3b3163', coat='2f2752', legs='262044', hair='tuft', haircol='2a2348', head='bean', nose='4a3f78', trim='463b72', iris='8f7fe0'),
     'chien': H(cat=2, skin='c98f5a', coat='4a7ac0', legs='2c4a7a', belly='f4dcc0', trim='ffd43b', stripes='8a5a30', iris='4a2c1a'),
 }
 EXTRAS = ['gars', 'dame', 'lila', 'mamie', 'prof', 'flic']
@@ -501,6 +502,27 @@ def p_bubble(c, t, a):
     shape(c, E(0, 0, 190, 140), 'ffffff', 8, .05); shape(c, E(-110, 155, 28, 22), 'ffffff', 7, 0); shape(c, E(-150, 200, 15, 12), 'ffffff', 6, 0)
     if a and ord(a[0]) > 0x2000: emoji(c, a, 0, 0, 190)
     else: textbox(c, a or '', -140, -95, 280, 190, '3a2145', 90)
+def p_sock(c, t, a):
+    """Une seule chaussette, debout, avec des yeux : a = couleur|rayures."""
+    q = (a or 'e8f4f8|e8553d').split('|'); b, s = q[0], q[-1]; p = P((-42, -165), (34, -165), (34, -75), (40, -48, 78, -40), (112, -30, 108, -4), (104, 4, 80, 4), (-10, 4), (-48, 2, -46, -45)); shape(c, p, b, 7, .12)
+    c.save(); c.clipPath(p, True)
+    for y in (-150, -128): c.drawRect(skia.Rect.MakeXYWH(-60, y, 120, 10), F(s))
+    c.drawCircle(104, -8, 34, F(s)); c.drawCircle(-44, -2, 30, F(s)); c.restore(); c.drawPath(p, S(7)); bl = (t * .37 + len(b)) % 1 > .95
+    for x in (-20, 16):
+        if bl: line(c, x - 9, -92, x + 9, -92, 5)
+        else: c.drawPath(E(x, -92, 14, 16), F('fff')); c.drawPath(E(x, -92, 14, 16), S(4)); c.drawCircle(x + 3, -90, 6, F('241a4a'))
+    c.drawPath(E(-1, -62, 11, 4 + 4 * abs(math.sin(t * 7))), F('7a2032')); c.drawPath(E(-1, -62, 11, 4 + 4 * abs(math.sin(t * 7))), S(4))
+def p_dessin(c, t, a):
+    """Dessin d'enfant : un cheval à sept pattes, qui sourit."""
+    shape(c, R(-330, -250, 660, 500, 10), 'fffdf0', 9, .03); c.drawCircle(-250, -175, 45, F('ffd43b')); q = 'b5651d'
+    for i in range(8): b = i * math.pi / 4; line(c, -250 + 58 * math.cos(b), -175 + 58 * math.sin(b), -250 + 82 * math.cos(b), -175 + 82 * math.sin(b), 8, 'ffb000')
+    for i in range(12): x = -300 + i * 55; line(c, x, 205, x + 8, 175, 6, '3aa655')
+    for i in range(7): x = -165 + i * 44; line(c, x, 60, x + 10 * math.sin(i * 2.3), 195, 13, q)
+    shape(c, E(-30, 25, 175, 70), q, 7, 0); shape(c, P((85, 10), (130, -110), (190, -90), (150, 50)), q, 7, 0); shape(c, E(195, -105, 72, 42), q, 7, 0); shape(c, P((140, -140), (150, -185), (172, -142)), q, 6, 0)
+    for i in range(5): line(c, 95 + i * 9, -10 - i * 24, 65 + i * 8, -25 - i * 24, 9, 'e8553d')
+    for i in range(3): line(c, -200, 10, -270, 40 + i * 22, 8, 'e8553d')
+    c.drawCircle(190, -118, 9, F('241a4a')); m = skia.Path(); m.moveTo(205, -92); m.quadTo(230, -66, 256, -98); c.drawPath(m, S(7, 'e63946'))
+    c.save(); c.translate(-20, -150); emoji(c, '❤️', 0, 0, 60, 12); c.restore()
 def p_mirror(c, t, a): shape(c, E(0, 0, 40, 30), 'cfeaff', 7, .1); line(c, 0, 30, 0, 60, 10)
 def p_net(c, t, a):
     p = skia.Path()

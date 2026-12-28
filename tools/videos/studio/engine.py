@@ -5,7 +5,7 @@ ROOT = os.path.dirname(os.path.abspath(__file__)); WORK = os.path.join(ROOT, '..
 VO = {'N': ('am_puck', .97, 1), 'zef': ('am_liam', 1.08, 1.07), 'lila': ('af_heart', 1.08, 1), 'maire': ('bm_george', 1.05, .93), 'flic': ('am_onyx', 1.05, .95),
       'mamie': ('bf_emma', .98, 1.08), 'prof': ('bm_fable', 1.12, 1.04), 'juge': ('bm_lewis', 1., .9), 'gars': ('am_eric', 1.08, 1), 'dame': ('af_bella', 1.1, 1.02),
       'louche': ('am_echo', .98, .9), 'patron': ('am_fenrir', 1.02, .9), 'minou': ('bf_isabella', 1.08, 1.08), 'noiraud': ('am_michael', 1.06, 1.1), 'reine': ('bf_alice', .98, 1.02),
-      'grav': ('am_onyx', .95, .84), 'chien': ('am_santa', 1.15, 1.1), 'tv': ('af_nova', 1.12, 1)}
+      'ombre': ('am_adam', 1.0, .94), 'grav': ('am_onyx', .95, .84), 'chien': ('am_santa', 1.15, 1.1), 'tv': ('af_nova', 1.12, 1)}
 _K = None
 
 

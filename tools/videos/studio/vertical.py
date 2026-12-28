@@ -3,7 +3,7 @@ import skia, re, math, os, subprocess, numpy as np
 import engine as en, bgs
 from draw import *
 W, H, TOP, BOT = 1080, 1920, 210, 330; AH = H - TOP - BOT
-PW = {'card': 1120, 'news': 840, 'board': 480, 'screen': 660, 'plate': 600, 'desk': 420, 'table': 360, 'sofa': 540, 'bed': 520, 'car': 500, 'paper': 520, 'cal': 380, 'bench': 380, 'cage': 340, 'stand': 540, 'machine': 380}
+PW = {'sock': 190, 'dessin': 700, 'well': 420, 'card': 1120, 'news': 840, 'board': 480, 'screen': 660, 'plate': 600, 'desk': 420, 'table': 360, 'sofa': 540, 'bed': 520, 'car': 500, 'paper': 520, 'cal': 380, 'bench': 380, 'cage': 340, 'stand': 540, 'machine': 380}
 MOTIF = {'net', 'bars'}
 
 
@@ -64,6 +64,16 @@ def chunks(tx, a):
     return list(zip(b, b[1:] + [L + .25], out))
 
 
+def clampbg(c, im, dx, vis):
+    """Décor, prolongé par ses pixels de bord là où l'image s'arrête (bien plus rapide qu'un shader)."""
+    w, h = im.width(), im.height(); x0, y0 = -1300 + dx, -160; x1, y1 = x0 + w / bgs.K, y0 + h / bgs.K; e = .75
+    xs = ((-2600, x0 + e, 0, 1), (x0, x1, 0, w), (x1 - e, 2600, w - 1, w)); ys = ((-1500, y0 + e, 0, 1), (y0, y1, 0, h), (y1 - e, 2800, h - 1, h))
+    for i, j in ((0, 0), (2, 0), (0, 2), (2, 2), (1, 0), (1, 2), (0, 1), (2, 1), (1, 1)):
+        X, Y = xs[i], ys[j]
+        if X[1] <= vis[0] or X[0] >= vis[2] or Y[1] <= vis[1] or Y[0] >= vis[3]: continue
+        c.drawImageRect(im, skia.Rect.MakeLTRB(X[2], Y[2], X[3], Y[3]), skia.Rect.MakeLTRB(X[0], Y[0], X[1], Y[1]), LIN)
+
+
 def frame(c, s, cam, t, title):
     cu = next((q for q in cam if q[0] <= t < q[1]), cam[-1]); u = (t - cu[0]) / max(.01, cu[1] - cu[0])
     x0, y0, w0, x1, y1, w1 = cu[8]; cx, cy, vw = x0 + (x1 - x0) * en.ease(u), y0 + (y1 - y0) * u, w0 + (w1 - w0) * u; k = W / vw; D = s['dur']; burst = s['bg'].startswith('burst')
@@ -79,7 +89,7 @@ def frame(c, s, cam, t, title):
     if not burst:
         for im, dx in ((far, cx * .45), (main, 0)):
             if not im: continue
-            m = skia.Matrix.Translate(-1300 + dx, -160).preScale(1 / bgs.K, 1 / bgs.K); p = skia.Paint(); p.setShader(im.makeShader(skia.TileMode.kClamp, skia.TileMode.kClamp, LIN, m)); c.drawRect(skia.Rect.MakeXYWH(-2600, -1500, 5200, 4300), p)
+            clampbg(c, im, dx, (cx - vw * .75, cy - AH / k * .75, cx + vw * .75, cy + AH / k * .75))
     en.scene(c, s, t); c.restore()
     c.save(); c.clipRect(skia.Rect.MakeXYWH(0, TOP, W, AH)); m = {'night': 0xFFC4C2F4, 'sunset': 0xFFFFE2DC}.get(s['bg'].split('.')[1])
     if m and not burst and not s['bg'].startswith('shop'): c.drawColor(m, skia.BlendMode.kMultiply)

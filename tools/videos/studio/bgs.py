@@ -127,7 +127,7 @@ def books(c, x, y, w, rows, rnd):
 def make(name):
     kind, var = (name.split('.') + ['day'])[:2]; p = PAL[var if var in PAL else 'day']; night = var == 'night'; rnd = random.Random(name)
     s, c = surf(); far = None
-    if kind in ('street', 'square', 'alley', 'park', 'road', 'roof', 'harbor'):
+    if kind in ('street', 'square', 'alley', 'park', 'road', 'roof', 'harbor', 'well'):
         s0, c0 = surf(); sky(c0, p, night, rnd); hills(c0, p, 600 if kind != 'park' else 560); 
         if kind == 'park' or kind == 'road':
             pass
@@ -150,6 +150,11 @@ def make(name):
             c.drawRect(skia.Rect.MakeLTRB(X0, 796, 1300, 1160), grad(0, 796, 0, 1160, [dark('8fd86a', .5 if night else 0), dark('5fb050', .5 if night else 0)])); line(c, X0, 796, 1300, 796, 7)
             shape(c, P((-1300, 960), (0, 860, 1300, 950), (1300, 1060), (0, 970, -1300, 1090)), p['ground'][0], 6, 0)
             for _ in range(46): x, y = rnd.uniform(-1300, 1300), rnd.uniform(815, 1150); c.drawCircle(x, y, 7, F(rnd.choice(('fff', 'ffd43b', 'ff9de0'))))
+        if kind == 'well':
+            town(c, p, rnd, 790, night); ground(c, p); g = dark('b8bdd6', .3 if night else 0)
+            for x in (-150, 134): shape(c, R(x, 520, 20, 300, 3), '96583a', 7)
+            shape(c, P((-210, 530), (0, 400), (210, 530)), dark('c0523f', .35 if night else 0), 8, .15); shape(c, E(0, 800, 190, 40), '20306a', 8, 0); shape(c, P((-190, 800), (0, 880, 190, 800), (180, 910), (0, 970, -180, 910)), g, 8, .15)
+            for x in (-110, -40, 40, 110): line(c, x, 852, x, 912, 5, a=.4)
         if kind == 'road':
             for x, z in ((-1150, 1), (-420, .8), (300, .9), (1120, 1.1)): tree(c, x, 780, z, dark('5fbb6a', .45 if night else 0))
             c.drawRect(skia.Rect.MakeLTRB(X0, 776, 1300, 1160), F(dark('8fd86a', .5 if night else 0))); shape(c, R(X0 - 20, 836, W + 40, 260, 0), '5a5a7a' if not night else '3a3a62', 7, 0)

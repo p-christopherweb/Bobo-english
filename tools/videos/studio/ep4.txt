@@ -1,0 +1,96 @@
+#title THE CITY WHERE SITTING IS ILLEGAL
+#music tense
+square.day | wide+shake | zef 0 y=-40 sneak scared; p:bench 0 y=10; flic -560 point angry; juge 560 point angry | N: Your knees are bending. Your bottom is going down. Ten centimeters from the bench. Five. Three. And the entire city is screaming. | alarm@1
+square.day | close:flic | flic -200 point angry; zef 250 y=-20 panic scared | flic: Step away from the furniture! Slowly! Keep those knees where I can see them! // zef: I'm just tired! // flic: That's what they all say! | whistle@0
+burst.sunset | fix | p:big 0 y=-640 s=1.05 a="THE CITY WHERE/SITTING IS ILLEGAL"; zef -560 y=30 panic shock; p:ban 620 y=30 s=.85 a=🪑 | _3.8 | tada@0.1
+#music playful
+road.night | wide | e:🚌 -500 >700 s=3; zef -400 think sleepy; p:board 300 a="WELCOME TO SITLESS CITY" | N: You fell asleep on the bus again. You missed your stop again. Your cousin has stopped making lasagna. And now you're standing in front of a new sign. | tick@1
+street.day | wide | crowd:idle:normal | N: At first, Sitless City looks normal. Then you notice it. Everybody is standing. All of them. Very straight. Like a party where nobody knows anybody.
+cafe.day | mid | gars -230 idle normal hold=☕; dame 230 idle normal hold=☕; p:table 0 y=50 s=1.1 | N: You walk into a café. There are tables, but no chairs. People drink their coffee standing up, eat standing up, and break up standing up. At least that part goes faster. | ding@3
+cafe.day | close:zef | zef -150 talk happy; dame 260 idle shock | zef: Hi! Could I have a coffee and a chair, please? | hit@end
+cafe.day | wide+shake | dame 260 face shock; gars -500 panic scared; mamie 650 face shock; zef -120 shrug shock; e:☕ 260 y=-300 y>10 fall @1 | N: Someone drops a cup. A mother covers her baby's ears. The piano player stops, and he wasn't even playing. | crash@1.4
+cafe.day | close:dame | dame 200 sneak scared; zef -280 think normal | dame: Shh! You can't say the C word in here! // zef: Coffee? // dame: The OTHER C word!
+burst.night | fix | p:news 0 y=-440 s=1.05 a="MAN CAUGHT LEANING. FAMILY IN SHOCK.|THE UPRIGHT TIMES|🧍" | N: In Sitless City, sitting has been illegal for forty years. Kneeling is a fine. Leaning is suspicious. And squatting, well, that depends on your lawyer. | cash@3
+office.day | wide | dame -450 idle bored; gars 0 idle sleepy; lila 450 idle bored; e:💻 -330 y=-330 s=.9; e:💻 120 y=-330 s=.9; e:💻 570 y=-330 s=.9 | N: In the offices, the computers hang from the ceiling. Meetings last ninety seconds, because after that, people start to cry. Honestly, it's the only good part of the law. | type@0
+sky.day | wide! | gars -200 idle scared; mamie 150 idle bored; e:✈️ 0 y=-620 s=2 | N: Their airplanes have no seats. During turbulence, the passengers just fall over together, like bowling pins, and the pilot says, strike. | crash@4
+school.day | mid | prof 260 point angry; lila -200 idle bored; p:ok 640 a=🧍 | prof: Children, what do we say to a stool? // lila: No thank you, sir. // prof: And to a sofa? // lila: Get behind me, sofa. | ding@end
+bedroom.night | wide | zef -200 sleep zzz; mamie 200 sleep zzz; e:🌙 500 y=-600 s=1.2 | N: You sleep standing up too, tied to the wall, like a broom. Technically, lying down is just sitting with your whole body.
+bedroom.night | mid | zef -100 y=60 sleep shock rot=80; mamie 260 idle bored | N: On your first night, you fall over eleven times. Your hotel neighbor doesn't even open her eyes. // mamie: Tourist. | thud@2
+street.day | pan | flic 0 idle smug hold=🔍; gars -500 idle sad; dame 450 idle scared | N: To enforce the law, there's a special unit. The Bottom Patrol. They check your pants. If they're wrinkled at the back, you're coming with them. | whistle@3
+street.day | close:gars | gars 100 pray scared; flic -300 point angry | flic: Sir, explain this wrinkle. // gars: I folded them badly! // flic: That's a chair wrinkle. I've been doing this for twenty years. I can tell you the model. | hit@end
+hall.day | mid | juge 0 idle normal; mamie -350 idle bored; e:🚽 380 y=0 s=1.8 | N: And yes. I know what you're wondering. Everybody asks. The answer is, very carefully, and with strong thighs. We're not going to talk about it anymore. | hit@end
+shop.day | wide | dame 280 talk happy; p:desk 290 y=60; zef -300 think normal; e:🦵 -640 y=-300 s=1.4 | N: The economy is based on feet. There's a foot cream shop on every corner. There's one that sells slightly taller socks, for people who want a change of view. | cash@3
+burst.blue | fix | p:card 0 y=-560 s=.85 a="98% OF PEOPLE: SORE FEET"; e:🦶 -330 y=-150 s=2 wobble; e:🦶 330 y=-150 s=2 wobble | N: Ninety eight percent of the citizens have sore feet. The other two percent are flamingos. | xylo@end
+park.day | mid | e:🦩 -250 y=0 s=2.4 wobble; e:🦩 120 y=0 s=2.2 wobble; mamie 520 pray love | N: Flamingos are sacred here. They have been standing on one leg for thirty million years without complaining. There's a temple. There's a gift shop. | birds@0
+park.day | wide | crowd:hips:angry; e:🎵 0 y=-650 floaty | N: There's even a national anthem. It's called, On Your Feet. It lasts forty five minutes. You're not allowed to sit down. Obviously. | roll@0
+cafe.night | mid | dame 200 idle love; gars -200 pray scared hold=💍; p:table 480 y=60 | N: And love is complicated here. A man wanted to propose to his girlfriend. He went down on one knee. He got four years, and she said maybe. | gavel@4
+#music sad
+street.sunset | mid | zef 0 idle sad | N: By the third day, you can't feel your legs. You dream about chairs. You dream about them so much that one of them starts talking to you. | wah@end
+burst.night | fix | e:🪑 0 y=-400 s=3.4 wobble; e:✨ 0 y=-400 orbit | patron: Hey there, gorgeous. I've got four legs and nowhere to go. // zef: I'm losing my mind. // patron: Then sit down and tell me about it. | harp@0
+#music sneaky
+alley.night | mid | louche 230 sneak smug; zef -200 idle sad | louche: Psst. Hey, kid. You look like someone who needs... support. // zef: Steve? Is that you? // louche: Backwardville stopped buying steps. A man has to diversify.
+alley.night | close:louche | louche 200 idle smug hold=🧺; zef -250 love | louche: I've got cushions. I've got a footstool, barely used. And for my special clients... half a minute on a beanbag. // zef: How much? // louche: How much do you have?
+alley.night | wide | p:sofa 0 y=10 s=.7 a=8a5a48; zef 0 y=-20 sit love; louche 480 cross smug; e:✨ 0 y=-250 orbit s=.8 | N: You give him everything. You sit. And for thirty seconds, a small choir sings somewhere behind your knees. | harp@1
+alley.night | wide+shake | zef -100 panic scared; flic -600 point angry; juge 700 point angry; louche 420 >1200 panic scared; e:🚨 0 y=-560 wobble | flic: Bottom Patrol! Hands on your head! Everything else off the beanbag! | siren@0
+#music epic
+court.day | wide | juge 0 y=-100 idle angry; p:desk 0 y=10 s=1.4; zef -560 pray scared; dame 580 idle normal hold=📋 | N: You go to court. In a city without chairs, trials are short. Everyone's feet hurt, so everyone is guilty by lunchtime. | gavel@0
+court.day | close:juge | juge 0 y=-100 point angry; p:desk 0 y=10 s=1.4; zef -560 pray scared | juge: You're accused of sitting for thirty one seconds! How do you plead? // zef: Comfortable? // juge: Outrageous! | gavel@end
+court.day | wide! | flic -250 idle normal hold=📸; p:screen 330 a="🪑" s=.9 | flic: Your Honor, the evidence. Here's the bean. And here's the bag. They were found together. | hit@end
+court.day | close:zef | zef -150 talk angry; juge 350 cross angry | zef: I have a question. In the last city, nobody knew why the law existed. Do YOU know why sitting is illegal? // juge: Of course I do! Everybody knows! // zef: Really?
+court.day | close:juge | juge 0 y=-100 idle sad; p:desk 0 y=10 s=1.4; zef -560 think normal | juge: It's because of... the Big Sofa. | hit@2.2
+#music dreamy
+square.sunset | wide | p:sofa 0 s=2.6 a=c0523f; e:✨ 0 y=-300 orbit s=1.4 | N: Forty years ago, a genius built the most comfortable sofa in history. It was as big as a bus. It was as soft as a cloud that loves you. | harp@0
+lab.day | mid | prof 0 idle love hold=🧵; p:sofa 500 s=.8 a=c0523f; p:paper -560 y=-330 s=.8 a="PLAN: VERY SOFT" | N: The inventor, Professor Plush, only wanted to help his mother's back. He used goose feathers, warm bread, and one secret ingredient. | ding@end
+square.day | wide | p:sofa 0 s=2.6 a=c0523f; mamie -330 y=-190 sit joy; gars -60 y=-190 sit joy; dame 220 y=-190 sit joy; lila 470 y=-190 sit joy | N: The first people sat down for five minutes. That was in March. They got up in November. | tick@2
+square.day | wide | p:sofa 0 s=2.6 a=c0523f; crowd:sit:joy; e:🍕 0 y=-600 floaty; e:🕸️ 700 y=-650 s=1.4 | N: Soon, the whole city was on it. Bakers. Doctors. Firemen. The fire station burned down, and they watched it from the sofa. They said it was a lovely evening. | crash@5
+hall.day | mid | maire 0 panic scared; e:🕸️ -420 y=-520 s=1.4; e:📞 380 y=-300 s=1.3 wobble | maire: Nobody's working! Nobody's walking! My own wife hasn't come home since Easter! She sent a postcard! From across the street! | phone@0
+hall.day | close:maire | maire 0 up angry | maire: From today, sitting is forbidden! All of it! Everywhere! Forever! // N: And he hasn't sat down since. He's ninety one. His knees make a sound like popcorn. | gavel@3,pop@7
+court.day | close:zef | zef -150 think normal; juge 300 idle sad | zef: And the sofa? Did you destroy it? // juge: We tried. The men with the axes sat down for a second. // zef: And? // juge: And that was nineteen ninety four. | thud@end
+#music sneaky
+jail.day | mid | zef -200 idle sad; lila 230 idle smug; p:bars 0 y=100 | N: You get ten days of standing prison. It's exactly like normal life, but with bars. And there, you meet Lila, professional rebel. // lila: What are you in for? // zef: Beanbag. // lila: Respect.
+jail.day | close:lila | lila 180 sneak smug; zef -260 shock; p:bars 0 y=100 | lila: I'm looking for the Big Sofa. My grandparents are still on it. They missed three weddings and the internet. // zef: The internet? // lila: They think it's a type of fishing net.
+jail.day | mid | zef -230 idle sleepy; lila 200 think smug; p:bars 0 y=100 | zef: How do you not fall over? // lila: You think of something that never sits down. // zef: Like what? // lila: Rent. | wah@end
+jail.day | wide | e:🥄 100 y=-60 s=1.2 wobble; lila -100 idle happy; zef -400 cheer happy; p:bars 0 y=100 | N: She has a plan to escape. It took her two years, one spoon, and a lot of patience. She bribes the guard with foot cream. The spoon is for the cream. | ding@5
+street.night | wide | lila -600 >500 sneak normal; zef -850 >200 sneak scared | N: You cross the city by night. You avoid the patrols. You pretend to be lampposts. You're a very convincing lamppost. A dog confirms it. | steps@0
+#music epic
+bunker.day | wide | zef -550 face shock; lila -250 face shock; p:sofa 330 s=1.6 a=c0523f; e:🕸️ 760 y=-640 s=1.8 | N: And under the old theater, behind seven locked doors, you find it. The Big Sofa. Still warm. Still soft. Still full. | hit@4
+bunker.day | wide | p:sofa 100 s=2.2 a=c0523f; mamie -160 y=-170 sit happy; gars 90 y=-170 sleep zzz; prof 340 y=-170 sit joy; lila -720 face shock | N: Forty people, with forty years of dust, and one bowl of chips that nobody can reach. They've been negotiating about who gets up since nineteen ninety nine. | tick@3
+bunker.day | close:mamie | p:sofa 100 s=2.2 a=c0523f; mamie 0 y=-170 sit happy; lila -500 idle love | mamie: Lila, darling! You've grown! You were this big five minutes ago! // lila: Grandma, that was twenty six years ago. // mamie: Was it? Pass me the chips, dear.
+bunker.day | mid | p:sofa 250 s=1.6 a=c0523f; lila -200 give happy; mamie 200 y=-120 sit bored; zef -520 idle normal | lila: Come on, Grandma. Take my hand. Everybody's waiting for you. // mamie: In a minute. // N: In a minute. The three most dangerous words in human history. | hit@end
+bunker.day | mid | p:sofa 200 s=2 a=c0523f; gars 200 y=-150 sit normal; lila -450 shrug angry | gars: Is it still nineteen ninety four? I've got a movie to return. // lila: The store's gone. // gars: Oh good. So no late fees. | cash@end
+bunker.day | close:zef | zef -100 think sleepy; p:sofa 380 s=1.6 a=c0523f | N: And then your knees remember. They've been standing for two weeks. The sofa is right there. It whispers your name. It knows your name. | harp@2
+bunker.day | wide | p:sofa 100 s=2.2 a=c0523f; zef -160 y=-170 sit love; mamie 90 y=-170 sit happy; prof 340 y=-170 sit joy; lila -720 panic shock | lila: Zef, NO! // zef: Just five minutes! // N: Oh, you beautiful idiot. | thud@0.8
+#music dreamy
+burst.night | fix | p:cal 0 y=-430 s=1.5 a="DAY|1" =1.4; p:cal 0 y=-430 s=1.5 a="DAY|9" @1.4 =2.8; p:cal 0 y=-430 s=1.5 a="DAY|34" @2.8 | N: It's warm. It's wonderful. You just close your eyes for one second, and when you open them, it's February. | tick@0
+bunker.day | mid | p:sofa 0 s=2 a=c0523f; zef -130 y=-150 sit sleepy; prof 160 y=-150 sit sad | zef: Professor Plush? You're the inventor? Why didn't you ever get up? // prof: I was going to. Then I got comfortable. Then I got scared.
+bunker.day | close:prof | p:sofa 0 s=2 a=c0523f; prof 60 y=-150 sit sad; zef -220 y=-150 sit normal | prof: You know, a chair is for resting between two things. But I made a chair so good that people forgot the two things. | harp@end
+bunker.day | close:zef | p:sofa 0 s=2 a=c0523f; zef 0 y=-150 sit shock; prof 270 y=-150 sit sad | zef: Wait. What was the secret ingredient? // prof: Oh, that? Nothing special. I sewed in a tiny clock that runs backwards. So it's always five minutes ago. | hit@6
+#music tense
+bunker.day | wide+shake | p:sofa 0 s=2.2 a=c0523f; zef -300 up angry; lila 560 give happy; e:⏰ 0 y=-520 s=2 wobble | N: The clock! That's it! You put your hand between the cushions. You find a comb. Eleven coins. A sandwich that has a family now. | rip@0
+bunker.day | mid | zef 0 up joy hold=⏰; lila 330 cheer joy | N: And finally, ticking softly in the wrong direction, a small golden clock. You turn it around. | tick@0,ding@4
+bunker.day | wide | p:sofa 0 s=2.2 a=c0523f; mamie -260 y=-170 sit shock; gars 0 y=-170 sit shock; prof 260 y=-170 sit shock; e:⏰ 0 y=-640 s=1.4 spin | N: And forty years arrive all at once. // mamie: Oh dear! I left the oven on! | alarm@1,crash@2
+bunker.day | wide+shake | mamie -300 >1100 panic shock; gars -600 >900 panic shock; prof 0 >1200 panic scared; e:💨 -500 y=-80 @0.6 | N: They jump up! They run! Their knees explode like fireworks! One man remembers he was getting married. The bride is also on the sofa. That helps. | pop@0.5,pop@0.8,pop@1.1,pop@1.3
+#music tense
+square.day | wide | maire 0 up angry; flic -400 point angry; juge 420 point angry; zef 740 pray scared | N: But outside, the mayor is waiting with the entire Bottom Patrol. Standing, obviously. // maire: You touched the sofa! You'll stand trial! // zef: Do people here ever do anything else? | whistle@0
+square.day | close:mamie | mamie 100 talk sad; maire -330 idle shock | mamie: Hector? // maire: Gertrude?! // N: The mayor's wife. She went out for five minutes, forty years ago. | harp@2
+square.day | mid | maire -150 pray love; mamie 180 pray love; e:❤️ 0 y=-600 s=1.4 wobble | maire: I stood here every day. I wanted to be sure I'd see you come out. // mamie: You never sat down? // maire: Not once. // mamie: Oh, you stubborn old broomstick.
+square.day | wide | p:bench 0 y=10; mamie 130 y=20 sit happy; maire -150 idle scared; flic -650 face shock; juge 650 face shock | N: She goes to a bench. She sits. And she taps the place next to her. Two thousand people stop breathing. | tick@3
+square.day | close:maire | maire -100 think scared; mamie 220 sit happy | maire: But... the law. // mamie: Just five minutes, Hector. And then we'll get up. Together. // N: He bends his knees. It takes a while. It sounds like a bag of walnuts. | pop@5,pop@5.3,pop@5.7
+#music happy
+square.day | wide | p:bench 0 y=10; mamie 130 y=20 sit joy; maire -110 y=20 sit love; e:🎉 0 rain s=.8 | maire: Oh. Oh, that's good. Oh, that's very good. // N: And the whole city bursts into tears. Mostly because of their feet. | tada@3,clap@4
+street.day | pan | gars -500 sit joy; dame -100 sit joy; prof 300 sit joy; flic 700 sit joy; p:ok 100 y=-20 s=.8 a=🪑 | N: Everyone sits! On benches! On stairs! On each other, by mistake! The Bottom Patrol handcuffs itself, just to have a reason to stay down. | xylo@0
+burst.green | fix | p:board 0 y=-60 s=1.45 a="NEW LAW: SIT. THEN GET UP AGAIN."; e:⏰ -640 y=-400 s=1.6 wobble; e:🪑 640 y=-400 s=1.6 wobble | N: A new law is voted that same evening. Everybody can sit, as long as they remember to get up for the good stuff. Weddings. Sunsets. Fires. | ding@3
+shop.day | mid | prof 250 talk happy; p:desk 260 y=60; zef -280 idle love hold=🪑 | N: Professor Plush opens a chair shop. All his new chairs are a little bit uncomfortable. On purpose. He calls it the wake up collection. // prof: This one pinches!
+alley.day | mid | louche 0 idle sad hold=🧺; e:🪰 220 y=-400 floaty | N: Straight Ahead Steve is ruined. Again. You can't sell thirty seconds of beanbag in a city full of sofas. // louche: I should've gone into umbrellas.
+park.day | mid | e:🦩 -200 y=0 s=2.2; e:🦩 200 y=0 s=2.2 rot=80; gars 560 face shock | N: As for the sacred flamingos, one of them sat down on Tuesday. It turns out that they were tired the whole time. They just didn't want to be rude. | wah@end
+#music dreamy
+road.sunset | mid | zef -230 wave happy; lila 230 wave happy; e:🚌 760 s=2.2 | lila: You're not going to fall asleep on the bus this time, right? // zef: Never. I've learned my lesson. I'll stay awake the whole way. | birds@0
+road.night | wide | e:🚌 -300 >300 s=3; e:💤 -100 y=-420 floaty | N: Eleven seconds. You lasted eleven seconds. | wah@1
+shop.day | mid | mamie -200 idle happy; dame 230 talk happy; e:🪑 0 y=0 s=1.5 | mamie: How long can I sit on this one? // dame: Until the end of a good conversation. // mamie: And if the conversation is boring? // dame: Then it bites. | ding@end
+#music sneaky
+street.day | mid | zef -100 think sleepy; p:board 380 a="WELCOME TO QUIETVILLE" | N: You wake up in front of a sign. Again. The street is very clean. Very calm. People smile at you with their mouths closed. And you feel something in your nose. | tick@4
+street.day | close:zef | zef 0 face shock; flic 420 sneak angry | zef: Ah... ahh... AHHH... // N: Oh no. Don't you dare. Not here. | slide@1,hit@end
+burst.sunset | fix | p:ban 0 y=-60 s=1.6 a=🤧; zef -560 y=30 panic scared; flic 560 y=30 point angry | flic: Stop right there! I heard your nose! | siren@0.3
+#music happy
+burst.blue | fix | p:big 0 y=-580 s=.85 a="COULD YOU STAND/FOR A WHOLE WEEK?"; zef -430 y=30 wave joy; lila 0 y=30 dance joy; mamie 430 y=30 dance joy | N: So tell me in the comments. How many hours could you last without sitting? Are you sitting right now? Careful. Subscribe, stretch your legs, and see you in the next ridiculous world! | ding@4
+burst.blue | fix | p:sofa 0 y=30 s=1.2 a=c0523f; zef 0 y=-60 sleep zzz; p:card 0 y=-620 s=.7 a="THE END" | _3 | tada@0.8
