@@ -5017,7 +5017,7 @@ function ready(){var e=E();return e&&e.key&&e.ve}
 var btn=document.createElement('button');btn.id='voixbtn';btn.textContent='🎙️ Voix Android';
 btn.style.cssText='position:fixed;right:8px;bottom:8px;z-index:99998;background:#7c3aed;color:#fff;border:0;border-radius:12px;padding:8px 12px;font:700 14px system-ui;box-shadow:0 2px 8px #0004;display:none';
 document.body.appendChild(btn);
-setInterval(function(){btn.style.display=ready()?'block':'none'},1500);
+setInterval(function(){btn.style.display='block';btn.style.opacity=ready()?'1':'.75';btn.title=ready()?'Préparer les voix pour l’app Android':'Entre d’abord ta clé ElevenLabs dans l’espace parents de cette page'},1500);
 var crcT=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
 function crc(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=crcT[(c^u[i])&255]^(c>>>8);return (c^0xFFFFFFFF)>>>0}
 function zip(files){var parts=[],cen=[],off=0,enc=new TextEncoder();
@@ -5050,7 +5050,7 @@ async function dl(){var e=E(),files=[],idxm={},miss=[];var enc=new TextEncoder()
   files.push({n:'voix/index.json',d:enc.encode(JSON.stringify({voix:e.ve,modele:'eleven_multilingual_v2',cree:new Date().toISOString(),sons:idxm,manquants:miss}))});
   var a=document.createElement('a');a.href=URL.createObjectURL(zip(files));a.download='bobo-voix-android.zip';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},4000);
   var st=document.getElementById('vst');if(st)st.innerHTML='✅ Zip téléchargé : '+Object.keys(idxm).length+' sons'+(miss.length?' ('+miss.length+' pas encore générés)':'')+'.<br>Envoie-le à Claude (ou laisse-le dans Téléchargements).'}
-btn.onclick=openP;
+btn.onclick=function(){if(!ready()){alert('Pour préparer les voix Android :\n\n1. Ouvre l’espace parents de CETTE page de test (elle a ses propres réglages, séparés du site normal).\n2. Section « Voix ElevenLabs » : colle ta clé API et ton Voice ID anglais, puis « 💾 Enregistrer et tester ».\n3. Reviens cliquer sur ce bouton violet « 🎙️ Voix Android ».');return}openP()};
 })();
 </script>
 </body>
