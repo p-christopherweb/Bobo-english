@@ -13,7 +13,7 @@ rep("X.npcs.forEach(n=>{const d=Math.hypot(n.x-W3.pos[0],n.z-W3.pos[1]);n.g.posi
     "X.npcs.forEach(n=>{if(n.swim)vFishTick(n,t);const d=Math.hypot(n.x-W3.pos[0],n.z-W3.pos[1]);if(!n.swim)n.g.position.y=Math.abs(Math.sin(t*3+n.x))*(d<6?.25:.05);if(d<6&&!n.swim)n.g.rotation.y=")
 # 2) scènes de position + aides
 rep("function vIllu(v){return illFor(v&&v.s)||esc(v&&v.e||'')}",
-    rd('prep.js')+rd('v28.js')+"function vIllu(v){if(v&&v._sc)return prepSVG(v._sc);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}")
+    rd('prep.js')+rd('v28.js')+rd('variants.js')+"function vIllu(v){if(v&&v._html)return v._html;if(v&&v._sc)return prepSVG(v._sc);const zz=v&&V_SIZE[String(v.k||'').toLowerCase()]!==undefined&&sizeParse(v);if(zz)return sizeHTML(zz.e,zz.w);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}")
 rep("const others=shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);",
     "const pv=prepVariants(v),others=pv&&pv.length?shuffle(pv).slice(0,tiny?1:2):shuffle(VS[id].filter(x=>x!==v&&x.e!==v.e)).slice(0,tiny?1:2),opts=shuffle([v,...others]);")
 rep('Construis la phrase dans le bon ordre</small></h3><div class="emo">','Construis la phrase dans le bon ordre</small></h3><div class="emo sm">')
@@ -45,5 +45,10 @@ rep("/* 2026.12.27b : boutons du monde 3D", rd('v28.css')+"\n/* 2026.12.27b : bo
 # 7) phrase sans voix préparée mais faite de phrases qui en ont : on enchaîne les voix préparées (jamais la voix robot au milieu)
 rep("else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');",
     "else if(VX&&lang.startsWith('en')){const parts=(String(text).match(/[^.!?]+[.!?]+/g)||[]).map(x=>x.trim()).filter(Boolean),got=parts.filter(x=>VX[x]);if(parts.length>1&&got.length){slog('🎙️ en morceaux : «'+text+'»');const my=seq;return got.reduce((p,x)=>p.then(()=>my===seq?vxPlay(VX[x],x,lang,my):null),Promise.resolve()).then(()=>{if(!say.quiet&&my===seq)bub.textContent=show||text})}slog('🗣️ pas de voix préparée : «'+text+'»')}")
-rep("const APPV='2026.12.27h'","const APPV='2026.12.28b'")
+# 9) badge de version sans texte à traduire
+rep("return (m?'moteur Chrome '+m[1]:'moteur web inconnu')+(hs&&ld?'':' · repli couleurs actif')}","return (m?'Chrome '+m[1]:'WebView ?')+(hs&&ld?'':' · ⚠️ CSS')}")
+# 8) tous les mondes : lumière douce, Bobo, caméra
+rep("function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;",rd('world.js')+"function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;try{vSoftTick(P)}catch(e){}")
+rep("Tg[2]+Math.cos(W3.yaw)*D];\n  W3.cam=W3.cam?","Tg[2]+Math.cos(W3.yaw)*D];\n  try{const cw=vCamClip(Tg,want);want[0]=cw[0];want[1]=cw[1];want[2]=cw[2]}catch(e){}W3.cam=W3.cam?")
+rep("const APPV='2026.12.27h'","const APPV='2026.12.28c'")
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s),'trous',n1,'bulles',k)

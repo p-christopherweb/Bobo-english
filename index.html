@@ -742,6 +742,10 @@ body.endv .toast{background:#ffffff!important;color:#1d1a4d!important}
 .toast.mini small{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
 .toast.mini.ico{padding:4px!important}.toast.mini.ico>div:not(.medal){display:none}
 @keyframes tinm{from{opacity:0;transform:translateY(12px)}}
+/* 2026.12.28c : scènes de taille (objet grand ou petit à côté d'une fleur de taille fixe) */
+.szsc{display:inline-flex;align-items:flex-end;gap:.06em;line-height:1;vertical-align:bottom}
+.szsc .szr{font-size:.42em;opacity:.95}
+.ch.vpic .szsc{font-size:.9em}
 
 /* 2026.12.27b : boutons du monde 3D harmonisés (fond crème, formes rondes, grandes zones tactiles, marges de sécurité) */
 .w3fsb,.w3jump,.w3pad button{background:#fff7e8!important;border:2px solid #f0d9b0!important;color:#9a5212!important;box-shadow:0 4px 0 #e7c992,0 8px 16px rgba(90,60,20,.18)!important;border-radius:20px!important;transition:transform .08s,box-shadow .08s}
@@ -2939,7 +2943,7 @@ function w3build(k){const S3=[],TR=[],R=rng(77),P=[],DE=[];let d0=0;
   return{S3,TR,P,clouds,DE,decoNodes:S3.slice(d0,dEnd)}}
 
 /* ---------- écran 3D ---------- */
-const APPV='2026.12.28b';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
+const APPV='2026.12.28c';const COMMERCIAL=false;const DEVMODE=/[?&]dev=1/.test(location.search);
 function w3fail(){toast('<span class="medal">📶</span><div><small>Aventure 3D</small><b>La 3D n’a pas pu se charger.</b><br>Vérifie la connexion internet et réessaie. Les activités restent jouables.</div>')}
 function gfxOffer(ic,go){const t=document.createElement('div');t.className='toast gfxo';t.style.pointerEvents='auto';t.innerHTML=HAS3D?'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Le mode simple est activé.</b><br><button class="mini" id="gfxo-on">✨ Activer la 3D et jouer</button></div>':'<span class="medal">'+ic+'</span><div><small>Aventure 3D</small><b>Cet appareil ne peut pas afficher la 3D.</b><br>Les activités du niveau restent toutes jouables ici.</div>';document.body.appendChild(t);const b=t.querySelector('#gfxo-on');if(b)b.onclick=()=>{t.remove();S.gfx='';persist();go()};setTimeout(()=>t.remove(),9000)}
 function world3d(){if(W3){try{W3.ro&&W3.ro.disconnect();W3.pro&&W3.pro.dispose()}catch(_){}W3=null}view='world3d';reset();hdr();bgm('map');const k=kid();if(!k)return profiles();document.documentElement.classList.add('w3mode');const SPW=W3SPACE,VLW=W3VIL&&!SPW;if(VLW&&(S.gfx==='simple'||!HAS3D)){const vl=W3VIL;W3VIL=false;view='';document.documentElement.classList.remove('w3mode');vilMenu(vl);return gfxOffer((LVDEF[vl]||{}).i||'🏡',()=>vilAdv(vl))}if(SPW&&(S.gfx==='simple'||!HAS3D)){W3SPACE=false;view='';document.documentElement.classList.remove('w3mode');space();return gfxOffer('🚀',()=>spaceAdv())}document.documentElement.classList.toggle('spacemode',SPW);
@@ -3687,9 +3691,14 @@ function w3proModel(g){const P=W3.pro,T=P.T,m=g.scene;m.updateMatrixWorld(true);
     const A={idle:find(/idle|stand|breath/i),walk:find(/walk/i)||find(/run|jog/i),jump:find(/jump/i)};if(!A.idle&&!A.walk)A.walk=g.animations[0];
     P.model.mix=mx;Object.entries(A).forEach(([k,c])=>{if(c)P.model.acts[k]=mx.clipAction(c)})}
   P.model.custom=!m.getObjectByName('head');W3.bob.o.visible=false;w3dress()}
-function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;
+/* ---- 2026.12.28c : tous les mondes : ombres adoucies, Bobo identique partout, caméra qui ne rentre plus dans les murs ---- */
+function vSoftTick(P){if(!P||!P.sun||P.zoneSoft)return;if(!P.vsoft){const T=P.T;if(!T)return;const l=new T.DirectionalLight('#fff1dc',W3SPACE?.4:.55);P.sc.add(l,l.target);P.vsoft=l}
+  P.vsoft.position.copy(P.sun.position);P.vsoft.target.position.copy(P.sun.target.position);if(P.model&&!P.model.zoneMat&&typeof vZoneBobo==='function')try{vZoneBobo(P)}catch(e){P.model.zoneMat=1}}
+function vCamClip(Tg,want){const TR=W3.TR||[];const hit=(x,z)=>TR.some(r=>(r[2]||0)>=1.1&&Math.hypot(x-r[0],z-r[1])<r[2]+.35);
+  if(!hit(want[0],want[2]))return want;for(let t=.95;t>=.3;t-=.05){const x=Tg[0]+(want[0]-Tg[0])*t,z=Tg[2]+(want[2]-Tg[2])*t;if(!hit(x,z))return[x,Tg[1]+(want[1]-Tg[1])*Math.max(t,.6),z]}return want}
+function w3proDraw(now,dt){const P=W3.pro,tl=now/1000;P.U.t.value=tl;try{vSoftTick(P)}catch(e){}
   const Tg=[W3.pos[0],(W3.camY||1.2)+W3.y*.5,W3.pos[1]],D=W3.dist,want=[Tg[0]+Math.sin(W3.yaw)*D,Tg[1]+D*(W3.camH||.55),Tg[2]+Math.cos(W3.yaw)*D];
-  W3.cam=W3.cam?W3.cam.map((v,i)=>v+(want[i]-v)*.12):want;W3.camPos=W3.cam;W3.camT=Tg;
+  try{const cw=vCamClip(Tg,want);want[0]=cw[0];want[1]=cw[1];want[2]=cw[2]}catch(e){}W3.cam=W3.cam?W3.cam.map((v,i)=>v+(want[i]-v)*.12):want;W3.camPos=W3.cam;W3.camT=Tg;
   P.cam.position.set(W3.cam[0],W3.cam[1],W3.cam[2]);P.cam.lookAt(Tg[0],Tg[1],Tg[2]);P.sky.position.copy(P.cam.position);
   P.sun.position.set(W3.pos[0]-24,40,W3.pos[1]-22);P.sun.target.position.set(W3.pos[0],0,W3.pos[1]);
   w3sync(W3.bob);W3.clouds.forEach(w3sync1);
@@ -3922,10 +3931,13 @@ function vReveal(t,v){try{if(t==='pick'){const e=$('#sent');if(e)e.innerHTML=vFi
 /* sur Android, un mot isolé n'est dit que s'il a une voix préparée (sinon la voix robot couperait l'exercice) */
 function vSayWord(w){if(VX&&!(window.__EL&&__EL.key)){const c=[w,w.toLowerCase(),w.charAt(0).toUpperCase()+w.slice(1)].find(x=>VX[x]);if(c)return say(c);try{bub.textContent=w}catch(e){}return Promise.resolve()}return say(w)}
 /* notifications : petites, dans une zone libre (jamais sur Bobo, sa bulle, l'exercice ou les commandes) */
-function vToastPlace(){const ts=$$('.toast').filter(t=>!t.classList.contains('out'));if(!ts.length)return;const on=document.body.classList.contains('endv');
-  ts.forEach(t=>t.classList.toggle('mini',on));if(!on)return;
-  const W=innerWidth,H=innerHeight,prot=[];const add=e=>{if(!e)return;const r=e.getBoundingClientRect();if(r.width&&r.height)prot.push([r.left-4,r.top-4,r.right+4,r.bottom+4])};
-  add($('#bobo'));add($('#bubble'));add(panel);add($('header'));$$('.stage button,.hwrap button').forEach(add);
+function vToastPlace(){const ts=$$('.toast').filter(t=>!t.classList.contains('out'));if(!ts.length)return;
+  ts.forEach(t=>t.classList.add('mini'));
+  const W=innerWidth,H=innerHeight,prot=[],ex=document.body.classList.contains('endv'),w3=document.documentElement.classList.contains('w3mode');
+  const add=e=>{if(!e||e.closest&&e.closest('.toast'))return;const r=e.getBoundingClientRect();if(r.width&&r.height&&r.bottom>0&&r.right>0&&r.left<W&&r.top<H)prot.push([r.left-4,r.top-4,r.right+4,r.bottom+4])};
+  add($('#bobo'));add($('#bubble'));add($('header'));if(ex||!w3)add(panel);
+  $$('button,a.btn,input,select,.pill,[role=button],.joy,#joy,.w3hud,.hud').forEach(e=>{if(e.offsetParent!==null||getComputedStyle(e).position==='fixed')add(e)});
+  if(w3)prot.push([W*.32,H*.3,W*.68,H*.86]);
   const free=(x,y,w,h)=>x>=4&&y>=4&&x+w<=W-4&&y+h<=H-4&&!prot.some(r=>x<r[2]&&x+w>r[0]&&y<r[3]&&y+h>r[1]);
   const find=(w,h)=>{for(let y=H-4-h;y>=4;y-=6)for(let x=4;x+w<=W-4;x+=6)if(free(x,y,w,h))return[x,y];return null};
   [...ts].reverse().forEach((t,k)=>{const S=(p,v)=>t.style.setProperty(p,v,'important');t.classList.remove('ico');S('max-width','260px');S('width','auto');
@@ -3933,13 +3945,33 @@ function vToastPlace(){const ts=$$('.toast').filter(t=>!t.classList.contains('ou
     if(!pos||k>=3){(vToastPlace.q=vToastPlace.q||[]).push(t.innerHTML);t.remove();return}S('left',pos[0]+'px');S('top',pos[1]+'px');S('right','auto');S('bottom','auto');prot.push([pos[0]-3,pos[1]-3,pos[0]+(t.classList.contains('ico')?40:w)+3,pos[1]+h+3])})}
 try{addEventListener('resize',()=>vToastPlace())}catch(e){}
 /* une notification sans place libre attend l'écran suivant (rien n'est perdu) */
-try{new MutationObserver(()=>setTimeout(()=>{const q=vToastPlace.q;if(!q||!q.length||document.body.classList.contains('endv'))return;vToastPlace.q=[];q.slice(0,3).forEach((h,i)=>setTimeout(()=>toast(h),300+i*700))},50)).observe(panel,{childList:true})}catch(e){}
-function vIllu(v){if(v&&v._sc)return prepSVG(v._sc);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}
+try{new MutationObserver(()=>setTimeout(()=>{try{vToastPlace()}catch(e){}setTimeout(()=>{try{vToastPlace()}catch(e){}},450);const q=vToastPlace.q;if(!q||!q.length||document.body.classList.contains('endv'))return;if(vToastPlace.busy)return;vToastPlace.q=[];q.slice(0,3).forEach((h,i)=>setTimeout(()=>toast(h),300+i*700))},50)).observe(panel,{childList:true})}catch(e){}
+/* ---- 2026.12.28c : choix qui testent vraiment la notion (couleur, quantité, taille, position) ---- */
+const V_NUM={one:1,two:2,three:3,four:4,five:5,six:6},V_COLS=['red','blue','yellow','green','pink','orange','purple','brown','black','white'];
+const vGraph=e=>{try{return [...new Intl.Segmenter('en',{granularity:'grapheme'}).segment(e)].map(x=>x.segment)}catch(_){return Array.from(e)}};
+function illNoun(s){const w=String(s).toLowerCase().replace(/[^a-z\- ]/g,' ').split(/\s+/).filter(Boolean);for(let i=w.length-1;i>=0;i--){const n=ILLS[w[i]]?w[i]:ILLA[w[i]];if(n)return n}return null}
+function illSVG(n,c){return `<svg class="ill" viewBox="0 0 100 100" aria-hidden="true" style="width:1em;height:1em;vertical-align:middle;overflow:visible">${ILLS[n](ILLC[c])}</svg>`}
+/* taille : le même objet grand ou petit, à côté d'une fleur qui garde toujours la même taille */
+const V_SIZE={big:1.25,small:.42,tall:1,short:1};
+function sizeHTML(e,w){const tall=w==='tall'||w==='short',sc=tall?1:V_SIZE[w];
+  return `<span class="szsc" role="img" aria-label="${esc(w)}"><span class="szo" style="font-size:${sc}em;${tall?`display:inline-block;transform:scaleY(${w==='tall'?1.35:.55});transform-origin:bottom`:''}">${esc(e)}</span><span class="szr">🌼</span></span>`}
+function sizeParse(v){const m=String(v.s).match(/\b(big|small|tall|short)\b/i);if(!m)return null;const g=vGraph(v.e||'');if(g.length!==1)return null;return{w:m[1].toLowerCase(),e:g[0]}}
+function qtyParse(v){const g=vGraph(v.e||'');if(g.length<1||g.some(x=>x!==g[0]))return null;const w=String(v.s).toLowerCase().match(/[a-z]+/g)||[];const n=w.map(x=>V_NUM[x]).find(Boolean)||g.length;if(n!==g.length)return null;return{n,e:g[0]}}
+function vVariants(v){if(!v||!v.s)return null;const k=String(v.k||'').toLowerCase();
+  if(['in','on','under','behind','next'].includes(k)){const alt=prepVariants(v);return alt&&alt.length?{main:v,alt}:null}
+  if(ILLC[k]){const n=illNoun(v.s)||(/^(it|this) is \w+\.$/i.test(v.s)?'balloon':null);if(!n||!ILLS[n])return null;
+    const alt=V_COLS.filter(c=>c!==k&&!(k==='grey'&&c==='gray')).sort(()=>Math.random()-.5).slice(0,3).map(c=>({s:v.s,e:v.e,_html:illSVG(n,c)}));return{main:{...v,_html:illSVG(n,k)},alt}}
+  const q=qtyParse(v),ws=String(v.s).toLowerCase().match(/[a-z]+/g)||[],hasN=ws.some(x=>V_NUM[x]),pair=(v.o||[]).some(o=>o===k+'s'||o+'s'===k),thr=/^there (is|are)\b/i.test(v.s)&&(k==='is'||k==='are');
+  if(q&&(V_NUM[k]||(pair&&(hasN||q.n>1))||thr)){const cand=[1,2,3,4,5,6].filter(x=>x!==q.n).sort((a,b)=>Math.abs(a-q.n)-Math.abs(b-q.n)).slice(0,3);
+    return{main:{...v,_html:esc(q.e.repeat(q.n))},alt:cand.map(n=>({s:v.s,e:v.e,_html:esc(q.e.repeat(n))}))}}
+  const z=sizeParse(v);if(z&&V_SIZE[k]!==undefined){const opp={big:'small',small:'big',tall:'short',short:'tall'}[k];return{main:{...v,_html:sizeHTML(z.e,k)},alt:[{s:v.s,e:v.e,_html:sizeHTML(z.e,opp)}]}}
+  return null}
+function vIllu(v){if(v&&v._html)return v._html;if(v&&v._sc)return prepSVG(v._sc);const zz=v&&V_SIZE[String(v.k||'').toLowerCase()]!==undefined&&sizeParse(v);if(zz)return sizeHTML(zz.e,zz.w);const sc=v&&prepParse(v.s);if(sc)return prepSVG(sc);return illFor(v&&v.s)||esc(v&&v.e||'')}
 function creamSync(){try{const p=panel;if(!p)return;const q=!!p.querySelector('.vq'),e=!!p.querySelector('.end');p.classList.toggle('pvq',q);p.classList.toggle('pend',e);const m=p.closest('main');if(m){m.classList.toggle('mvq',q);m.classList.toggle('mend',e)}document.body.classList.toggle('endv',e||q)}catch(_){}}
 try{new MutationObserver(creamSync).observe(panel,{childList:true})}catch(_){}
 function webInfo(){const m=navigator.userAgent.match(/Chrome\/(\d+)/);const sup=(f)=>{try{return f()}catch(_){return false}};
   const hs=sup(()=>CSS.supports('selector(:has(a))')),ld=sup(()=>CSS.supports('color','light-dark(red,red)'));
-  return (m?'moteur Chrome '+m[1]:'moteur web inconnu')+(hs&&ld?'':' · repli couleurs actif')}
+  return (m?'Chrome '+m[1]:'WebView ?')+(hs&&ld?'':' · ⚠️ CSS')}
 function vilPlay(id){const k=kid(),H=stOf(id),d=diff(),tiny=d.tiny||effAge(k)<=5;const pool=shuffle(VS[id]);
   const types=tiny?['listen','pick','listen','say','pick','build']:['listen','pick','build','say','pick','build','say'];
   const Q0=[];const Q=types.map((t,j)=>{let v=pool[j%pool.length];if(t==='build'&&tiny){const sh=pool.find(x=>vWords(x.s).length<=3&&!Q0.includes(x));if(sh)v=sh}Q0.push(v);return{t,v}});let i=0,errs=0;

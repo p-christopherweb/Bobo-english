@@ -17,3 +17,7 @@
 .toast.mini small{font-size:10.5px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.1}
 .toast.mini.ico{padding:4px!important}.toast.mini.ico>div:not(.medal){display:none}
 @keyframes tinm{from{opacity:0;transform:translateY(12px)}}
+/* 2026.12.28c : scènes de taille (objet grand ou petit à côté d'une fleur de taille fixe) */
+.szsc{display:inline-flex;align-items:flex-end;gap:.06em;line-height:1;vertical-align:bottom}
+.szsc .szr{font-size:.42em;opacity:.95}
+.ch.vpic .szsc{font-size:.9em}
