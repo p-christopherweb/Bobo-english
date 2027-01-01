@@ -45,5 +45,5 @@ rep("/* 2026.12.27b : boutons du monde 3D", rd('v28.css')+"\n/* 2026.12.27b : bo
 # 7) phrase sans voix préparée mais faite de phrases qui en ont : on enchaîne les voix préparées (jamais la voix robot au milieu)
 rep("else if(VX&&lang.startsWith('en'))slog('🗣️ pas de voix préparée : «'+text+'»');",
     "else if(VX&&lang.startsWith('en')){const parts=(String(text).match(/[^.!?]+[.!?]+/g)||[]).map(x=>x.trim()).filter(Boolean),got=parts.filter(x=>VX[x]);if(parts.length>1&&got.length){slog('🎙️ en morceaux : «'+text+'»');const my=seq;return got.reduce((p,x)=>p.then(()=>my===seq?vxPlay(VX[x],x,lang,my):null),Promise.resolve()).then(()=>{if(!say.quiet&&my===seq)bub.textContent=show||text})}slog('🗣️ pas de voix préparée : «'+text+'»')}")
-rep("const APPV='2026.12.27h'","const APPV='2026.12.28a'")
+rep("const APPV='2026.12.27h'","const APPV='2026.12.28b'")
 open(out,'w',encoding='utf-8').write(s);print('ok',len(s),'trous',n1,'bulles',k)
